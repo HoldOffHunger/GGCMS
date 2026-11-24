@@ -11491,6 +11491,9 @@
 					'sepots',
 					'sexots',
 				],
+				'sexsomnia'=>[
+					'sexsomia',
+				],
 				'sextant'=>[
 					'sextent',
 				],
