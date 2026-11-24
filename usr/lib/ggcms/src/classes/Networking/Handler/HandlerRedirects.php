@@ -201,7 +201,7 @@
 		}
 		
 		public function handleMatchingCodeRedirect() {
-			$path = pathinfo($_SERVER['REQUEST_URI'], PATHINFO_FILENAME);
+			$path = pathinfo(explode('?', $this->RequestPath(), 2)[0], PATHINFO_FILENAME);
 			
 			$new_url_pieces = explode('/', $path);
 			$last_piece = array_pop($new_url_pieces);
@@ -278,7 +278,8 @@
 					}
 				}
 
-				$redirect_url = $this->BuildRedirect(['permalink_id'=>(int)$assignments[$chosen]['id'], 'assignment'=>$assignments[$chosen]]);
+				$redirect_url = $this->BuildRedirect(['permalink_id'=>(int)$assignments[$chosen]['id'], 'assignment'=>$assignments[$chosen],
+					'legacy_code'=>TRUE]);
 
 				if($redirect_url) {
 					$this->handler->redirect_url = $redirect_url;
@@ -806,7 +807,7 @@
 		}
 		
 		public function handleReservedCodeRedirect() {
-			foreach($this->ReservedCodeCandidates(['request_uri'=>$_SERVER['REQUEST_URI']]) as $reserved_code) {
+			foreach($this->ReservedCodeCandidates(['request_uri'=>$this->RequestPath()]) as $reserved_code) {
 				if($this->handleEntryCodeReservation(['reserved_code'=>$reserved_code])) {
 					return TRUE;
 				}
@@ -832,7 +833,7 @@
 			*/
 
 		public function ReservedCodeCandidates($args) {
-			$url_pieces = explode('/', $args['request_uri']);
+			$url_pieces = explode('/', explode('?', $args['request_uri'], 2)[0]);
 			unset($url_pieces[0]);
 			$full_code = implode('/', $url_pieces);
 
@@ -868,7 +869,10 @@
 				],
 			];
 			
-			$reservation = $this->handler->db_access->GetRecords($reservation_record_args)[0];
+			$reservation = $this->handler->db_access->GetRecords($reservation_record_args)[0] ?? NULL;
+			if((int)($reservation['Assignmentid'] ?? 0) <= 0) {
+				return FALSE;
+			}
 			
 			$assignment_record_args = [
 				'type'=>'Assignment',
@@ -877,9 +881,12 @@
 				],
 			];
 			
-			$assignment = $this->handler->db_access->GetRecords($assignment_record_args)[0];
+			$assignment = $this->handler->db_access->GetRecords($assignment_record_args)[0] ?? NULL;
+			if(!$assignment) {
+				return FALSE;
+			}
 			
-			$redirect_url = $this->BuildRedirect(['assignment'=>$assignment, 'permalink_id'=>$assignment['id']]);
+			$redirect_url = $this->BuildRedirect(['assignment'=>$assignment, 'permalink_id'=>$assignment['id'], 'legacy_code'=>TRUE]);
 			
 			if($redirect_url) {
 				return $this->handleRedirect();
@@ -1394,9 +1401,36 @@
 					$redirect_url .= 'view.php';
 				}
 				$redirect_url .= '?action=' . $this->handler->desired_action;
+			} elseif(!empty($args['legacy_code'])) {
+				$quiz = $this->LegacyQuizQuery(['depth'=>$entry_record_count]);
+				if($quiz) {
+					$redirect_url .= 'view.php?' . $quiz;
+				}
 			}
 			
 			return $this->handler->redirect_url = $redirect_url;
+		}
+
+		public function LegacyQuizQuery($args) {
+			$globals = $this->handler->globals;
+			if(!method_exists($globals, 'LegacyCodeQuizDepths')
+				|| !in_array($args['depth'], $globals->LegacyCodeQuizDepths(), TRUE)) {
+				return '';
+			}
+
+			$parts = explode('?', $this->RequestPath(), 2);
+			parse_str($parts[1] ?? '', $query);
+			if(($query['quizmode'] ?? '') !== '1') {
+				return '';
+			}
+			$quiz = ['quizmode'=>'1'];
+			foreach(['previousquizzes', 'futurequizzes'] as $range) {
+				$value = $query[$range] ?? '';
+				if(is_string($value) && preg_match('/\A(?:[1-9]|10)\z/', $value)) {
+					$quiz[$range] = $value;
+				}
+			}
+			return http_build_query($quiz, '', '&', PHP_QUERY_RFC3986);
 		}
 	}
 
