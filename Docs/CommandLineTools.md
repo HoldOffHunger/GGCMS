@@ -298,6 +298,7 @@ the box and a wrong guess is worse than no guess. It names each one instead.
 | `list_databases.php` | Lists databases |
 | `mysql_connect.php` | Connection test |
 | `check_schema.php` | Confirms the tables exist, match the spine, and hold nothing the config forbids fetching |
+| `check_database_charsets.php` | Lists every database, table and text column that is not utf8mb4, and prints the ALTER without running it |
 | `show_child_record_coverage.php` | How many entries each child table and column actually covers, and which a worker could fill -- see below |
 | `add_child_table.php` | Names a new child table in every file of both repositories that has to name it -- see below |
 | `clonefrom_push.php` | Creates `clonefrom`'s tables in every site that lacks them -- see below |
@@ -322,6 +323,24 @@ The third is the one worth scheduling. A child table can hold thousands of
 rows the ORM is never asked to fetch, because that type is switched off in
 config, and nothing anywhere reported the disagreement — it took reading an
 error log sideways to discover thirteen sites in exactly that state.
+
+#### `check_database_charsets.php`
+
+```bash
+check_database_charsets.php                       # every database except MySQL's own
+check_database_charsets.php earthfluent.com       # one site, by domain or database name
+check_database_charsets.php --database=revoltlib
+```
+
+Read-only. A text column, a table default or a database default passes only
+when its character set is `utf8mb4` and its collation starts with `utf8mb4_`.
+`utf8mb3` is listed: it is UTF-8, and it is not what
+[Installation.md](Installation.md) requires. `binary` columns are skipped.
+For each database or table that fails, the `ALTER` that would move it to
+`utf8mb4` / `utf8mb4_0900_ai_ci` is printed and never run. The connection's
+`character_set_client`, `character_set_connection`, `character_set_results`
+and `character_set_server` are printed as GGCMS connects, which is without
+`set_charset`.
 
 `clonefrom` is the reference for the first two checks rather than a list kept
 inside the tool, so adding a table to the schema does not require remembering
