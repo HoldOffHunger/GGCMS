@@ -7,6 +7,12 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, November 24
+
+- The save belt keeps intermediate debug copies only when enabled. Fumiko's
+  local sync creates a machine-wide marker for the browser and CLI. Earlier
+  database values still reach record history, ID matching and image saves.
+
 ## 2026, November 17
 
 - EarthFluent's quizzes are cached. They were three renders in four on

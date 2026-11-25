@@ -31,6 +31,7 @@
 		public $association_unprepared;
 		public $association;
 		public $availabilitydaterange_unprepared;
+		protected $availability_date_display_times = [];
 		public $availabilitydaterange;
 		public $assignment;
 		
@@ -124,7 +125,7 @@
 						// ---------------------------------------------
 		
 		public function PrepareRecordForSaving_Entry() {
-			$this->entry_unprepared = $this->entry;
+			$this->KeepSaveBeltStage(['property'=>'entry_unprepared', 'records'=>$this->entry]);
 			
 			if(strlen($this->entry['Title']) === 0) {
 				$this->entry['Title'] = $this->GenerateTitle([]);
@@ -182,7 +183,7 @@
 		}
 		
 		public function PrepareRecordForSaving_TextBody() {
-			$this->textbody_unprepared = $this->textbody;
+			$this->KeepSaveBeltStage(['property'=>'textbody_unprepared', 'records'=>$this->textbody]);
 			$new_textbodies = [];
 			
 			$strip_urls = $this->Param('textbody_StripURLs');
@@ -389,7 +390,7 @@
 		}
 		
 		public function FilledRecordForSaving_Image() {
-			$this->image_unfilled = $this->image;
+			$this->KeepSaveBeltStage(['property'=>'image_unfilled', 'records'=>$this->image]);
 			/*
 			$image_ids = [];
 			
@@ -613,7 +614,7 @@
 		}
 		
 		public function PrepareRecordForSaving_EventDate() {
-			$this->eventdate_unprepared = $this->eventdate;
+			$this->KeepSaveBeltStage(['property'=>'eventdate_unprepared', 'records'=>$this->eventdate]);
 			
 			$new_event_dates = [];
 			
@@ -671,7 +672,7 @@
 		}
 		
 		public function PrepareRecordForSaving_Association() {
-			$this->association_unprepared = $this->association;
+			$this->KeepSaveBeltStage(['property'=>'association_unprepared', 'records'=>$this->association]);
 			
 			$new_associations = [];
 			
@@ -687,7 +688,11 @@
 		}
 		
 		public function PrepareRecordForSaving_AvailabilityDates() {
-			$this->availabilitydaterange_unprepared = $this->availabilitydaterange;
+			$this->KeepSaveBeltStage(['property'=>'availabilitydaterange_unprepared', 'records'=>$this->availabilitydaterange]);
+			$this->availability_date_display_times = [
+				'AvailabilityStartTime'=>$this->availabilitydaterange['AvailabilityStartTime'] ?? '',
+				'AvailabilityEndTime'=>$this->availabilitydaterange['AvailabilityEndTime'] ?? '',
+			];
 			
 			$new_availability_date_ranges = [];
 			
