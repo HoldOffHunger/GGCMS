@@ -7,6 +7,11 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, November 24
+
+- Add a shared online courses directory. Its root URL can use the normal
+  anonymous page cache. Tenants load the same directory from shared config.
+
 ## 2026, November 17
 
 - EarthFluent's quizzes are cached. They were three renders in four on

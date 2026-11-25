@@ -217,8 +217,22 @@
 			}
 		}
 
+		public function testOnlyTheRootOnlineCoursesDirectoryMayBeCached() {
+			$directory = $this->newPageCache(['script'=>'online-courses.php']);
+			$_SERVER['REQUEST_URI'] = '/online-courses.php';
+			$this->assertTrue($directory->IsCacheable(['output'=>$this->htmlPage()]));
+			$_SERVER['QUERY_STRING'] = 'language=fr';
+			$this->assertFalse($directory->IsCacheable(['output'=>$this->htmlPage()]));
+			$_SERVER['QUERY_STRING'] = '';
+			$_COOKIE['language'] = 'fr';
+			$this->assertFalse($directory->IsCacheable(['output'=>$this->htmlPage()]));
+			$_COOKIE = [];
+			$_SERVER['REQUEST_URI'] = '/some/entry/online-courses.php';
+			$this->assertFalse($directory->IsCacheable(['output'=>$this->htmlPage()]));
+		}
+
 		public function testCacheableScripts() {
-			$this->assertSame(['view.php'], $this->newPageCache([])->CacheableScripts());
+			$this->assertSame(['view.php', 'online-courses.php'], $this->newPageCache([])->CacheableScripts());
 		}
 
 		public function testCacheableFormats() {
@@ -235,7 +249,7 @@
 
 		public function testIsCacheable_Script() {
 			$this->assertTrue($this->newPageCache([])->IsCacheable_Script());
-			$this->assertFalse($this->newPageCache(['script'=>'modify.php'])->IsCacheable_Script(), 'only view.php for HTML');
+			$this->assertFalse($this->newPageCache(['script'=>'modify.php'])->IsCacheable_Script(), 'edit forms are outside the HTML allowlist');
 			$this->assertTrue($this->newPageCache(['format'=>'CSS', 'script'=>'display.css'])->IsCacheable_Script(), 'a stylesheet is never judged by its script name');
 			$this->assertFalse($this->newPageCache(['format'=>'PDF'])->IsCacheable_Script(), 'an unlisted format');
 

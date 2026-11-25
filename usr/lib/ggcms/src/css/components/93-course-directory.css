@@ -1,0 +1,23 @@
+.course-directory {
+	max-width: 65rem;
+	margin-inline: auto;
+	padding: var(--gutter);
+}
+
+.course-directory-links {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+	gap: .75rem 1.5rem;
+	list-style: none;
+	padding: 0;
+}
+
+.course-directory-links a {
+	font-weight: 600;
+}
+
+.course-directory-links span {
+	display: block;
+	color: var(--muted);
+	font-size: var(--text-sm);
+}
