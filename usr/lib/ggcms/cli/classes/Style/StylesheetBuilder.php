@@ -198,7 +198,7 @@
 
 		public function Say($args) {
 			if(!$this->quiet) {
-				print($args['text'] . "\n");
+				print($args['text'] . PHP_EOL);
 			}
 
 			return TRUE;

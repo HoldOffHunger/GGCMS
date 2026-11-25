@@ -79,7 +79,7 @@
 			}
 
 			if(!is_dir($this->imageDirectory())) {
-				print('No image directory at ' . $this->imageDirectory() . "\n\n");
+				print('No image directory at ' . $this->imageDirectory() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -93,17 +93,17 @@
 			$candidates = $this->gatherCandidates();
 
 			if(!$candidates) {
-				print('Nothing to do.' . "\n\n");
+				print('Nothing to do.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
 			print('Target: ' . number_format($this->arguments['target'], 1) . ' dB PSNR');
-			print(', quality floor ' . $this->arguments['floor'] . "\n");
-			print('Files:  ' . count($candidates) . "\n\n");
+			print(', quality floor ' . $this->arguments['floor'] . PHP_EOL);
+			print('Files:  ' . count($candidates) . PHP_EOL . PHP_EOL);
 
 			if(!$this->arguments['apply']) {
-				print('Dry run.  Nothing will be written.' . "\n\n");
+				print('Dry run.  Nothing will be written.' . PHP_EOL . PHP_EOL);
 			}
 
 			return $this->processCandidates(['candidates'=>$candidates]);
@@ -172,14 +172,14 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Image Compressor' . "\n\n");
-			print('  compress_images.php DOMAIN [--min-size=1M] [--limit=N] [--target=41.0]' . "\n");
-			print('                             [--floor=55] [--force] [--apply] [--all]' . "\n\n");
-			print('  Re-encodes JPEGs in place at the lowest quality clearing --target.' . "\n");
-			print('  Dry by default.  --apply requires a backup to exist.' . "\n\n");
-			print('  --force  re-encode files this tool has already written' . "\n");
-			print('           (JPEG loss is cumulative; do not use this routinely)' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Image Compressor' . PHP_EOL . PHP_EOL);
+			print('  compress_images.php DOMAIN [--min-size=1M] [--limit=N] [--target=41.0]' . PHP_EOL);
+			print('                             [--floor=55] [--force] [--apply] [--all]' . PHP_EOL . PHP_EOL);
+			print('  Re-encodes JPEGs in place at the lowest quality clearing --target.' . PHP_EOL);
+			print('  Dry by default.  --apply requires a backup to exist.' . PHP_EOL . PHP_EOL);
+			print('  --force  re-encode files this tool has already written' . PHP_EOL);
+			print('           (JPEG loss is cumulative; do not use this routinely)' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -191,10 +191,10 @@
 			$root = $this->imageBackupDomainRoot();
 
 			if(!is_dir($root)) {
-				print('No backup exists for ' . $this->domain . '.' . "\n\n");
-				print('Take one first:' . "\n\n");
+				print('No backup exists for ' . $this->domain . '.' . PHP_EOL . PHP_EOL);
+				print('Take one first:' . PHP_EOL . PHP_EOL);
 				print('  backup_images.php ' . $this->domain . ' --min-size=');
-				print($this->arguments['minimum_size'] . ' --apply' . "\n\n");
+				print($this->arguments['minimum_size'] . ' --apply' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -210,14 +210,14 @@
 			}
 
 			if(!$labels) {
-				print('Backup directory ' . $root . ' exists but holds no backups.' . "\n\n");
+				print('Backup directory ' . $root . ' exists but holds no backups.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
 			sort($labels);
 
-			print('Backup found: ' . end($labels) . "\n\n");
+			print('Backup found: ' . end($labels) . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -326,8 +326,8 @@
 			}
 
 			if($skipped) {
-				print('Skipping ' . $skipped . ' files this tool has already written.' . "\n");
-				print('--force would re-encode them, at the cost of another generation.' . "\n\n");
+				print('Skipping ' . $skipped . ' files this tool has already written.' . PHP_EOL);
+				print('--force would re-encode them, at the cost of another generation.' . PHP_EOL . PHP_EOL);
 			}
 
 			return $candidates;
@@ -535,7 +535,7 @@
 			$after_bytes = $args['after_bytes'];
 
 			if(!$rows && !$refused) {
-				print('No file could be improved at this target.' . "\n\n");
+				print('No file could be improved at this target.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -547,16 +547,16 @@
 				print(arr2textTable($shown));
 
 				if(count($shown) < count($rows)) {
-					print("\n" . 'Showing ' . count($shown) . ' of ' . count($rows) . '; --all for the rest.' . "\n");
+					print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($rows) . '; --all for the rest.' . PHP_EOL);
 				}
 
-				print("\n");
+				print(PHP_EOL);
 			}
 
 			if($refused) {
-				print(count($refused) . ' results were thrown away rather than installed:' . "\n\n");
+				print(count($refused) . ' results were thrown away rather than installed:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($refused));
-				print("\n");
+				print(PHP_EOL);
 			}
 
 			$verb = $this->arguments['apply'] ? 'Wrote' : 'Would write';
@@ -566,15 +566,15 @@
 			print($this->formatBytes(['number'=>$after_bytes]) . ', saving ');
 			print($this->formatBytes(['number'=>$before_bytes - $after_bytes]) . ' (');
 			print($this->formatSavedPercent(['before'=>$before_bytes, 'after'=>$after_bytes]));
-			print(').' . "\n\n");
+			print(').' . PHP_EOL . PHP_EOL);
 
 			if($this->arguments['apply'] && $args['written']) {
-				print('The page cache still holds pages built against the old files.' . "\n");
-				print('Flush it for this domain so the new sizes are served.' . "\n\n");
+				print('The page cache still holds pages built against the old files.' . PHP_EOL);
+				print('Flush it for this domain so the new sizes are served.' . PHP_EOL . PHP_EOL);
 			}
 
 			if(!$this->arguments['apply']) {
-				print('Add --apply to write these.' . "\n\n");
+				print('Add --apply to write these.' . PHP_EOL . PHP_EOL);
 			}
 
 			return TRUE;

@@ -100,7 +100,7 @@
 			$sites = $this->siteList();
 
 			if(!count($sites)) {
-				print("No sites found. Checked " . GGCMS_CONFIG_DIR . " for com.*.php configuration files.\n");
+				print("No sites found. Checked " . GGCMS_CONFIG_DIR . " for com.*.php configuration files." . PHP_EOL);
 
 				return 2;
 			}
@@ -125,7 +125,7 @@
 				$results[] = $result;
 
 				if(!$this->quiet) {
-					printf("  %-26s %-8s %10s  %s\n",
+					printf("  %-26s %-8s %10s  %s" . PHP_EOL,
 						$result['domain'],
 						$result['status'],
 						$result['size'],
@@ -134,7 +134,7 @@
 				}
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			$this->printSummary($results);
 
@@ -590,11 +590,11 @@
 				$pieces[] = $count . ' ' . $status;
 			}
 
-			print('SUMMARY  ' . count($results) . ' site(s):  ' . implode(',  ', $pieces) . "\n\n");
+			print('SUMMARY  ' . count($results) . ' site(s):  ' . implode(',  ', $pieces) . PHP_EOL . PHP_EOL);
 
 			foreach($results as $result) {
 				if($result['status'] === 'FAILED' || $result['status'] === 'NO_DB') {
-					print('  ' . $result['status'] . ': ' . $result['domain'] . ' -- ' . $result['note'] . "\n");
+					print('  ' . $result['status'] . ': ' . $result['domain'] . ' -- ' . $result['note'] . PHP_EOL);
 				}
 			}
 

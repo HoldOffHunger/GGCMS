@@ -91,7 +91,7 @@
 			$roots = $this->resolveRoots();
 
 			if(!count($roots)) {
-				print("No readable source root.  Checked: " . implode(', ', array_keys($this->rootMap())) . "\n");
+				print("No readable source root.  Checked: " . implode(', ', array_keys($this->rootMap())) . PHP_EOL);
 
 				return FALSE;
 			}
@@ -106,7 +106,7 @@
 			}
 
 			if(!count($files)) {
-				print("Nothing matched.  Loosen --folder / --ext / --min-bytes.\n");
+				print("Nothing matched.  Loosen --folder / --ext / --min-bytes." . PHP_EOL);
 
 				return FALSE;
 			}
@@ -361,25 +361,25 @@
 		public function printGrandTotal($files) {
 			$total = $this->sumRows($files);
 
-			print("SCANNED\n");
-			print("  root      : " . $this->root . ($this->show_files ? '  (per-file listing on)' : '') . "\n");
+			print("SCANNED" . PHP_EOL);
+			print("  root      : " . $this->root . ($this->show_files ? '  (per-file listing on)' : '') . PHP_EOL);
 
 			if(strlen($this->folder)) {
-				print("  folder    : " . $this->folder . "\n");
+				print("  folder    : " . $this->folder . PHP_EOL);
 			}
 
 			if(count($this->extensions)) {
-				print("  extensions: " . implode(', ', $this->extensions) . "\n");
+				print("  extensions: " . implode(', ', $this->extensions) . PHP_EOL);
 			}
 
-			print("\n");
-			print("  files     : " . number_format($total['files']) . "\n");
-			print("  bytes     : " . number_format($total['bytes']) . "  (" . $this->humanBytes($total['bytes']) . ")\n");
-			print("  lines     : " . number_format($total['lines']) . "\n");
-			print("    code    : " . number_format($total['code']) . "  (" . $this->percent($total['code'], $total['lines']) . ")\n");
-			print("    comment : " . number_format($total['comment']) . "  (" . $this->percent($total['comment'], $total['lines']) . ")\n");
-			print("    blank   : " . number_format($total['blank']) . "  (" . $this->percent($total['blank'], $total['lines']) . ")\n");
-			print("\n");
+			print(PHP_EOL);
+			print("  files     : " . number_format($total['files']) . PHP_EOL);
+			print("  bytes     : " . number_format($total['bytes']) . "  (" . $this->humanBytes($total['bytes']) . ")" . PHP_EOL);
+			print("  lines     : " . number_format($total['lines']) . PHP_EOL);
+			print("    code    : " . number_format($total['code']) . "  (" . $this->percent($total['code'], $total['lines']) . ")" . PHP_EOL);
+			print("    comment : " . number_format($total['comment']) . "  (" . $this->percent($total['comment'], $total['lines']) . ")" . PHP_EOL);
+			print("    blank   : " . number_format($total['blank']) . "  (" . $this->percent($total['blank'], $total['lines']) . ")" . PHP_EOL);
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -442,7 +442,7 @@
 				}
 			}
 
-			print($title . "  (sorted by " . $this->sort . ")\n");
+			print($title . "  (sorted by " . $this->sort . ")" . PHP_EOL);
 
 			if($this->as_csv) {
 				$this->printCsv($rows);
@@ -450,7 +450,7 @@
 				print(arr2textTable($rows));
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -476,7 +476,7 @@
 				];
 			}
 
-			print("LARGEST FILES  (top " . $limit . " by " . $this->sort . ")\n");
+			print("LARGEST FILES  (top " . $limit . " by " . $this->sort . ")" . PHP_EOL);
 
 			if($this->as_csv) {
 				$this->printCsv($rows);
@@ -484,7 +484,7 @@
 				print(arr2textTable($rows));
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}

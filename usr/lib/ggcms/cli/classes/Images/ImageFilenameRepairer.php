@@ -77,7 +77,7 @@
 			}
 
 			if(!is_dir($this->imageDirectory())) {
-				print('No image directory at ' . $this->imageDirectory() . "\n\n");
+				print('No image directory at ' . $this->imageDirectory() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -119,13 +119,13 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Image Filename Repair' . "\n\n");
-			print('  repair_image_filenames.php DOMAIN [--limit=N] [--all] [--apply]' . "\n\n");
-			print('  Finds Image rows whose files are absent under the stored name and' . "\n");
-			print('  present under "<Entryid>-<name>", and corrects the row to match.' . "\n\n");
-			print('  Repairs a row only when all three variants agree and the file on' . "\n");
-			print('  disk matches the dimensions already stored.  Dry by default.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Image Filename Repair' . PHP_EOL . PHP_EOL);
+			print('  repair_image_filenames.php DOMAIN [--limit=N] [--all] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  Finds Image rows whose files are absent under the stored name and' . PHP_EOL);
+			print('  present under "<Entryid>-<name>", and corrects the row to match.' . PHP_EOL . PHP_EOL);
+			print('  Repairs a row only when all three variants agree and the file on' . PHP_EOL);
+			print('  disk matches the dimensions already stored.  Dry by default.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -294,16 +294,16 @@
 			$repairable = $examined['repairable'];
 			$partial = $examined['partial'];
 
-			print('Examined ' . $args['total'] . ' Image rows.' . "\n\n");
+			print('Examined ' . $args['total'] . ' Image rows.' . PHP_EOL . PHP_EOL);
 
 			if($partial) {
-				print(count($partial) . ' rows fit only partly and are being left alone:' . "\n\n");
+				print(count($partial) . ' rows fit only partly and are being left alone:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($this->partialTable(['partial'=>$partial])));
-				print("\n");
+				print(PHP_EOL);
 			}
 
 			if(!$repairable) {
-				print('No rows to repair.' . "\n\n");
+				print('No rows to repair.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -315,13 +315,13 @@
 			}
 
 			print(count($repairable) . ' rows can be repaired, ');
-			print((count($repairable) * 3) . ' filenames:' . "\n\n");
+			print((count($repairable) * 3) . ' filenames:' . PHP_EOL . PHP_EOL);
 
 			$this->printRepairTable(['repairable'=>$repairable]);
 
 			if(!$this->arguments['apply']) {
-				print('Dry run.  Nothing has been written.' . "\n");
-				print('Add --apply to correct these rows.' . "\n\n");
+				print('Dry run.  Nothing has been written.' . PHP_EOL);
+				print('Add --apply to correct these rows.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -365,10 +365,10 @@
 			print(arr2textTable($table));
 
 			if(count($shown) < count($repairable)) {
-				print("\n" . 'Showing ' . count($shown) . ' of ' . count($repairable) . '; --all for the rest.' . "\n");
+				print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($repairable) . '; --all for the rest.' . PHP_EOL);
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -390,7 +390,7 @@
 			$statement = $this->db_link->prepare($query);
 
 			if(!$statement) {
-				print('Could not prepare the update: ' . $this->db_link->error . "\n\n");
+				print('Could not prepare the update: ' . $this->db_link->error . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -422,20 +422,20 @@
 
 			$statement->close();
 
-			print('Repaired ' . $repaired . ' of ' . count($repairable) . ' rows.' . "\n\n");
+			print('Repaired ' . $repaired . ' of ' . count($repairable) . ' rows.' . PHP_EOL . PHP_EOL);
 
 			$this->invalidateRowCache(['repairable'=>$repairable]);
 
 			if($failures) {
-				print(count($failures) . ' failed:' . "\n\n");
+				print(count($failures) . ' failed:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($failures));
-				print("\n");
+				print(PHP_EOL);
 
 				return FALSE;
 			}
 
-			print('Now flush the page cache for this domain -- in that order.' . "\n");
-			print('Clearing pages first only rewrites them from the stale rows.' . "\n\n");
+			print('Now flush the page cache for this domain -- in that order.' . PHP_EOL);
+			print('Clearing pages first only rewrites them from the stale rows.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

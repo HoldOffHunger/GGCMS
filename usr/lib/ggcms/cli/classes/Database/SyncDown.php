@@ -61,17 +61,17 @@
 		public function syncDown() {
 			$this->readArguments();
 
-			print("GGCMS - Sync Down\n");
-			print("Host     : " . $this->host . "\n");
-			print("Local    : " . $this->local_user . '@' . $this->local_host . ':' . $this->local_port . " via " . $this->mysql . "\n");
-			print("Dumps    : " . $this->dumps . "\n");
-			print("Tables   : " . (count($this->tables) ? implode(', ', $this->tables) : 'all') . "\n");
-			print("Mode     : " . ($this->apply ? 'APPLY -- local databases will be replaced' : 'dry run') . "\n\n");
+			print("GGCMS - Sync Down" . PHP_EOL);
+			print("Host     : " . $this->host . PHP_EOL);
+			print("Local    : " . $this->local_user . '@' . $this->local_host . ':' . $this->local_port . " via " . $this->mysql . PHP_EOL);
+			print("Dumps    : " . $this->dumps . PHP_EOL);
+			print("Tables   : " . (count($this->tables) ? implode(', ', $this->tables) : 'all') . PHP_EOL);
+			print("Mode     : " . ($this->apply ? 'APPLY -- local databases will be replaced' : 'dry run') . PHP_EOL . PHP_EOL);
 
 			$databases = $this->hostDatabases();
 
 			if(!count($databases)) {
-				print("No databases matched on the host.\n");
+				print("No databases matched on the host." . PHP_EOL);
 
 				return 2;
 			}
@@ -82,12 +82,12 @@
 				$results[] = $this->syncOne(['database'=>$database, 'bytes'=>$bytes]);
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			$failed = 0;
 
 			foreach($results as $result) {
-				printf("  %-24s %-8s %s\n", $result['database'], $result['status'], $result['note']);
+				printf("  %-24s %-8s %s" . PHP_EOL, $result['database'], $result['status'], $result['note']);
 
 				if($result['status'] === 'FAILED') {
 					$failed++;
@@ -243,7 +243,7 @@
 			printf("%-24s host %9s  ", $database, $this->humanBytes($args['bytes']));
 
 			if(!$this->apply) {
-				print("would dump to " . $target . " and import\n");
+				print("would dump to " . $target . " and import" . PHP_EOL);
 				$result['status'] = 'DRYRUN';
 				$result['note'] = 'host ' . $this->humanBytes($args['bytes']);
 
@@ -256,7 +256,7 @@
 
 			if($dump !== TRUE) {
 				@unlink($partial);
-				print("dump failed\n");
+				print("dump failed" . PHP_EOL);
 				$result['note'] = $dump . '; previous dump and local copy left alone';
 
 				return $result;
@@ -264,14 +264,14 @@
 
 			if(!$this->endsCleanly($partial)) {
 				@unlink($partial);
-				print("incomplete dump\n");
+				print("incomplete dump" . PHP_EOL);
 				$result['note'] = 'no "Dump completed" footer; previous dump and local copy left alone';
 
 				return $result;
 			}
 
 			if(!@rename($partial, $target)) {
-				print("rename failed\n");
+				print("rename failed" . PHP_EOL);
 				$result['note'] = 'could not rename ' . $partial . ' into place';
 
 				return $result;
@@ -282,7 +282,7 @@
 			$import = $this->importFrom(['database'=>$database, 'path'=>$target]);
 
 			if($import !== TRUE) {
-				print("import failed\n");
+				print("import failed" . PHP_EOL);
 				$result['note'] = $import;
 
 				return $result;
@@ -290,13 +290,13 @@
 
 			$drift = $this->schemaDrift(['database'=>$database]);
 
-			printf("imported in %.0fs  %s\n", microtime(TRUE) - $started, $drift['summary']);
+			printf("imported in %.0fs  %s" . PHP_EOL, microtime(TRUE) - $started, $drift['summary']);
 
 			$result['status'] = 'OK';
 			$result['note'] = $drift['summary'];
 
 			foreach($drift['lines'] as $line) {
-				print("    " . $line . "\n");
+				print("    " . $line . PHP_EOL);
 			}
 
 			return $result;
@@ -573,7 +573,7 @@
 		}
 
 		public function fail($message) {
-			fwrite(STDERR, $message . "\n");
+			fwrite(STDERR, $message . PHP_EOL);
 			exit(1);
 		}
 	}

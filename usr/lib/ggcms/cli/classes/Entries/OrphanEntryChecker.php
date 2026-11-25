@@ -11,9 +11,9 @@
 
 		public function checkOrphanEntries() {
 			if(in_array('--help', $this->argv, TRUE) || in_array('-h', $this->argv, TRUE)) {
-				print("Usage: check_orphan_entries.php DOMAIN [--summary]\n");
-				print("  --summary  Print counts without listing entry IDs, titles and codes.\n");
-				print("Reports entries without assignments, entries with missing parents, and child rows whose Entryid has no match.\n");
+				print("Usage: check_orphan_entries.php DOMAIN [--summary]" . PHP_EOL);
+				print("  --summary  Print counts without listing entry IDs, titles and codes." . PHP_EOL);
+				print("Reports entries without assignments, entries with missing parents, and child rows whose Entryid has no match." . PHP_EOL);
 				return TRUE;
 			}
 
@@ -42,7 +42,7 @@
 				'summary'=>$summary,
 			]);
 
-			print("Child rows with no matching Entryid:\n");
+			print("Child rows with no matching Entryid:" . PHP_EOL);
 			$total = 0;
 			foreach($this->entryTables() as $table) {
 				$identifier = '`' . str_replace('`', '``', $table) . '`';
@@ -51,10 +51,10 @@
 						WHERE c.Entryid IS NOT NULL AND NOT EXISTS (SELECT 1 FROM `Entry` AS e WHERE e.id = c.Entryid)',
 				]);
 				$count = (int) $rows[0]['OrphanCount'];
-				print('  ' . $table . ': ' . $count . "\n");
+				print('  ' . $table . ': ' . $count . PHP_EOL);
 				$total += $count;
 			}
-			print('Total child rows: ' . $total . "\n");
+			print('Total child rows: ' . $total . PHP_EOL);
 			return TRUE;
 		}
 
@@ -73,17 +73,17 @@
 			$where = ' FROM `Entry` AS e WHERE ' . $args['condition'];
 			if($args['summary']) {
 				$rows = $this->runQuery(['query'=>'SELECT COUNT(*) AS OrphanCount' . $where]);
-				print($args['label'] . ': ' . $rows[0]['OrphanCount'] . "\n");
+				print($args['label'] . ': ' . $rows[0]['OrphanCount'] . PHP_EOL);
 				return;
 			}
 
 			$rows = $this->runQuery([
 				'query'=>'SELECT e.id AS EntryID, e.Title, e.Code' . $where . ' ORDER BY e.id',
 			]);
-			print($args['label'] . ': ' . count($rows) . "\n");
+			print($args['label'] . ': ' . count($rows) . PHP_EOL);
 			foreach($rows as $row) {
 				print('  ' . $row['EntryID'] . "\t" . str_replace(["\r", "\n", "\t"], ' ', $row['Title'] ?? '')
-					. "\t" . str_replace(["\r", "\n", "\t"], ' ', $row['Code'] ?? '') . "\n");
+					. "\t" . str_replace(["\r", "\n", "\t"], ' ', $row['Code'] ?? '') . PHP_EOL);
 			}
 		}
 

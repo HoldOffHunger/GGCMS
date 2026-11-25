@@ -19,12 +19,12 @@
 	$ggcms_config_repo = rtrim(str_replace(DIRECTORY_SEPARATOR, '/', (string) getenv('GGCMS_CONFIG_REPO')), '/');
 
 	if(!file_exists($ggcms_repo_root . '/.git') || !is_dir($ggcms_repo_root . '/usr/lib/ggcms/src')) {
-		fwrite(STDERR, "add_child_table.php edits the engine's source, so it runs from a checkout: none found at " . $ggcms_repo_root . "\n");
+		fwrite(STDERR, "add_child_table.php edits the engine's source, so it runs from a checkout: none found at " . $ggcms_repo_root . PHP_EOL);
 		exit(1);
 	}
 
 	if(!strlen($ggcms_config_repo) || !is_dir($ggcms_config_repo . '/etc/ggcms/clonefrom')) {
-		fwrite(STDERR, "GGCMS_CONFIG_REPO must name the checkout of the private configuration repository, the one holding etc/ggcms/clonefrom/.\n");
+		fwrite(STDERR, "GGCMS_CONFIG_REPO must name the checkout of the private configuration repository, the one holding etc/ggcms/clonefrom/." . PHP_EOL);
 		exit(1);
 	}
 

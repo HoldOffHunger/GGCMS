@@ -77,7 +77,7 @@
 			}
 
 			if(strlen($this->arguments['directory']) === 0) {
-				print('Which batch?  Pass --from=/path/to/batch' . "\n\n");
+				print('Which batch?  Pass --from=/path/to/batch' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -97,9 +97,9 @@
 				return FALSE;
 			}
 
-			print('Batch:    ' . $this->arguments['directory'] . "\n");
-			print('Manifest: ' . count($manifest) . ' files' . "\n");
-			print('Results:  ' . count($results) . ' rows' . "\n\n");
+			print('Batch:    ' . $this->arguments['directory'] . PHP_EOL);
+			print('Manifest: ' . count($manifest) . ' files' . PHP_EOL);
+			print('Results:  ' . count($results) . ' rows' . PHP_EOL . PHP_EOL);
 
 			$this->reportMetric(['results'=>$results]);
 
@@ -138,11 +138,11 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Compressed Image Import' . "\n\n");
-			print('  import_compressed_images.php DOMAIN --from=/path/to/batch [--all] [--apply]' . "\n\n");
-			print('  Re-checks every returned file against the manifest and installs the' . "\n");
-			print('  ones that pass.  Dry by default; --apply requires a backup.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Compressed Image Import' . PHP_EOL . PHP_EOL);
+			print('  import_compressed_images.php DOMAIN --from=/path/to/batch [--all] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  Re-checks every returned file against the manifest and installs the' . PHP_EOL);
+			print('  ones that pass.  Dry by default; --apply requires a backup.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -166,16 +166,16 @@
 			}
 
 			if(!$labels) {
-				print('No backup exists for ' . $this->domain . '.' . "\n\n");
-				print('Take one first:' . "\n\n");
-				print('  backup_images.php ' . $this->domain . ' --min-size=1M --apply' . "\n\n");
+				print('No backup exists for ' . $this->domain . '.' . PHP_EOL . PHP_EOL);
+				print('Take one first:' . PHP_EOL . PHP_EOL);
+				print('  backup_images.php ' . $this->domain . ' --min-size=1M --apply' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
 			sort($labels);
 
-			print('Backup found: ' . end($labels) . "\n\n");
+			print('Backup found: ' . end($labels) . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -241,7 +241,7 @@
 			$path = $args['path'];
 
 			if(!is_file($path)) {
-				print('No file at ' . $path . "\n\n");
+				print('No file at ' . $path . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -249,7 +249,7 @@
 			$contents = file($path, FILE_IGNORE_NEW_LINES);
 
 			if($contents === FALSE) {
-				print('Could not read ' . $path . "\n\n");
+				print('Could not read ' . $path . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -296,7 +296,7 @@
 				return TRUE;
 			}
 
-			print('Compressed elsewhere using: ' . implode(', ', array_keys($metrics)) . "\n\n");
+			print('Compressed elsewhere using: ' . implode(', ', array_keys($metrics)) . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -424,17 +424,17 @@
 			$refused = $examined['refused'];
 
 			if($examined['skipped']) {
-				print($examined['skipped'] . ' rows were not compressed on the other machine.' . "\n\n");
+				print($examined['skipped'] . ' rows were not compressed on the other machine.' . PHP_EOL . PHP_EOL);
 			}
 
 			if($refused) {
-				print(count($refused) . ' results refused:' . "\n\n");
+				print(count($refused) . ' results refused:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($refused));
-				print("\n");
+				print(PHP_EOL);
 			}
 
 			if(!$installable) {
-				print('Nothing to install.' . "\n\n");
+				print('Nothing to install.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -456,11 +456,11 @@
 			print($this->formatBytes(['number'=>$after]) . ', saving ');
 			print($this->formatBytes(['number'=>$before - $after]) . ' (');
 			print($this->formatSavedPercent(['before'=>$before, 'after'=>$after]));
-			print(').' . "\n\n");
+			print(').' . PHP_EOL . PHP_EOL);
 
 			if(!$this->arguments['apply']) {
-				print('Dry run.  Nothing has been written.' . "\n");
-				print('Add --apply to install these.' . "\n\n");
+				print('Dry run.  Nothing has been written.' . PHP_EOL);
+				print('Add --apply to install these.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -490,10 +490,10 @@
 			print(arr2textTable($table));
 
 			if(count($shown) < count($installable)) {
-				print("\n" . 'Showing ' . count($shown) . ' of ' . count($installable) . '; --all for the rest.' . "\n");
+				print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($installable) . '; --all for the rest.' . PHP_EOL);
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -549,16 +549,16 @@
 				$installed++;
 			}
 
-			print('Installed ' . $installed . ' of ' . count($args['installable']) . ' files.' . "\n\n");
+			print('Installed ' . $installed . ' of ' . count($args['installable']) . ' files.' . PHP_EOL . PHP_EOL);
 
 			if($failures) {
-				print(count($failures) . ' failed:' . "\n\n");
+				print(count($failures) . ' failed:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($failures));
-				print("\n");
+				print(PHP_EOL);
 			}
 
-			print('The page cache still holds pages built against the old files.' . "\n");
-			print('Flush it for this domain so the new sizes are served.' . "\n\n");
+			print('The page cache still holds pages built against the old files.' . PHP_EOL);
+			print('Flush it for this domain so the new sizes are served.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

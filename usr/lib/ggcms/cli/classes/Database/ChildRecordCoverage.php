@@ -73,7 +73,7 @@
 			$databases = $this->getDatabases();
 
 			if(!$databases) {
-				print('No databases matched.  Try --database=NAME, or omit it for all.' . "\n");
+				print('No databases matched.  Try --database=NAME, or omit it for all.' . PHP_EOL);
 
 				return FALSE;
 			}
@@ -139,7 +139,7 @@
 			}
 
 			if(!isset($this->candidateKinds()[$arguments['of']])) {
-				print('--of must be one of: ' . implode(', ', array_keys($this->candidateKinds())) . '.  Using leaves.' . "\n");
+				print('--of must be one of: ' . implode(', ', array_keys($this->candidateKinds())) . '.  Using leaves.' . PHP_EOL);
 				$arguments['of'] = 'leaves';
 			}
 
@@ -153,24 +153,24 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Child Record Coverage' . "\n\n");
-			print('  show_child_record_coverage.php [--database=A,B] [--table=Quote,Tag] [--state=underused,unusual]' . "\n");
-			print('                                 [--of=leaves|published|text|all] [--threshold=90]' . "\n");
-			print('                                 [--fields] [--gaps] [--summary] [--json] [--all]' . "\n\n");
-			print('  States   used, underused, unused, off, unusual (switched off but holding rows)' . "\n");
-			print('           and for columns: filled, sparse, empty, by design (blank where it should be)' . "\n");
-			print('  --of     which entries could hold a child record:' . "\n");
-			print('             leaves     published entries with no children of their own (the default)' . "\n");
-			print('             published  every published entry' . "\n");
-			print('             text       published entries with a TextBody' . "\n");
-			print('             all        every entry' . "\n");
-			print('  --threshold  the coverage, in percent, at which a table or column counts as used (default 90)' . "\n");
-			print('  --fields     columns too: filled, sparse or empty' . "\n");
-			print('  --gaps       only what a worker could fill, most missing first' . "\n");
-			print('  --summary    one line per site: its entries, and ChildRecordStats\' totals' . "\n");
-			print('  --json       the same rows as JSON, for the Foreman' . "\n\n");
-			print('  Prints underused, unused and unusual tables unless told otherwise.  --all prints every state.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Child Record Coverage' . PHP_EOL . PHP_EOL);
+			print('  show_child_record_coverage.php [--database=A,B] [--table=Quote,Tag] [--state=underused,unusual]' . PHP_EOL);
+			print('                                 [--of=leaves|published|text|all] [--threshold=90]' . PHP_EOL);
+			print('                                 [--fields] [--gaps] [--summary] [--json] [--all]' . PHP_EOL . PHP_EOL);
+			print('  States   used, underused, unused, off, unusual (switched off but holding rows)' . PHP_EOL);
+			print('           and for columns: filled, sparse, empty, by design (blank where it should be)' . PHP_EOL);
+			print('  --of     which entries could hold a child record:' . PHP_EOL);
+			print('             leaves     published entries with no children of their own (the default)' . PHP_EOL);
+			print('             published  every published entry' . PHP_EOL);
+			print('             text       published entries with a TextBody' . PHP_EOL);
+			print('             all        every entry' . PHP_EOL);
+			print('  --threshold  the coverage, in percent, at which a table or column counts as used (default 90)' . PHP_EOL);
+			print('  --fields     columns too: filled, sparse or empty' . PHP_EOL);
+			print('  --gaps       only what a worker could fill, most missing first' . PHP_EOL);
+			print('  --summary    one line per site: its entries, and ChildRecordStats\' totals' . PHP_EOL);
+			print('  --json       the same rows as JSON, for the Foreman' . PHP_EOL . PHP_EOL);
+			print('  Prints underused, unused and unusual tables unless told otherwise.  --all prints every state.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -796,13 +796,13 @@
 			}
 
 			if(!$rows) {
-				print(count($databases) . ' databases checked against ' . $this->arguments['of'] . ', nothing to report.' . "\n");
+				print(count($databases) . ' databases checked against ' . $this->arguments['of'] . ', nothing to report.' . PHP_EOL);
 
 				return TRUE;
 			}
 
 			print(arr2textTable($rows));
-			print("\n" . count($rows) . ' rows across ' . count($databases) . ' databases, counted against ' . $this->arguments['of'] . '.' . "\n");
+			print(PHP_EOL . count($rows) . ' rows across ' . count($databases) . ' databases, counted against ' . $this->arguments['of'] . '.' . PHP_EOL);
 
 			return TRUE;
 		}

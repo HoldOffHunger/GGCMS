@@ -67,7 +67,7 @@
 			}
 
 			if(!is_dir($this->imageDirectory())) {
-				print('No image directory at ' . $this->imageDirectory() . "\n\n");
+				print('No image directory at ' . $this->imageDirectory() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -80,7 +80,7 @@
 			$expected = $this->buildExpectedFileMap(['rows'=>$rows]);
 
 			print('On disk: ' . count($files) . ' image files.  ');
-			print('In the database: ' . count($rows) . ' rows naming ' . count($expected) . ' files.' . "\n\n");
+			print('In the database: ' . count($rows) . ' rows naming ' . count($expected) . ' files.' . PHP_EOL . PHP_EOL);
 
 			if($this->wantsCheck(['check'=>'weight'])) {
 				$this->reportWeight(['files'=>$files, 'expected'=>$expected]);
@@ -176,16 +176,16 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Image Scanner' . "\n\n");
-			print('  scan_images.php DOMAIN [--check=weight|orphans|missing|dimensions|all]' . "\n");
-			print('                         [--min-size=2M] [--limit=50] [--all]' . "\n\n");
-			print('  weight      where the bytes are, by variant and by file' . "\n");
-			print('  orphans     files on disk that no Image row names' . "\n");
-			print('  missing     Image rows whose file is not on disk' . "\n");
-			print('  dimensions  stored dimensions against the actual image; not in the' . "\n");
-			print('              default run, because it reads every file' . "\n\n");
-			print('  Prints problems and a summary.  --all widens the lists.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Image Scanner' . PHP_EOL . PHP_EOL);
+			print('  scan_images.php DOMAIN [--check=weight|orphans|missing|dimensions|all]' . PHP_EOL);
+			print('                         [--min-size=2M] [--limit=50] [--all]' . PHP_EOL . PHP_EOL);
+			print('  weight      where the bytes are, by variant and by file' . PHP_EOL);
+			print('  orphans     files on disk that no Image row names' . PHP_EOL);
+			print('  missing     Image rows whose file is not on disk' . PHP_EOL);
+			print('  dimensions  stored dimensions against the actual image; not in the' . PHP_EOL);
+			print('              default run, because it reads every file' . PHP_EOL . PHP_EOL);
+			print('  Prints problems and a summary.  --all widens the lists.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -198,7 +198,7 @@
 			$expected = $args['expected'];
 
 			if(!$files) {
-				print('No image files.' . "\n\n");
+				print('No image files.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -235,9 +235,9 @@
 				];
 			}
 
-			print('Weight by variant -- ' . $this->formatBytes(['number'=>$total_bytes]) . ' total' . "\n\n");
+			print('Weight by variant -- ' . $this->formatBytes(['number'=>$total_bytes]) . ' total' . PHP_EOL . PHP_EOL);
 			print(arr2textTable($variant_table));
-			print("\n");
+			print(PHP_EOL);
 
 			$this->reportHeaviestFiles([
 				'files'=>$files,
@@ -265,7 +265,7 @@
 			}
 
 			if(!$heavy) {
-				print('No files at or above ' . $this->formatBytes(['number'=>$minimum_size]) . '.' . "\n\n");
+				print('No files at or above ' . $this->formatBytes(['number'=>$minimum_size]) . '.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -299,9 +299,9 @@
 				print(', showing ' . count($shown) . '; --all for the rest');
 			}
 
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			print(arr2textTable($table));
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -334,7 +334,7 @@
 			}
 
 			if(!$orphans) {
-				print('Orphans: none.  Every file on disk is named by a row.' . "\n\n");
+				print('Orphans: none.  Every file on disk is named by a row.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -358,9 +358,9 @@
 				print(', showing the ' . count($shown) . ' heaviest; --all for the rest');
 			}
 
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			print(arr2textTable($table));
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -386,7 +386,7 @@
 			}
 
 			if(!$missing) {
-				print('Missing: none.  Every file the database names is on disk.' . "\n\n");
+				print('Missing: none.  Every file the database names is on disk.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -400,9 +400,9 @@
 				print(', showing ' . count($shown) . '; --all for the rest');
 			}
 
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			print(arr2textTable($shown));
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -504,15 +504,15 @@
 			}
 
 			if(!$findings) {
-				print('Dimensions: ' . $checked . ' files read, all matching their rows.' . "\n\n");
+				print('Dimensions: ' . $checked . ' files read, all matching their rows.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
 
-			print('Dimensions: ' . count($findings) . ' disagreements in ' . $checked . ' files read.' . "\n");
-			print('These render at the stored size against a file of the actual size.' . "\n\n");
+			print('Dimensions: ' . count($findings) . ' disagreements in ' . $checked . ' files read.' . PHP_EOL);
+			print('These render at the stored size against a file of the actual size.' . PHP_EOL . PHP_EOL);
 			print(arr2textTable($findings));
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}

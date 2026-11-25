@@ -68,7 +68,7 @@
 			$this->bannerMessage();
 
 			if(!is_dir(GGCMS_LOG_DIR)) {
-				print('No log directory at ' . GGCMS_LOG_DIR . "\n\n");
+				print('No log directory at ' . GGCMS_LOG_DIR . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -88,7 +88,7 @@
 			$views = $this->loadViews(['domain'=>$domain]);
 
 			if(!$views) {
-				print('No beacon views for ' . $domain . ' ' . $this->describePeriod() . ".\n\n");
+				print('No beacon views for ' . $domain . ' ' . $this->describePeriod() . "." . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -97,18 +97,18 @@
 			$current = $this->filterVisits(['visits'=>$this->visitsInPeriod(['visits'=>$visits, 'period'=>$this->period])]);
 			$previous = $this->previous_period ? $this->filterVisits(['visits'=>$this->visitsInPeriod(['visits'=>$visits, 'period'=>$this->previous_period])]) : [];
 
-			print($domain . ', ' . $this->describePeriod() . $this->describeFilters() . "\n\n");
+			print($domain . ', ' . $this->describePeriod() . $this->describeFilters() . PHP_EOL . PHP_EOL);
 
 			if($this->bots_excluded) {
-				print($this->bots_excluded . ' view(s) from declared crawlers or the retired scroll trigger left out; --bots keeps them.' . "\n\n");
+				print($this->bots_excluded . ' view(s) from declared crawlers or the retired scroll trigger left out; --bots keeps them.' . PHP_EOL . PHP_EOL);
 			}
 
 			if($this->farm_excluded) {
-				print($this->farm_excluded . ' view(s) from the scripted-browser farm left out; --farm keeps them.' . "\n\n");
+				print($this->farm_excluded . ' view(s) from the scripted-browser farm left out; --farm keeps them.' . PHP_EOL . PHP_EOL);
 			}
 
 			if(!$current) {
-				print('No visits match.' . "\n\n");
+				print('No visits match.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -161,10 +161,10 @@
 				];
 			}
 
-			print('Every site, ' . $this->describePeriod() . $this->describeFilters() . "\n\n");
+			print('Every site, ' . $this->describePeriod() . $this->describeFilters() . PHP_EOL . PHP_EOL);
 
 			if(!$rows) {
-				print('No beacon views anywhere yet.' . "\n\n");
+				print('No beacon views anywhere yet.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -173,7 +173,7 @@
 
 			$this->printTable(['rows'=>$rows]);
 
-			print('Add --domain=NAME for that site\'s reports; --help lists them.' . "\n\n");
+			print('Add --domain=NAME for that site\'s reports; --help lists them.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -221,7 +221,7 @@
 				} else if(array_key_exists($name, $arguments)) {
 					$arguments[$name] = $value;
 				} else {
-					print('Unknown argument --' . $name . "; --help lists them.\n");
+					print('Unknown argument --' . $name . "; --help lists them." . PHP_EOL);
 					exit(1);
 				}
 			}
@@ -236,7 +236,7 @@
 
 			foreach($arguments['reports'] as $report) {
 				if(!in_array($report, array_merge($this->allReports(), ['visitor']), TRUE)) {
-					print('Unknown report "' . $report . '"; --help lists them.' . "\n");
+					print('Unknown report "' . $report . '"; --help lists them.' . PHP_EOL);
 					exit(1);
 				}
 			}
@@ -253,36 +253,36 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Human Analytics' . "\n\n");
-			print('  human_stats.php [--domain=NAME] [--report=summary,...] [--days=7 | --month=2026-Sep | --all]' . "\n");
-			print('                  [--top=10] [--page=/PREFIX/] [--referrer=TEXT] [--device=phone|tablet|desktop]' . "\n");
-			print('                  [--language=en] [--timezone=TEXT] [--visitor=ID]' . "\n\n");
-			print('  Reads <domain>/stats/YYYY-Mon_humans.txt, written by humanbeacon.js.' . "\n");
-			print('  Without --domain: one row per site.  Read-only.' . "\n\n");
-			print('  Reports (comma-separated, or --report=all):' . "\n");
-			print('    summary     views, visitors, visits, bounce, depth, arrivals; against the previous period' . "\n");
-			print('    days        each day, with a bar' . "\n");
-			print('    pages       most-read pages, with landings and exit rate' . "\n");
-			print('    sections    the same, by first path segment' . "\n");
-			print('    landings    pages visits start on, and how far those visits go' . "\n");
-			print('    flows       page-to-page steps readers actually take' . "\n");
-			print('    referrers   where visits come from: search, social, link, direct' . "\n");
-			print('    devices     phone, tablet, desktop, and screen sizes' . "\n");
-			print('    languages   browser languages' . "\n");
-			print('    timezones   a location proxy, with no address lookup' . "\n");
-			print('    hours       hour and weekday on the reader\'s own clock' . "\n");
-			print('    depth       pages per visit and visit length' . "\n");
-			print('    loyalty     visits per visitor, days active, returns' . "\n");
-			print('    engagement  which interaction fired, and how soon' . "\n");
-			print('    visitors    the most active visitors, with ids' . "\n");
-			print('    visitor     one visitor\'s visits, page by page (needs --visitor=ID)' . "\n\n");
-			print('  Filters keep whole visits: --page keeps visits that read anything under the prefix,' . "\n");
-			print('  --referrer matches the site a visit arrived from.' . "\n\n");
-			print('  Crawlers that name themselves -- a user agent saying bot, spider, crawler or' . "\n");
-			print('  headless -- are left out unless --bots is given.' . "\n\n");
-			print('  Views from the scripted-browser farms -- fingerprints no reader shares,' . "\n");
-			print('  see isFarm() -- are left out unless --farm is given.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Human Analytics' . PHP_EOL . PHP_EOL);
+			print('  human_stats.php [--domain=NAME] [--report=summary,...] [--days=7 | --month=2026-Sep | --all]' . PHP_EOL);
+			print('                  [--top=10] [--page=/PREFIX/] [--referrer=TEXT] [--device=phone|tablet|desktop]' . PHP_EOL);
+			print('                  [--language=en] [--timezone=TEXT] [--visitor=ID]' . PHP_EOL . PHP_EOL);
+			print('  Reads <domain>/stats/YYYY-Mon_humans.txt, written by humanbeacon.js.' . PHP_EOL);
+			print('  Without --domain: one row per site.  Read-only.' . PHP_EOL . PHP_EOL);
+			print('  Reports (comma-separated, or --report=all):' . PHP_EOL);
+			print('    summary     views, visitors, visits, bounce, depth, arrivals; against the previous period' . PHP_EOL);
+			print('    days        each day, with a bar' . PHP_EOL);
+			print('    pages       most-read pages, with landings and exit rate' . PHP_EOL);
+			print('    sections    the same, by first path segment' . PHP_EOL);
+			print('    landings    pages visits start on, and how far those visits go' . PHP_EOL);
+			print('    flows       page-to-page steps readers actually take' . PHP_EOL);
+			print('    referrers   where visits come from: search, social, link, direct' . PHP_EOL);
+			print('    devices     phone, tablet, desktop, and screen sizes' . PHP_EOL);
+			print('    languages   browser languages' . PHP_EOL);
+			print('    timezones   a location proxy, with no address lookup' . PHP_EOL);
+			print('    hours       hour and weekday on the reader\'s own clock' . PHP_EOL);
+			print('    depth       pages per visit and visit length' . PHP_EOL);
+			print('    loyalty     visits per visitor, days active, returns' . PHP_EOL);
+			print('    engagement  which interaction fired, and how soon' . PHP_EOL);
+			print('    visitors    the most active visitors, with ids' . PHP_EOL);
+			print('    visitor     one visitor\'s visits, page by page (needs --visitor=ID)' . PHP_EOL . PHP_EOL);
+			print('  Filters keep whole visits: --page keeps visits that read anything under the prefix,' . PHP_EOL);
+			print('  --referrer matches the site a visit arrived from.' . PHP_EOL . PHP_EOL);
+			print('  Crawlers that name themselves -- a user agent saying bot, spider, crawler or' . PHP_EOL);
+			print('  headless -- are left out unless --bots is given.' . PHP_EOL . PHP_EOL);
+			print('  Views from the scripted-browser farms -- fingerprints no reader shares,' . PHP_EOL);
+			print('  see isFarm() -- are left out unless --farm is given.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -307,7 +307,7 @@
 				$start = DateTime::createFromFormat('!Y-M-d', $this->arguments['month'] . '-01');
 
 				if(!$start) {
-					print('--month wants a form like 2026-Sep.' . "\n");
+					print('--month wants a form like 2026-Sep.' . PHP_EOL);
 					exit(1);
 				}
 
@@ -1183,7 +1183,7 @@
 			$this->printTable(['title'=>'Weekdays, on the reader\'s clock', 'rows'=>$rows]);
 
 			if($unplaced) {
-				print($unplaced . ' of ' . ($placed + $unplaced) . ' views had no usable timezone and are not shown.' . "\n\n");
+				print($unplaced . ' of ' . ($placed + $unplaced) . ' views had no usable timezone and are not shown.' . PHP_EOL . PHP_EOL);
 			}
 		}
 
@@ -1272,9 +1272,9 @@
 			$this->printTable(['title'=>'Days active', 'rows'=>$this->bucketRows(['buckets'=>$days_active, 'label'=>'Days', 'unit'=>'Visitors'])]);
 
 			if($eligible) {
-				print('Came back within 7 days of their first visit: ' . $returned . ' of ' . $eligible . ' (' . $this->percent($returned / $eligible) . ").\n\n");
+				print('Came back within 7 days of their first visit: ' . $returned . ' of ' . $eligible . ' (' . $this->percent($returned / $eligible) . ")." . PHP_EOL . PHP_EOL);
 			} else {
-				print('Came back within 7 days: needs a period longer than 7 days.' . "\n\n");
+				print('Came back within 7 days: needs a period longer than 7 days.' . PHP_EOL . PHP_EOL);
 			}
 		}
 
@@ -1356,12 +1356,12 @@
 
 			$this->printTable(['title'=>'Most active visitors', 'rows'=>$rows]);
 
-			print('--visitor=ID shows one of them page by page.' . "\n\n");
+			print('--visitor=ID shows one of them page by page.' . PHP_EOL . PHP_EOL);
 		}
 
 		public function reportVisitor($args) {
 			if($this->arguments['visitor'] === '') {
-				print('The visitor report needs --visitor=ID; the visitors report lists ids.' . "\n\n");
+				print('The visitor report needs --visitor=ID; the visitors report lists ids.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -1371,7 +1371,7 @@
 
 				print('Visit ' . ($number + 1) . ': ' . date('Y-m-d H:i', $visit['start']) . ', ' . $visit['pages'] . ' page(s), '
 					. $this->formatMeasure(['value'=>$visit['end'] - $visit['start'], 'kind'=>'seconds']) . ', from ' . $visit['source']['host']
-					. ', ' . $visit['device'] . ' ' . ($first['screen'] ?: '') . "\n");
+					. ', ' . $visit['device'] . ' ' . ($first['screen'] ?: '') . PHP_EOL);
 
 				$rows = [];
 				$previous_time = $visit['start'];
@@ -1398,16 +1398,16 @@
 
 		public function printTable($args) {
 			if(array_key_exists('title', $args)) {
-				print($args['title'] . "\n");
+				print($args['title'] . PHP_EOL);
 			}
 
 			if(!$args['rows']) {
-				print('  (nothing)' . "\n\n");
+				print('  (nothing)' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
-			print(arr2textTable($args['rows']) . "\n");
+			print(arr2textTable($args['rows']) . PHP_EOL);
 
 			return TRUE;
 		}

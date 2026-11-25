@@ -86,11 +86,11 @@
 		}
 		
 		public function bannerMessage() {
-			print("\n");
-			print("GGCMS - " . $this->bannerMessageText() . "\n");
-			print("###################################################\n");
-			print("###################################################\n");
-			print("###################################################\n\n");
+			print(PHP_EOL);
+			print("GGCMS - " . $this->bannerMessageText() . PHP_EOL);
+			print("###################################################" . PHP_EOL);
+			print("###################################################" . PHP_EOL);
+			print("###################################################" . PHP_EOL . PHP_EOL);
 			
 			return TRUE;
 		}
@@ -162,12 +162,12 @@
 			
 			$this->host = $domain_parts[0];
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			print($this->confirmDomainText());
 			print($this->domain);
 			
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			
 			return TRUE;
 		}
@@ -195,7 +195,7 @@
 			$index = $args['index'];
 			
 			print($message);
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			print($prompt);
 			
 			/*
@@ -208,7 +208,7 @@
 			
 			if(array_key_exists($index, $this->argv) && $this->argv[$index]) {
 				$answer = $this->argv[$index];
-				print($answer . "\n");
+				print($answer . PHP_EOL);
 			} else {
 				$answer = strtolower(trim(fgets($this->handle)));
 			}
@@ -225,7 +225,7 @@
 				$this->$argv_internal_key = $answer;
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			$answer_length = strlen($answer);
 			
@@ -243,7 +243,7 @@
 			if(!array_key_exists($answer, $valid_answer_hash)) {
 				print('invalid response: ' . $answer);
 				
-				print("\n\n");
+				print(PHP_EOL . PHP_EOL);
 				
 				return FALSE;
 			}

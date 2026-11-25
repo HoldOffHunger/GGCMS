@@ -73,7 +73,7 @@
 			}
 
 			if(strlen($this->arguments['directory']) === 0) {
-				print('Which batch?  upscale_export_locally.php /path/to/batch --upscaler=/path/to/realesrgan-ncnn-vulkan' . "\n\n");
+				print('Which batch?  upscale_export_locally.php /path/to/batch --upscaler=/path/to/realesrgan-ncnn-vulkan' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -156,18 +156,18 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Local Export Upscaler' . "\n\n");
-			print('  upscale_export_locally.php /path/to/batch --upscaler=/path/to/realesrgan-ncnn-vulkan' . "\n");
-			print('                             [--model=realesrgan-x4plus] [--max=2000]' . "\n");
-			print('                             [--quality=90] [--limit=N]' . "\n\n");
-			print('  Upscales a batch written by export_upscale_candidates.php.' . "\n");
-			print('  Writes upscaled/ and results.tsv back into the batch directory.' . "\n\n");
-			print('  --upscaler  the Real-ESRGAN ncnn-vulkan executable; or set GGCMS_UPSCALER' . "\n");
-			print('  --model     realesrgan-x4plus for photographs and scans,' . "\n");
-			print('              realesrgan-x4plus-anime for line art and illustration' . "\n");
-			print('  --max       the result is fitted inside this many pixels square' . "\n");
-			print('  --quality   JPEG quality of the result; PNGs stay lossless' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Local Export Upscaler' . PHP_EOL . PHP_EOL);
+			print('  upscale_export_locally.php /path/to/batch --upscaler=/path/to/realesrgan-ncnn-vulkan' . PHP_EOL);
+			print('                             [--model=realesrgan-x4plus] [--max=2000]' . PHP_EOL);
+			print('                             [--quality=90] [--limit=N]' . PHP_EOL . PHP_EOL);
+			print('  Upscales a batch written by export_upscale_candidates.php.' . PHP_EOL);
+			print('  Writes upscaled/ and results.tsv back into the batch directory.' . PHP_EOL . PHP_EOL);
+			print('  --upscaler  the Real-ESRGAN ncnn-vulkan executable; or set GGCMS_UPSCALER' . PHP_EOL);
+			print('  --model     realesrgan-x4plus for photographs and scans,' . PHP_EOL);
+			print('              realesrgan-x4plus-anime for line art and illustration' . PHP_EOL);
+			print('  --max       the result is fitted inside this many pixels square' . PHP_EOL);
+			print('  --quality   JPEG quality of the result; PNGs stay lossless' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -190,14 +190,14 @@
 			$upscaler = $this->arguments['upscaler'];
 
 			if(strlen($upscaler) === 0) {
-				print('Where is Real-ESRGAN?  Pass --upscaler=/path/to/realesrgan-ncnn-vulkan, or set GGCMS_UPSCALER.' . "\n\n");
-				print('  https://github.com/xinntao/Real-ESRGAN/releases -- the ncnn-vulkan zip for this platform.' . "\n\n");
+				print('Where is Real-ESRGAN?  Pass --upscaler=/path/to/realesrgan-ncnn-vulkan, or set GGCMS_UPSCALER.' . PHP_EOL . PHP_EOL);
+				print('  https://github.com/xinntao/Real-ESRGAN/releases -- the ncnn-vulkan zip for this platform.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
 			if(!is_file($upscaler)) {
-				print('No upscaler at ' . $upscaler . "\n\n");
+				print('No upscaler at ' . $upscaler . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -205,7 +205,7 @@
 			$param = $this->upscalerModelDirectory() . $this->arguments['model'] . '.param';
 
 			if(!is_file($param)) {
-				print('No model named ' . $this->arguments['model'] . ' -- expected ' . $param . "\n\n");
+				print('No model named ' . $this->arguments['model'] . ' -- expected ' . $param . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -235,7 +235,7 @@
 			$path = $this->arguments['directory'] . 'manifest.tsv';
 
 			if(!is_file($path)) {
-				print('No manifest at ' . $path . "\n\n");
+				print('No manifest at ' . $path . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -243,7 +243,7 @@
 			$contents = file($path, FILE_IGNORE_NEW_LINES);
 
 			if($contents === FALSE) {
-				print('Could not read ' . $path . "\n\n");
+				print('Could not read ' . $path . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -286,10 +286,10 @@
 
 			$directory = $this->arguments['directory'];
 
-			print('Batch:    ' . $directory . "\n");
-			print('Files:    ' . count($manifest) . "\n");
-			print('Model:    ' . $this->arguments['model'] . "\n");
-			print('Fit in:   ' . $this->arguments['max'] . 'x' . $this->arguments['max'] . "\n\n");
+			print('Batch:    ' . $directory . PHP_EOL);
+			print('Files:    ' . count($manifest) . PHP_EOL);
+			print('Model:    ' . $this->arguments['model'] . PHP_EOL);
+			print('Fit in:   ' . $this->arguments['max'] . 'x' . $this->arguments['max'] . PHP_EOL . PHP_EOL);
 
 			$lines = [];
 			$done = 0;
@@ -304,7 +304,7 @@
 				$done++;
 
 				if($done % 10 === 0) {
-					print('  ' . $done . ' of ' . count($manifest) . "\n");
+					print('  ' . $done . ' of ' . count($manifest) . PHP_EOL);
 				}
 			}
 
@@ -483,19 +483,19 @@
 				$statuses[$pieces[1]]++;
 			}
 
-			print("\n" . 'Upscaled ' . $upscaled . ' of ' . count($args['lines']) . ' files.' . "\n\n");
+			print(PHP_EOL . 'Upscaled ' . $upscaled . ' of ' . count($args['lines']) . ' files.' . PHP_EOL . PHP_EOL);
 
 			foreach($statuses as $status=>$count) {
-				print('  ' . $count . ' ' . $status . "\n");
+				print('  ' . $count . ' ' . $status . PHP_EOL);
 			}
 
 			if($statuses) {
-				print("\n");
+				print(PHP_EOL);
 			}
 
-			print('Look at upscaled/ before sending it anywhere.  The detail is invented.' . "\n\n");
-			print('Then send it back, and on the server:' . "\n\n");
-			print('  import_upscaled_images.php DOMAIN --from=/path/to/batch' . "\n\n");
+			print('Look at upscaled/ before sending it anywhere.  The detail is invented.' . PHP_EOL . PHP_EOL);
+			print('Then send it back, and on the server:' . PHP_EOL . PHP_EOL);
+			print('  import_upscaled_images.php DOMAIN --from=/path/to/batch' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

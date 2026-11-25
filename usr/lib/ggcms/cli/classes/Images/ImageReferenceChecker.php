@@ -89,8 +89,8 @@
 			$counts = $this->loadImageCountsByEntry();
 			$bodies = $this->loadBodiesWithMarkup();
 
-			print('Entries carrying Image:: markup: ' . count($bodies) . "\n");
-			print('Entries carrying images:         ' . count($counts) . "\n\n");
+			print('Entries carrying Image:: markup: ' . count($bodies) . PHP_EOL);
+			print('Entries carrying images:         ' . count($counts) . PHP_EOL . PHP_EOL);
 
 			$findings = $this->examine([
 				'bodies'=>$bodies,
@@ -142,16 +142,16 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Image Reference Checker' . "\n\n");
-			print('  check_image_references.php DOMAIN [--check=dangling|noimages|unreferenced|all]' . "\n");
-			print('                                    [--limit=25] [--all]' . "\n\n");
-			print('  Image::N is a one-based index into the entry\'s own images, not an id.' . "\n");
-			print('  A reference past the end renders as an empty string, silently.' . "\n\n");
-			print('  dangling      Image::N where the entry has fewer than N images' . "\n");
-			print('  noimages      markup on an entry that has no images at all' . "\n");
-			print('  unreferenced  images no marker points at; information, not a fault,' . "\n");
-			print('                so it is not in the default run' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Image Reference Checker' . PHP_EOL . PHP_EOL);
+			print('  check_image_references.php DOMAIN [--check=dangling|noimages|unreferenced|all]' . PHP_EOL);
+			print('                                    [--limit=25] [--all]' . PHP_EOL . PHP_EOL);
+			print('  Image::N is a one-based index into the entry\'s own images, not an id.' . PHP_EOL);
+			print('  A reference past the end renders as an empty string, silently.' . PHP_EOL . PHP_EOL);
+			print('  dangling      Image::N where the entry has fewer than N images' . PHP_EOL);
+			print('  noimages      markup on an entry that has no images at all' . PHP_EOL);
+			print('  unreferenced  images no marker points at; information, not a fault,' . PHP_EOL);
+			print('                so it is not in the default run' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -320,9 +320,9 @@
 			}
 
 			if($this->wantsCheck(['check'=>'unreferenced'])) {
-				print('Images no marker places inline.  This is information, not a fault --' . "\n");
-				print('templates show an entry\'s images without any markup, and most images' . "\n");
-				print('are never placed in the prose by design.' . "\n\n");
+				print('Images no marker places inline.  This is information, not a fault --' . PHP_EOL);
+				print('templates show an entry\'s images without any markup, and most images' . PHP_EOL);
+				print('are never placed in the prose by design.' . PHP_EOL . PHP_EOL);
 
 				$this->printFinding([
 					'rows'=>$findings['unreferenced'],
@@ -338,7 +338,7 @@
 			$rows = $args['rows'];
 
 			if(!$rows) {
-				print($args['clear'] . "\n\n");
+				print($args['clear'] . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -346,14 +346,14 @@
 			$limit = $this->arguments['all'] ? 0 : $this->arguments['limit'];
 			$shown = ($limit > 0 && count($rows) > $limit) ? array_slice($rows, 0, $limit) : $rows;
 
-			print($args['heading'] . ' -- ' . count($rows) . "\n\n");
+			print($args['heading'] . ' -- ' . count($rows) . PHP_EOL . PHP_EOL);
 			print(arr2textTable($shown));
 
 			if(count($shown) < count($rows)) {
-				print("\n" . 'Showing ' . count($shown) . ' of ' . count($rows) . '; --all for the rest.' . "\n");
+				print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($rows) . '; --all for the rest.' . PHP_EOL);
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}

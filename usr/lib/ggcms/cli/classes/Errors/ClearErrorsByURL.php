@@ -46,12 +46,12 @@
 				$this->url = strtolower(trim(fgets($this->handle)));
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			print('Clearing this URL: ');
 			print($this->url);
 			
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			
 			return TRUE;
 		}

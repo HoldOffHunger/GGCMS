@@ -104,7 +104,7 @@
 			}
 
 			if(strlen($this->arguments['directory']) === 0) {
-				print('Which batch?  Pass --from=/path/to/batch' . "\n\n");
+				print('Which batch?  Pass --from=/path/to/batch' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -121,8 +121,8 @@
 				*/
 
 			if($this->arguments['apply'] && !extension_loaded('imagick')) {
-				print('The imagick extension is not loaded in this PHP, and the standard and icon' . "\n");
-				print('images are made with it.  php -m should list imagick.' . "\n\n");
+				print('The imagick extension is not loaded in this PHP, and the standard and icon' . PHP_EOL);
+				print('images are made with it.  php -m should list imagick.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -147,9 +147,9 @@
 				$rows[(int)$row['id']] = $row;
 			}
 
-			print('Batch:    ' . $this->arguments['directory'] . "\n");
-			print('Manifest: ' . count($manifest) . ' files' . "\n");
-			print('Results:  ' . count($results) . ' rows' . "\n\n");
+			print('Batch:    ' . $this->arguments['directory'] . PHP_EOL);
+			print('Manifest: ' . count($manifest) . ' files' . PHP_EOL);
+			print('Results:  ' . count($results) . ' rows' . PHP_EOL . PHP_EOL);
 
 			$this->reportModel(['results'=>$results]);
 
@@ -189,13 +189,13 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Upscaled Image Import' . "\n\n");
-			print('  import_upscaled_images.php DOMAIN --from=/path/to/batch [--all] [--apply]' . "\n\n");
-			print('  Re-checks every returned original against the manifest and the Image' . "\n");
-			print('  table, installs the ones that pass, remakes their standard and icon' . "\n");
-			print('  images, and rewrites the stored dimensions.' . "\n\n");
-			print('  Dry by default; --apply requires a backup holding each original.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Upscaled Image Import' . PHP_EOL . PHP_EOL);
+			print('  import_upscaled_images.php DOMAIN --from=/path/to/batch [--all] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  Re-checks every returned original against the manifest and the Image' . PHP_EOL);
+			print('  table, installs the ones that pass, remakes their standard and icon' . PHP_EOL);
+			print('  images, and rewrites the stored dimensions.' . PHP_EOL . PHP_EOL);
+			print('  Dry by default; --apply requires a backup holding each original.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -217,8 +217,8 @@
 			}
 
 			if(!$labels) {
-				print('No backup exists for ' . $this->domain . '.  Take one first:' . "\n\n");
-				print('  backup_images.php ' . $this->domain . ' --min-size=0 --apply' . "\n\n");
+				print('No backup exists for ' . $this->domain . '.  Take one first:' . PHP_EOL . PHP_EOL);
+				print('  backup_images.php ' . $this->domain . ' --min-size=0 --apply' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -227,7 +227,7 @@
 
 			$this->backup_labels = $labels;
 
-			print('Backups found: ' . implode(', ', $labels) . "\n\n");
+			print('Backups found: ' . implode(', ', $labels) . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -338,7 +338,7 @@
 			$path = $args['path'];
 
 			if(!is_file($path)) {
-				print('No file at ' . $path . "\n\n");
+				print('No file at ' . $path . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -346,7 +346,7 @@
 			$contents = file($path, FILE_IGNORE_NEW_LINES);
 
 			if($contents === FALSE) {
-				print('Could not read ' . $path . "\n\n");
+				print('Could not read ' . $path . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -380,7 +380,7 @@
 			}
 
 			if($models) {
-				print('Upscaled elsewhere using: ' . implode(', ', array_keys($models)) . "\n\n");
+				print('Upscaled elsewhere using: ' . implode(', ', array_keys($models)) . PHP_EOL . PHP_EOL);
 			}
 
 			return TRUE;
@@ -552,17 +552,17 @@
 			$refused = $examined['refused'];
 
 			if($examined['skipped']) {
-				print($examined['skipped'] . ' rows were not upscaled on the other machine.' . "\n\n");
+				print($examined['skipped'] . ' rows were not upscaled on the other machine.' . PHP_EOL . PHP_EOL);
 			}
 
 			if($refused) {
-				print(count($refused) . ' results refused:' . "\n\n");
+				print(count($refused) . ' results refused:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($refused));
-				print("\n");
+				print(PHP_EOL);
 			}
 
 			if(!$installable) {
-				print('Nothing to install.' . "\n\n");
+				print('Nothing to install.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -570,9 +570,9 @@
 			$this->printInstallTable(['installable'=>$installable]);
 
 			if(!$this->arguments['apply']) {
-				print('Would install ' . count($installable) . ' originals and remake their standard and icon images.' . "\n\n");
-				print('Dry run.  Nothing has been written.' . "\n");
-				print('Add --apply to install these.' . "\n\n");
+				print('Would install ' . count($installable) . ' originals and remake their standard and icon images.' . PHP_EOL . PHP_EOL);
+				print('Dry run.  Nothing has been written.' . PHP_EOL);
+				print('Add --apply to install these.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -601,10 +601,10 @@
 			print(arr2textTable($table));
 
 			if(count($shown) < count($installable)) {
-				print("\n" . 'Showing ' . count($shown) . ' of ' . count($installable) . '; --all for the rest.' . "\n");
+				print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($installable) . '; --all for the rest.' . PHP_EOL);
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -631,18 +631,18 @@
 				$installed++;
 			}
 
-			print('Installed ' . $installed . ' of ' . count($args['installable']) . ' originals.' . "\n\n");
+			print('Installed ' . $installed . ' of ' . count($args['installable']) . ' originals.' . PHP_EOL . PHP_EOL);
 
 			if($failures) {
-				print(count($failures) . ' failed:' . "\n\n");
+				print(count($failures) . ' failed:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($failures));
-				print("\n");
+				print(PHP_EOL);
 			}
 
 			if($entry_ids) {
 				$this->invalidateRowCache(['entry_ids'=>array_keys($entry_ids)]);
 
-				print('Now flush the page cache for this domain -- in that order.' . "\n\n");
+				print('Now flush the page cache for this domain -- in that order.' . PHP_EOL . PHP_EOL);
 			}
 
 			return !$failures;
@@ -915,7 +915,7 @@
 			$directory .= '/ggcms_EntryChildRecords/Image/';
 
 			if(!is_dir($directory)) {
-				print('No cached Image rows to invalidate.' . "\n\n");
+				print('No cached Image rows to invalidate.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -930,7 +930,7 @@
 				}
 			}
 
-			print('Invalidated ' . $deleted . ' cached Image rows across ' . count($args['entry_ids']) . ' entries.' . "\n\n");
+			print('Invalidated ' . $deleted . ' cached Image rows across ' . count($args['entry_ids']) . ' entries.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

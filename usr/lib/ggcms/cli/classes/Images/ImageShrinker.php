@@ -81,7 +81,7 @@
 			}
 
 			if(!is_dir($this->imageDirectory())) {
-				print('No image directory at ' . $this->imageDirectory() . "\n\n");
+				print('No image directory at ' . $this->imageDirectory() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -102,13 +102,13 @@
 			]);
 
 			if(!$candidates) {
-				print('Every named image already fits within ' . $this->arguments['max'] . 'x' . $this->arguments['max'] . '.' . "\n\n");
+				print('Every named image already fits within ' . $this->arguments['max'] . 'x' . $this->arguments['max'] . '.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
 
 			if(!$this->arguments['apply']) {
-				print('Dry run.  Nothing will be written.' . "\n\n");
+				print('Dry run.  Nothing will be written.' . PHP_EOL . PHP_EOL);
 			}
 
 			return $this->processCandidates(['candidates'=>$candidates]);
@@ -155,12 +155,12 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Image Shrinker' . "\n\n");
-			print('  shrink_images.php DOMAIN [--max=1000] [--quality=85] [--limit=N] [--all] [--apply]' . "\n\n");
-			print('  Scales every image an Image row names down to fit within --max by --max,' . "\n");
-			print('  and rewrites that variant\'s stored dimensions to match the new file.' . "\n\n");
-			print('  Dry by default.  --apply requires a backup to exist.  Orphans are ignored.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Image Shrinker' . PHP_EOL . PHP_EOL);
+			print('  shrink_images.php DOMAIN [--max=1000] [--quality=85] [--limit=N] [--all] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  Scales every image an Image row names down to fit within --max by --max,' . PHP_EOL);
+			print('  and rewrites that variant\'s stored dimensions to match the new file.' . PHP_EOL . PHP_EOL);
+			print('  Dry by default.  --apply requires a backup to exist.  Orphans are ignored.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -182,8 +182,8 @@
 			}
 
 			if(!$labels) {
-				print('No backup exists for ' . $this->domain . '.  Take one first:' . "\n\n");
-				print('  backup_images.php ' . $this->domain . ' --min-size=0 --apply' . "\n\n");
+				print('No backup exists for ' . $this->domain . '.  Take one first:' . PHP_EOL . PHP_EOL);
+				print('  backup_images.php ' . $this->domain . ' --min-size=0 --apply' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -192,7 +192,7 @@
 
 			$this->backup_labels = $labels;
 
-			print('Backups found: ' . implode(', ', $labels) . "\n\n");
+			print('Backups found: ' . implode(', ', $labels) . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -291,7 +291,7 @@
 			}
 
 			if($missing) {
-				print($missing . ' named files are not on disk; scan_images.php --check=missing lists them.' . "\n\n");
+				print($missing . ' named files are not on disk; scan_images.php --check=missing lists them.' . PHP_EOL . PHP_EOL);
 			}
 
 			return $candidates;
@@ -492,7 +492,7 @@
 			$directory .= '/ggcms_EntryChildRecords/Image/';
 
 			if(!is_dir($directory)) {
-				print('No cached Image rows to invalidate.' . "\n\n");
+				print('No cached Image rows to invalidate.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -507,7 +507,7 @@
 				}
 			}
 
-			print('Invalidated ' . $deleted . ' cached Image rows across ' . count($args['entry_ids']) . ' entries.' . "\n\n");
+			print('Invalidated ' . $deleted . ' cached Image rows across ' . count($args['entry_ids']) . ' entries.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -526,33 +526,33 @@
 				print(arr2textTable($shown));
 
 				if(count($shown) < count($rows)) {
-					print("\n" . 'Showing ' . count($shown) . ' of ' . count($rows) . '; --all for the rest.' . "\n");
+					print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($rows) . '; --all for the rest.' . PHP_EOL);
 				}
 
-				print("\n");
+				print(PHP_EOL);
 			}
 
 			if($refused) {
-				print(count($refused) . ' files were not shrunk:' . "\n\n");
+				print(count($refused) . ' files were not shrunk:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($refused));
-				print("\n");
+				print(PHP_EOL);
 			}
 
 			if(!$this->arguments['apply']) {
 				print(count($rows) . ' files over ' . $this->arguments['max'] . 'x' . $this->arguments['max'] . ', holding ');
-				print($this->formatBytes(['number'=>$args['before_bytes']]) . '.  Add --apply to shrink them.' . "\n\n");
+				print($this->formatBytes(['number'=>$args['before_bytes']]) . '.  Add --apply to shrink them.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
 
 			print('Shrank ' . count($rows) . ' files: ');
 			print($this->formatBytes(['number'=>$args['before_bytes']]) . ' becomes ');
-			print($this->formatBytes(['number'=>$args['after_bytes']]) . '.' . "\n\n");
+			print($this->formatBytes(['number'=>$args['after_bytes']]) . '.' . PHP_EOL . PHP_EOL);
 
 			if($args['entry_ids']) {
 				$this->invalidateRowCache(['entry_ids'=>$args['entry_ids']]);
 
-				print('Now flush the page cache for this domain -- in that order.' . "\n\n");
+				print('Now flush the page cache for this domain -- in that order.' . PHP_EOL . PHP_EOL);
 			}
 
 			return !$refused;

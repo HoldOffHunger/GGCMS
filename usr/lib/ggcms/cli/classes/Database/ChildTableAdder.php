@@ -91,10 +91,10 @@
 					file_put_contents($path, $edit['text']);
 				}
 
-				print(($this->arguments['apply'] ? 'changed       ' : 'would change  ') . $this->shortPath(['path'=>$path]) . '  (' . $edit['what'] . ')' . "\n");
+				print(($this->arguments['apply'] ? 'changed       ' : 'would change  ') . $this->shortPath(['path'=>$path]) . '  (' . $edit['what'] . ')' . PHP_EOL);
 			}
 
-			print("\n" . count($plan) . ' file(s) ' . ($this->arguments['apply'] ? 'changed.' : 'would change.  Nothing was written; add --apply.') . "\n");
+			print(PHP_EOL . count($plan) . ' file(s) ' . ($this->arguments['apply'] ? 'changed.' : 'would change.  Nothing was written; add --apply.') . PHP_EOL);
 			print($this->nextSteps(['table'=>$this->arguments['table'], 'columns'=>$columns]));
 
 			return TRUE;
@@ -130,30 +130,30 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Add Child Table' . "\n\n");
-			print('  add_child_table.php --table=NAME --columns="Name:type[:key],..." [--primary=COLUMN] [--apply]' . "\n\n");
-			print('  Names a new child table in every file of both repositories that has to name it,' . "\n");
-			print('  copying how ' . self::ANCHOR . ' is named.  Give only the data columns: id, Entryid and the' . "\n");
-			print('  two dates are added.  Types: int, tinyint(1), varchar(N), text.  A column ending' . "\n");
-			print('  Entryid is a foreign key: it goes straight after Entryid and is indexed.' . "\n\n");
-			print('  --table     the new table, e.g. WordPiece' . "\n");
-			print('  --columns   its data columns, in order, e.g. "Language:varchar(32),Position:int,Piece:varchar(255)"' . "\n");
-			print('  --primary   the column that says what a record is, for the change log; the first varchar' . "\n");
-			print('              that is not Language unless given' . "\n");
-			print('  --apply     do it; without this, only say what would be done' . "\n\n");
-			print('  Needs GGCMS_CONFIG_REPO, the private configuration checkout.  Touches no database:' . "\n");
-			print('  it prints the SQL for clonefrom and the clonefrom_push.php command to run after.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Add Child Table' . PHP_EOL . PHP_EOL);
+			print('  add_child_table.php --table=NAME --columns="Name:type[:key],..." [--primary=COLUMN] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  Names a new child table in every file of both repositories that has to name it,' . PHP_EOL);
+			print('  copying how ' . self::ANCHOR . ' is named.  Give only the data columns: id, Entryid and the' . PHP_EOL);
+			print('  two dates are added.  Types: int, tinyint(1), varchar(N), text.  A column ending' . PHP_EOL);
+			print('  Entryid is a foreign key: it goes straight after Entryid and is indexed.' . PHP_EOL . PHP_EOL);
+			print('  --table     the new table, e.g. WordPiece' . PHP_EOL);
+			print('  --columns   its data columns, in order, e.g. "Language:varchar(32),Position:int,Piece:varchar(255)"' . PHP_EOL);
+			print('  --primary   the column that says what a record is, for the change log; the first varchar' . PHP_EOL);
+			print('              that is not Language unless given' . PHP_EOL);
+			print('  --apply     do it; without this, only say what would be done' . PHP_EOL . PHP_EOL);
+			print('  Needs GGCMS_CONFIG_REPO, the private configuration checkout.  Touches no database:' . PHP_EOL);
+			print('  it prints the SQL for clonefrom and the clonefrom_push.php command to run after.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
 
 		public function printProblems() {
 			foreach($this->problems as $problem) {
-				print('STOP: ' . $problem . "\n");
+				print('STOP: ' . $problem . PHP_EOL);
 			}
 
-			print("\n" . 'Nothing was written.' . "\n");
+			print(PHP_EOL . 'Nothing was written.' . PHP_EOL);
 
 			return FALSE;
 		}

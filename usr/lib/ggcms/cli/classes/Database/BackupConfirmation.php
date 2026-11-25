@@ -86,7 +86,7 @@
 			$sites = $this->siteList();
 
 			if(!count($sites)) {
-				print("No sites found. Checked " . GGCMS_CONFIG_DIR . " for com.*.php configuration files.\n");
+				print("No sites found. Checked " . GGCMS_CONFIG_DIR . " for com.*.php configuration files." . PHP_EOL);
 
 				return 2;
 			}
@@ -602,7 +602,7 @@
 			}
 
 			if(!count($rows)) {
-				print("All " . count($results) . " sites pass.\n\n");
+				print("All " . count($results) . " sites pass." . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -621,7 +621,7 @@
 				}
 			} else {
 				print(arr2textTable($rows));
-				print("\n");
+				print(PHP_EOL);
 			}
 
 			$this->printSummary($results);
@@ -646,7 +646,7 @@
 				$pieces[] = $count . ' ' . $status;
 			}
 
-			print(implode(',  ', $pieces) . "\n\n");
+			print(implode(',  ', $pieces) . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

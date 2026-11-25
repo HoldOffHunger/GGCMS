@@ -50,10 +50,10 @@
 
 			$requests = $this->loadRequests();
 
-			print('nginx traffic, ' . $this->describeWindow() . $this->describeFilters() . "\n\n");
+			print('nginx traffic, ' . $this->describeWindow() . $this->describeFilters() . PHP_EOL . PHP_EOL);
 
 			if(!$requests) {
-				print('No requests match.' . "\n\n");
+				print('No requests match.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -107,7 +107,7 @@
 				} else if(array_key_exists($name, $arguments)) {
 					$arguments[$name] = $value;
 				} else {
-					print('Unknown argument --' . $name . "; --help lists them.\n");
+					print('Unknown argument --' . $name . "; --help lists them." . PHP_EOL);
 					exit(1);
 				}
 			}
@@ -118,7 +118,7 @@
 
 			foreach($arguments['reports'] as $report) {
 				if(!in_array($report, $this->allReports(), TRUE)) {
-					print('Unknown report "' . $report . '"; --help lists them.' . "\n");
+					print('Unknown report "' . $report . '"; --help lists them.' . PHP_EOL);
 					exit(1);
 				}
 			}
@@ -131,23 +131,23 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Traffic Analytics' . "\n\n");
-			print('  traffic_stats.php [--report=summary,...] [--minutes=60 | --hours=6] [--top=10]' . "\n");
-			print('                    [--host=revoltlib] [--agent=TEXT] [--path=/PREFIX/] [--status=403]' . "\n");
-			print('                    [--misses] [--pages] [--log=/var/log/nginx/access.log]' . "\n\n");
-			print('  Reads the nginx access log.  Read-only.  Default: the last hour, summary only.' . "\n\n");
-			print('  Reports (comma-separated, or --report=all):' . "\n");
-			print('    summary   requests by outcome, page-cache hit rate, renders per second' . "\n");
-			print('    hosts     each site: requests, pages served from cache, renders, refusals, 404s' . "\n");
-			print('    crawlers  self-declared crawlers NOT being refused, by renders they cost' . "\n");
-			print('    agents    user agents, by requests, renders and refusals' . "\n");
-			print('    paths     the paths costing the most renders, query strings grouped' . "\n");
-			print('    statuses  status codes' . "\n");
-			print('    minutes   requests and renders per minute, with a bar' . "\n\n");
-			print('  Filters narrow every report: --host and --agent match text anywhere, --path a prefix,' . "\n");
-			print('  --status an exact code.  --misses keeps only requests that reached the engine;' . "\n");
-			print('  --pages drops static files and the beacon.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Traffic Analytics' . PHP_EOL . PHP_EOL);
+			print('  traffic_stats.php [--report=summary,...] [--minutes=60 | --hours=6] [--top=10]' . PHP_EOL);
+			print('                    [--host=revoltlib] [--agent=TEXT] [--path=/PREFIX/] [--status=403]' . PHP_EOL);
+			print('                    [--misses] [--pages] [--log=/var/log/nginx/access.log]' . PHP_EOL . PHP_EOL);
+			print('  Reads the nginx access log.  Read-only.  Default: the last hour, summary only.' . PHP_EOL . PHP_EOL);
+			print('  Reports (comma-separated, or --report=all):' . PHP_EOL);
+			print('    summary   requests by outcome, page-cache hit rate, renders per second' . PHP_EOL);
+			print('    hosts     each site: requests, pages served from cache, renders, refusals, 404s' . PHP_EOL);
+			print('    crawlers  self-declared crawlers NOT being refused, by renders they cost' . PHP_EOL);
+			print('    agents    user agents, by requests, renders and refusals' . PHP_EOL);
+			print('    paths     the paths costing the most renders, query strings grouped' . PHP_EOL);
+			print('    statuses  status codes' . PHP_EOL);
+			print('    minutes   requests and renders per minute, with a bar' . PHP_EOL . PHP_EOL);
+			print('  Filters narrow every report: --host and --agent match text anywhere, --path a prefix,' . PHP_EOL);
+			print('  --status an exact code.  --misses keeps only requests that reached the engine;' . PHP_EOL);
+			print('  --pages drops static files and the beacon.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -204,7 +204,7 @@
 				$handle = @fopen($file, 'r');
 
 				if(!$handle) {
-					print('Cannot read ' . $file . "\n\n");
+					print('Cannot read ' . $file . PHP_EOL . PHP_EOL);
 					continue;
 				}
 
@@ -472,7 +472,7 @@
 
 			$this->printTable(['title'=>'Summary', 'rows'=>$measures]);
 
-			print('Add --report=hosts,crawlers,paths for detail; --help lists everything.' . "\n\n");
+			print('Add --report=hosts,crawlers,paths for detail; --help lists everything.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -674,16 +674,16 @@
 
 		public function printTable($args) {
 			if(array_key_exists('title', $args)) {
-				print($args['title'] . "\n");
+				print($args['title'] . PHP_EOL);
 			}
 
 			if(!$args['rows']) {
-				print('  (nothing)' . "\n\n");
+				print('  (nothing)' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
-			print(arr2textTable(array_values($args['rows'])) . "\n");
+			print(arr2textTable(array_values($args['rows'])) . PHP_EOL);
 
 			return TRUE;
 		}

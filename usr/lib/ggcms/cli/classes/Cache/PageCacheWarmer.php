@@ -267,7 +267,7 @@
 				$handler->HandleRequest();
 			} catch (Throwable $exception) {
 				ob_end_clean();
-				fwrite(STDERR, 'render failed ' . $path . ': ' . $exception->getMessage() . "\n");
+				fwrite(STDERR, 'render failed ' . $path . ': ' . $exception->getMessage() . PHP_EOL);
 
 				return FALSE;
 			}
@@ -283,7 +283,7 @@
 			$written = $page_cache->WriteCache(['output'=>$output]);
 
 			if(!$this->options['quiet']) {
-				print(($written ? 'wrote  ' : 'refused') . ' ' . strlen($output) . "\t" . $path . "\n");
+				print(($written ? 'wrote  ' : 'refused') . ' ' . strlen($output) . "\t" . $path . PHP_EOL);
 			}
 
 			return $written;
@@ -345,11 +345,11 @@
 
 			$total = count($paths);
 
-			print('warming ' . $total . ' page(s) for ' . $this->options['domain'] . ' with ' . $this->options['jobs'] . " job(s)\n");
+			print('warming ' . $total . ' page(s) for ' . $this->options['domain'] . ' with ' . $this->options['jobs'] . " job(s)" . PHP_EOL);
 
 			if($this->options['dry-run']) {
 				foreach($paths as $path) {
-					print("would warm\t" . $path . "\n");
+					print("would warm\t" . $path . PHP_EOL);
 				}
 
 				return TRUE;
@@ -384,7 +384,7 @@
 
 			$elapsed = microtime(TRUE) - $started;
 
-			printf("%d page(s) in %.1fs (%.2f pages/second)\n", $done, $elapsed, $done > 0 ? $done / max($elapsed, 0.001) : 0);
+			printf("%d page(s) in %.1fs (%.2f pages/second)" . PHP_EOL, $done, $elapsed, $done > 0 ? $done / max($elapsed, 0.001) : 0);
 
 			return TRUE;
 		}
@@ -405,7 +405,7 @@
 			$process = @proc_open($command, $descriptors, $pipes);
 
 			if(!is_resource($process)) {
-				fwrite(STDERR, 'could not start a worker for ' . $path . "\n");
+				fwrite(STDERR, 'could not start a worker for ' . $path . PHP_EOL);
 
 				return FALSE;
 			}
@@ -492,16 +492,16 @@
 			}
 
 			$this->Fail(
-				'no database connection for ' . $this->options['domain'] . '.' . "\n"
-				. 'This tool renders pages, so it needs the site data locally: a MySQL or MariaDB' . "\n"
-				. 'server this machine can reach, holding a database named for the site, with the' . "\n"
-				. 'connection details in php.ini (mysqli.default_host and friends) exactly as the' . "\n"
+				'no database connection for ' . $this->options['domain'] . '.' . PHP_EOL
+				. 'This tool renders pages, so it needs the site data locally: a MySQL or MariaDB' . PHP_EOL
+				. 'server this machine can reach, holding a database named for the site, with the' . PHP_EOL
+				. 'connection details in php.ini (mysqli.default_host and friends) exactly as the' . PHP_EOL
 				. 'server has them.  Import a dump of the live database and try again.'
 			);
 		}
 
 		public function Fail($message) {
-			fwrite(STDERR, $message . "\n");
+			fwrite(STDERR, $message . PHP_EOL);
 			exit(1);
 		}
 	}

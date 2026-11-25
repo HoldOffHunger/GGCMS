@@ -67,7 +67,7 @@
 			$this->bannerMessage();
 
 			if(!is_dir(GGCMS_LOG_DIR)) {
-				print('No log directory at ' . GGCMS_LOG_DIR . "\n\n");
+				print('No log directory at ' . GGCMS_LOG_DIR . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -75,7 +75,7 @@
 			$months = $this->gatherMonths();
 
 			if(!$months) {
-				print('No statistics files found.' . "\n\n");
+				print('No statistics files found.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -85,14 +85,14 @@
 			$this->reportMonths(['months'=>$months, 'eligible'=>$eligible]);
 
 			if(!$eligible) {
-				print('Nothing to archive.' . "\n\n");
+				print('Nothing to archive.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
 
 			if(!$this->arguments['apply']) {
-				print('Dry run.  Nothing has been written or removed.' . "\n");
-				print('Add --apply to archive these months.' . "\n\n");
+				print('Dry run.  Nothing has been written or removed.' . PHP_EOL);
+				print('Add --apply to archive these months.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -140,16 +140,16 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Statistics Archiver' . "\n\n");
-			print('  archive_stats.php [--domain=NAME] [--keep=3] [--to=DIR] [--all] [--apply]' . "\n\n");
-			print('  Tars completed months of <domain>/stats/ to the mounted volume,' . "\n");
-			print('  verifies every file reads back, and only then removes the originals.' . "\n\n");
-			print('  --keep    completed months left on disk; default 3' . "\n");
-			print('  --domain  one site only; default every site' . "\n");
-			print('  --month   one month only, e.g. 2023-Oct; picked from the eligible' . "\n");
-			print('  --to      archive root; default /mnt/nyc01/ggcms_stats_archive/' . "\n\n");
-			print('  The current month is never touched.  Dry by default.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Statistics Archiver' . PHP_EOL . PHP_EOL);
+			print('  archive_stats.php [--domain=NAME] [--keep=3] [--to=DIR] [--all] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  Tars completed months of <domain>/stats/ to the mounted volume,' . PHP_EOL);
+			print('  verifies every file reads back, and only then removes the originals.' . PHP_EOL . PHP_EOL);
+			print('  --keep    completed months left on disk; default 3' . PHP_EOL);
+			print('  --domain  one site only; default every site' . PHP_EOL);
+			print('  --month   one month only, e.g. 2023-Oct; picked from the eligible' . PHP_EOL);
+			print('  --to      archive root; default /mnt/nyc01/ggcms_stats_archive/' . PHP_EOL . PHP_EOL);
+			print('  The current month is never touched.  Dry by default.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -355,11 +355,11 @@
 			}
 
 			print('Statistics on disk: ' . count($months) . ' months, ');
-			print($this->formatBytes(['number'=>$total]) . "\n");
-			print('Current month:      ' . $this->currentMonth() . ' (never touched)' . "\n");
-			print('Keeping:            ' . $this->arguments['keep'] . ' completed months on disk' . "\n");
+			print($this->formatBytes(['number'=>$total]) . PHP_EOL);
+			print('Current month:      ' . $this->currentMonth() . ' (never touched)' . PHP_EOL);
+			print('Keeping:            ' . $this->arguments['keep'] . ' completed months on disk' . PHP_EOL);
 			print('To archive:         ' . count($eligible) . ' months, ');
-			print($this->formatBytes(['number'=>$eligible_bytes]) . "\n\n");
+			print($this->formatBytes(['number'=>$eligible_bytes]) . PHP_EOL . PHP_EOL);
 
 			if(!$eligible) {
 				return TRUE;
@@ -381,10 +381,10 @@
 			print(arr2textTable($table));
 
 			if(count($shown) < count($eligible)) {
-				print("\n" . 'Showing ' . count($shown) . ' of ' . count($eligible) . '; --all for the rest.' . "\n");
+				print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($eligible) . '; --all for the rest.' . PHP_EOL);
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -396,7 +396,7 @@
 			$directory = $this->arguments['directory'];
 
 			if(!is_dir($directory) && !mkdir($directory, 0755, TRUE)) {
-				print('Could not create ' . $directory . "\n\n");
+				print('Could not create ' . $directory . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -422,12 +422,12 @@
 			}
 
 			print('Archived ' . $archived . ' months, reclaiming ');
-			print($this->formatBytes(['number'=>$reclaimed]) . ' from the root disk.' . "\n\n");
+			print($this->formatBytes(['number'=>$reclaimed]) . ' from the root disk.' . PHP_EOL . PHP_EOL);
 
 			if($failures) {
-				print(count($failures) . ' months were left alone:' . "\n\n");
+				print(count($failures) . ' months were left alone:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($failures));
-				print("\n");
+				print(PHP_EOL);
 
 				return FALSE;
 			}

@@ -60,7 +60,7 @@
 			}
 
 			if(!is_dir($this->imageDirectory())) {
-				print('No image directory at ' . $this->imageDirectory() . "\n\n");
+				print('No image directory at ' . $this->imageDirectory() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -71,7 +71,7 @@
 			]);
 
 			if(!$candidates) {
-				print('No JPEGs at or above ' . $this->formatBytes(['number'=>$this->arguments['minimum_size']]) . '.' . "\n\n");
+				print('No JPEGs at or above ' . $this->formatBytes(['number'=>$this->arguments['minimum_size']]) . '.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -85,11 +85,11 @@
 			$limit = $this->arguments['limit'];
 			$sample = ($limit > 0 && count($candidates) > $limit) ? array_slice($candidates, 0, $limit) : $candidates;
 
-			print('Matching JPEGs: ' . count($candidates) . ', ' . $this->formatBytes(['number'=>$candidate_bytes]) . "\n");
-			print('Testing:        ' . count($sample) . ' of them (largest first)' . "\n");
+			print('Matching JPEGs: ' . count($candidates) . ', ' . $this->formatBytes(['number'=>$candidate_bytes]) . PHP_EOL);
+			print('Testing:        ' . count($sample) . ' of them (largest first)' . PHP_EOL);
 			print('Target:         ' . number_format($this->arguments['target'], 1) . ' dB PSNR');
-			print(', quality floor ' . $this->arguments['floor'] . "\n\n");
-			print('Working.  Roughly six encodes per file.' . "\n\n");
+			print(', quality floor ' . $this->arguments['floor'] . PHP_EOL . PHP_EOL);
+			print('Working.  Roughly six encodes per file.' . PHP_EOL . PHP_EOL);
 
 			$results = $this->testSample(['sample'=>$sample]);
 
@@ -159,15 +159,15 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Image Compression Check' . "\n\n");
-			print('  check_image_compression.php DOMAIN [--min-size=1M] [--limit=20]' . "\n");
-			print('                                     [--target=41.0] [--floor=55] [--all]' . "\n\n");
-			print('  Runs the quality search and reports what would be saved.  Writes nothing.' . "\n\n");
-			print('  --min-size  ignore files below this size; default 1M' . "\n");
-			print('  --limit     how many of the largest to test; default 20' . "\n");
-			print('  --target    PSNR in dB the re-encode must clear; higher is stricter' . "\n");
-			print('  --floor     never search below this JPEG quality' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Image Compression Check' . PHP_EOL . PHP_EOL);
+			print('  check_image_compression.php DOMAIN [--min-size=1M] [--limit=20]' . PHP_EOL);
+			print('                                     [--target=41.0] [--floor=55] [--all]' . PHP_EOL . PHP_EOL);
+			print('  Runs the quality search and reports what would be saved.  Writes nothing.' . PHP_EOL . PHP_EOL);
+			print('  --min-size  ignore files below this size; default 1M' . PHP_EOL);
+			print('  --limit     how many of the largest to test; default 20' . PHP_EOL);
+			print('  --target    PSNR in dB the re-encode must clear; higher is stricter' . PHP_EOL);
+			print('  --floor     never search below this JPEG quality' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -234,10 +234,10 @@
 			print(arr2textTable($table));
 
 			if(count($shown) < count($results)) {
-				print("\n" . 'Showing ' . count($shown) . ' of ' . count($results) . '; --all for the rest.' . "\n");
+				print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($results) . '; --all for the rest.' . PHP_EOL);
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -298,7 +298,7 @@
 			}
 
 			if(!$found) {
-				print('Nothing in the sample could be improved at this target.' . "\n\n");
+				print('Nothing in the sample could be improved at this target.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -310,7 +310,7 @@
 			print($this->formatBytes(['number'=>$tested_after]) . ', saving ');
 			print($this->formatBytes(['number'=>$saved]) . ' (');
 			print($this->formatSavedPercent(['before'=>$tested_before, 'after'=>$tested_after]));
-			print(').' . "\n");
+			print(').' . PHP_EOL);
 
 			if($skipped) {
 				$notes = [];
@@ -319,24 +319,24 @@
 					$notes[] = $count . ' ' . $status;
 				}
 
-				print('Not improved: ' . implode(', ', $notes) . '.' . "\n");
+				print('Not improved: ' . implode(', ', $notes) . '.' . PHP_EOL);
 			}
 
 			if(count($results) < $candidate_count) {
 				$rate = $sample_bytes > 0 ? ($saved / $sample_bytes) : 0;
 				$projected = $candidate_bytes * $rate;
 
-				print("\n");
+				print(PHP_EOL);
 				print('Across all ' . $candidate_count . ' matching files (');
 				print($this->formatBytes(['number'=>$candidate_bytes]) . ') the same rate would save about ');
-				print($this->formatBytes(['number'=>$projected]) . '.' . "\n");
+				print($this->formatBytes(['number'=>$projected]) . '.' . PHP_EOL);
 				print('That rate is ' . $found . ' of ' . count($results) . ' sampled files improving, ');
-				print('measured across all ' . $this->formatBytes(['number'=>$sample_bytes]) . ' tested.' . "\n");
-				print('Still the optimistic end -- the largest files were sampled and they' . "\n");
-				print('compress best.  Raise --limit to narrow it.' . "\n");
+				print('measured across all ' . $this->formatBytes(['number'=>$sample_bytes]) . ' tested.' . PHP_EOL);
+				print('Still the optimistic end -- the largest files were sampled and they' . PHP_EOL);
+				print('compress best.  Raise --limit to narrow it.' . PHP_EOL);
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}

@@ -84,7 +84,7 @@
 			}
 
 			if(!is_dir($this->imageDirectory())) {
-				print('No image directory at ' . $this->imageDirectory() . "\n\n");
+				print('No image directory at ' . $this->imageDirectory() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -110,7 +110,7 @@
 			}
 
 			if(!$orphans) {
-				print('No orphans.  Every file on disk is named by a row.' . "\n\n");
+				print('No orphans.  Every file on disk is named by a row.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -181,15 +181,15 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Orphan Image Checker' . "\n\n");
-			print('  check_orphan_images.php DOMAIN [--min-size=1M] [--limit=15]' . "\n");
-			print('                                 [--class=NAME] [--all]' . "\n\n");
-			print('  Classifies files that no Image row names.  Reads only; deletes nothing.' . "\n\n");
-			print('  prefix-twin        the real file, whose row names it wrongly' . "\n");
-			print('  variant-of-orphan  an -icon or -standard of another orphan' . "\n");
-			print('  text-referenced    named in body text, a comment or a description' . "\n");
-			print('  unreferenced       nothing anywhere names it' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Orphan Image Checker' . PHP_EOL . PHP_EOL);
+			print('  check_orphan_images.php DOMAIN [--min-size=1M] [--limit=15]' . PHP_EOL);
+			print('                                 [--class=NAME] [--all]' . PHP_EOL . PHP_EOL);
+			print('  Classifies files that no Image row names.  Reads only; deletes nothing.' . PHP_EOL . PHP_EOL);
+			print('  prefix-twin        the real file, whose row names it wrongly' . PHP_EOL);
+			print('  variant-of-orphan  an -icon or -standard of another orphan' . PHP_EOL);
+			print('  text-referenced    named in body text, a comment or a description' . PHP_EOL);
+			print('  unreferenced       nothing anywhere names it' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -337,7 +337,7 @@
 		public function report($args) {
 			$classified = $args['classified'];
 
-			print($args['orphan_count'] . ' of ' . $args['file_count'] . ' files on disk are named by no Image row.' . "\n\n");
+			print($args['orphan_count'] . ' of ' . $args['file_count'] . ' files on disk are named by no Image row.' . PHP_EOL . PHP_EOL);
 
 			$summary = [];
 
@@ -357,7 +357,7 @@
 			}
 
 			print(arr2textTable($summary));
-			print("\n");
+			print(PHP_EOL);
 
 			foreach($classified as $class=>$files) {
 				if(!$files) {
@@ -372,11 +372,11 @@
 			}
 
 			if($classified['prefix-twin']) {
-				print('The prefix-twins are real pictures whose rows name them wrongly.' . "\n");
-				print('  repair_image_filenames.php ' . $this->domain . "\n\n");
+				print('The prefix-twins are real pictures whose rows name them wrongly.' . PHP_EOL);
+				print('  repair_image_filenames.php ' . $this->domain . PHP_EOL . PHP_EOL);
 			}
 
-			print('Nothing here has been deleted or moved.  This tool only reads.' . "\n\n");
+			print('Nothing here has been deleted or moved.  This tool only reads.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -414,9 +414,9 @@
 				print(', showing ' . count($shown) . ' of ' . count($files));
 			}
 
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			print(arr2textTable($table));
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
