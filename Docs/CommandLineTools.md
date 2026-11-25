@@ -595,6 +595,11 @@ a repeated constant as a candidate for review. Filter by `--table`,
 `--field`, or `--min` missing entries or rows. Use `--all` to include fully
 used rows.
 
+`check_orphan_entries.php DOMAIN [--summary]` reports entries without an
+assignment, entries with a nonzero missing parent, and broken `Entryid`
+references by child table. The full report lists the entry ID, title and code.
+Both modes read the database without changing it.
+
 ```bash
 apply_translation_review.php earthfluent.com --lang=es --limit=20
 apply_translation_review.php earthfluent.com --lang=es --limit=20 --apply
