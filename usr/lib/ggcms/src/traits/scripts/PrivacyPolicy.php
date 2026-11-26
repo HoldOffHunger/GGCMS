@@ -444,9 +444,7 @@
 				$this->getImageMarkup(['image'=>$image]) .
 				$this->getSectionText(['headerindex'=>$header_index]) . ' : ' . $this->handler->abstractglobals->language_script->HeaderText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() . '</h3>',
 				
-				'<p>' . $this->handler->abstractglobals->language_script->SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() . ' ' . 'https://www.' . $this->master_record['Code'] . '/users.php?action=exportuser&user=(' . $this->handler->abstractglobals->language_script->SectionText_YourUserNameHere() . ')</p>',
-				
-				'<blockquote><a href="https://www.' . $this->domain_object->host . '.com/users.php?action=exportuser&user=holdoffhunger" target="_blank">https://www.' . $this->master_record['Code'] . '/users.php?action=exportuser&user=holdoffhunger</a></blockquote>',
+				'<p>Sign in and choose <a href="/user-panel.php?action=mydata">Download my data</a> for a copy of your account details, comments, reactions and saved settings.</p>',
 			];
 			
 			return $data_portability_section;

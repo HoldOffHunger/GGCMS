@@ -67,6 +67,7 @@
 	]);
 	
 	$entryindexheader->Display();
+	print('<p class="horizontal-center"><a href="/user-panel.php?action=mydata">Download my data</a></p>');
 	
 			// Basic Divider Arguments
 		
