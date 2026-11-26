@@ -120,6 +120,12 @@
 				$display_text .= $this->DisplayBottomNavigation_Link(['current'=>$this_page === 'ReturnPolicy', 'url'=>$primary_url . $this->globals->mainmenu['returnpolicy']['url'], 'text'=>$return_policy_content_text]);
 			}
 			
+			$display_text .= $this->DisplayBottomNavigation_Link([
+				'current'=>$this_page === 'ReaderPreferences',
+				'url'=>$primary_url . '/user-preferences.php',
+				'text'=>'Preferences',
+			]);
+
 			$extra_link = $this->globals->SiteLinks_ExtraURL();
 			
 			if($extra_link) {

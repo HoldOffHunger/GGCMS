@@ -68,6 +68,8 @@
 	
 	$entryindexheader->Display();
 	
+	print('<p class="horizontal-center"><a href="/user-preferences.php">Reader preferences</a></p>');
+
 			// Basic Divider Arguments
 		
 		// -------------------------------------------------------------
