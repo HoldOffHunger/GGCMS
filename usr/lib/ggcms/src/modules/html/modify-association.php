@@ -31,11 +31,18 @@
 			return 'Add Association';
 		}
 
+		public function DisplayAddButton($args) {
+			parent::DisplayAddButton($args);
+			print('<button type="button" id="reuse-last-association" class="float-right" disabled title="No saved associations to reuse.">Reuse last</button>');
+
+			return TRUE;
+		}
+
 		public function DisplayFields($args) {
 			$mode = $args['mode'];
 			$record = $mode === 'blank' ? $this->last_record : $args['record'];
 
-			print('Entry ID Associated With : ');
+			print('<span data-ggcms-association>Entry ID Associated With : ');
 
 			$this->DisplayChosenEntry($args);
 
@@ -44,6 +51,7 @@
 
 			print('SubType : ');
 			print($this->TypeInput(['list'=>'Association_SubType', 'name'=>'association_SubType', 'field'=>'SubType', 'record'=>$record, 'mode'=>$mode]));
+			print('</span>');
 
 			return TRUE;
 		}
@@ -89,10 +97,10 @@
 			// one, empty or not.
 
 		public function TypeInput($args) {
-			$input = '<input type="text" list="' . $args['list'] . '" name="' . $this->Name($args) . '" size="40" maxlength="255"';
+			$input = '<input type="text" list="' . $args['list'] . '" name="' . $this->Name($args) . '" class="' . $args['name'] . '" size="40" maxlength="255"';
 
 			if($args['mode'] !== 'hidden') {
-				$input .= ' value="' . $args['record'][$args['field']] . '"';
+				$input .= ' value="' . htmlspecialchars((string)($args['record'][$args['field']] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') . '"';
 			}
 
 			return $input . '>';

@@ -40,12 +40,40 @@
 				$this->DisplayCreatedRecords();
 			}
 
+			$this->DisplaySavedAssociations();
 			$this->that->displayAssociationTypes();
 			$this->that->displayAssociationSubTypes();
 
 			foreach($this->that->modifiableRecordTypes() as $element) {
 				$this->DisplayElement(['element'=>$element]);
 			}
+
+			return TRUE;
+		}
+
+		public function DisplaySavedAssociations() {
+			$titles_param = $this->that->Param('ggcms_association_titles');
+			$titles = is_string($titles_param) ? json_decode($titles_param, TRUE) : [];
+			$rows = [];
+
+			foreach((array)$this->that->association as $association) {
+				$chosen_id = (int)($association['ChosenEntryid'] ?? 0);
+				if($chosen_id <= 0) {
+					continue;
+				}
+
+				$title = $association['entry']['Title'] ?? ($titles[$chosen_id] ?? '');
+				$rows[] = [
+					'ChosenEntryid'=>(string)$chosen_id,
+					'Title'=>is_string($title) ? $title : '',
+					'Type'=>(string)($association['Type'] ?? ''),
+					'SubType'=>(string)($association['SubType'] ?? ''),
+				];
+			}
+
+			print('<script type="application/json" id="ggcms-saved-associations">');
+			print(json_encode($rows, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE));
+			print('</script>');
 
 			return TRUE;
 		}
