@@ -192,6 +192,7 @@
 				$this->StartHTML_Head_AuthorInformation();
 				$this->StartHTML_Head_LanguageInformation();
 				$this->StartHTML_Head_SearchEngineData();
+				$this->StartHTML_Head_StructuredData();
 				$this->StartHTML_Head_Classifications();
 				$this->StartHTML_Head_ServerAndTechnicalCredits();
 				$this->StartHTML_Head_ServerAndTechnicalDetails();
@@ -211,6 +212,107 @@
 			$this->StartHTML_Head_End();
 		}
 		
+		public function StartHTML_Head_StructuredData() {
+			$script = $this->script;
+			$master = $script->master_record ?? [];
+			$entry = $script->entry ?? [];
+			if(empty($master['id']) || $script->IsSecure() || !$script->IsAccessible()
+				|| str_contains(strtolower((string)($this->html_data['robots'] ?? '')), 'noindex')
+				|| (isset($entry['Publish']) && (int)$entry['Publish'] !== 1)) {
+				return FALSE;
+			}
+
+			$path = $_SERVER['REDIRECT_URL'] ?? '';
+			if(!is_string($path) || !preg_match('~^/(?!/)[^?#\x00-\x20\x7f]*$~D', $path)) {
+				return FALSE;
+			}
+
+			$site_url = rtrim($this->domain_object->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]), '/');
+			$trail = ($script->record_list ?? []) ?: [];
+			$content_page = $this->script_file === 'view' && in_array($script->desired_action, ['display', 'index'], TRUE)
+				&& $trail && !empty($entry['id']) && (int)$entry['id'] !== (int)$master['id'];
+
+			require_once(GGCMS_DIR . 'classes/Format/HTML/StructuredData.php');
+			$builder = new HTML_StructuredData();
+			$site = $this->handler->abstractglobals->site;
+			$type = '';
+			$definition = '';
+			if($content_page && method_exists($site, 'StructuredDataPage')) {
+				$definition = $builder->TermDefinition(['entry'=>$entry]);
+				if($definition === '' && $script->desired_action === 'display' && method_exists($site, 'StructuredDataDefinition')) {
+					$definition = $site->StructuredDataDefinition([
+						'entry'=>$entry,
+						'codes'=>$script->object_list ?? [],
+						'dictionary'=>$this->handler->dictionary ?? NULL,
+					]);
+				}
+				$type = $site->StructuredDataPage([
+					'entry'=>$entry,
+					'codes'=>$script->object_list ?? [],
+					'children'=>($script->children ?? []) ?: [],
+					'hasdefinition'=>$definition !== '',
+				]);
+			}
+
+			if(in_array($type, ['Book', 'Chapter', 'CreativeWork'], TRUE)) {
+				$entry = $this->ResolveStructuredDataAuthors(['entry'=>$entry, 'script'=>$script]);
+				if($type === 'Chapter' && !$builder->Authors(['entry'=>$entry])) {
+					$book_code = $script->object_list[1] ?? '';
+					foreach($trail as $index => $record) {
+						if(($record['Code'] ?? '') === $book_code && (int)$record['id'] !== (int)$master['id']) {
+							$trail[$index] = $this->ResolveStructuredDataAuthors(['entry'=>$record, 'script'=>$script]);
+							break;
+						}
+					}
+				}
+			}
+
+			$url = $site_url . $path;
+			$pagination = array_filter([
+				'page'=>(int)$this->query_object->Parameter(['parameter'=>'page']),
+				'perpage'=>(int)$this->query_object->Parameter(['parameter'=>'perpage']),
+			]);
+			if($pagination) {
+				$url .= '?' . http_build_query($pagination);
+			}
+
+			$json = $builder->JSON([
+				'master'=>$master,
+				'entry'=>$entry,
+				'siteurl'=>$site_url,
+				'url'=>$url,
+				'trail'=>$trail,
+				'type'=>$type,
+				'definition'=>$definition,
+				'contentpage'=>$content_page,
+				'pagetitle'=>$this->html_data['title'] ?? '',
+			]);
+			if(!$json) {
+				return FALSE;
+			}
+			print("\t" . '<script type="application/ld+json">' . $json . '</script>' . "\n");
+
+			return TRUE;
+		}
+
+		private function ResolveStructuredDataAuthors($args) {
+			$entry = $args['entry'];
+			$script = $args['script'];
+			if(!method_exists($script, 'SetAssociationRecordsForEntries')) {
+				return $entry;
+			}
+
+			$credits = array_values(array_filter($entry['association'] ?? [], static function($record) {
+				return ($record['Type'] ?? '') === 'Role' && ($record['SubType'] ?? '') === 'Author';
+			}));
+			if(!array_filter($credits, static fn($credit) => empty($credit['entry']) && !empty($credit['ChosenEntryid']))) {
+				return $entry;
+			}
+
+			$entry['association'] = $credits;
+			return $script->SetAssociationRecordsForEntries(['entries'=>[$entry]])[0] ?? $entry;
+		}
+
 		public function StartHTML_Head_Start() {
 			$this->DisplayDoubleReturns();
 			
