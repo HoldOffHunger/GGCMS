@@ -140,8 +140,9 @@ what `bin/refresh_db_host.sh` is for:
 ```
 
 It reads the hostname and port from `php.ini` rather than holding its own
-copy, resolves with `dig` (never `getent`, which would read the pin back and
-agree with itself for ever), and **requires four of eight lookups to agree**
+copy, resolves with `dig` against named DNS servers (DigitalOcean's two, then
+1.1.1.1 and 8.8.8.8, taking turns; `GGCMS_DNS_SERVERS` overrides them), and
+**requires four of eight lookups to agree**
 before it will believe a new address — because a script that rewrote the pin
 on a single answer would inherit exactly the unreliability the pin was added
 to escape. Before writing, it opens a socket to the new address on the
@@ -150,7 +151,18 @@ plausible costume. Every rewrite leaves a timestamped backup beside the file
 and a line in syslog.
 
 If every lookup fails, it changes nothing and says so. That is the weather
-here, and it is precisely when the pin is doing its job.
+here, and it is precisely when the pin is doing its job. If DNS agrees with
+the pin but nothing answers on the database port, it says the database is
+down and exits 1, rather than calling the pin correct.
+
+**Never let it ask the local resolver.** `getent` reads `/etc/hosts`, and so
+does a plain `dig`: it asks systemd-resolved's stub on 127.0.0.53, which
+answers from `/etc/hosts` too. Until 29 November 2026 the script used a plain
+`dig`, read its own pin back every hour, and logged "still correct". At the
+Saturday maintenance window on 28 November, DigitalOcean moved the database
+from 10.116.0.3 to 10.116.0.4. From 21:01 UTC every page not already in the
+page cache timed out on every site, for 21 hours, until the pin was moved by
+hand and Apache restarted to clear its stuck workers.
 
 ## Rolling back
 

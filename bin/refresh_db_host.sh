@@ -67,9 +67,22 @@ esac
 
 PINNED=$(awk -v h="$DB_HOST" '$0 !~ /^[ \t]*#/ && $2 == h {print $1; exit}' "$HOSTS_FILE")
 
-		#  dig talks to the resolver directly, which is the point: getent
-		#  would read the pin back to us and every run would agree with
-		#  itself for ever.
+		#  Each lookup names its DNS server, because the local resolver can't
+		#  be trusted to: getent reads /etc/hosts, and so does a plain dig,
+		#  which asks systemd-resolved's stub on 127.0.0.53, and the stub
+		#  answers from /etc/hosts too.  From 5 September to 29 November 2026
+		#  this script used a plain dig, read its own pin back every hour and
+		#  called it "still correct".  When DigitalOcean moved the database
+		#  from 10.116.0.3 to 10.116.0.4 at its Saturday maintenance window
+		#  (28 November, 21:01 UTC), every uncached page on every site timed
+		#  out for 21 hours.
+		#
+		#  DigitalOcean's two resolvers first, then two public ones: the
+		#  private hostname is published in public DNS, so any of them can
+		#  answer.  The lookups take turns across the list, so one resolver
+		#  dropping packets can't sink the vote on its own.
+
+DNS_SERVERS="${GGCMS_DNS_SERVERS:-67.207.67.2 67.207.67.3 1.1.1.1 8.8.8.8}"
 
 answers=""
 attempt=0
@@ -77,7 +90,11 @@ attempt=0
 while [ "$attempt" -lt "$LOOKUP_ATTEMPTS" ]; do
 	attempt=$((attempt + 1))
 
-	one=$(dig +short +time=3 +tries=1 A "$DB_HOST" 2>/dev/null \
+	set -- $DNS_SERVERS
+	turn=$(( (attempt - 1) % $# + 1 ))
+	eval "server=\${$turn}"
+
+	one=$(dig +short +time=3 +tries=1 A "$DB_HOST" "@$server" 2>/dev/null \
 		| grep -E '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$' \
 		| head -1) || true
 
@@ -107,6 +124,10 @@ if [ "$AGREEMENTS" -lt "$AGREEMENTS_REQUIRED" ]; then
 fi
 
 if [ "$RESOLVED" = "$PINNED" ]; then
+	if ! php -r 'exit(@fsockopen($argv[1], (int) $argv[2], $e, $s, 8) ? 0 : 1);' "$PINNED" "$DB_PORT" 2>/dev/null; then
+		log "pin for $DB_HOST matches DNS at $PINNED, but nothing answers on port $DB_PORT: the database itself is down or unreachable"
+		exit 1
+	fi
 	log "pin for $DB_HOST still correct at $PINNED"
 	exit 0
 fi
