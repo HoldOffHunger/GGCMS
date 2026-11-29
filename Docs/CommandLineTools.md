@@ -608,6 +608,13 @@ talks to git; see [Deployment.md](Deployment.md).
 These write content, and none of them may ever be scheduled. They change what
 visitors read.
 
+`check_empty_fields.php DOMAIN` reads Entry and the site's enabled child
+tables. It reports entry coverage and filled and blank row counts for content
+columns, with a short preview of the most frequent nonblank value. It treats
+a repeated constant as a candidate for review. Filter by `--table`,
+`--field`, or `--min` missing entries or rows. Use `--all` to include fully
+used rows.
+
 `check_orphan_entries.php DOMAIN [--summary]` reports entries without an
 assignment, entries with a nonzero missing parent, and broken `Entryid`
 references by child table. The full report lists the entry ID, title and code.
