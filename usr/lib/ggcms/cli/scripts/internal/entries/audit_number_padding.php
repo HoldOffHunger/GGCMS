@@ -2,7 +2,7 @@
 
 	/*
 		Read a JSON Lines snapshot of Entry id, Publish, Title, Subtitle,
-		ListTitle, ListTitleSortKey, Code, parents and simplecode from stdin. Print the audit as
+		ListTitle, ListTitleSortKey, Code and parents from stdin. Print the audit as
 		JSON. The report makes no database connection.
 	*/
 
@@ -60,8 +60,15 @@
 		}
 	}
 
+	$entry_ids = array_fill_keys(array_column($entries, 'id'), TRUE);
 	foreach($entries as $entry) {
 		$report['entries']++;
+		$has_placement = !empty($entry['parents']);
+		foreach($entry['parents'] ?? [] as $parent) {
+			if((int)$parent !== 0 && !isset($entry_ids[$parent])) {
+				$has_placement = FALSE;
+			}
+		}
 		$changes = [];
 		$held = [];
 		foreach($fields as $field) {
@@ -73,15 +80,12 @@
 			if($field === 'Code') {
 				$proposed = preg_replace_callback('/((?:^|-)(?:chapter|section|part|volume|book|letter|article|appendix|memoir|study|subsection)-)(0[0-9]+)(?![a-z0-9])/i',
 					static fn($match) => $match[1] . $strip($match[2]), $value);
-				$formatter->entry = $changes + $entry;
-				$title_and_subtitle = $formatter->entry['Title'] . '-' . $formatter->entry['Subtitle'];
-				// Only use the engine's short path when the snapshot proves it needs no other inputs.
-				$available = $proposed !== $value && !empty($entry['parents']) && !empty($entry['simplecode'])
-					&& strlen($title_and_subtitle . '-----') <= 55 && $formatter->GenerateEntryCode() === $proposed;
+				// Older slugs need only their padded ordinal stripped.
+				$available = $has_placement && $proposed !== $value;
 				foreach($entry['parents'] ?? [] as $parent) {
 					$holders = $siblings[$parent][strtolower($proposed)] ?? [];
 					unset($holders[$entry['id']]);
-					if($holders) {
+					if($has_placement && $proposed !== $value && $holders) {
 						$report['collisions'][] = ['id'=>$entry['id'], 'parent'=>$parent,
 							'proposed'=>$proposed, 'holders'=>array_keys($holders)];
 						$available = FALSE;
@@ -103,11 +107,15 @@
 			if($field === 'ListTitle') {
 				$plain = preg_replace_callback($token, static fn($match) => $strip($match[0]), $value);
 				$expected = $formatter->GenerateEntryListTitle(['entry'=>$changes + $entry]);
-				if($plain === $expected && $plain !== $value) {
+				$title = ($changes + $entry)['Title'];
+				$leading_number = '/^([0-9]+),?[[:space:]]+/';
+				$title_agrees = preg_match($leading_number, $plain)
+					&& strcasecmp($plain, preg_replace($leading_number, '$1 ', $title)) === 0;
+				if(($plain === $expected || $title_agrees) && $plain !== $value) {
 					$proposed = $plain;
 				}
 			}
-			if($proposed !== $value && !preg_match($token, $proposed)) {
+			if($has_placement && $proposed !== $value && !preg_match($token, $proposed)) {
 				$changes[$field] = $proposed;
 				$report['proposedbyfield'][$field]++;
 			} else {
@@ -135,7 +143,7 @@
 		}
 
 		$proposed_sort = $formatter->GenerateEntryListTitleSortKey(['entry'=>$changes + $entry]);
-		if($entry['ListTitleSortKey'] !== $proposed_sort) {
+		if(array_intersect_key($changes, array_flip(['Title', 'Subtitle', 'ListTitle'])) && $entry['ListTitleSortKey'] !== $proposed_sort) {
 			$changes['ListTitleSortKey'] = $proposed_sort;
 		}
 		$report['proposals'][] = ['id'=>$entry['id'], 'published'=>(int)$entry['Publish'] === 1,
