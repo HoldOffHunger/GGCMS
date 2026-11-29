@@ -4,6 +4,8 @@
 
 # Green Gluon CMS
 
+The canonical home of this project is [Codeberg](https://codeberg.org/holdoffhunger/GreenGluonCMS). GitHub holds a mirror.
+
 A multi-tenant content management system in PHP, serving seventeen live
 websites from a single codebase and a single front controller.
 
