@@ -1,12 +1,22 @@
 #!/usr/bin/env bash
 # A real transfer and importer move against a newly created local database.
-# Run with GGCMS_CONFIG_REPO set and optionally PHP_BIN pointing to PHP 8.5.
+# Requires PHP 8.5. Set GGCMS_CONFIG_REPO to the private configuration checkout.
+# Run: bash tests/cli/integration/transfer_permalink.sh --local-fixture
+# Set PHP_BIN if PHP 8.5 is installed somewhere other than the default.
 set -euo pipefail
 if [[ ${1:-} != --local-fixture ]]; then
     echo "Usage: bash $0 --local-fixture" >&2
     exit 1
 fi
 : "${GGCMS_CONFIG_REPO:?Set the path to the private configuration checkout}"
+php_bin=${PHP_BIN:-/opt/php85/bin/php}
+if [[ -z ${PHP_BIN:-} && ! -x $php_bin ]]; then
+    php_bin=php
+fi
+if ! "$php_bin" -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 5 ? 0 : 1);' 2>/dev/null; then
+    echo "This fixture requires PHP 8.5. Set PHP_BIN to its executable." >&2
+    exit 1
+fi
 fixture_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 engine=$(cd -- "$fixture_dir/../../.." && pwd)
 artifacts=$(mktemp -d)
@@ -16,7 +26,6 @@ db=j99perm$(od -An -N5 -tx1 /dev/urandom | tr -d ' \n')
 export GGCMS_WORK_DIR="$artifacts/work"
 export GGCMS_TEST_TRANSFER_HOST=$db.test
 host=$GGCMS_TEST_TRANSFER_HOST
-php_bin=${PHP_BIN:-php}
 php() { "$php_bin" -d mysqli.default_host=localhost "$@"; }
 mysql() { command mysql --protocol=socket "$@"; }
 pid=
