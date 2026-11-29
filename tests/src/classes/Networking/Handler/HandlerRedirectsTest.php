@@ -143,7 +143,67 @@
 			$this->assertLessThan(array_search('dog', $candidates, TRUE), array_search('dutch/nouns-part-1/dog', $candidates, TRUE));
 
 			$this->assertSame(['old-code'], $redirects->ReservedCodeCandidates(['request_uri'=>'/old-code']));
+			$this->assertSame(['old-code'], $redirects->ReservedCodeCandidates(['request_uri'=>'/old-code?v=123']));
+			$this->assertSame(
+				$redirects->ReservedCodeCandidates(['request_uri'=>'/dutch/nouns-part-1/view.php']),
+				$redirects->ReservedCodeCandidates(['request_uri'=>'/dutch/nouns-part-1/view.php?quizmode=1'])
+			);
 			$this->assertSame([], $redirects->ReservedCodeCandidates(['request_uri'=>'/']));
+		}
+
+		public function testMissingReservationDoesNotLookUpAnAssignment() {
+			$handler = $this->newWithoutConstructor(['class'=>'Handler']);
+			$handler->db_access = new class {
+				public $types = [];
+				public function GetRecords($args) {
+					$this->types[] = $args['type'];
+					return [];
+				}
+				public function DBEnd() { return TRUE; }
+			};
+			$redirects = new HandlerRedirects(['handler'=>$handler]);
+			$this->assertFalse($redirects->handleEntryCodeReservation(['reserved_code'=>'missing']));
+			$this->assertSame(['EntryCodeReservation'], $handler->db_access->types);
+		}
+
+		public function testMatchingCodeUsesThePathWithoutTheQuery() {
+			$redirects = new class(['handler'=>NULL]) extends HandlerRedirects {
+				public $asked;
+				public function handleCodeRedirect($args) {
+					$this->asked = $args['code'];
+					return TRUE;
+				}
+			};
+			$_SERVER['REQUEST_URI'] = '/old-lesson?v=123';
+			$this->assertTrue($redirects->handleMatchingCodeRedirect());
+			$this->assertSame('old-lesson', $redirects->asked);
+		}
+
+		public function testLegacyCodeRedirectKeepsOnlyQuizOptionsForSupportedViews() {
+			$handler = $this->newWithoutConstructor(['class'=>'Handler']);
+			$handler->db_access = new class { public function DBEnd() { return TRUE; } };
+			$handler->domain = (object)['primary_domain_lowercased'=>'example.com'];
+			$handler->desired_action = 'display';
+			$handler->globals = new class { public function LegacyCodeQuizDepths() { return [3, 4]; } };
+			$handler->orm = new class {
+				public function SearchForEntries($args) {
+					return [['parents'=>[['Code'=>'course'], ['Code'=>'topic'], ['Code'=>'lesson']]]];
+				}
+			};
+			$redirects = new HandlerRedirects(['handler'=>$handler]);
+			$args = ['assignment'=>['Childid'=>1], 'permalink_id'=>12];
+			$legacy = $args + ['legacy_code'=>TRUE];
+			$_SERVER['HTTPS'] = 'on';
+			$target = 'https://example.com/course/topic/lesson/';
+			$_SERVER['REQUEST_URI'] = '/old-lesson?futurequizzes=10&v=123&quizmode=1&previousquizzes=2';
+			$this->assertSame($target . 'view.php?quizmode=1&previousquizzes=2&futurequizzes=10', $redirects->BuildRedirect($legacy));
+			$this->assertSame($target, $redirects->BuildRedirect($args), 'permalink behaviour is unchanged');
+			$_SERVER['REQUEST_URI'] = '/old-lesson?v=123';
+			$this->assertSame($target, $redirects->BuildRedirect($legacy));
+			$_SERVER['REQUEST_URI'] = '/old-lesson?quizmode=1&previousquizzes[]=2&futurequizzes=11';
+			$this->assertSame($target . 'view.php?quizmode=1', $redirects->BuildRedirect($legacy));
+			$handler->globals = new stdClass();
+			$this->assertSame($target, $redirects->BuildRedirect($legacy));
 		}
 
 		public function testBadEndingCharacters() {
