@@ -41,6 +41,7 @@
 		public $argv;
 		public $host;
 		public $only;
+		public $exact;
 		public $tables;
 		public $dumps;
 		public $ssh;
@@ -103,6 +104,7 @@
 		public function readArguments() {
 			$this->host        = $this->argumentValue('host', (string) getenv('GGCMS_SYNC_HOST'));
 			$this->only        = $this->argumentValue('database', '');
+			$this->exact       = $this->argumentPresent('exact');
 			$this->tables      = $this->tableList($this->argumentValue('tables', ''));
 			$this->dumps       = rtrim(str_replace('\\', '/', $this->argumentValue('dumps', (string) getenv('GGCMS_SYNC_DUMPS'))), '/');
 			$this->ssh         = $this->argumentValue('ssh', 'ssh');
@@ -221,6 +223,11 @@
 				}
 
 				if(strlen($this->only) && stripos($fields[0], $this->only) === FALSE) {
+					continue;
+				}
+
+					// --exact: the whole name, so revoltlib is not also revoltlib_before_ship
+				if($this->exact && strcasecmp($fields[0], $this->only) !== 0) {
 					continue;
 				}
 

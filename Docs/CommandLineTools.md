@@ -527,6 +527,7 @@ identifiers and anything else is refused before a connection opens.
 | `--host=` | `GGCMS_SYNC_HOST` | ssh destination |
 | `--dumps=` | `GGCMS_SYNC_DUMPS` | where the one dump per database is kept |
 | `--database=` | all | only databases whose name contains this |
+| `--exact` | off | with `--database=`, only the database of exactly that name (J-417) |
 | `--mysql=` | `mysql` | local client binary |
 | `--local-host=` / `--local-port=` / `--local-user=` | `127.0.0.1` / `3306` / `root` | the local server |
 | `--ssh=` | `ssh` | ssh binary |
