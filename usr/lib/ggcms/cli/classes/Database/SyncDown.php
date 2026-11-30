@@ -324,7 +324,7 @@
 			}
 
 			$pipes = [];
-			$process = proc_open([$this->ssh, '-o', 'BatchMode=yes', $this->host, $remote], [1=>['pipe', 'w'], 2=>['pipe', 'w']], $pipes);
+			$process = proc_open([$this->ssh, '-o', 'BatchMode=yes', $this->host, $remote], [0=>['file', '/dev/null', 'r'], 1=>['pipe', 'w'], 2=>['pipe', 'w']], $pipes);
 
 			if(!is_resource($process)) {
 				fclose($out);
@@ -522,13 +522,16 @@
 			return TRUE;
 		}
 
+			// stdin is /dev/null: Windows OpenSSH run from WSL (--ssh=/mnt/c/.../ssh.exe) waits
+			// forever on an inherited stdin, and the listing never comes back (30 Nov 2026)
+
 		public function run($command) {
 			if($command[0] === $this->ssh) {
 				$this->paceSsh();
 			}
 
 			$pipes = [];
-			$process = proc_open($command, [1=>['pipe', 'w'], 2=>['pipe', 'w']], $pipes);
+			$process = proc_open($command, [0=>['file', '/dev/null', 'r'], 1=>['pipe', 'w'], 2=>['pipe', 'w']], $pipes);
 
 			if(!is_resource($process)) {
 				return ['exit'=>-1, 'stdout'=>'', 'stderr'=>'could not start ' . $command[0]];
