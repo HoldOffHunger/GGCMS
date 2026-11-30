@@ -97,103 +97,43 @@
 	];
 	$generic_list->Display($version_list_display_args);
 	
-			// Display Errors
-		
-		// -------------------------------------------------------------
-		
-	print('<div class="horizontal-center width-70percent margin-top-5px margin-bottom-5px border-2px">');
-	print('<h3>Errors</h3>');
-	print('</div>');
-	
-	$errors = $this->errors;
-	
-	$primary_hosts = $this->primary_hosts;
-	$primary_hosts_count = $this->primary_hosts_count;
-//	print_r($this->errors);
-#	print_r(array_keys($this->errors));
-	for($i = 0; $i < $primary_hosts_count; $i++) {
-		$primary_host = $primary_hosts[$i];
-		$primary_host_errors = $errors[$primary_host];
-		
-#		print($primary_host);
-#		print("<BR>");
-#		print_r($primary_host_errors);
-#		print("<BR><BR>");
-		
-		$client_errors = [[
-			'id',
-			'Count',
-			'First Seen',
-			'Last Seen',
-			'URL',
-			'Error Message',
-			'Action',
-			'Resolved',
-		]];
-		$primary_host_errors_count = count($primary_host_errors);
-		
-		for($j = 0; $j < $primary_host_errors_count; $j++) {
-			$primary_host_error = $primary_host_errors[$j];
-			
-			$error = [
-				$primary_host_error['id'],
-				$primary_host_error['IncidentCount'],
-				'<nobr>' . $primary_host_error['OriginalCreationDate'] . '</nobr>',
-				'<nobr>' . $primary_host_error['LastModificationDate'] . '</nobr>',
-				'<a href="' . htmlspecialchars($primary_host_error['URL']) . '" target="_blank">' . $primary_host_error['URL'] . '</a>',
-				$primary_host_error['ErrorMessage'],
-				'<nobr>' . '<a href="warroom.php?table=InternalServerError&action=viewError&client=' . $primary_host . '&id=' . $primary_host_error['id'] . '">View</a>' . ' | ' .
-				'<a href="warroom.php?table=InternalServerError&action=resolveError&client=' . $primary_host . '&id=' . $primary_host_error['id'] . '">Resolved</a>' . '</nobr>',
-				$primary_host_error['Resolved'],
-			];
-			
-			$client_errors[] = $error;
+			// Unresolved errors, newest activity first within each site.
+
+	$escape = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+	print('<section class="warroom-errors" aria-labelledby="warroom-errors-title">');
+	print('<style>.warroom-errors{max-width:70rem;margin:1.5rem auto;padding:0 1rem}');
+	print('.warroom-error-card{border:1px solid #8886;border-radius:.75rem;padding:1rem;margin:.75rem 0;overflow-wrap:anywhere}');
+	print('.warroom-error-card h4,.warroom-error-card p{margin:.35rem 0}.warroom-error-card pre{white-space:pre-wrap}</style>');
+	print('<h2 id="warroom-errors-title">Errors</h2>');
+	$has_errors = FALSE;
+	foreach($this->primary_hosts as $primary_host) {
+		$errors = $this->errors[$primary_host] ?? [];
+		if(!$errors || isset($errors['line'])) {
+			continue;
 		}
-		
-		if($primary_host_errors_count > 0) {
-		
-					// Display Header
-				
-				// -------------------------------------------------------------
-			
-			$header_primary_args = [
-				'title'=>$primary_host,
-				'divmouseover'=>'Hey, no fighting!',
-				'imagemouseover'=>'Master C is in the house!',
-				'level'=>3,
-				'divclass'=>'horizontal-center width-100percent border-2px margin-top-5px background-color-gray13',
-				'textclass'=>'margin-0px horizontal-center vertical-center padding-top-22px margin-bottom-10px',
-				'imagedivclass'=>'border-2px margin-5px background-color-gray10',
-				'imageclass'=>'border-1px height-75px',
-				'domainobject'=>$this->domain_object,
-				'leftimageenable'=>1,
-				'rightimageenable'=>1,
-			];
-			
-			$header->display($header_primary_args);
-			
-			$version_list_display_args = [
-				'options'=>[
-					'tableheaders'=>0,
-					'tableclass'=>'width-70percent horizontal-center border-2px background-color-gray13 margin-top-14px',
-					'rowclass'=>'border-1px horizontal-left',
-					'cellclass'=>[
-						'border-1px vertical-top',
-						'border-1px vertical-top',
-						'border-1px vertical-top',
-						'border-1px vertical-top',
-						'border-1px width-100percent vertical-top',
-						'border-1px width-100percent vertical-top',
-						'border-1px vertical-top',
-						'border-1px vertical-top',
-					],
-				],
-				'list'=>$client_errors,
-			];
-			$generic_list->Display($version_list_display_args);
+		$has_errors = TRUE;
+		print('<h3>' . $escape($primary_host) . '</h3>');
+		foreach($errors as $error) {
+			$id = (int)$error['id'];
+			$links = static fn($action) => '/warroom.php?' . http_build_query([
+				'table'=>'InternalServerError',
+				'action'=>$action,
+				'client'=>$primary_host,
+				'id'=>$id,
+			]);
+			print('<article class="warroom-error-card">');
+			print('<h4><a href="' . $escape($links('viewError')) . '">Error #' . $id . '</a></h4>');
+			print('<p>' . (int)$error['IncidentCount'] . ' occurrences · Last seen ' . $escape($error['LastModificationDate']) . '</p>');
+			print('<p>' . $escape($error['URL']) . '</p><pre>' . $escape($error['ErrorMessage']) . '</pre>');
+			print('<p><a href="' . $escape($links('viewError')) . '">View occurrences and reader reports</a> · ');
+			print('<a href="' . $escape($links('resolveError')) . '">Mark resolved</a></p></article>');
 		}
 	}
-	
+	if(!$has_errors) {
+		print('<p>No unresolved errors.</p>');
+	}
+	print('</section>');
+
 			// Display Issues
 		
 		// -------------------------------------------------------------

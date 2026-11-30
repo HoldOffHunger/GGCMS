@@ -80,6 +80,7 @@
 		// -------------------------------------------------------------
 	
 	$error = $this->error;
+	$escape = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 	
 	$primary_url = $this->domain_object->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]);
 	
@@ -108,7 +109,7 @@
 	print('</div>');
 	
 	print("<PRE>");
-	print_r($this->error);
+	print($escape(print_r($this->error, TRUE)));
 	print("</PRE>");
 	
 			// Display Occurrences
@@ -137,8 +138,8 @@
 			$error_instance = $error_instances[$i];
 			
 			$occurrences[] = [
-				'<nobr>' . $error_instance['OriginalCreationDate'] . '</nobr>',
-				htmlspecialchars($error_instance['URL']),
+				'<nobr>' . $escape($error_instance['OriginalCreationDate']) . '</nobr>',
+				$escape($error_instance['URL']),
 			];
 		}
 		
@@ -158,4 +159,15 @@
 	}
 	
 	
+	if($this->error_reports ?? []) {
+		print('<section class="warroom-reader-reports" style="max-width:70rem;margin:1.5rem auto;padding:0 1rem">');
+		print('<h2>Reader reports</h2>');
+		foreach($this->error_reports as $report) {
+			print('<article style="border:1px solid #8886;border-radius:.75rem;padding:1rem;margin:.75rem 0;overflow-wrap:anywhere">');
+			print('<p>' . $escape($report['OriginalCreationDate']) . ' · ' . $escape($report['URL']) . '</p>');
+			print('<p style="white-space:pre-wrap">' . $escape($report['UserReport']) . '</p></article>');
+		}
+		print('</section>');
+	}
+
 ?>

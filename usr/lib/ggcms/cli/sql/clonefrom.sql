@@ -661,6 +661,7 @@ CREATE TABLE `InternalServerErrorInstance` (
   `id` int NOT NULL AUTO_INCREMENT,
   `Errorid` int NOT NULL DEFAULT '0',
   `URL` varchar(1024) NOT NULL DEFAULT '',
+  `UserReport` text NOT NULL,
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),

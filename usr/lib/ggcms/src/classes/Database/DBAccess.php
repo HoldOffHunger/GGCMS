@@ -989,12 +989,16 @@
 			$query_statement .= ' Resolved = 0,';
 			$query_statement .= ' LastModificationDate = NOW()';
 
-			$this->FillArraysFromDB([
+			$result = $this->FillArraysFromDB([
 				'query'=>$query_statement,
 				'sqlbindstring'=>$record_where_results['sqlbindstring'],
 				'recordvalues'=>$record_where_results['sqlwherevalues'],
 				'record_type'=>$record_type,
 			]);
+
+			if(!empty($result['line'])) {
+				return FALSE;
+			}
 
 			$record_id = mysqli_insert_id($this->db_link);
 
@@ -1002,7 +1006,7 @@
 				return FALSE;
 			}
 
-			$this->CreateRecord([
+			$instance = $this->CreateRecord([
 				'type'=>$instance_type,
 				'definition'=>[
 					$instance_field=>$record_id,
@@ -1010,6 +1014,9 @@
 				],
 			]);
 
+			if(!empty($args['returninstanceid'])) {
+				return $instance['id'] ?? FALSE;
+			}
 			return $record_id;
 		}
 		

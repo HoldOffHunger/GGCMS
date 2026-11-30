@@ -61,16 +61,19 @@
 				return $this->DisplayUnavailableEntry($args);
 			}
 
-			print("\n\n<BR><BR>I'm sorry, we didn't find that information for you!  We're going to try to help you now!  Redirecting in 5 seconds...");
-			
-			print('<script type="text/javascript">');
-			print('window.setTimeout(function(){');
-			print('window.location.href = "/";');
-			print('}, 5000);');
-			print('</script>');
-			
-			print('<BR><BR>If you do not see anything in five seconds, click here please: <a href="/">Home Directory/</a>.');
-			
+			if(!class_exists('ErrorPage', FALSE)) {
+				ggreq('classes/Error/ErrorPage.php');
+			}
+			header('Content-Type: text/html; charset=utf-8');
+			$page = new ErrorPage(['handler'=>$this->handler]);
+			$page->Start(['title'=>'Page not found']);
+			print('<p>There is no page at this address.</p>');
+			$address = explode('?', $_SERVER['REQUEST_URI'] ?? '/', 2)[0];
+			print('<p><code>' . ErrorPage::Escape(['value'=>$address ?: '/']) . '</code></p>');
+			$page->Navigation(['sections'=>TRUE]);
+			// J-249 will add suggested destinations here.
+			$page->Finish();
+
 			return TRUE;
 		}
 	}
