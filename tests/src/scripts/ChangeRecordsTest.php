@@ -86,6 +86,48 @@
 			$this->assertRidesTheBelt(['importer', 'importerrow']);
 		}
 		
+		public function testImportPreservesUnchangedChildTypes() {
+			$this->load('importer');
+			$subject = $this->subject('importerrow', []);
+			$subject->orm = new class {
+				public function GetStandardEntryRecordTypes() {
+					return ['Tag'=>'tag', 'Image'=>'image'];
+				}
+			};
+			$subject->entry = ['id'=>20];
+			$subject->entry_unset = ['id'=>20];
+			$subject->import_touched = ['Entry'=>TRUE];
+
+			$this->assertTrue($subject->SaveRecordFromQuery_Base(['objectname'=>'tag', 'objecttype'=>'Tag']));
+			$this->assertTrue($subject->SaveRecordFromQuery_Image());
+			$this->assertFalse($subject->DeleteChildRecordsForUpdate_OnForm(['type'=>'Tag']));
+
+			$subject->import_touched['Tag'] = TRUE;
+			$subject->import_removes = ['Tag'];
+			$this->assertFalse($subject->ImportKeepsChildType(['type'=>'Tag']));
+			$this->assertTrue($subject->DeleteChildRecordsForUpdate_OnForm(['type'=>'Tag']));
+
+			$subject->entry = ['id'=>21];
+			$this->assertFalse($subject->ImportKeepsChildType(['type'=>'Image']), 'reader copy');
+			$subject->import_touched = NULL;
+			$subject->entry = ['id'=>20];
+			$this->assertFalse($subject->ImportKeepsChildType(['type'=>'Image']), 'ride without a write scope');
+		}
+
+		public function testDetectChangedRecordsIncludesSubtitle() {
+			$this->load('importer');
+			$subject = $this->subject('importerrow', []);
+			$old = ['id'=>20, 'Title'=>'The title', 'Subtitle'=>''];
+			$subject->entry = array_replace($old, ['Subtitle'=>'A subtitle']);
+			$changes = $subject->DetectChangedRecords([
+				'recordtype'=>'entry',
+				'records'=>[$old],
+				'fields'=>$subject->GetRecordsPrimaryFields()['Entry'],
+			]);
+
+			$this->assertSame([$old + ['conflictingfield'=>'Subtitle']], $changes);
+		}
+
 		public function assertRidesTheBelt($classes) {
 			$stages = [
 				'SaveEntry', 'UpdateEntry', 'DeleteEntryWithChildRecords',

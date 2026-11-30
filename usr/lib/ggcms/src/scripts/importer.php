@@ -321,10 +321,38 @@
 			ChangeRecords::updateFileName insteadof SimpleORM;
 			ChangeRecords::startsWith insteadof SimpleORM;
 			ChangeRecords::DeleteChildRecordsForUpdate_OnForm as ChangeRecordsOnForm;
+			ChangeRecords::SaveRecordFromQuery_Image as ChangeRecordsSaveImage;
+			SimpleORM::SaveRecordFromQuery_Base as SimpleORMSaveRecord;
 		}
 
 		public $ride_results;
 		public $import_removes = [];
+		public $import_touched;
+
+			// The form posts all children back, but an in-place import saves only
+			// the child types it changes. Even a no-op UPDATE stamps their dates.
+
+		public function ImportKeepsChildType($args) {
+			return $this->import_touched !== NULL && $this->UpdatesInPlace()
+				&& array_key_exists($args['type'], $this->GetStandardChildRecordTypes())
+				&& !isset($this->import_touched[$args['type']]);
+		}
+
+		public function SaveRecordFromQuery_Base($args) {
+			if($this->ImportKeepsChildType(['type'=>$args['objecttype']])) {
+				return TRUE;
+			}
+
+			return $this->SimpleORMSaveRecord($args);
+		}
+
+		public function SaveRecordFromQuery_Image() {
+			if($this->ImportKeepsChildType(['type'=>'Image'])) {
+				return TRUE;
+			}
+
+			return $this->ChangeRecordsSaveImage();
+		}
 
 			/*
 				Remove leaves alone a type the site's form does not show, so an
@@ -336,6 +364,10 @@
 			*/
 
 		public function DeleteChildRecordsForUpdate_OnForm($args) {
+			if($this->ImportKeepsChildType($args)) {
+				return FALSE;
+			}
+
 			if(in_array($args['type'], $this->import_removes, TRUE)) {
 				return TRUE;
 			}

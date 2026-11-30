@@ -68,6 +68,7 @@
 			$rider = new importerrow($constructor_args);
 			$rider->entry_modification_stop_before_save = !empty($args['stop']);
 			$rider->import_removes = isset($args['removes']) ? $args['removes'] : [];
+			$rider->import_touched = $args['touched'] ?? NULL;
 
 			$verb = $args['verb'];
 
@@ -498,6 +499,7 @@
 					'verb'=>'UpdateEntry',
 					'stop'=>FALSE,
 					'removes'=>$changes['removedtypes'],
+					'touched'=>$changes['touched'],
 				]);
 
 				$failure = $this->ImportRiderFailure(['rider'=>$rider]);

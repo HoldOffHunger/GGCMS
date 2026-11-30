@@ -349,7 +349,7 @@
 
 		public function GetRecordsPrimaryFields() {
 			return [
-				'Entry'=>['Title'],
+				'Entry'=>['Title', 'Subtitle'],
 				'EntryTranslation'=>['Title'],
 				'Description'=>['Description'],
 				'Quote'=>['Quote'],
