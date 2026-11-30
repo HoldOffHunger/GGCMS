@@ -101,6 +101,7 @@
 			$this->assertTrue($subject->SaveRecordFromQuery_Base(['objectname'=>'tag', 'objecttype'=>'Tag']));
 			$this->assertTrue($subject->SaveRecordFromQuery_Image());
 			$this->assertFalse($subject->DeleteChildRecordsForUpdate_OnForm(['type'=>'Tag']));
+			$this->assertSame(['Entry'=>'entry'], $subject->RecordTypesForBackup());
 
 			$subject->import_touched['Tag'] = TRUE;
 			$subject->import_removes = ['Tag'];

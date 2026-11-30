@@ -34,6 +34,10 @@
 			return !empty($this->entry['id']) && !empty($this->entry_unset['id']) && (string)$this->entry['id'] === (string)$this->entry_unset['id'];
 		}
 		
+		public function RecordTypesForBackup() {
+			return $this->GetRecordTypes();
+		}
+
 		public function BackupOldRecord() {
 			if(!$this->UpdatesInPlace()) {
 				return TRUE;		# a reader's copy leaves the original as it was
@@ -41,7 +45,7 @@
 
 			$entry = $this->entry;
 
-			$child_record_types = $this->GetRecordTypes();
+			$child_record_types = $this->RecordTypesForBackup();
 			$primary_record_fields = $this->GetRecordsPrimaryFields();
 
 			$rows = [];

@@ -338,6 +338,12 @@
 				&& !isset($this->import_touched[$args['type']]);
 		}
 
+		public function RecordTypesForBackup() {
+			return array_filter($this->GetRecordTypes(), function($type) {
+				return !$this->ImportKeepsChildType(['type'=>$type]);
+			}, ARRAY_FILTER_USE_KEY);
+		}
+
 		public function SaveRecordFromQuery_Base($args) {
 			if($this->ImportKeepsChildType(['type'=>$args['objecttype']])) {
 				return TRUE;

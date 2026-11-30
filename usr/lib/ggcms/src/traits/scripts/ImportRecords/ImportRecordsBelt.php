@@ -466,6 +466,7 @@
 				'verb'=>'UpdateEntry',
 				'stop'=>TRUE,
 				'removes'=>$changes['removedtypes'],
+				'touched'=>$changes['touched'],
 			]);
 
 			$failure = $this->ImportRiderFailure(['rider'=>$check]);
@@ -947,7 +948,8 @@
 			$primary_fields = $rider->GetRecordsPrimaryFields();
 
 			foreach($rider->GetRecordTypes() as $formal => $variable_name) {
-				if(isset($touched[$formal]) || !isset($primary_fields[$formal])) {
+				if(isset($touched[$formal]) || !isset($primary_fields[$formal])
+						|| $rider->ImportKeepsChildType(['type'=>$formal])) {
 					continue;
 				}
 
