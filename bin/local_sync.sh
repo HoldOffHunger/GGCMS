@@ -33,6 +33,8 @@ rsync -a "$REPO/etc/ggcms/" /etc/ggcms/
 rsync -a "$REPO/var/www/html/" /var/www/html/
 cp -a "$REPO/var/www/ggcms_install_directories.php" /var/www/
 cp -a "$REPO/var/www/ggcms_cli_directories.php" /var/www/
+# A machine-wide setting for both the local vhost and installed CLI.
+touch /etc/ggcms/save-belt-keep-stages
 rsync -a "$CONFIG/etc/ggcms/" /etc/ggcms/
 rsync -a "$CONFIG/usr/lib/ggcms/src/templates/" /usr/lib/ggcms/src/templates/
 		#  as deploy.sh does: the private repository's own modules

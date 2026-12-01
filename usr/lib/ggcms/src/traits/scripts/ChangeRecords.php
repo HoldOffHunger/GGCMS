@@ -17,10 +17,10 @@
 			Format    ChangeRecordsFormat     make the saved records fit to show
 			Remove    ChangeRecordsRemove     delete what the request no longer carries
 
-		Each stage keeps what it was handed before it changes anything --
-		$this->entry_unset, $this->entry_original, $this->textbody_unprepared
-		and the rest -- so when a value comes off the belt wrong, every stage
-		it passed through can still be asked what it looked like there.
+		When SaveBeltKeepsStages() is enabled, stages keep debug copies such
+		as $this->entry_original and $this->textbody_unprepared. The prior
+		database values used for saves and RecordChange remain available
+		regardless of this switch.
 
 		The belt is run by ChangeRecordsVerbs: SaveEntry(), UpdateEntry() and
 		DeleteEntryWithChildRecords().  ChangeRecordsVocabulary names every
@@ -78,6 +78,14 @@
 		public $association_types;
 		public $association_config_to_use;
 		public $entry_modification_stop_before_save;
+
+		protected function KeepSaveBeltStage($args) {
+			$property = $args['property'];
+			$globals = $this->handler->abstractglobals ?? NULL;
+			$this->$property = $globals instanceof AbstractGlobals && $globals->SaveBeltKeepsStages()
+				? $args['records']
+				: NULL;
+		}
 	}
 
 ?>

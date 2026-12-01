@@ -1,6 +1,11 @@
 <?php
 
 	/*
+		To keep copies of the save belt's intermediate stages, enable
+		AbstractGlobals::SaveBeltKeepsStages(). Locally, use the machine
+		setting save-belt-keep-stages in GGCMS_CONFIG_DIR, or set
+		GGCMS_SAVE_BELT_KEEP_STAGES=1 for the PHP process.
+
 		Imports a file of records: new entries, changes to old ones, and
 		deletions, every one of them through the belt modify.php uses -- see
 		traits/scripts/ChangeRecords.php and traits/scripts/ImportRecords.php.

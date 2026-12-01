@@ -45,6 +45,12 @@ live installation rather than estimated.
   under a second, and renders across every site slowed to 20 to 50 seconds at
   its start and end. Traffic was flat throughout.
 
+## 2026, November 24
+
+- The save belt keeps intermediate debug copies only when enabled. Fumiko's
+  local sync creates a machine-wide marker for the browser and CLI. Earlier
+  database values still reach record history, ID matching and image saves.
+
 ## 2026, November 17
 
 - EarthFluent's quizzes are cached. They were three renders in four on

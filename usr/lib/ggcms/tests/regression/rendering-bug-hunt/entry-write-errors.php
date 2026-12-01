@@ -4,7 +4,7 @@ set_error_handler(function($n,$m){throw new ErrorException($m,0,$n);});
 require_once(__DIR__.'/belt-source.php');$source=belt_source();
 $start=strpos($source,'public function SaveRecordFromQuery_Entry()');
 $end=strpos($source,'public function SaveRecordFromQuery_EntryTranslation()',$start);
-eval('class EntryMethod {'.substr($source,$start,$end-$start).'}');
+eval('class EntryMethod {protected function KeepSaveBeltStage($args){$this->{$args["property"]}=$args["records"];}'.substr($source,$start,$end-$start).'}');
 class EntryFixture extends EntryMethod {public $entry,$entry_unsaved,$db_access_object,$admin_errors=[];}
 $failures=0;
 foreach([FALSE,TRUE] as $update){foreach([FALSE,TRUE] as $failure){

@@ -251,36 +251,16 @@
 		}
 		
 		public function FormatSavedRecordFromQuery_AvailabilityDates() {
-			if(is_array($this->availabilitydaterange_unprepared) && $availabilitydaterange_unprepared->tag[0]['id']) {
-				$availabilitydateranges = $this->availabilitydaterange_unprepared;
-				$newavailabilitydateranges = [];
-				
-				foreach($availabilitydateranges as $availabilitydaterange) {
-					if(strlen($availabilitydaterange['AvailabilityStartTime'])) {
-						$availabilitydaterange['AvailabilityStart'] .= ' (' . $availabilitydaterange['AvailabilityStartTime'] . ')';
-					}
-					
-					if(strlen($availabilitydaterange['AvailabilityEndTime'])) {
-						$availabilitydaterange['AvailabilityEnd'] .= ' (' . $availabilitydaterange['AvailabilityEndTime'] . ')';
-					}
-					
-					$newavailabilitydateranges[] = $availabilitydaterange;
-				}
-				
-				$this->availabilitydateranges = $newavailabilitydateranges;
-			} else {
-				if(strlen($this->availabilitydaterange_unprepared['AvailabilityStartTime'])) {
-					$this->availabilitydaterange['AvailabilityStart'] .= ' (' . $this->availabilitydaterange_unprepared['AvailabilityStartTime'] . ')';
-				}
-				
-				if(strlen($this->availabilitydaterange_unprepared['AvailabilityEndTime'])) {
-					$this->availabilitydaterange['AvailabilityEnd'] .= ' (' . $this->availabilitydaterange_unprepared['AvailabilityEndTime'] . ')';
+			foreach($this->availability_date_display_times as $time_field => $time) {
+				if(strlen($time)) {
+					$date_field = substr($time_field, 0, -4);
+					$this->availabilitydaterange[$date_field] .= ' (' . $time . ')';
 				}
 			}
-			
+
 			return TRUE;
 		}
-		
+
 		public function FormatSavedRecordFromQuery_EntryPermission() {
 			$format_args = [
 				'recordtype'=>'entrypermission',

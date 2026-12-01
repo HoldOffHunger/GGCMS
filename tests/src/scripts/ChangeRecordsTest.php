@@ -114,6 +114,48 @@
 			$this->assertSame('', $this->newWithoutConstructor(['class'=>'importerrow'])->updateFileName(['filename'=>'']));
 		}
 
+		public function testDebugStageCopiesDoNotChangeCleanseAndPrepareOutput() {
+			$this->requireEngine(['file'=>'traits/ReverseDNSNotation.php']);
+			$this->requireEngine(['file'=>'classes/System/AbstractGlobals.php']);
+			$this->load('modify');
+			$entry = array_fill_keys([
+				'Title', 'Subtitle', 'ListTitle', 'ListTitleSortKey', 'Code', 'ChildAdjective',
+				'ChildNoun', 'ChildNounPlural', 'GrandChildAdjective', 'GrandChildNoun',
+				'GrandChildNounPlural', 'Publish', 'OriginalEntryid',
+			], '');
+			$entry['id'] = 42;
+			$entry['Title'] = 'The example';
+			$entry['Debug fixture'] = 'filtered at Cleanse';
+			$dates = [[
+				'AvailabilityStartDate'=>'2026-11-24', 'AvailabilityStartTime'=>'13:25',
+				'AvailabilityEndDate'=>'2026-11-25', 'AvailabilityEndTime'=>'14:30',
+			]];
+			$previous = getenv('GGCMS_SAVE_BELT_KEEP_STAGES');
+			$output = [];
+
+			try {
+				foreach([FALSE, TRUE] as $keep) {
+					putenv('GGCMS_SAVE_BELT_KEEP_STAGES=' . ($keep ? '1' : '0'));
+					$globals = $this->newWithoutConstructor(['class'=>'AbstractGlobals']);
+					$subject = $this->subject('modify', []);
+					$subject->handler = (object)['abstractglobals'=>$globals];
+					$subject->entry = $entry;
+					$subject->availabilitydaterange = $dates;
+					$subject->CleanseRecordFromQuery_Entry();
+					$subject->PrepareRecordForSaving_AvailabilityDates();
+					$subject->FormatSavedRecordFromQuery_AvailabilityDates();
+					$this->assertSame($keep ? $entry : NULL, $subject->entry_original);
+					$this->assertSame($keep ? $dates : NULL, $subject->availabilitydaterange_unprepared);
+					$output[] = [$subject->entry, $subject->availabilitydaterange];
+				}
+			} finally {
+				putenv($previous === FALSE ? 'GGCMS_SAVE_BELT_KEEP_STAGES' : 'GGCMS_SAVE_BELT_KEEP_STAGES=' . $previous);
+			}
+			$this->assertSame($output[0], $output[1]);
+			$this->assertSame(42, $output[0][0]['id']);
+			$this->assertSame('2026-11-24 13:25:00', $output[0][1][0]['AvailabilityStart']);
+		}
+
 			// The Read stage takes its fields from the one table
 		public function testEveryChildTypeIsInTheVocabulary() {
 			$this->load('modify');

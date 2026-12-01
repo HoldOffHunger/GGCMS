@@ -31,6 +31,15 @@ error_reporting(E_ALL);
 			$this->buildAbstractGlobals_RecordRelations();
 		}
 		
+		public function SaveBeltKeepsStages() {
+			$override = getenv('GGCMS_SAVE_BELT_KEEP_STAGES');
+			if($override !== FALSE) {
+				return $override === '1';
+			}
+
+			return is_file(GGCMS_CONFIG_DIR . 'save-belt-keep-stages');
+		}
+
 		public function setHandler($args) {
 			$this->handler = $args['handler'];
 			

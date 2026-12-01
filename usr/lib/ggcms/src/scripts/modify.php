@@ -1,6 +1,11 @@
 <?php
 
 	/*
+		To keep copies of the save belt's intermediate stages, enable
+		AbstractGlobals::SaveBeltKeepsStages(). Locally, use the machine
+		setting save-belt-keep-stages in GGCMS_CONFIG_DIR, or set
+		GGCMS_SAVE_BELT_KEEP_STAGES=1 for the PHP process.
+
 		Please, if you need to modify entries via cli, use this cli file:
 
 			usr/lib/ggcms/cli/scripts/internal/entries/modify_entry.php

@@ -102,25 +102,26 @@
 						// ---------------------------------------------
 		
 		public function CleanseRecordFromQuery_Entry() {
-			$this->entry_original = $this->entry;
+			$entry = $this->entry;
+			$this->KeepSaveBeltStage(['property'=>'entry_original', 'records'=>$entry]);
 			$this->entry = [
-				'Title'=>$this->entry_original['Title'],
-				'Subtitle'=>$this->entry_original['Subtitle'],
-				'ListTitle'=>$this->entry_original['ListTitle'],
-				'ListTitleSortKey'=>$this->entry_original['ListTitleSortKey'],
-				'Code'=>$this->entry_original['Code'],
-				'ChildAdjective'=>$this->entry_original['ChildAdjective'],
-				'ChildNoun'=>$this->entry_original['ChildNoun'],
-				'ChildNounPlural'=>$this->entry_original['ChildNounPlural'],
-				'GrandChildAdjective'=>$this->entry_original['GrandChildAdjective'],
-				'GrandChildNoun'=>$this->entry_original['GrandChildNoun'],
-				'GrandChildNounPlural'=>$this->entry_original['GrandChildNounPlural'],
-				'Publish'=>$this->entry_original['Publish'],
-				'OriginalEntryid'=>$this->entry_original['OriginalEntryid'],
+				'Title'=>$entry['Title'],
+				'Subtitle'=>$entry['Subtitle'],
+				'ListTitle'=>$entry['ListTitle'],
+				'ListTitleSortKey'=>$entry['ListTitleSortKey'],
+				'Code'=>$entry['Code'],
+				'ChildAdjective'=>$entry['ChildAdjective'],
+				'ChildNoun'=>$entry['ChildNoun'],
+				'ChildNounPlural'=>$entry['ChildNounPlural'],
+				'GrandChildAdjective'=>$entry['GrandChildAdjective'],
+				'GrandChildNoun'=>$entry['GrandChildNoun'],
+				'GrandChildNounPlural'=>$entry['GrandChildNounPlural'],
+				'Publish'=>$entry['Publish'],
+				'OriginalEntryid'=>$entry['OriginalEntryid'],
 			];
 			
-			if($this->entry_original['id']) {
-				$this->entry['id'] = $this->entry_original['id'];
+			if($entry['id']) {
+				$this->entry['id'] = $entry['id'];
 			}
 			
 			return TRUE;
@@ -357,10 +358,10 @@
 				$entry_permission,
 			];
 			
-			return	$this->entrypermission =
-				$this->entrypermission_unset =
-				$this->entrypermission_unformatted =
-				$entry_permissions;
+			$this->KeepSaveBeltStage(['property'=>'entrypermission_unset', 'records'=>$entry_permissions]);
+			$this->KeepSaveBeltStage(['property'=>'entrypermission_unformatted', 'records'=>$entry_permissions]);
+
+			return $this->entrypermission = $entry_permissions;
 		}
 	}
 

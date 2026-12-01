@@ -237,7 +237,7 @@
 						// ---------------------------------------------
 		
 		public function SaveRecordFromQuery_Entry() {
-			$this->entry_unsaved = $this->entry;
+			$this->KeepSaveBeltStage(['property'=>'entry_unsaved', 'records'=>$this->entry]);
 			
 			$entry = $this->entry;
 			
