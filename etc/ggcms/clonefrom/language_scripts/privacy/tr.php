@@ -201,14 +201,12 @@
 			return 'Bu Google hizmeti, web sitemizin trafiğini ve kullanımını izlememize yardımcı olur.';
 		}
 		
-				// If you would like to download what information we have collected, you can do so by inserting your username into the URL:
 		public function SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() {
-			return 'Topladığımız bilgileri indirmek isterseniz, kullanıcı adınızı URL\'ye ekleyerek bunu yapabilirsiniz:';
+			return 'Hesap bilgilerinizin, yorumlarınızın, tepkilerinizin ve kayıtlı ayarlarınızın bir kopyasını almak için oturum açın ve %s seçeneğini seçin.';
 		}
-		
-				// Your Username Here
-		public function SectionText_YourUserNameHere() {
-			return 'Kullanıcı Adınız Burada';
+
+		public function SectionText_DownloadMyData() {
+			return 'Verilerimi indir';
 		}
 		
 				// If you have a user account, you may update your user information through your user information panel after logging in.

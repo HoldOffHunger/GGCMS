@@ -439,12 +439,17 @@
 			$header_index = $args['headerindex'];
 			$image = $args['image'];
 			
+			$language_script = $this->handler->abstractglobals->language_script;
+			$download_link = '<a href="/user-panel.php?action=mydata">' .
+				htmlspecialchars($language_script->SectionText_DownloadMyData(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>';
+			$download_text = htmlspecialchars($language_script->SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
 			$data_portability_section = [
 				'<h3><a name="data-portability"></a>' .
 				$this->getImageMarkup(['image'=>$image]) .
 				$this->getSectionText(['headerindex'=>$header_index]) . ' : ' . $this->handler->abstractglobals->language_script->HeaderText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() . '</h3>',
 				
-				'<p>Sign in and choose <a href="/user-panel.php?action=mydata">Download my data</a> for a copy of your account details, comments, reactions and saved settings.</p>',
+				'<p>' . sprintf($download_text, $download_link) . '</p>',
 			];
 			
 			return $data_portability_section;

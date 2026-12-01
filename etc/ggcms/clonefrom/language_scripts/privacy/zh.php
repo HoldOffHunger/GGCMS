@@ -201,14 +201,12 @@
 			return '这项 Google 服务帮助我们监控网站的流量和使用情况。';
 		}
 		
-				// If you would like to download what information we have collected, you can do so by inserting your username into the URL:
 		public function SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() {
-			return '如果您想下载我们收集的信息，您可以通过将您的用户名插入 URL 来实现：';
+			return '登录后选择“%s”，即可获取账户资料、评论、回应和已保存设置的副本。';
 		}
-		
-				// Your Username Here
-		public function SectionText_YourUserNameHere() {
-			return '您的用户名在这里';
+
+		public function SectionText_DownloadMyData() {
+			return '下载我的数据';
 		}
 		
 				// If you have a user account, you may update your user information through your user information panel after logging in.

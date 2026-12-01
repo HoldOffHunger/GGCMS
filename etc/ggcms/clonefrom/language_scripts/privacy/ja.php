@@ -201,14 +201,12 @@
 			return 'この Google サービスは、当社 Web サイトのトラフィックと使用状況を監視するのに役立ちます。';
 		}
 		
-				// If you would like to download what information we have collected, you can do so by inserting your username into the URL:
 		public function SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() {
-			return '当社が収集した情報をダウンロードしたい場合は、URL にユーザー名を挿入することでダウンロードできます。';
+			return 'ログインして「%s」を選ぶと、アカウント情報、コメント、リアクション、保存した設定のコピーを取得できます。';
 		}
-		
-				// Your Username Here
-		public function SectionText_YourUserNameHere() {
-			return 'ここにあなたのユーザー名';
+
+		public function SectionText_DownloadMyData() {
+			return '自分のデータをダウンロード';
 		}
 		
 				// If you have a user account, you may update your user information through your user information panel after logging in.
