@@ -749,7 +749,7 @@
 			foreach($group['entryguards'] as $parameter => $expected) {
 				$live = isset($entry[$parameter]) ? (string)$entry[$parameter] : '';
 
-				if($live !== $expected) {
+				if(trim($live) !== $expected) {
 					return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Skipped', 'detail'=>'Entry_' . $parameter . ' is now "' . $live . '", not the "' . $expected . '" this file expects: it was changed after the file was made.']);
 				}
 			}
@@ -792,7 +792,7 @@
 							foreach($record['guards'] as $parameter => $expected) {
 								$live = (string)$records[$variable_name][$index][$this->ImportFieldName(['variablename'=>$variable_name, 'parameter'=>$parameter])];
 
-								if($live !== $expected) {
+								if(trim($live) !== $expected) {
 									return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Skipped', 'detail'=>$formal . ' ' . $record['id'] . ' ' . $this->ImportFieldName(['variablename'=>$variable_name, 'parameter'=>$parameter]) . ' is now "' . $live . '", not the "' . $expected . '" this file expects.']);
 								}
 							}

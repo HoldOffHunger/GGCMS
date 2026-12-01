@@ -129,6 +129,24 @@
 			$this->assertSame('A Fragment', $empty['post']['Subtitle']);
 		}
 
+		public function testCurrentGuardsFollowTheFilesWhitespaceRules() {
+			$subject = $this->subject();
+			$headers = ['Entry_id', 'Current_Entry_Title', 'TextBody_id', 'Current_TextBody_Text', 'TextBody_Text'];
+			$current = ['entry'=>['Title'=>" Title\n"], 'records'=>[
+				'image'=>[], 'textbody'=>[['id'=>'7', 'Text'=>"\nText\n"]],
+			]];
+			foreach([
+				['Title', 'Text', 'Updated old record'],
+				['Title', 'Other', 'Skipped'],
+				['Other', 'Text', 'Skipped'],
+			] as [$title_guard, $body_guard, $outcome]) {
+				$rows = $this->rows($subject, 'Entry', $headers, [['12', $title_guard, '7', $body_guard, 'Fixed']]);
+				$group = ['entryid'=>'12', 'rows'=>[0], 'entryguards'=>$rows[0]['entryguards']];
+				$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+				$this->assertSame($outcome, $result['rows'][0]['outcome']);
+			}
+		}
+
 			// A Tag import's id is a Tag's id, and Tag its Tag
 		public function testABareHeaderBelongsToTheImportsTable() {
 			$subject = $this->subject();
