@@ -2,6 +2,7 @@
 	const themeKey = 'ggcms-theme';
 	const tabAdsKey = 'ggcms-hidden-house-ads';
 	const page = document.getElementById('reader-preferences');
+	const text = JSON.parse(page.dataset.preferencesText);
 	const themeForm = document.getElementById('preference-theme-form');
 	const theme = document.getElementById('preference-theme');
 	const themeStatus = document.getElementById('preference-theme-status');
@@ -10,7 +11,7 @@
 		const saved = localStorage.getItem(themeKey);
 		theme.value = saved === 'light' || saved === 'dark' ? saved : '';
 	} catch {
-		themeStatus.textContent = 'Browser storage is unavailable.';
+		themeStatus.textContent = text.storage_unavailable;
 	}
 
 	themeForm.addEventListener('submit', function(event) {
@@ -23,7 +24,7 @@
 			}
 			window.location.replace('/user-preferences.php');
 		} catch {
-			themeStatus.textContent = 'The theme could not be saved in this browser.';
+			themeStatus.textContent = text.theme_failed;
 		}
 	});
 
@@ -39,7 +40,7 @@
 			typeof code === 'string' && /^[a-z0-9-]{1,64}$/.test(code)
 		))] : [];
 	} catch {
-		status.textContent = 'The hidden ads for this tab could not be read.';
+		status.textContent = text.tab_read_failed;
 		return;
 	}
 
@@ -50,7 +51,7 @@
 			hiddenCodes = remaining;
 			return true;
 		} catch {
-			status.textContent = 'This tab could not restore the house ad.';
+			status.textContent = text.tab_restore_failed;
 			return false;
 		}
 	}
@@ -62,8 +63,8 @@
 			const item = document.createElement('li');
 			const button = document.createElement('button');
 			button.type = 'button';
-			button.textContent = 'Restore';
-			button.setAttribute('aria-label', 'Restore house ad ' + code);
+			button.textContent = text.restore;
+			button.setAttribute('aria-label', text.restore_ad.replace('%s', code));
 			button.addEventListener('click', function() {
 				if(restore(code)) {
 					showTabAds();
@@ -72,7 +73,7 @@
 			item.append(code + ' ', button);
 			list.append(item);
 		}
-		status.textContent = hiddenCodes.length ? '' : 'No house ads hidden in this tab.';
+		status.textContent = hiddenCodes.length ? '' : text.empty_tab;
 	}
 
 	showTabAds();

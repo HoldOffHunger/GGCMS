@@ -1,5 +1,8 @@
 <?php
 	$escape = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+	$text = fn($key) => $this->PreferenceText(['key'=>$key]);
+	$browser_keys = ['storage_unavailable', 'theme_failed', 'tab_read_failed', 'tab_restore_failed', 'restore', 'restore_ad', 'empty_tab'];
+	$browser_text = array_combine($browser_keys, array_map($text, $browser_keys));
 	$language = $this->handler->language;
 	$languages = $language->GetListOfSupportedLanguageCodes();
 	$native_names = $language->GetListOfNativeLanguageNames();
@@ -7,43 +10,44 @@
 	$current = $language->GetLanguageCode();
 ?>
 <main class="width-90percent horizontal-center margin-top-22px" id="reader-preferences"
+	data-preferences-text="<?= $escape(json_encode($browser_text, JSON_UNESCAPED_UNICODE)) ?>"
 	data-restored-house-ad="<?= $escape($this->restored_house_ad) ?>">
-	<h1>Reader preferences</h1>
+	<h1><?= $escape($text('title')) ?></h1>
 	<?php if($this->preference_message !== '') { ?>
 		<p role="status"><?= $escape($this->preference_message) ?></p>
 	<?php } ?>
 
-	<h2>Language</h2>
+	<h2><?= $escape($text('language')) ?></h2>
 	<form method="get" action="/user-preferences.php">
 		<?php // Keep language changes off the cacheable, language-only 301 path. ?>
 		<input type="hidden" name="preferences" value="1">
-		<label for="preference-language">Site language</label>
+		<label for="preference-language"><?= $escape($text('site_language')) ?></label>
 		<select id="preference-language" name="language">
 			<?php foreach($languages as $code => $name) { ?>
 				<option value="<?= $escape($code) ?>"<?= $current === $code ? ' selected' : '' ?>>
-					<?= $escape(($native_names[$code] ?? $name) . ($code === $default ? ' (site default)' : '')) ?>
+					<?= $escape(($native_names[$code] ?? $name) . ($code === $default ? ' (' . $text('site_default') . ')' : '')) ?>
 				</option>
 			<?php } ?>
 		</select>
-		<button type="submit">Save language</button>
+		<button type="submit"><?= $escape($text('save_language')) ?></button>
 	</form>
 
-	<h2>Appearance</h2>
+	<h2><?= $escape($text('appearance')) ?></h2>
 	<form id="preference-theme-form" hidden>
-		<label for="preference-theme">Colour theme</label>
+		<label for="preference-theme"><?= $escape($text('theme')) ?></label>
 		<select id="preference-theme">
-			<option value="">Follow device</option>
-			<option value="light">Light</option>
-			<option value="dark">Dark</option>
+			<option value=""><?= $escape($text('follow_device')) ?></option>
+			<option value="light"><?= $escape($text('light')) ?></option>
+			<option value="dark"><?= $escape($text('dark')) ?></option>
 		</select>
-		<button type="submit">Save theme</button>
+		<button type="submit"><?= $escape($text('save_theme')) ?></button>
 		<p id="preference-theme-status" role="status"></p>
 	</form>
-	<noscript><p>Theme and tab preferences require JavaScript.</p></noscript>
+	<noscript><p><?= $escape($text('javascript_required')) ?></p></noscript>
 
-	<h2>Hidden house ads</h2>
+	<h2><?= $escape($text('hidden_ads')) ?></h2>
 	<?php if($this->form_token !== '') { ?>
-		<h3>Hidden on your account</h3>
+		<h3><?= $escape($text('hidden_account')) ?></h3>
 		<?php if($this->hidden_house_ads) { ?>
 			<form method="post" action="/user-preferences.php">
 				<input type="hidden" name="preferences_token" value="<?= $escape($this->form_token) ?>">
@@ -51,17 +55,17 @@
 					<?php foreach($this->hidden_house_ads as $code) { ?>
 						<li><?= $escape($code) ?>
 							<button type="submit" name="restore_house_ad" value="<?= $escape($code) ?>"
-								aria-label="Restore house ad <?= $escape($code) ?>">Restore</button>
+								aria-label="<?= $escape(sprintf($text('restore_ad'), $code)) ?>"><?= $escape($text('restore')) ?></button>
 						</li>
 					<?php } ?>
 				</ul>
 			</form>
 		<?php } else { ?>
-			<p>No house ads hidden on your account.</p>
+			<p><?= $escape($text('empty_account')) ?></p>
 		<?php } ?>
 	<?php } ?>
 	<section id="preference-tab-ads" hidden>
-		<h3>Hidden in this tab</h3>
+		<h3><?= $escape($text('hidden_tab')) ?></h3>
 		<ul id="preference-tab-ad-list"></ul>
 		<p id="preference-tab-ad-status" role="status"></p>
 	</section>

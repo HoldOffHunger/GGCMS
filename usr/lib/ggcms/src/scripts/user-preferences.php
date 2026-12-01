@@ -64,26 +64,30 @@
 			$token = $args['token'];
 			if($this->form_token === '' || !is_string($token) || !hash_equals($this->form_token, $token)) {
 				http_response_code(403);
-				$this->preference_message = 'Reload your preferences and try again.';
+				$this->preference_message = $this->PreferenceText(['key'=>'retry']);
 				return;
 			}
 			if(!$house_ads->ValidCode(['code'=>$code])) {
 				http_response_code(400);
-				$this->preference_message = 'Choose a valid house ad.';
+				$this->preference_message = $this->PreferenceText(['key'=>'invalid_ad']);
 				return;
 			}
 			if(!$house_ads->Restore(['code'=>$code])) {
 				http_response_code(500);
-				$this->preference_message = 'The house ad could not be restored. Try again.';
+				$this->preference_message = $this->PreferenceText(['key'=>'account_restore_failed']);
 				return;
 			}
 
 			$this->restored_house_ad = $code;
-			$this->preference_message = 'House ad restored.';
+			$this->preference_message = $this->PreferenceText(['key'=>'restored']);
+		}
+
+		public function PreferenceText($args) {
+			return $this->handler->abstractglobals->language_script::TEXT[$args['key']];
 		}
 
 		public function GetHTMLFormatData_Title() {
-			return 'Reader preferences';
+			return $this->PreferenceText(['key'=>'title']);
 		}
 
 		public function OffersAlternateFormats() {

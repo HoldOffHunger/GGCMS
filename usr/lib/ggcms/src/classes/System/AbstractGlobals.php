@@ -107,6 +107,7 @@ error_reporting(E_ALL);
 		
 		public function buildAbstractGlobals_Language_Scripts_specific($args) {
 			$script_file = $args['script_file'];
+			$script_class = str_replace('-', '', $script_file);
 			$language_code = $args['language_code'];
 			$primary_domain_lowercased = $args['primary_domain_lowercased'];
 			
@@ -118,13 +119,13 @@ error_reporting(E_ALL);
 			
 			if(conf_isfile($domain_language_scripts_dir)) {
 				confreq($domain_language_scripts_dir);
-				$classname = 'AbstractGlobals_languagescript_' . $script_file . '_' . $language_code;
+				$classname = 'AbstractGlobals_languagescript_' . $script_class . '_' . $language_code;
 			} elseif(conf_isfile($shared_language_scripts_dir)) {
 				confreq($shared_language_scripts_dir);
-				$classname = 'AbstractGlobals_languagescript_' . $script_file . '_' . $language_code;
+				$classname = 'AbstractGlobals_languagescript_' . $script_class . '_' . $language_code;
 			} elseif(conf_isfile($shared_default_language_scripts_dir)) {
 				confreq($shared_default_language_scripts_dir);
-				$classname = 'AbstractGlobals_languagescript_' . $script_file . '_en';
+				$classname = 'AbstractGlobals_languagescript_' . $script_class . '_en';
 			}
 			
 			if($classname) {
