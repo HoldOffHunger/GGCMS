@@ -110,7 +110,7 @@
 			$breadcrumbs_title .= '&userid=' . $this->user['id'];
 		}
 		$breadcrumbs_title .= '">';
-		$breadcrumbs_title .= $this->user['Username'];
+		$breadcrumbs_title .= htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 		$breadcrumbs_title .= '</a>';
 		$breadcrumbs_title .= ' &gt;&gt; ';
 		$breadcrumbs_title .= 'Browsing Likes';

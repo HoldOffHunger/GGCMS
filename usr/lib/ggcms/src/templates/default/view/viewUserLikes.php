@@ -197,7 +197,7 @@
 			if($like['User.Username'])
 			{
 				$new_url = $url . 'user=' . urlencode($like['User.Username']);
-				$new_user = '<a href="' . $new_url . '">' . $like['User.Username'] . '</a>';
+				$new_user = '<a href="' . $new_url . '">' . htmlspecialchars($like['User.Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>';
 			}
 			else
 			{

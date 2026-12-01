@@ -251,7 +251,7 @@
 		// -------------------------------------------------------------
 	
 	$header_primary_args = [
-		'title'=>'Export User : ' . $this->user['Username'],
+		'title'=>'Export User : ' . htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
 		'image'=>'3/f/0/k/marina_ginesta-icon.jpg',
 		'divmouseover'=>$div_mouseover,
 		'imagemouseover'=>$image_mouseover,
@@ -307,7 +307,7 @@
 			$breadcrumbs_title .= '&userid=' . $this->user['id'];
 		}
 		$breadcrumbs_title .= '">';
-		$breadcrumbs_title .= $this->user['Username'];
+		$breadcrumbs_title .= htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 		$breadcrumbs_title .= '</a>';
 		$breadcrumbs_title .= ' &gt;&gt; ';
 		$breadcrumbs_title .= 'Export User Data';

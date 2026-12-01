@@ -84,7 +84,10 @@
 				print('<p class="text-subheader">' . $this->subheader . '</p>');
 			}
 
-			$text = $textbody['Text'];
+			$text = $this->SetOutboundLinkAttributes([
+				'text'=>$textbody['Text'],
+				'host'=>$this->that->handler->domain->primary_domain_lowercased ?? '',
+			]);
 
 			if($args['quote_mode']) {
 				print('<figure class="pull-quote pull-quote-large"><blockquote class="text-to-play-as-audio">');
@@ -99,6 +102,71 @@
 			$this->Display_Source($args);
 
 			return TRUE;
+		}
+
+		public function SetOutboundLinkAttributes($args) {
+			$host = preg_replace('/^www\./i', '', (string)$args['host']);
+			if($host === '') {
+				return $args['text'];
+			}
+
+			// Replace only opening tags, leaving all stored text and other markup in place.
+			$pattern = <<<'REGEX'
+~<!--.*?(?:-->|$)(*SKIP)(*F)|<(script|style|textarea|title)\b[^>]*>.*?(?:</\1\s*>|$)(*SKIP)(*F)|<a(?=[\s>])(?:[^\s"'<>]++|\s++|"[^"]*"|'[^']*')*>|<[a-z!/](?:[^"'<>]++|"[^"]*"|'[^']*')*>(*SKIP)(*F)~is
+REGEX;
+			$result = preg_replace_callback($pattern, function($match) use ($host) {
+				return $this->AddOutboundAnchorAttributes(['tag'=>$match[0], 'host'=>$host]);
+			}, $args['text']);
+
+			return $result ?? $args['text'];
+		}
+
+		private function AddOutboundAnchorAttributes($args) {
+			$tag = $args['tag'];
+			$attribute_pattern = <<<'REGEX'
+~\G\s+([a-z_:][a-z0-9_.:-]*)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'=<>`]+))?~i
+REGEX;
+			$attributes = [];
+			$offset = 2;
+			while(preg_match($attribute_pattern, $tag, $match, PREG_OFFSET_CAPTURE, $offset)) {
+				$name = strtolower($match[1][0]);
+				if(isset($attributes[$name])) {
+					return $tag;
+				}
+				$value = $match[2][0] ?? '';
+				$decoded = html_entity_decode(
+					$value !== '' && ($value[0] === '"' || $value[0] === "'") ? substr($value, 1, -1) : $value,
+					ENT_QUOTES | ENT_HTML5,
+					'UTF-8'
+				);
+				$attributes[$name] = ['value'=>$decoded, 'offset'=>$match[1][1], 'length'=>strlen(ltrim($match[0][0]))];
+				$offset += strlen($match[0][0]);
+			}
+			if(trim(substr($tag, $offset, -1)) !== '' || !isset($attributes['href'])) {
+				return $tag;
+			}
+
+			$url = trim($attributes['href']['value']);
+			if(!preg_match('~^(?:https?:)?//~i', $url)) {
+				return $tag;
+			}
+			$target_host = parse_url($url, PHP_URL_HOST);
+			if(!$target_host || strcasecmp(preg_replace('/^www\./i', '', $target_host), $args['host']) === 0) {
+				return $tag;
+			}
+
+			if(isset($attributes['rel'])) {
+				$rel = $attributes['rel'];
+				$tokens = preg_split('/\s+/', trim($rel['value']), -1, PREG_SPLIT_NO_EMPTY);
+				if(!in_array('noopener', array_map('strtolower', $tokens), TRUE)) {
+					$tokens[] = 'noopener';
+					$escaped = htmlspecialchars(implode(' ', $tokens), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+					$tag = substr_replace($tag, 'rel="' . $escaped . '"', $rel['offset'], $rel['length']);
+				}
+			}
+			$insert = isset($attributes['target']) ? '' : ' target="_blank"';
+			$insert .= isset($attributes['rel']) ? '' : ' rel="noopener"';
+			return substr_replace($tag, $insert, -1, 0);
 		}
 
 		public function Display_Source($args) {
