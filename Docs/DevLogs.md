@@ -50,6 +50,8 @@ live installation rather than estimated.
 - The save belt keeps intermediate debug copies only when enabled. Fumiko's
   local sync creates a machine-wide marker for the browser and CLI. Earlier
   database values still reach record history, ID matching and image saves.
+- Add a shared online courses directory. Its root URL can use the normal
+  anonymous page cache. Tenants load the same directory from shared config.
 
 ## 2026, November 17
 

@@ -355,6 +355,7 @@
 		public function CacheableScripts() {
 			return [
 				'view.php',
+				'online-courses.php',
 			];
 		}
 
@@ -456,6 +457,10 @@
 
 			if($handler->script_format === 'HTML') {
 				if(!in_array($handler->script_name, $this->CacheableScripts())) {
+					return FALSE;
+				}
+
+				if($handler->script_name === 'online-courses.php' && $this->SafePath() !== '/online-courses.php') {
 					return FALSE;
 				}
 			}

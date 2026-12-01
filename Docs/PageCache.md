@@ -90,7 +90,7 @@ Conservative by construction. Every condition must pass:
 | No `loggedin` / `AuthenticationToken` cookie | Anonymous visitors only |
 | Not a 404 | The URL space is infinite; caching misses fills the disk |
 | Format is `HTML` | Start narrow |
-| Script is `view.php` | 99.99% of traffic; `modify.php` must never be cached |
+| HTML script is `view.php` or root `/online-courses.php` | Only public views and the shared directory |
 | `isSecure()` is false | Those pages set no-store and re-authenticate |
 | HTTP 200 | |
 | No `Set-Cookie` or `Location` header | A cookie makes the response personal |
