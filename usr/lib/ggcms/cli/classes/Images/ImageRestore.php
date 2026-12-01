@@ -74,8 +74,8 @@
 				return FALSE;
 			}
 
-			print('Backup:  ' . $directory . "\n");
-			print('Entries: ' . count($manifest) . "\n\n");
+			print('Backup:  ' . $directory . PHP_EOL);
+			print('Entries: ' . count($manifest) . PHP_EOL . PHP_EOL);
 
 			$comparison = $this->compareAgainstManifest([
 				'manifest'=>$manifest,
@@ -118,14 +118,14 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Image Restore' . "\n\n");
-			print('  restore_images.php DOMAIN [--label=NAME] [--file=PATH] [--list] [--apply]' . "\n\n");
-			print('  --list   show the backups available for this domain' . "\n");
-			print('  --label  which backup; defaults to the most recent' . "\n");
-			print('  --file   restore one file, by its path relative to the image root' . "\n\n");
-			print('  Compares the tree against the backup manifest by SHA-256 and copies' . "\n");
-			print('  back only what differs.  Dry by default; --apply writes.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Image Restore' . PHP_EOL . PHP_EOL);
+			print('  restore_images.php DOMAIN [--label=NAME] [--file=PATH] [--list] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  --list   show the backups available for this domain' . PHP_EOL);
+			print('  --label  which backup; defaults to the most recent' . PHP_EOL);
+			print('  --file   restore one file, by its path relative to the image root' . PHP_EOL . PHP_EOL);
+			print('  Compares the tree against the backup manifest by SHA-256 and copies' . PHP_EOL);
+			print('  back only what differs.  Dry by default; --apply writes.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -163,7 +163,7 @@
 			$labels = $this->availableBackups();
 
 			if(!$labels) {
-				print('No backups for ' . $this->domain . ' under ' . $this->imageBackupDomainRoot() . "\n\n");
+				print('No backups for ' . $this->domain . ' under ' . $this->imageBackupDomainRoot() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -190,9 +190,9 @@
 				];
 			}
 
-			print('Backups for ' . $this->domain . ':' . "\n\n");
+			print('Backups for ' . $this->domain . ':' . PHP_EOL . PHP_EOL);
 			print(arr2textTable($table));
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -202,8 +202,8 @@
 				$label = $this->arguments['label'];
 
 				if(!is_dir($this->imageBackupDirectory(['label'=>$label]))) {
-					print('No backup labelled ' . $label . ' for ' . $this->domain . '.' . "\n");
-					print('Try --list.' . "\n\n");
+					print('No backup labelled ' . $label . ' for ' . $this->domain . '.' . PHP_EOL);
+					print('Try --list.' . PHP_EOL . PHP_EOL);
 
 					return FALSE;
 				}
@@ -214,7 +214,7 @@
 			$labels = $this->availableBackups();
 
 			if(!$labels) {
-				print('No backups for ' . $this->domain . ' under ' . $this->imageBackupDomainRoot() . "\n\n");
+				print('No backups for ' . $this->domain . ' under ' . $this->imageBackupDomainRoot() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -228,7 +228,7 @@
 
 			$label = end($labels);
 
-			print('No --label given; using the most recent: ' . $label . "\n\n");
+			print('No --label given; using the most recent: ' . $label . PHP_EOL . PHP_EOL);
 
 			return $label;
 		}
@@ -244,7 +244,7 @@
 
 			if(!is_file($path)) {
 				if(!$quiet) {
-					print('No manifest at ' . $path . "\n\n");
+					print('No manifest at ' . $path . PHP_EOL . PHP_EOL);
 				}
 
 				return FALSE;
@@ -254,7 +254,7 @@
 
 			if($contents === FALSE) {
 				if(!$quiet) {
-					print('Could not read ' . $path . "\n\n");
+					print('Could not read ' . $path . PHP_EOL . PHP_EOL);
 				}
 
 				return FALSE;
@@ -360,14 +360,14 @@
 			$unbacked = $comparison['unbacked'];
 
 			if($unbacked) {
-				print('Warning: ' . count($unbacked) . ' manifest entries have no file in the backup.' . "\n");
-				print('That backup is incomplete and cannot fully restore.' . "\n\n");
+				print('Warning: ' . count($unbacked) . ' manifest entries have no file in the backup.' . PHP_EOL);
+				print('That backup is incomplete and cannot fully restore.' . PHP_EOL . PHP_EOL);
 			}
 
 			$to_restore = array_merge($differing, $absent);
 
 			if(!$to_restore) {
-				print('Nothing to restore.  ' . $comparison['matching'] . ' files match the backup.' . "\n\n");
+				print('Nothing to restore.  ' . $comparison['matching'] . ' files match the backup.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -380,14 +380,14 @@
 
 			print(count($differing) . ' files differ from the backup, ');
 			print(count($absent) . ' are missing from disk, ');
-			print($comparison['matching'] . ' match.' . "\n");
-			print('Restoring would write ' . $this->formatBytes(['number'=>$restore_bytes]) . '.' . "\n\n");
+			print($comparison['matching'] . ' match.' . PHP_EOL);
+			print('Restoring would write ' . $this->formatBytes(['number'=>$restore_bytes]) . '.' . PHP_EOL . PHP_EOL);
 
 			$this->printRestoreTable(['entries'=>$to_restore]);
 
 			if(!$this->arguments['apply']) {
-				print('Dry run.  Nothing has been written.' . "\n");
-				print('Add --apply to restore these files.' . "\n\n");
+				print('Dry run.  Nothing has been written.' . PHP_EOL);
+				print('Add --apply to restore these files.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -419,10 +419,10 @@
 			print(arr2textTable($table));
 
 			if(count($shown) < count($entries)) {
-				print("\n" . 'Showing ' . count($shown) . ' of ' . count($entries) . '; --all for the rest.' . "\n");
+				print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($entries) . '; --all for the rest.' . PHP_EOL);
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -470,18 +470,18 @@
 				$restored++;
 			}
 
-			print('Restored ' . $restored . ' of ' . count($entries) . ' files.' . "\n\n");
+			print('Restored ' . $restored . ' of ' . count($entries) . ' files.' . PHP_EOL . PHP_EOL);
 
 			if($failures) {
-				print(count($failures) . ' failed:' . "\n\n");
+				print(count($failures) . ' failed:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($failures));
-				print("\n");
+				print(PHP_EOL);
 
 				return FALSE;
 			}
 
-			print('The page cache still holds pages built against the old files.' . "\n");
-			print('Flush it for this domain if the images were being served.' . "\n\n");
+			print('The page cache still holds pages built against the old files.' . PHP_EOL);
+			print('Flush it for this domain if the images were being served.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

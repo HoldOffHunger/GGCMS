@@ -23,7 +23,7 @@
 	$config_repo = rtrim(str_replace(DIRECTORY_SEPARATOR, '/', (string) getenv('GGCMS_CONFIG_REPO')), '/');
 
 	if(!strlen($config_repo) || !is_dir($config_repo . '/usr/lib/ggcms/src/templates')) {
-		fwrite(STDERR, "GGCMS_CONFIG_REPO must name the private configuration repository: every site's manifests are in its templates.\n");
+		fwrite(STDERR, "GGCMS_CONFIG_REPO must name the private configuration repository: every site's manifests are in its templates." . PHP_EOL);
 		exit(1);
 	}
 
@@ -41,11 +41,11 @@
 		}
 
 		public function DisplaySingleReturn() {
-			print("\n");
+			print(PHP_EOL);
 		}
 
 		public function DisplayDoubleReturns() {
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 		}
 	}
 
@@ -120,6 +120,6 @@ CSS;
 
 	file_put_contents($destination, $header . '@layer legacy {' . "\n\n" . $rules . "\n" . '}' . "\n");
 
-	print(count($manifest_lines) . ' manifest entries, ' . substr_count($rules, '{') . ' rules -> ' . $destination . "\n");
+	print(count($manifest_lines) . ' manifest entries, ' . substr_count($rules, '{') . ' rules -> ' . $destination . PHP_EOL);
 
 ?>

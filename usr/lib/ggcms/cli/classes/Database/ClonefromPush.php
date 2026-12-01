@@ -67,13 +67,13 @@
 			$reference = $this->getTableNames(['database'=>$this->referenceDatabase()]);
 
 			if(!$reference) {
-				print('No ' . $this->referenceDatabase() . ' database here, or it holds no tables.  Nothing to push from.' . "\n");
+				print('No ' . $this->referenceDatabase() . ' database here, or it holds no tables.  Nothing to push from.' . PHP_EOL);
 
 				return FALSE;
 			}
 
 			if($this->arguments['table'] && !isset($reference[$this->arguments['table']])) {
-				print($this->arguments['table'] . ' is not a table in ' . $this->referenceDatabase() . '.  Make it there first.' . "\n");
+				print($this->arguments['table'] . ' is not a table in ' . $this->referenceDatabase() . '.  Make it there first.' . PHP_EOL);
 
 				return FALSE;
 			}
@@ -81,7 +81,7 @@
 			$databases = $this->getSiteDatabases();
 
 			if(!$databases) {
-				print('No site databases matched' . ($this->passed_over ? ' (passed over: ' . implode(', ', $this->passed_over) . ')' : '') . '.  Try --database=NAME, or omit it for every site.' . "\n");
+				print('No site databases matched' . ($this->passed_over ? ' (passed over: ' . implode(', ', $this->passed_over) . ')' : '') . '.  Try --database=NAME, or omit it for every site.' . PHP_EOL);
 
 				return FALSE;
 			}
@@ -137,19 +137,19 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Clonefrom Push' . "\n\n");
-			print('  clonefrom_push.php [--table=NAME] [--database=NAME] [--apply]' . "\n");
-			print('  clonefrom_push.php --column=TABLE.COLUMN [--database=NAME] [--apply]' . "\n\n");
-			print('  Creates, in each site database, every table ' . $this->referenceDatabase() . ' has and the site lacks,' . "\n");
-			print('  with CREATE TABLE site.Table LIKE ' . $this->referenceDatabase() . '.Table: same columns, same indexes, empty.' . "\n");
-			print('  Never alters or drops a table a site already has.' . "\n\n");
-			print('  With --column, adds that one column of ' . $this->referenceDatabase() . '\'s, as defined there, to each site' . "\n");
-			print('  whose table lacks it, after the column it follows in ' . $this->referenceDatabase() . '.' . "\n\n");
-			print('  --column    only add this column' . "\n");
-			print('  --table     only this table' . "\n");
-			print('  --database  only this site' . "\n");
-			print('  --apply     do it; without this, only say what would be done' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Clonefrom Push' . PHP_EOL . PHP_EOL);
+			print('  clonefrom_push.php [--table=NAME] [--database=NAME] [--apply]' . PHP_EOL);
+			print('  clonefrom_push.php --column=TABLE.COLUMN [--database=NAME] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  Creates, in each site database, every table ' . $this->referenceDatabase() . ' has and the site lacks,' . PHP_EOL);
+			print('  with CREATE TABLE site.Table LIKE ' . $this->referenceDatabase() . '.Table: same columns, same indexes, empty.' . PHP_EOL);
+			print('  Never alters or drops a table a site already has.' . PHP_EOL . PHP_EOL);
+			print('  With --column, adds that one column of ' . $this->referenceDatabase() . '\'s, as defined there, to each site' . PHP_EOL);
+			print('  whose table lacks it, after the column it follows in ' . $this->referenceDatabase() . '.' . PHP_EOL . PHP_EOL);
+			print('  --column    only add this column' . PHP_EOL);
+			print('  --table     only this table' . PHP_EOL);
+			print('  --database  only this site' . PHP_EOL);
+			print('  --apply     do it; without this, only say what would be done' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -296,7 +296,7 @@
 			$reference = $this->getColumns(['database'=>$this->referenceDatabase(), 'table'=>$table]);
 
 			if(!isset($reference[$column])) {
-				print($table . '.' . $column . ' is not a column in ' . $this->referenceDatabase() . '.  Make it there first.' . "\n");
+				print($table . '.' . $column . ' is not a column in ' . $this->referenceDatabase() . '.  Make it there first.' . PHP_EOL);
 
 				return FALSE;
 			}
@@ -304,7 +304,7 @@
 			$definition = $this->columnDefinition(['column'=>$reference[$column]]);
 
 			if($definition === NULL) {
-				print($table . '.' . $column . ' is generated or auto-incrementing in ' . $this->referenceDatabase() . ', which an ADD COLUMN cannot reproduce.  Add it by hand.' . "\n");
+				print($table . '.' . $column . ' is generated or auto-incrementing in ' . $this->referenceDatabase() . ', which an ADD COLUMN cannot reproduce.  Add it by hand.' . PHP_EOL);
 
 				return FALSE;
 			}
@@ -312,7 +312,7 @@
 			$databases = $this->getSiteDatabases();
 
 			if(!$databases) {
-				print('No site databases matched' . ($this->passed_over ? ' (passed over: ' . implode(', ', $this->passed_over) . ')' : '') . '.  Try --database=NAME, or omit it for every site.' . "\n");
+				print('No site databases matched' . ($this->passed_over ? ' (passed over: ' . implode(', ', $this->passed_over) . ')' : '') . '.  Try --database=NAME, or omit it for every site.' . PHP_EOL);
 
 				return FALSE;
 			}
@@ -468,11 +468,11 @@
 			$thing = $args['thing'] ?? ($this->arguments['table'] ?: 'every ' . $this->referenceDatabase() . ' table');
 
 			if($this->passed_over) {
-				print('Passed over, holding Entry but with no site configuration: ' . implode(', ', $this->passed_over) . "\n\n");
+				print('Passed over, holding Entry but with no site configuration: ' . implode(', ', $this->passed_over) . PHP_EOL . PHP_EOL);
 			}
 
 			if(!$rows) {
-				print(count($databases) . ' site databases checked; every one already has ' . $thing . '.' . "\n");
+				print(count($databases) . ' site databases checked; every one already has ' . $thing . '.' . PHP_EOL);
 
 				return TRUE;
 			}
@@ -482,12 +482,12 @@
 			if($this->arguments['apply']) {
 				$failed = count(array_filter($rows, function($row) use ($done) { return $row['Action'] !== $done; }));
 
-				print("\n" . $this->counted(['count'=>count($rows) - $failed, 'noun'=>$noun]) . ' ' . $done . ' across ' . $this->counted(['count'=>count($databases), 'noun'=>'site database']) . ($failed ? ', ' . $failed . ' failed' : '') . '.' . "\n");
+				print(PHP_EOL . $this->counted(['count'=>count($rows) - $failed, 'noun'=>$noun]) . ' ' . $done . ' across ' . $this->counted(['count'=>count($databases), 'noun'=>'site database']) . ($failed ? ', ' . $failed . ' failed' : '') . '.' . PHP_EOL);
 
 				return $failed === 0;
 			}
 
-			print("\n" . $this->counted(['count'=>count($rows), 'noun'=>$noun]) . ' missing across ' . $this->counted(['count'=>count($databases), 'noun'=>'site database']) . '.  Run again with --apply to ' . ($noun === 'table' ? 'create' : 'add') . ' them.' . "\n");
+			print(PHP_EOL . $this->counted(['count'=>count($rows), 'noun'=>$noun]) . ' missing across ' . $this->counted(['count'=>count($databases), 'noun'=>'site database']) . '.  Run again with --apply to ' . ($noun === 'table' ? 'create' : 'add') . ' them.' . PHP_EOL);
 
 			return TRUE;
 		}

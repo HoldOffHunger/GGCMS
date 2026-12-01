@@ -90,7 +90,7 @@
 			}
 
 			if(strlen($this->arguments['directory']) === 0) {
-				print('Which batch?  compress_export_locally.php /path/to/batch' . "\n\n");
+				print('Which batch?  compress_export_locally.php /path/to/batch' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -165,16 +165,16 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Local Export Compressor' . "\n\n");
-			print('  compress_export_locally.php /path/to/batch [--jobs=8] [--regions=5]' . "\n");
-			print('                              [--metric=SSIM] [--target=X] [--floor=55]' . "\n\n");
-			print('  Compresses a batch written by export_image_candidates.php.' . "\n");
-			print('  Writes compressed/ and results.tsv back into the batch directory.' . "\n\n");
-			print('  --jobs     how many processes; one per core is reasonable' . "\n");
-			print('  --regions  windows measured per file, worst kept (1-5)' . "\n");
-			print('  --metric   SSIM where ImageMagick 7 offers it, else PSNR' . "\n");
-			print('  --target   threshold for that metric; defaults per metric' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Local Export Compressor' . PHP_EOL . PHP_EOL);
+			print('  compress_export_locally.php /path/to/batch [--jobs=8] [--regions=5]' . PHP_EOL);
+			print('                              [--metric=SSIM] [--target=X] [--floor=55]' . PHP_EOL . PHP_EOL);
+			print('  Compresses a batch written by export_image_candidates.php.' . PHP_EOL);
+			print('  Writes compressed/ and results.tsv back into the batch directory.' . PHP_EOL . PHP_EOL);
+			print('  --jobs     how many processes; one per core is reasonable' . PHP_EOL);
+			print('  --regions  windows measured per file, worst kept (1-5)' . PHP_EOL);
+			print('  --metric   SSIM where ImageMagick 7 offers it, else PSNR' . PHP_EOL);
+			print('  --target   threshold for that metric; defaults per metric' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -185,8 +185,8 @@
 		public function applySearchSettings() {
 			if(strlen($this->arguments['metric'])) {
 				if(!$this->setMetric(['metric'=>$this->arguments['metric']])) {
-					print('This ImageMagick does not offer ' . $this->arguments['metric'] . '.' . "\n");
-					print('It offers: ' . implode(', ', array_keys($this->availableMetrics())) . "\n\n");
+					print('This ImageMagick does not offer ' . $this->arguments['metric'] . '.' . PHP_EOL);
+					print('It offers: ' . implode(', ', array_keys($this->availableMetrics())) . PHP_EOL . PHP_EOL);
 
 					exit(1);
 				}
@@ -212,7 +212,7 @@
 			$path = $this->arguments['directory'] . 'manifest.tsv';
 
 			if(!is_file($path)) {
-				print('No manifest at ' . $path . "\n\n");
+				print('No manifest at ' . $path . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -220,7 +220,7 @@
 			$contents = file($path, FILE_IGNORE_NEW_LINES);
 
 			if($contents === FALSE) {
-				print('Could not read ' . $path . "\n\n");
+				print('Could not read ' . $path . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -259,12 +259,12 @@
 
 			$shards = $this->arguments['shards'];
 
-			print('Batch:   ' . $this->arguments['directory'] . "\n");
-			print('Files:   ' . count($manifest) . "\n");
-			print('Metric:  ' . $this->chosenMetric() . ' at ' . $this->arguments['target'] . "\n");
-			print('Regions: ' . $this->arguments['regions'] . "\n");
-			print('Jobs:    ' . $shards . "\n\n");
-			print('Working.' . "\n\n");
+			print('Batch:   ' . $this->arguments['directory'] . PHP_EOL);
+			print('Files:   ' . count($manifest) . PHP_EOL);
+			print('Metric:  ' . $this->chosenMetric() . ' at ' . $this->arguments['target'] . PHP_EOL);
+			print('Regions: ' . $this->arguments['regions'] . PHP_EOL);
+			print('Jobs:    ' . $shards . PHP_EOL . PHP_EOL);
+			print('Working.' . PHP_EOL . PHP_EOL);
 
 			$processes = [];
 
@@ -289,7 +289,7 @@
 				$process = proc_open($command, $descriptors, $pipes);
 
 				if(!is_resource($process)) {
-					print('Could not start shard ' . $shard . '.' . "\n\n");
+					print('Could not start shard ' . $shard . '.' . PHP_EOL . PHP_EOL);
 
 					continue;
 				}
@@ -314,7 +314,7 @@
 				proc_close($entry['process']);
 
 				if(strlen(trim($errors))) {
-					print('shard ' . $entry['shard'] . ': ' . trim($errors) . "\n");
+					print('shard ' . $entry['shard'] . ': ' . trim($errors) . PHP_EOL);
 				}
 			}
 
@@ -370,7 +370,7 @@
 
 			$this->writeResults(['lines'=>$lines, 'path'=>$directory . 'results.tsv']);
 
-			print('Merged ' . $found . ' shard files into results.tsv -- ' . count($lines) . ' rows.' . "\n\n");
+			print('Merged ' . $found . ' shard files into results.tsv -- ' . count($lines) . ' rows.' . PHP_EOL . PHP_EOL);
 
 			return $this->summarise(['lines'=>$lines]);
 		}
@@ -390,11 +390,11 @@
 				$shard = 0;
 				$shards = 1;
 
-				print('Batch:   ' . $this->arguments['directory'] . "\n");
-				print('Files:   ' . count($manifest) . "\n");
-				print('Metric:  ' . $this->chosenMetric() . ' at ' . $this->arguments['target'] . "\n");
-				print('Regions: ' . $this->arguments['regions'] . "\n\n");
-				print('Working.' . "\n\n");
+				print('Batch:   ' . $this->arguments['directory'] . PHP_EOL);
+				print('Files:   ' . count($manifest) . PHP_EOL);
+				print('Metric:  ' . $this->chosenMetric() . ' at ' . $this->arguments['target'] . PHP_EOL);
+				print('Regions: ' . $this->arguments['regions'] . PHP_EOL . PHP_EOL);
+				print('Working.' . PHP_EOL . PHP_EOL);
 			}
 
 			$directory = $this->arguments['directory'];
@@ -574,18 +574,18 @@
 			print($this->formatBytes(['number'=>$after]) . ', saving ');
 			print($this->formatBytes(['number'=>$before - $after]) . ' (');
 			print($this->formatSavedPercent(['before'=>$before, 'after'=>$after]));
-			print(').' . "\n\n");
+			print(').' . PHP_EOL . PHP_EOL);
 
 			foreach($statuses as $status=>$count) {
 				if($status === 'compressed') {
 					continue;
 				}
 
-				print('  ' . $count . ' ' . $status . "\n");
+				print('  ' . $count . ' ' . $status . PHP_EOL);
 			}
 
-			print("\n" . 'Send it back, then on the server:' . "\n\n");
-			print('  import_compressed_images.php DOMAIN --from=/path/to/batch' . "\n\n");
+			print(PHP_EOL . 'Send it back, then on the server:' . PHP_EOL . PHP_EOL);
+			print('  import_compressed_images.php DOMAIN --from=/path/to/batch' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

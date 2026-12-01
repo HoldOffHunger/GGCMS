@@ -77,13 +77,13 @@
 			}
 
 			if(!is_dir($this->imageDirectory())) {
-				print('No image directory at ' . $this->imageDirectory() . "\n\n");
+				print('No image directory at ' . $this->imageDirectory() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
 			if(strlen($this->arguments['directory']) === 0 && $this->arguments['apply']) {
-				print('Where should the batch be written?  Pass --to=/path/to/batch' . "\n\n");
+				print('Where should the batch be written?  Pass --to=/path/to/batch' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -97,7 +97,7 @@
 
 			if(!$candidates) {
 				print('No named original is under ' . $this->arguments['below'] . ' pixels on its longer side');
-				print(' and at least ' . $this->arguments['min_side'] . ' on its shorter.' . "\n\n");
+				print(' and at least ' . $this->arguments['min_side'] . ' on its shorter.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -105,7 +105,7 @@
 			$candidates = $this->withoutAlreadyUpscaled(['candidates'=>$candidates]);
 
 			if(!$candidates) {
-				print('Every matching original has already been upscaled by this pipeline.' . "\n\n");
+				print('Every matching original has already been upscaled by this pipeline.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -113,8 +113,8 @@
 			$this->printCandidates(['candidates'=>$candidates]);
 
 			if(!$this->arguments['apply']) {
-				print('Dry run.  Nothing has been written.' . "\n");
-				print('Add --to=/path/to/batch --apply to write the batch.' . "\n\n");
+				print('Dry run.  Nothing has been written.' . PHP_EOL);
+				print('Add --to=/path/to/batch --apply to write the batch.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -169,18 +169,18 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Upscale Candidate Export' . "\n\n");
-			print('  export_upscale_candidates.php DOMAIN [--below=1000] [--min-side=150]' . "\n");
-			print('                                       [--limit=N] [--all] [--force]' . "\n");
-			print('                                       [--to=/path/to/batch --apply]' . "\n\n");
-			print('  Lists, and with --apply writes out, the originals an Image row names' . "\n");
-			print('  whose longer side is under --below and shorter side at least --min-side.' . "\n\n");
-			print('  --force  include originals this pipeline has already upscaled' . "\n\n");
-			print('  Then, on a machine with a graphics card:' . "\n\n");
-			print('    upscale_export_locally.php /path/to/batch --upscaler=/path/to/realesrgan-ncnn-vulkan' . "\n\n");
-			print('  and back here:' . "\n\n");
-			print('    import_upscaled_images.php DOMAIN --from=/path/to/batch' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Upscale Candidate Export' . PHP_EOL . PHP_EOL);
+			print('  export_upscale_candidates.php DOMAIN [--below=1000] [--min-side=150]' . PHP_EOL);
+			print('                                       [--limit=N] [--all] [--force]' . PHP_EOL);
+			print('                                       [--to=/path/to/batch --apply]' . PHP_EOL . PHP_EOL);
+			print('  Lists, and with --apply writes out, the originals an Image row names' . PHP_EOL);
+			print('  whose longer side is under --below and shorter side at least --min-side.' . PHP_EOL . PHP_EOL);
+			print('  --force  include originals this pipeline has already upscaled' . PHP_EOL . PHP_EOL);
+			print('  Then, on a machine with a graphics card:' . PHP_EOL . PHP_EOL);
+			print('    upscale_export_locally.php /path/to/batch --upscaler=/path/to/realesrgan-ncnn-vulkan' . PHP_EOL . PHP_EOL);
+			print('  and back here:' . PHP_EOL . PHP_EOL);
+			print('    import_upscaled_images.php DOMAIN --from=/path/to/batch' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -257,7 +257,7 @@
 			}
 
 			if($missing) {
-				print($missing . ' named originals are not on disk; scan_images.php --check=missing lists them.' . "\n\n");
+				print($missing . ' named originals are not on disk; scan_images.php --check=missing lists them.' . PHP_EOL . PHP_EOL);
 			}
 
 			return $candidates;
@@ -303,7 +303,7 @@
 			}
 
 			if($skipped) {
-				print('Skipping ' . $skipped . ' originals this pipeline has already upscaled.' . "\n\n");
+				print('Skipping ' . $skipped . ' originals this pipeline has already upscaled.' . PHP_EOL . PHP_EOL);
 			}
 
 			return $kept;
@@ -374,10 +374,10 @@
 			print(arr2textTable($table));
 
 			if(count($shown) < count($candidates)) {
-				print("\n" . 'Showing ' . count($shown) . ' of ' . count($candidates) . '; --all for the rest.' . "\n");
+				print(PHP_EOL . 'Showing ' . count($shown) . ' of ' . count($candidates) . '; --all for the rest.' . PHP_EOL);
 			}
 
-			print("\n" . count($candidates) . ' originals, ' . $this->formatBytes(['number'=>$bytes]) . '.' . "\n\n");
+			print(PHP_EOL . count($candidates) . ' originals, ' . $this->formatBytes(['number'=>$bytes]) . '.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -392,13 +392,13 @@
 			$files_directory = $directory . 'files/';
 
 			if(is_dir($directory)) {
-				print('That batch directory already exists.  Choose another --to.' . "\n\n");
+				print('That batch directory already exists.  Choose another --to.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
 			if(!mkdir($files_directory, 0755, TRUE)) {
-				print('Could not create ' . $files_directory . "\n\n");
+				print('Could not create ' . $files_directory . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -454,18 +454,18 @@
 				'lines'=>$manifest_lines,
 			]);
 
-			print('Wrote ' . $copied . ' of ' . count($candidates) . ' files.' . "\n\n");
+			print('Wrote ' . $copied . ' of ' . count($candidates) . ' files.' . PHP_EOL . PHP_EOL);
 
 			if($failures) {
-				print(count($failures) . ' were not written:' . "\n\n");
+				print(count($failures) . ' were not written:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($failures));
-				print("\n");
+				print(PHP_EOL);
 			}
 
-			print('Fetch it with something like:' . "\n\n");
-			print('  scp -r root@HOST:' . $directory . ' .' . "\n\n");
-			print('Then on that machine:' . "\n\n");
-			print('  upscale_export_locally.php ' . basename(rtrim($directory, '/')) . ' --upscaler=/path/to/realesrgan-ncnn-vulkan' . "\n\n");
+			print('Fetch it with something like:' . PHP_EOL . PHP_EOL);
+			print('  scp -r root@HOST:' . $directory . ' .' . PHP_EOL . PHP_EOL);
+			print('Then on that machine:' . PHP_EOL . PHP_EOL);
+			print('  upscale_export_locally.php ' . basename(rtrim($directory, '/')) . ' --upscaler=/path/to/realesrgan-ncnn-vulkan' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

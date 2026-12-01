@@ -70,7 +70,7 @@
 			}
 
 			if(!is_dir($this->imageDirectory())) {
-				print('No image directory at ' . $this->imageDirectory() . "\n\n");
+				print('No image directory at ' . $this->imageDirectory() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -81,7 +81,7 @@
 			]);
 
 			if(!$files) {
-				print('Nothing matched.  Try a smaller --min-size.' . "\n\n");
+				print('Nothing matched.  Try a smaller --min-size.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -95,18 +95,18 @@
 			$label = $this->arguments['label'];
 			$destination = $this->imageBackupDirectory(['label'=>$label]);
 
-			print('Source:      ' . $this->imageDirectory() . "\n");
-			print('Destination: ' . $destination . "\n");
-			print('Files:       ' . count($files) . "\n");
-			print('Size:        ' . $this->formatBytes(['number'=>$total_bytes]) . "\n\n");
+			print('Source:      ' . $this->imageDirectory() . PHP_EOL);
+			print('Destination: ' . $destination . PHP_EOL);
+			print('Files:       ' . count($files) . PHP_EOL);
+			print('Size:        ' . $this->formatBytes(['number'=>$total_bytes]) . PHP_EOL . PHP_EOL);
 
 			if(!$this->checkFreeSpace(['needed'=>$total_bytes])) {
 				return FALSE;
 			}
 
 			if(!$this->arguments['apply']) {
-				print('Dry run.  Nothing has been copied.' . "\n");
-				print('Add --apply to write this backup.' . "\n\n");
+				print('Dry run.  Nothing has been copied.' . PHP_EOL);
+				print('Add --apply to write this backup.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -193,15 +193,15 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Image Backup' . "\n\n");
-			print('  backup_images.php DOMAIN [--label=NAME] [--min-size=1M] [--limit=N] [--apply]' . "\n\n");
-			print('  Copies the image tree to ' . $this->imageBackupRoot() . '<domain>/<label>/' . "\n");
-			print('  alongside a manifest of sizes and SHA-256 hashes.' . "\n\n");
-			print('  --label     names the backup; defaults to a timestamp' . "\n");
-			print('  --min-size  back up only files at or above this size' . "\n");
-			print('  --limit     back up only the N largest matching files' . "\n\n");
-			print('  Dry by default.  Prints what it would copy; --apply writes it.' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Image Backup' . PHP_EOL . PHP_EOL);
+			print('  backup_images.php DOMAIN [--label=NAME] [--min-size=1M] [--limit=N] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  Copies the image tree to ' . $this->imageBackupRoot() . '<domain>/<label>/' . PHP_EOL);
+			print('  alongside a manifest of sizes and SHA-256 hashes.' . PHP_EOL . PHP_EOL);
+			print('  --label     names the backup; defaults to a timestamp' . PHP_EOL);
+			print('  --min-size  back up only files at or above this size' . PHP_EOL);
+			print('  --limit     back up only the N largest matching files' . PHP_EOL . PHP_EOL);
+			print('  Dry by default.  Prints what it would copy; --apply writes it.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -224,7 +224,7 @@
 			$existing = is_dir($root) ? $root : dirname(rtrim($root, '/'));
 
 			if(!is_dir($existing)) {
-				print('Backup volume ' . $existing . ' does not exist.' . "\n\n");
+				print('Backup volume ' . $existing . ' does not exist.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -232,7 +232,7 @@
 			$free = disk_free_space($existing);
 
 			if($free === FALSE) {
-				print('Could not read free space on ' . $existing . '.' . "\n\n");
+				print('Could not read free space on ' . $existing . '.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -245,10 +245,10 @@
 			$required = $needed * 1.1;
 
 			print('Free on volume: ' . $this->formatBytes(['number'=>$free]));
-			print(' -- need about ' . $this->formatBytes(['number'=>$required]) . "\n\n");
+			print(' -- need about ' . $this->formatBytes(['number'=>$required]) . PHP_EOL . PHP_EOL);
 
 			if($free < $required) {
-				print('Not enough room.  Refusing.' . "\n\n");
+				print('Not enough room.  Refusing.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -265,14 +265,14 @@
 			$total_bytes = $args['total_bytes'];
 
 			if(is_dir($destination)) {
-				print('A backup labelled ' . $this->arguments['label'] . ' already exists.' . "\n");
-				print('Choose another --label.' . "\n\n");
+				print('A backup labelled ' . $this->arguments['label'] . ' already exists.' . PHP_EOL);
+				print('Choose another --label.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
 			if(!mkdir($destination, 0755, TRUE)) {
-				print('Could not create ' . $destination . "\n\n");
+				print('Could not create ' . $destination . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -343,18 +343,18 @@
 
 			print('Copied ' . $copied . ' of ' . count($files) . ' files, ');
 			print($this->formatBytes(['number'=>$copied_bytes]) . ' of ');
-			print($this->formatBytes(['number'=>$total_bytes]) . '.' . "\n\n");
+			print($this->formatBytes(['number'=>$total_bytes]) . '.' . PHP_EOL . PHP_EOL);
 
 			if($failures) {
-				print(count($failures) . ' failed:' . "\n\n");
+				print(count($failures) . ' failed:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($failures));
-				print("\n");
+				print(PHP_EOL);
 
 				return FALSE;
 			}
 
-			print('Backup label: ' . $this->arguments['label'] . "\n");
-			print('Restore with: restore_images.php ' . $this->domain . ' --label=' . $this->arguments['label'] . "\n\n");
+			print('Backup label: ' . $this->arguments['label'] . PHP_EOL);
+			print('Restore with: restore_images.php ' . $this->domain . ' --label=' . $this->arguments['label'] . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

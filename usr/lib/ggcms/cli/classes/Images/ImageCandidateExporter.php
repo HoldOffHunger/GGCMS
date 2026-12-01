@@ -75,13 +75,13 @@
 			}
 
 			if(!is_dir($this->imageDirectory())) {
-				print('No image directory at ' . $this->imageDirectory() . "\n\n");
+				print('No image directory at ' . $this->imageDirectory() . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
 			if(strlen($this->arguments['directory']) === 0) {
-				print('Where should the batch be written?  Pass --to=/path/to/batch' . "\n\n");
+				print('Where should the batch be written?  Pass --to=/path/to/batch' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -93,7 +93,7 @@
 			]);
 
 			if(!$candidates) {
-				print('Nothing matched.  Try a smaller --min-size.' . "\n\n");
+				print('Nothing matched.  Try a smaller --min-size.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -101,7 +101,7 @@
 			$candidates = $this->withoutAlreadyCompressed(['candidates'=>$candidates]);
 
 			if(!$candidates) {
-				print('Every matching file has already been compressed by this pipeline.' . "\n\n");
+				print('Every matching file has already been compressed by this pipeline.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -112,14 +112,14 @@
 				$bytes += $candidate['size'];
 			}
 
-			print('Source:      ' . $this->imageDirectory() . "\n");
-			print('Batch:       ' . $this->arguments['directory'] . "\n");
-			print('Files:       ' . count($candidates) . "\n");
-			print('Size:        ' . $this->formatBytes(['number'=>$bytes]) . "\n\n");
+			print('Source:      ' . $this->imageDirectory() . PHP_EOL);
+			print('Batch:       ' . $this->arguments['directory'] . PHP_EOL);
+			print('Files:       ' . count($candidates) . PHP_EOL);
+			print('Size:        ' . $this->formatBytes(['number'=>$bytes]) . PHP_EOL . PHP_EOL);
 
 			if(!$this->arguments['apply']) {
-				print('Dry run.  Nothing has been written.' . "\n");
-				print('Add --apply to write the batch.' . "\n\n");
+				print('Dry run.  Nothing has been written.' . PHP_EOL);
+				print('Add --apply to write the batch.' . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
@@ -187,18 +187,18 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Image Candidate Export' . "\n\n");
-			print('  export_image_candidates.php DOMAIN --to=/path/to/batch' . "\n");
-			print('                                     [--min-size=1M] [--limit=N]' . "\n");
-			print('                                     [--force] [--apply]' . "\n\n");
-			print('  Writes the JPEGs worth compressing, plus a manifest of sizes,' . "\n");
-			print('  dimensions and SHA-256s, for compressing on another machine.' . "\n\n");
-			print('  --force  include files this pipeline has already compressed' . "\n\n");
-			print('  Then, on the other machine:' . "\n\n");
-			print('    compress_export_locally.php /path/to/batch --jobs=8' . "\n\n");
-			print('  and back here:' . "\n\n");
-			print('    import_compressed_images.php DOMAIN --from=/path/to/batch' . "\n\n");
+			print(PHP_EOL);
+			print('GGCMS - Image Candidate Export' . PHP_EOL . PHP_EOL);
+			print('  export_image_candidates.php DOMAIN --to=/path/to/batch' . PHP_EOL);
+			print('                                     [--min-size=1M] [--limit=N]' . PHP_EOL);
+			print('                                     [--force] [--apply]' . PHP_EOL . PHP_EOL);
+			print('  Writes the JPEGs worth compressing, plus a manifest of sizes,' . PHP_EOL);
+			print('  dimensions and SHA-256s, for compressing on another machine.' . PHP_EOL . PHP_EOL);
+			print('  --force  include files this pipeline has already compressed' . PHP_EOL . PHP_EOL);
+			print('  Then, on the other machine:' . PHP_EOL . PHP_EOL);
+			print('    compress_export_locally.php /path/to/batch --jobs=8' . PHP_EOL . PHP_EOL);
+			print('  and back here:' . PHP_EOL . PHP_EOL);
+			print('    import_compressed_images.php DOMAIN --from=/path/to/batch' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -243,8 +243,8 @@
 			}
 
 			if($skipped) {
-				print('Skipping ' . $skipped . ' files this pipeline has already compressed.' . "\n");
-				print('--force would send them round again, at the cost of another generation.' . "\n\n");
+				print('Skipping ' . $skipped . ' files this pipeline has already compressed.' . PHP_EOL);
+				print('--force would send them round again, at the cost of another generation.' . PHP_EOL . PHP_EOL);
 			}
 
 			return $kept;
@@ -296,13 +296,13 @@
 			$files_directory = $directory . 'files/';
 
 			if(is_dir($directory)) {
-				print('That batch directory already exists.  Choose another --to.' . "\n\n");
+				print('That batch directory already exists.  Choose another --to.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
 			if(!mkdir($files_directory, 0755, TRUE)) {
-				print('Could not create ' . $files_directory . "\n\n");
+				print('Could not create ' . $files_directory . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -312,7 +312,7 @@
 			if($free !== FALSE && $free < ($args['bytes'] * 1.1)) {
 				print('Not enough room at ' . $directory . ' -- ');
 				print($this->formatBytes(['number'=>$free]) . ' free, need about ');
-				print($this->formatBytes(['number'=>$args['bytes'] * 1.1]) . '.' . "\n\n");
+				print($this->formatBytes(['number'=>$args['bytes'] * 1.1]) . '.' . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
@@ -377,18 +377,18 @@
 				'lines'=>$manifest_lines,
 			]);
 
-			print('Wrote ' . $copied . ' of ' . count($candidates) . ' files.' . "\n\n");
+			print('Wrote ' . $copied . ' of ' . count($candidates) . ' files.' . PHP_EOL . PHP_EOL);
 
 			if($failures) {
-				print(count($failures) . ' were not written:' . "\n\n");
+				print(count($failures) . ' were not written:' . PHP_EOL . PHP_EOL);
 				print(arr2textTable($failures));
-				print("\n");
+				print(PHP_EOL);
 			}
 
-			print('Fetch it with something like:' . "\n\n");
-			print('  scp -r root@HOST:' . $directory . ' .' . "\n\n");
-			print('Then on that machine:' . "\n\n");
-			print('  compress_export_locally.php ' . basename(rtrim($directory, '/')) . ' --jobs=8' . "\n\n");
+			print('Fetch it with something like:' . PHP_EOL . PHP_EOL);
+			print('  scp -r root@HOST:' . $directory . ' .' . PHP_EOL . PHP_EOL);
+			print('Then on that machine:' . PHP_EOL . PHP_EOL);
+			print('  compress_export_locally.php ' . basename(rtrim($directory, '/')) . ' --jobs=8' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}

@@ -85,9 +85,9 @@
 		}
 		
 		public function recommendDNSRecords() {
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			
-			print('Please install the following DNS records for your domain with your namehost:' . "\n\n");
+			print('Please install the following DNS records for your domain with your namehost:' . PHP_EOL . PHP_EOL);
 			
 			$standard_ttl = 3600;
 			
@@ -113,7 +113,7 @@
 		}
 		
 		public function userInputType() {
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			print('Answer type?  (y)es to all, (o)ne at a time?');
 			
 			$this->answer_type = strtolower(trim(fgets($this->handle)));
@@ -122,13 +122,13 @@
 		}
 		
 		public function reloadApache() {
-			print("Reloading apache...\n\n");
+			print("Reloading apache..." . PHP_EOL . PHP_EOL);
 			
 			$reload_apache_line = 'systemctl reload apache2';
 			
 			shell_exec($reload_apache_line);
 			
-			print("Successfully reloaded apache.\n\n");
+			print("Successfully reloaded apache." . PHP_EOL . PHP_EOL);
 			
 			return TRUE;
 		}
@@ -192,7 +192,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -236,7 +236,7 @@
 				print(' (Failed Table Checks: ' . implode(', ', $bad_tables) . '.)');
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -418,7 +418,7 @@
 		#	print("BT: HOST DATABASE!");
 		#	print_r($host_primary_records);
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -442,7 +442,7 @@
 				print(' (could not perform if primary entries count is not 1)');
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -510,7 +510,7 @@
 			}
 			*/
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -617,7 +617,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -710,7 +710,7 @@
 				print(' (file does not exist: ' . $local_file_location . ')');
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -738,7 +738,7 @@
 				print(' (file does not exist: ' . $local_file_location . ')');
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -766,7 +766,7 @@
 				print(' (file does not exist: ' . $local_file_location . ')');
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -794,7 +794,7 @@
 				print(' (file does not exist: ' . $local_file_location . ')');
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -810,7 +810,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -826,7 +826,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -842,7 +842,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -858,7 +858,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -874,7 +874,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -902,7 +902,7 @@
 				print(' (file does not exist: ' . $live_file_location . ')');
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -1013,7 +1013,7 @@
 				print('none set -- any authority may issue for this domain');
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -1067,7 +1067,7 @@
 
 			if(!strlen($issuer)) {
 				print('could not read the served certificate');
-				print("\n");
+				print(PHP_EOL);
 
 				return FALSE;
 			}
@@ -1084,13 +1084,13 @@
 					print(' -- ' . $name . ' issues for this domain but CAA does not permit ' . $identifier . '; renewal will be refused');
 				}
 
-				print("\n");
+				print(PHP_EOL);
 
 				return TRUE;
 			}
 
 			print('issuer not recognised (' . $issuer . ')');
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -1128,7 +1128,7 @@
 				print(' -- CAA omits pki.goog, so a Cloudflare certificate could never issue for this domain');
 			}
 
-			print("\n");
+			print(PHP_EOL);
 
 			return TRUE;
 		}
@@ -1151,7 +1151,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -1177,7 +1177,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -1193,7 +1193,7 @@
 				$this->failResults();
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -1221,7 +1221,7 @@
 				print(' (file does not exist: ' . $live_file_location . ')');
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}
@@ -1249,7 +1249,7 @@
 				print(' (file does not exist: ' . $available_file_location . ')');
 			}
 			
-			print("\n");
+			print(PHP_EOL);
 			
 			return TRUE;
 		}

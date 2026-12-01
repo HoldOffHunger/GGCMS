@@ -33,7 +33,7 @@
 			$databases = $this->getDatabases();
 
 			if(!$databases) {
-				print('No databases matched.  Try --database=NAME, or omit it for all.' . "\n");
+				print('No databases matched.  Try --database=NAME, or omit it for all.' . PHP_EOL);
 
 				return FALSE;
 			}
@@ -105,15 +105,15 @@
 		}
 
 		public function printUsage() {
-			print("\n");
-			print('GGCMS - Schema Checker' . "\n\n");
-			print('  check_schema.php [--database=NAME] [--check=tables|columns|spine|enabled] [--all]' . "\n\n");
-			print('  tables   every table in the reference database exists here, and no others' . "\n");
+			print(PHP_EOL);
+			print('GGCMS - Schema Checker' . PHP_EOL . PHP_EOL);
+			print('  check_schema.php [--database=NAME] [--check=tables|columns|spine|enabled] [--all]' . PHP_EOL . PHP_EOL);
+			print('  tables   every table in the reference database exists here, and no others' . PHP_EOL);
 			print('  columns  every column the reference has, in every table both share' . "
 ");
-			print('  spine    id primary key, and the two date columns last, per Docs/Database.md' . "\n");
-			print('  enabled  child tables holding rows that child_types/enabled.php switches off' . "\n\n");
-			print('  Prints only problems.  --all prints every table it looked at.' . "\n\n");
+			print('  spine    id primary key, and the two date columns last, per Docs/Database.md' . PHP_EOL);
+			print('  enabled  child tables holding rows that child_types/enabled.php switches off' . PHP_EOL . PHP_EOL);
+			print('  Prints only problems.  --all prints every table it looked at.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -527,13 +527,13 @@
 			$databases = $args['databases'];
 
 			if(!$findings) {
-				print(count($databases) . ' databases checked, nothing to report.' . "\n");
+				print(count($databases) . ' databases checked, nothing to report.' . PHP_EOL);
 
 				return TRUE;
 			}
 
 			print(arr2textTable($findings));
-			print("\n" . count($findings) . ' findings across ' . count($databases) . ' databases.' . "\n");
+			print(PHP_EOL . count($findings) . ' findings across ' . count($databases) . ' databases.' . PHP_EOL);
 
 			return TRUE;
 		}

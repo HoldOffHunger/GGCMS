@@ -32,32 +32,32 @@
 	$ggcms_repo_root = dirname(__DIR__, 5);
 
 	if(!is_dir($ggcms_repo_root . '/usr/lib/ggcms/src')) {
-		fwrite(STDERR, "RepoDirectories.php is not where it thinks it is: no engine found at " . $ggcms_repo_root . "/usr/lib/ggcms/src\n");
+		fwrite(STDERR, "RepoDirectories.php is not where it thinks it is: no engine found at " . $ggcms_repo_root . "/usr/lib/ggcms/src" . PHP_EOL);
 		exit(1);
 	}
 
 	$ggcms_config_repo = rtrim(str_replace(DIRECTORY_SEPARATOR, '/', (string) getenv('GGCMS_CONFIG_REPO')), '/');
 
 	if(!strlen($ggcms_config_repo)) {
-		fwrite(STDERR, "GGCMS_CONFIG_REPO is not set.  It must name the checkout of the private configuration repository, the one holding etc/ggcms/.\n");
+		fwrite(STDERR, "GGCMS_CONFIG_REPO is not set.  It must name the checkout of the private configuration repository, the one holding etc/ggcms/." . PHP_EOL);
 		exit(1);
 	}
 
 	if(!is_dir($ggcms_config_repo . '/etc/ggcms')) {
-		fwrite(STDERR, "GGCMS_CONFIG_REPO does not hold etc/ggcms/: " . $ggcms_config_repo . "\n");
+		fwrite(STDERR, "GGCMS_CONFIG_REPO does not hold etc/ggcms/: " . $ggcms_config_repo . PHP_EOL);
 		exit(1);
 	}
 
 	$ggcms_work_dir = rtrim(str_replace(DIRECTORY_SEPARATOR, '/', (string) getenv('GGCMS_WORK_DIR')), '/');
 
 	if(!strlen($ggcms_work_dir)) {
-		fwrite(STDERR, "GGCMS_WORK_DIR is not set.  It must name a writable directory for logs and generated data; nothing is written inside the checkout.\n");
+		fwrite(STDERR, "GGCMS_WORK_DIR is not set.  It must name a writable directory for logs and generated data; nothing is written inside the checkout." . PHP_EOL);
 		exit(1);
 	}
 
 	foreach([$ggcms_work_dir, $ggcms_work_dir . '/log', $ggcms_work_dir . '/data'] as $ggcms_required_directory) {
 		if(!is_dir($ggcms_required_directory) && !@mkdir($ggcms_required_directory, 0755, TRUE)) {
-			fwrite(STDERR, "cannot create " . $ggcms_required_directory . "\n");
+			fwrite(STDERR, "cannot create " . $ggcms_required_directory . PHP_EOL);
 			exit(1);
 		}
 	}

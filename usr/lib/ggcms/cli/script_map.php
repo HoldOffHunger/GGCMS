@@ -70,7 +70,7 @@
 		return '| ' . implode(' | ', $cells) . " |\n";
 	}
 
-	$usage = "Usage: php script_map.php [--output=PATH] [--overlay=CONFIG_REPO]\n";
+	$usage = "Usage: php script_map.php [--output=PATH] [--overlay=CONFIG_REPO]" . PHP_EOL;
 	if($argv === [$argv[0], '--help']) {
 		print($usage);
 		exit(0);
@@ -157,7 +157,7 @@
 	if(isset($options['overlay'])) {
 		$overlay_root = rtrim($options['overlay'], '/\\') . '/etc/ggcms';
 		if(!is_dir($overlay_root)) {
-			fwrite(STDERR, "Overlay must point to a configuration repository containing etc/ggcms.\n");
+			fwrite(STDERR, "Overlay must point to a configuration repository containing etc/ggcms." . PHP_EOL);
 			exit(1);
 		}
 		$output .= "\nThese files configure the corresponding engine scripts. The access, HTML cache, and actions columns describe the shared script involved.\n\n";

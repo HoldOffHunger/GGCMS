@@ -212,7 +212,8 @@
 					if($html_formatting) {
 						$text = $textbody['Text'];
 						
-						$paragraphs = explode("\n\r\n", $text);
+						$text = str_replace(["\r\n", "\r"], "\n", $text);
+						$paragraphs = explode("\n\n", $text);
 						
 						$new_paragraphs = [];
 						

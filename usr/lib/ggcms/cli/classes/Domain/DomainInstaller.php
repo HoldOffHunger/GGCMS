@@ -177,7 +177,7 @@
 		// IPv6Addresses()
 		
 		public function userInputType() {
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			print('Answer type?  (y)es to all, (o)ne at a time?');
 			
 			if(array_key_exists(3, $this->argv) && $this->argv[3]) {
@@ -327,22 +327,22 @@
 			*/
 
 		public function reloadApache() {
-			print("Testing apache configuration...\n\n");
+			print("Testing apache configuration..." . PHP_EOL . PHP_EOL);
 
 			$test_output = (string) shell_exec('apache2ctl configtest 2>&1');
 
 			if(strpos($test_output, 'Syntax OK') === FALSE) {
 				print($test_output . PHP_EOL);
-				print("Apache configuration did NOT validate; apache was left running as it was.\n\n");
+				print("Apache configuration did NOT validate; apache was left running as it was." . PHP_EOL . PHP_EOL);
 
 				return FALSE;
 			}
 
-			print("Reloading apache...\n\n");
+			print("Reloading apache..." . PHP_EOL . PHP_EOL);
 
 			shell_exec('systemctl reload apache2');
 
-			print("Successfully reloaded apache.\n\n");
+			print("Successfully reloaded apache." . PHP_EOL . PHP_EOL);
 
 			return TRUE;
 		}
@@ -379,12 +379,12 @@
 			foreach($vhosts as $vhost) {
 				$apache_conf_location = $this->apacheConfLocation(['vhost'=>$vhost]);
 
-				print("Enabling Apache Config file `" . $apache_conf_location . "`.\n\n");
+				print("Enabling Apache Config file `" . $apache_conf_location . "`." . PHP_EOL . PHP_EOL);
 
 				shell_exec('a2ensite ' . escapeshellarg($vhost) . ' 2>&1');
 				shell_exec('chown -R ' . $this->defaultWebServerUser() . ' ' . escapeshellarg($apache_conf_location));
 
-				print("Successfully enabled Apache Config file `" . $apache_conf_location . "`.\n\n");
+				print("Successfully enabled Apache Config file `" . $apache_conf_location . "`." . PHP_EOL . PHP_EOL);
 			}
 
 			return TRUE;
@@ -420,12 +420,12 @@
 				$file_location = $this->apacheConfLocation(['vhost'=>$vhost]);
 
 				if(is_file($file_location)) {
-					print("Apache Config file `" . $file_location . "` already exists; kept as it is.\n\n");
+					print("Apache Config file `" . $file_location . "` already exists; kept as it is." . PHP_EOL . PHP_EOL);
 
 					continue;
 				}
 
-				print("Building Apache Config file `" . $file_location . "`.\n\n");
+				print("Building Apache Config file `" . $file_location . "`." . PHP_EOL . PHP_EOL);
 
 				file_put_contents($file_location, $text, LOCK_EX);
 
@@ -531,12 +531,12 @@
 			$file_location = GGCMS_CONFIG_DIR . $this->reversed_domain . '.php';
 
 			if(is_file($file_location)) {
-				print("GGCMS Config file `" . $file_location . "` already exists; kept as it is.\n\n");
+				print("GGCMS Config file `" . $file_location . "` already exists; kept as it is." . PHP_EOL . PHP_EOL);
 
 				return TRUE;
 			}
 
-			print("Building GGCMS Config file `" . $file_location . "`.\n\n");
+			print("Building GGCMS Config file `" . $file_location . "`." . PHP_EOL . PHP_EOL);
 
 			$ggcms_conf =
 				'<?php' . PHP_EOL . PHP_EOL .
@@ -975,7 +975,7 @@
 		}
 		
 		public function importCloneFromSource() {
-			print("Importing clonefrom.sql template database.\n\n");
+			print("Importing clonefrom.sql template database." . PHP_EOL . PHP_EOL);
 			
 				/*
 					Named rather than left to the client default, so the read matches
@@ -989,9 +989,9 @@
 			
 			$output = shell_exec($import_sql_command);
 			
-			print("\n\n");
+			print(PHP_EOL . PHP_EOL);
 			
-			print("Successfully imported clonefrom.sql template database into " . $this->host . ".\n\n");
+			print("Successfully imported clonefrom.sql template database into " . $this->host . "." . PHP_EOL . PHP_EOL);
 			
 			return TRUE;
 		}
@@ -1019,8 +1019,8 @@
 			
 			$output = shell_exec($mysql_dump_command);
 			
-			print("\n\n");
-			print($this->source_filename . ' regenerated successfully.' . "\n\n");
+			print(PHP_EOL . PHP_EOL);
+			print($this->source_filename . ' regenerated successfully.' . PHP_EOL . PHP_EOL);
 			
 			return TRUE;
 		#	print("BT: DUMP!|" . $mysql_dump_command . "|");
@@ -1036,10 +1036,10 @@
 		public function userConfirmSource() {
 			$source_filename = $this->source_filename;
 			
-			print('Rebuild template database (`' . $source_filename . '`)?' . "\n");
+			print('Rebuild template database (`' . $source_filename . '`)?' . PHP_EOL);
 			
 			if(!cli_isfile($source_filename)) {
-				print("\n" . 'Source file does not exist!  Install will crash if you attempt to proceed with "n"!' . "\n");
+				print(PHP_EOL . 'Source file does not exist!  Install will crash if you attempt to proceed with "n"!' . PHP_EOL);
 			}
 			
 			$creation_time = filectime(GGCMS_CLI_DIR . $source_filename);
@@ -1053,7 +1053,7 @@
 				date('Y-m-d H:i:s', $modification_time) .
 				'; Last Access: ' .
 				date('Y-m-d H:i:s', $access_time)
-			. "\n");
+			. PHP_EOL);
 			
 			return $this->basicConfirmDialogue([
 				'message'=>'Rebuild?',
