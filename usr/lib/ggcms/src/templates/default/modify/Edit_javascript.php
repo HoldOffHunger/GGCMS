@@ -5,3 +5,4 @@ datepicker.js
 timepicker.js
 index-adjustment.js
 manage-fields.js
+reuse-last-association.js
