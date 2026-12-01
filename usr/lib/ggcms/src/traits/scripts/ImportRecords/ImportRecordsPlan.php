@@ -130,6 +130,15 @@
 
 			foreach($row['children'] as $variable_name => $records) {
 				foreach($records as $record) {
+					$fields = $record['fields'];
+					$exact = isset($fields['exacttextbase64']) || isset($fields['exactcurrentsha256']);
+					if($exact && (!isset($fields['exacttextbase64'], $fields['exactcurrentsha256'])
+						|| (int)$record['id'] < 1 || $row['delete'] || $record['options'] || array_diff(array_keys($fields), ['exacttextbase64', 'exactcurrentsha256', 'textbody_Source']))) {
+						$row['errors'][] = 'An exact TextBody edit needs the existing TextBody id, exact text and SHA-256 guard, without a normal Text value, delete or TextBody options.';
+					}
+					if(isset($record['guards']['exacttextbase64']) || isset($record['guards']['exactcurrentsha256'])) {
+						$row['errors'][] = 'Use the exact SHA-256 guard column directly, without a Current_ prefix.';
+					}
 					if(strlen($record['id']) && !ctype_digit($record['id'])) {
 						$row['errors'][] = $record['table'] . '_id must be a number, not "' . $record['id'] . '".';
 					}

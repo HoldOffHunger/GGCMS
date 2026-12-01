@@ -118,6 +118,9 @@
 				$prepare_results = FALSE;
 			}
 			
+			if($prepare_results && !empty($this->import_exact_text)) {
+				return $this->FinishExactTextImportPreparation();
+			}
 			return $prepare_results;
 		}
 		

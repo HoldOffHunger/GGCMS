@@ -1541,3 +1541,21 @@ standard was the same size, since both were under 1000.
   tens of thousands of rows and useful to neither. Take plenty of arguments.
 * Anything worth writing is worth scheduling. Add it to the crontab in
   [Operations.md](Operations.md) in the same change.
+
+## Byte-exact TextBody imports
+
+For a precise edit of an existing TextBody, supply `TextBody_id`,
+`TextBody_ExactCurrentSHA256` (the hex SHA-256 of the existing stored UTF-8
+body) and `TextBody_ExactTextBase64` (base64 of the complete desired body).
+A `TextBody_Source` edit and its usual Source guard can accompany the
+replacement. Use a preview before applying and inspect the entire report.
+
+The ordinary importer still prepares and validates every body. This opt-in
+mode keeps the submitted bytes only when preparation would change only line
+endings, outer whitespace, paragraph padding or non-ASCII entity spelling.
+A stale body is skipped. An image change, a move, an addition or deletion,
+or other child-record change causes the exact edit to be refused. Ordinary
+`TextBody_Text` retains its existing import behaviour.
+
+Run the isolated fixture with `bash tests/cli/integration/exact_textbody.sh
+--local-fixture` against a local test MySQL instance.

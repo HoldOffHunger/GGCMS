@@ -148,6 +148,51 @@
 		}
 
 			// A Tag import's id is a Tag's id, and Tag its Tag
+		public function testExactTextKeepsItsBytesAndRejectsAStaleGuard() {
+			$subject = $this->subject();
+			$headers = ['Entry_id', 'TextBody_id', 'TextBody_ExactCurrentSHA256', 'TextBody_ExactTextBase64'];
+			$group = ['entryid'=>'12', 'rows'=>[0], 'entryguards'=>[]];
+			foreach(["\r\n\r\n", "\n\n"] as $ending) {
+				$before = "\n<p>Un café at dawn</p>" . $ending;
+				$after = "\n<p>Un café</p>" . $ending;
+				$current = ['entry'=>[], 'records'=>['image'=>[], 'textbody'=>[['id'=>'7', 'Text'=>$before]]]];
+				$rows = $this->rows($subject, 'Entry', $headers, [['12', '7', hash('sha256', $before), base64_encode($after)]]);
+				$this->assertSame([], $rows[0]['errors']);
+				$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+				$this->assertSame($after, $result['post']['Text'][0]);
+				$this->assertSame($after, $result['exacttext'][7]['text']);
+				$current['records']['textbody'][0]['Text'] = trim($before);
+				$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+				$this->assertSame('Skipped', $result['rows'][0]['outcome']);
+			}
+		}
+
+		public function testExactTextStillRefusesUnmentionedBodyAndImageChanges() {
+			$rider = new class {
+				public $entry_unset = ['textbody'=>[], 'image'=>[]];
+				public $import_exact_text = [7=>['source'=>FALSE]];
+
+				public function GetRecordsPrimaryFields() {
+					return ['TextBody'=>['Text', 'Source'], 'Image'=>['Title']];
+				}
+				public function GetRecordTypes() {
+					return ['TextBody'=>'textbody', 'Image'=>'image'];
+				}
+				public function DetectChangedRecords($args) {
+					return $args['recordtype'] === 'image'
+						? [['id'=>4]]
+						: [
+							['id'=>7, 'conflictingfield'=>'Text', 'Text'=>'Requested body'],
+							['id'=>8, 'conflictingfield'=>'Text', 'Text'=>'Other body'],
+						];
+				}
+			};
+			$this->assertSame(
+				['TextBody 8 Text "Other body" would change.', 'Image 4 would be deleted.'],
+				$this->subject()->ImportStrayChanges(['rider'=>$rider, 'touched'=>['TextBody'=>TRUE]])
+			);
+		}
+
 		public function testABareHeaderBelongsToTheImportsTable() {
 			$subject = $this->subject();
 

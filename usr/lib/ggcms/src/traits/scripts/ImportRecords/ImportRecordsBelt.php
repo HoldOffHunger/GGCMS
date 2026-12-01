@@ -68,6 +68,12 @@
 			$rider = new importerrow($constructor_args);
 			$rider->entry_modification_stop_before_save = !empty($args['stop']);
 			$rider->import_removes = isset($args['removes']) ? $args['removes'] : [];
+			$rider->import_exact_text = $args['exacttext'] ?? [];
+			if($rider->import_exact_text && !$rider->entry_modification_stop_before_save) {
+				$rider->import_exact_side_effects = function($rider) {
+					return $this->ImportStrayChanges(['rider'=>$rider, 'touched'=>[]]);
+				};
+			}
 
 			$verb = $args['verb'];
 
@@ -443,6 +449,11 @@
 				return ['rows'=>$changes['rows']];
 			}
 
+			if($changes['exacttext'] && ($move || array_diff(array_keys($changes['touched']), ['TextBody'])
+				|| $changes['newrecords'] || $changes['removedtypes'])) {
+				return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Error', 'detail'=>'An exact TextBody update cannot be combined with moves, additions, deletes or edits to other record types.']);
+			}
+
 			if(!$changes['changed']) {
 				return $this->ImportMoveOnly(['group'=>$group, 'current'=>$current, 'move'=>$move, 'rows'=>$changes['rows'], 'apply'=>$apply]);
 			}
@@ -465,6 +476,7 @@
 				'verb'=>'UpdateEntry',
 				'stop'=>TRUE,
 				'removes'=>$changes['removedtypes'],
+				'exacttext'=>$changes['exacttext'],
 			]);
 
 			$failure = $this->ImportRiderFailure(['rider'=>$check]);
@@ -498,6 +510,7 @@
 					'verb'=>'UpdateEntry',
 					'stop'=>FALSE,
 					'removes'=>$changes['removedtypes'],
+					'exacttext'=>$changes['exacttext'],
 				]);
 
 				$failure = $this->ImportRiderFailure(['rider'=>$rider]);
@@ -745,6 +758,7 @@
 			$changed = FALSE;
 			$new_records = [];
 			$removed = [];
+			$exact_text = [];
 
 			foreach($group['entryguards'] as $parameter => $expected) {
 				$live = isset($entry[$parameter]) ? (string)$entry[$parameter] : '';
@@ -806,7 +820,22 @@
 								continue;
 							}
 
-							foreach($record['fields'] as $parameter => $value) {
+							$fields = $record['fields'];
+							if(isset($fields['exacttextbase64'], $fields['exactcurrentsha256'])) {
+								$id = (int)$record['id'];
+								$expected = strtolower($fields['exactcurrentsha256']);
+								$text = base64_decode($fields['exacttextbase64'], TRUE);
+								if(!$text || !mb_check_encoding($text, 'UTF-8') || strpos($text, "\0") !== FALSE || !preg_match('/^[0-9a-f]{64}$/D', $expected) || isset($exact_text[$id])) {
+									return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Error', 'detail'=>'Invalid or duplicate byte-exact TextBody edit for record ' . $id . '.']);
+								}
+								if(!hash_equals($expected, hash('sha256', (string)$records[$variable_name][$index]['Text']))) {
+									return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Skipped', 'detail'=>'The exact TextBody SHA-256 guard did not match record ' . $id . '.']);
+								}
+								$exact_text[$id] = ['text'=>$text, 'hash'=>$expected, 'source'=>array_key_exists('textbody_Source', $fields)];
+								$fields['Text'] = $text;
+								unset($fields['exacttextbase64'], $fields['exactcurrentsha256']);
+							}
+							foreach($fields as $parameter => $value) {
 								$field = $this->ImportFieldName(['variablename'=>$variable_name, 'parameter'=>$parameter]);
 								$live = (string)$records[$variable_name][$index][$field];
 
@@ -887,6 +916,7 @@
 				'touched'=>$touched,
 				'removedtypes'=>$removed_types,
 				'newrecords'=>$new_records,
+				'exacttext'=>$exact_text,
 				'keptimages'=>count($records['image']) - (isset($removed['image']) ? count($removed['image']) : 0),
 			];
 		}
@@ -945,7 +975,8 @@
 			$primary_fields = $rider->GetRecordsPrimaryFields();
 
 			foreach($rider->GetRecordTypes() as $formal => $variable_name) {
-				if(isset($touched[$formal]) || !isset($primary_fields[$formal])) {
+				$check_exact = $variable_name === 'textbody' && !empty($rider->import_exact_text);
+				if((isset($touched[$formal]) && !$check_exact) || !isset($primary_fields[$formal])) {
 					continue;
 				}
 
@@ -959,6 +990,10 @@
 
 				foreach($changes as $change) {
 					$field = isset($change['conflictingfield']) ? $change['conflictingfield'] : '';
+					$exact = $check_exact ? ($rider->import_exact_text[$change['id']] ?? NULL) : NULL;
+					if($exact && ($field === 'Text' || ($field === 'Source' && $exact['source']))) {
+						continue;
+					}
 					$strays[] = $formal . ' ' . $change['id'] . ($field ? ' ' . $field . ' "' . $change[$field] . '"' : '') . ' would ' . ($field ? 'change' : 'be deleted') . '.';
 				}
 			}
