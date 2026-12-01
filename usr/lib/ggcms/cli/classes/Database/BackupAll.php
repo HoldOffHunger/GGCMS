@@ -108,7 +108,7 @@
 			$results = [];
 
 			foreach($sites as $domain => $database) {
-				if($this->force || $this->nightlyBackupWanted(['domain'=>$domain])) {
+				if($this->force || $this->nightlyBackupWanted(['domain'=>$domain]) || $this->needsFirstSiteDump(['domain'=>$domain])) {
 					$result = $this->backupSite([
 						'domain'   => $domain,
 						'database' => $database,
@@ -139,6 +139,22 @@
 			$this->printSummary($results);
 
 			return $this->exitCode($results);
+		}
+
+		protected function needsFirstSiteDump($args) {
+			$domain = $args['domain'];
+			if(str_ends_with($domain, '.database')) {
+				return FALSE;
+			}
+
+			// An opt-out can retain an existing dump. It cannot skip a new site's first dump.
+			$directory = $this->databaseDumpDirectory(['domain'=>$domain, 'type'=>'backup']);
+			foreach(glob($directory . 'mysqldump_*.sql{,.gz}', GLOB_BRACE | GLOB_NOSORT) ?: [] as $path) {
+				if(is_file($path) && filesize($path) > 0) {
+					return FALSE;
+				}
+			}
+			return TRUE;
 		}
 
 			// Arguments
