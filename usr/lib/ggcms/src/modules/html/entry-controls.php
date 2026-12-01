@@ -32,7 +32,7 @@
 				$user = $that->entry['entrypermission'][0]['user'];
 
 				print('<span class="admin-bar-owner">From ');
-				print('<a target="_parent" href="/users.php?action=viewuser&amp;user=' . urlencode($user['Username']) . '">' . $user['Username'] . '</a>');
+				print('<a target="_parent" href="/users.php?action=viewuser&amp;user=' . urlencode($user['Username']) . '">' . htmlspecialchars($user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>');
 				print(' [id: ' . $user['id'] . ']');
 				print(' (' . $user['EmailAddress'] . ')');
 				print('</span>');
@@ -173,7 +173,7 @@
 			print('<a target="_parent" href="');
 			print('/users.php?action=viewuser&user=' . urlencode($that->entry['entrypermission'][0]['user']['Username']));
 			print('">');
-			print($that->entry['entrypermission'][0]['user']['Username']);
+			print(htmlspecialchars($that->entry['entrypermission'][0]['user']['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'));
 			print('</a>');
 			print('</strong>');
 			print('</span>');

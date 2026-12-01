@@ -66,7 +66,7 @@
 	ggreq('modules/html/entry-index-header.php');
 	$entryindexheader = new module_entryindexheader([
 		'that'=>$this,
-		'main_text'=>$this->master_record['Title'] . ' User : ' . $this->user['Username'],
+		'main_text'=>$this->master_record['Title'] . ' User : ' . htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
 	]);
 	
 	$entryindexheader->Display();
@@ -338,7 +338,7 @@
 			print('</div>');
 			
 			$comments_text = strip_tags($comment['Comment']);	
-			$comments_text = $this->HyperlinkizeText(['text'=>$comments_text]);
+			$comments_text = $this->HyperlinkizeText(['text'=>$comments_text, 'usercontent'=>TRUE]);
 			$comments_text = str_replace("\n", "<BR>\n", $comments_text);
 			
 			print($comments_text);

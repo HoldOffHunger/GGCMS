@@ -153,6 +153,7 @@
 		
 		public function HyperlinkizeText($args) {
 			$text_to_hyperlinkize = $args['text'];
+			$link_rel = !empty($args['usercontent']) ? 'nofollow ugc noopener' : 'noopener';
 			
 			$hyperlinkized_text = $text_to_hyperlinkize;
 			
@@ -228,7 +229,8 @@
 								// Hyperlinkize URL
 								// -----------------------------------------------------
 							
-							$url_hyperlinkized = "<a href=\"$url_to_hyperlinkize\" target=\"_blank\">$url_to_hyperlinkize</a>";
+							$escaped_url = htmlspecialchars($url_to_hyperlinkize, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', FALSE);
+							$url_hyperlinkized = "<a href=\"$escaped_url\" target=\"_blank\" rel=\"$link_rel\">$escaped_url</a>";
 							
 								// Reconcat Data
 								// -----------------------------------------------------

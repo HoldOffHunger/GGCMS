@@ -284,7 +284,13 @@
 			$legacy = ['id'=>7, 'Password'=>strtoupper(hash('sha256', 'right horse')), 'PasswordHash'=>''];
 			$modern = ['id'=>7, 'Password'=>'30' . str_repeat('00', 31), 'PasswordHash'=>password_hash('right horse', PASSWORD_DEFAULT)];
 
+			$wrapped = [
+				'id'=>7,
+				'PasswordHash'=>Authentication::WRAPPED_SHA256_PREFIX . password_hash(hash('sha256', 'right horse'), PASSWORD_BCRYPT),
+			];
 			$cases = [
+				['wrapped, right', $wrapped, 'right horse', TRUE],
+				['wrapped, wrong', $wrapped, 'wrong horse', FALSE],
 				['SHA-256, right',			$legacy,	'right horse',	TRUE],
 				['SHA-256, wrong',			$legacy,	'wrong horse',	FALSE],
 				['bcrypt, right',			$modern,	'right horse',	TRUE],
@@ -311,6 +317,12 @@
 
 			$this->assertFalse($authentication->Login_UpgradePassword(['useraccount'=>$database->users['reader'], 'password'=>'right horse']), 'a current bcrypt hash is left alone');
 			$this->assertCount(1, $database->updates);
+
+			$wrapped = ['id'=>7, 'PasswordHash'=>Authentication::WRAPPED_SHA256_PREFIX . password_hash(hash('sha256', 'right horse'), PASSWORD_BCRYPT)];
+			$this->assertTrue($authentication->Login_UpgradePassword(['useraccount'=>$wrapped, 'password'=>'right horse']));
+			$this->assertTrue(password_verify('right horse', $database->updates[1]['update']['PasswordHash']));
+			$this->assertFalse($authentication->Login_UpgradePassword(['useraccount'=>$wrapped, 'password'=>str_repeat('a', 73)]));
+			$this->assertCount(2, $database->updates);
 		}
 
 			/*
