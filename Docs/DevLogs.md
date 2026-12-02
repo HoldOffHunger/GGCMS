@@ -7,6 +7,13 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 1
+
+- Attribute values from data now have one escaper, `ggattr()`, and URLs built
+  from them have `ggurl()`. The old copies in the text tool and the importer
+  call it. A scan the same day found 627 attributes still built by hand across
+  152 files; those call sites are the rest of this change.
+
 ## 2026, November 25
 
 - Every site now has an ads.txt, made by `ads.php` the way `robots.php` makes

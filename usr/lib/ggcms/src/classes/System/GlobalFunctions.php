@@ -17,6 +17,20 @@
 		return require(GGCMS_DIR . $filename);
 	}
 
+		// ggattr()
+		// Tests: GlobalFunctionsTest::testGgattr()
+		// Test file: tests/src/classes/System/GlobalFunctionsTest.php
+	function ggattr($value) {
+		return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+	}
+
+		// ggurl()
+		// Tests: GlobalFunctionsTest::testGgurl()
+		// Test file: tests/src/classes/System/GlobalFunctionsTest.php
+	function ggurl($value) {
+		return ggattr($value);
+	}
+
 	function depreq($filename) {
 		return require(GGCMS_DEP_DIR . $filename);
 	}

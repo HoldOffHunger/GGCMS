@@ -280,7 +280,7 @@
 		}
 
 		public function Attribute($text) {
-			return str_replace('"', '&quot;', strip_tags((string) $text));
+			return ggattr($text);
 		}
 	}
 

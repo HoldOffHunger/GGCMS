@@ -308,6 +308,14 @@ A broken page and a working page are indistinguishable from outside, and the
 evidence you get. Bear that in mind when reading a bug report, and when
 deciding whether something needs a log line.
 
+## Attribute values
+
+A value from the database or the request that is printed inside an HTML
+attribute goes through `ggattr()`. A URL built from such a value goes through
+`ggurl()` once the URL is complete, so an `&` in a query is stored in the
+attribute as `&amp;`. Neither function changes what is stored. Text that is
+meant to be HTML, such as a text body, is not an attribute and is left alone.
+
 ## British spelling
 
 Prose in this repository uses British spelling. The codebase itself carries a
