@@ -20665,6 +20665,7 @@
 					'conferenc', 'conferene',
 					'conferene',
 					'confrence',
+					'conferece',
 				],
 				'conferences'=>[
 					'conferances',
@@ -30364,6 +30365,7 @@
 				],
 				'critics'=>[
 					'criticists',
+					'cirtics',
 				],
 				'critique'=>[
 					'critiqeu',

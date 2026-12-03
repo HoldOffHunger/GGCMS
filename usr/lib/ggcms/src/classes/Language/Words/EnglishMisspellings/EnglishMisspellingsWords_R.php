@@ -9706,6 +9706,9 @@
 					'renaissences',
 					'reniassances',
 				],
+				'renamed'=>[
+					'renammed',
+				],
 				'renascence'=>[
 					'renacence',
 					'renacsence',

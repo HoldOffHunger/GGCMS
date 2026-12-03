@@ -6099,6 +6099,7 @@
 				],
 				'derangement'=>[
 					'derangemant',
+					'derrangement',
 				],
 				'deration'=>[
 					'deratoin',

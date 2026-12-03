@@ -15060,6 +15060,7 @@
 				'fulfilling'=>[
 					'fufilling',
 					'fulfillling',
+					'fullfilling',
 				],
 				'fulfillment'=>[
 					'lulfilllnellt',
