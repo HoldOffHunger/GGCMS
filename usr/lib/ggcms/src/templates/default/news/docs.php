@@ -809,7 +809,7 @@
 			$html .= $this->master_record['Title'] . ' ' . $this->master_record['ChildNoun'] . ' for ';
 		}
 		
-		$html .= '<a href="' . $this->formatted_news_feed['entryurl'] . '">';
+		$html .= '<a href="' . ggurl($this->formatted_news_feed['entryurl']) . '">';
 		$html .= $this->entry['Title'];
 		$html .= '</a>';
 		$html .= ' : ';
@@ -955,14 +955,14 @@
 			$formatted_news_feed = $this->formatted_news_feeds[$i];
 			
 			$html .= '<b>';
-			$html .= '<a href="' . $formatted_news_feed['entryurl'] . '">';
+			$html .= '<a href="' . ggurl($formatted_news_feed['entryurl']) . '">';
 			$html .= implode(' ' . $this->arrowRightSVG() . ' ', $formatted_news_feed['titles']);
 			$html .= '</a>';
 			$html .= ' &mdash; ';
 			
 			$html .= '</b>';
 			
-			$html .= '<a href="' . $formatted_news_feed['docsurl'] . '">';
+			$html .= '<a href="' . ggurl($formatted_news_feed['docsurl']) . '">';
 			$html .= '(click here for NewsFeed Documentation)';
 			$html .= '</a>';
 			

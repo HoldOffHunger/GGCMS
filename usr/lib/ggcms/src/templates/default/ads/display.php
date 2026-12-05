@@ -124,7 +124,7 @@
 		
 		$primary_url = $this->domain_object->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]);
 		
-		$ads_instructions_text = 'This is the human-readable version of our ads.txt file, our policy on who may sell advertising on this site.  The <a href="' . $primary_url . '/ads.txt">Ads.txt File</a> is what advertisers and ad exchanges read.  An alternate <a href="' . $primary_url . '/ads.xml">Ads.xml File</a> has also been provided if you need something more machine-readable, with an <a href="' . $primary_url . '/ads.xml?humanreadable=1">Ads.xml Human-Readable File</a>.  How advertising uses your data is in our <a href="' . $primary_url . '/privacy.php">Privacy Policy</a>.';
+		$ads_instructions_text = 'This is the human-readable version of our ads.txt file, our policy on who may sell advertising on this site.  The <a href="' . ggurl($primary_url) . '/ads.txt">Ads.txt File</a> is what advertisers and ad exchanges read.  An alternate <a href="' . ggurl($primary_url) . '/ads.xml">Ads.xml File</a> has also been provided if you need something more machine-readable, with an <a href="' . ggurl($primary_url) . '/ads.xml?humanreadable=1">Ads.xml Human-Readable File</a>.  How advertising uses your data is in our <a href="' . ggurl($primary_url) . '/privacy.php">Privacy Policy</a>.';
 		
 				// Link to Actual Ads File
 			

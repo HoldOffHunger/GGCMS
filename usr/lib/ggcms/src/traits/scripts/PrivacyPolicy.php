@@ -612,7 +612,7 @@
 			$base_directory = $this->getImageBaseDirectory();
 			
 			$markup =
-				'<img src="' . $base_directory .
+				'<img src="' . ggurl($base_directory) .
 				$image['filename'] .
 				'" title="Icon designed by ' .
 				$image['creator'] . ', ' .
@@ -635,7 +635,7 @@
 			$base_directory = $this->getImageBaseDirectory();
 			
 			$markup =
-				'<img src="' . $base_directory .
+				'<img src="' . ggurl($base_directory) .
 				$image['filename'] .
 				'" title="Icon designed by ' .
 				$image['creator'] . ', ' .

@@ -250,7 +250,7 @@
 		
 		for($i = 10; $i <= 200; $i += 10)
 		{
-			$browsing_options .= '<option value="' . $i . '"';
+			$browsing_options .= '<option value="' . ggattr($i) . '"';
 			
 			if($i == $this->perpage && !$this->custom_per_page_selected)
 			{
@@ -267,7 +267,7 @@
 		}
 		$browsing_options .= '>Custom</option>';
 		$browsing_options .= '</select> ';
-		$browsing_options .= '<input id="CustomPerPage" name="CustomPerPage" type="text" size="5" value="' . $this->perpage . '"> ';
+		$browsing_options .= '<input id="CustomPerPage" name="CustomPerPage" type="text" size="5" value="' . ggattr($this->perpage) . '"> ';
 		$browsing_options .= '<input type="submit" value="Update"> ';
 		$browsing_options .= '<input type="hidden" name="page" value="1">';
 		$browsing_options .= '<input type="hidden" name="search" value="' . htmlentities($this->search_term) . '">';
@@ -393,7 +393,7 @@
 			print('<div class="border-2px background-color-gray15 margin-5px float-left">');
 			print('<div class="height-100px width-100px background-color-gray0">');
 			print('<div class="vertical-specialcenter">');
-			print('<a href="' . $parent_code_url . '/view.php');
+			print('<a href="' . ggurl($parent_code_url) . '/view.php');
 			if($extra_action)
 			{
 				print('?action=' . $extra_action);
@@ -485,7 +485,7 @@
 			
 			if($popup_title)
 			{
-				$entry_title .= ' title="' . str_replace('"', '&quot;', $child_title_source) . '"';
+				$entry_title .= ' title="' . ggattr($child_title_source) . '"';
 			}
 			
 			$entry_title .= '>';

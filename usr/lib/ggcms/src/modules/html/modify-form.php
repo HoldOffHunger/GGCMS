@@ -279,7 +279,7 @@
 				return FALSE;
 			}
 
-			print('<input type="checkbox" value="1" name="' . $args['name'] . '" id="' . $args['name'] . '" ');
+			print('<input type="checkbox" value="1" name="' . ggattr($args['name']) . '" id="' . ggattr($args['name']) . '" ');
 
 			if($default === TRUE || (!empty($default) && $globals->{$default}())) {
 				print('CHECKED="CHECKED"');

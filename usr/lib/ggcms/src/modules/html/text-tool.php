@@ -179,7 +179,7 @@
 			}
 
 			$button = $tool['button'];
-			print('<input type="button" id="' . $button['id'] . '" class="' . trim(($button['class'] ?? '') . ' tool-button') . '" value="' . $this->Attribute($button_text) . '">');
+			print('<input type="button" id="' . ggattr($button['id']) . '" class="' . ggattr(trim(($button['class'] ?? '') . ' tool-button')) . '" value="' . $this->Attribute($button_text) . '">');
 
 			print('</div>');
 
@@ -214,8 +214,8 @@
 			$rows = $pane['rows'] ?? 18;
 
 			print('<div class="tool-pane is-' . $side . '">');
-			print('<label class="tool-pane-title" for="' . $side . '-area">' . $heading . '</label>');
-			print('<textarea id="' . $side . '-area" name="' . $side . '-area" class="' . $side . '-area" rows="' . (int) $rows . '" spellcheck="false" placeholder="' . $this->Attribute($placeholder) . '"></textarea>');
+			print('<label class="tool-pane-title" for="' . ggattr($side) . '-area">' . $heading . '</label>');
+			print('<textarea id="' . ggattr($side) . '-area" name="' . ggattr($side) . '-area" class="' . ggattr($side) . '-area" rows="' . (int) $rows . '" spellcheck="false" placeholder="' . $this->Attribute($placeholder) . '"></textarea>');
 			print('</div>');
 
 			return TRUE;
@@ -230,14 +230,14 @@
 				print('<span class="tool-choice-label">' . $select['label'] . '</span>');
 			}
 
-			print('<select id="' . $select['id'] . '" name="' . $select['id'] . '"' . (!empty($select['class']) ? ' class="' . $select['class'] . '"' : '') . '>');
+			print('<select id="' . ggattr($select['id']) . '" name="' . ggattr($select['id']) . '"' . (!empty($select['class']) ? ' class="' . ggattr($select['class']) . '"' : '') . '>');
 
 			foreach($select['options'] as $option) {
 				$list = $option['list'] ?? NULL;
 				$title = $list ? $this->Text($list . 'Title', $option['title']) : $option['title'];
 				$mouseover = $list ? $this->Text($list . 'Mouseover', $option['mouseover'] ?? '') : ($option['mouseover'] ?? '');
 
-				print('<option value="' . $option['value'] . '"' . ($mouseover ? ' title="' . $this->Attribute($mouseover) . '"' : '') . '>' . $title . '</option>');
+				print('<option value="' . ggattr($option['value']) . '"' . ($mouseover ? ' title="' . $this->Attribute($mouseover) . '"' : '') . '>' . $title . '</option>');
 			}
 
 			print('</select>');
@@ -253,7 +253,7 @@
 			$description = $this->Text($checkbox['list'] . 'Description', $checkbox['description']);
 
 			print('<label class="tool-choice tool-check" title="' . $this->Attribute($description) . '">');
-			print('<input type="checkbox" id="' . $checkbox['id'] . '" name="' . $checkbox['id'] . '" class="' . $checkbox['class'] . '" value="1"' . (!empty($checkbox['checked']) ? ' checked' : '') . '>');
+			print('<input type="checkbox" id="' . ggattr($checkbox['id']) . '" name="' . ggattr($checkbox['id']) . '" class="' . ggattr($checkbox['class']) . '" value="1"' . (!empty($checkbox['checked']) ? ' checked' : '') . '>');
 			print('<span>' . $label . '</span>');
 			print('</label>');
 

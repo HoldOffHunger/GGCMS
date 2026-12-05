@@ -380,7 +380,7 @@ $this->publication_year = $args['publicationyear'] ?? TRUE;
 					$popup_title .= $child['Subtitle'];
 				}
 
-				$child_title .= ' title="' . str_replace('"', '&quot;', $popup_title) . '"';
+				$child_title .= ' title="' . ggattr($popup_title) . '"';
 			}
 
 			$child_title .= '>';
@@ -412,7 +412,7 @@ $this->publication_year = $args['publicationyear'] ?? TRUE;
 			$child_title = $this->linked ? '<a href="' . $this->ChildURL() . '"' : '<span';
 
 			if($popup_title) {
-				$child_title .= ' title="' . str_replace('"', '&quot;', $child['Title']) . '"';
+				$child_title .= ' title="' . ggattr($child['Title']) . '"';
 			}
 
 			$child_title .= '>';
@@ -435,7 +435,7 @@ $this->publication_year = $args['publicationyear'] ?? TRUE;
 				$child_title .= '<a href="' . $this->that->EntryAssociationURL(['section'=>$this->that->handler->globals->AssociationSectionCode(), 'code'=>$author['Code']]) . '"';
 
 				if($author_popup) {
-					$child_title .= ' title="' . str_replace('"', '&quot;', $author['Title']) . '"';
+					$child_title .= ' title="' . ggattr($author['Title']) . '"';
 				}
 
 				$child_title .= '>';
@@ -660,7 +660,7 @@ $this->publication_year = $args['publicationyear'] ?? TRUE;
 			
 			if(!empty($author['Title'])) {
 				print(', by ');
-				print('<a href="' . $this->that->EntryAssociationURL(['section'=>$this->that->handler->globals->AssociationSectionCode(), 'code'=>$author['Code']]) . $this->link_suffix . '">');
+				print('<a href="' . $this->that->EntryAssociationURL(['section'=>$this->that->handler->globals->AssociationSectionCode(), 'code'=>$author['Code']]) . ggurl($this->link_suffix) . '">');
 				print($author['Title']);
 				print('</a>');
 			}

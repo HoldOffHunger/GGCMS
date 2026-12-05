@@ -211,7 +211,7 @@
 					print('(<span style="color:red;"><b>URL is a required field.</b></span>)');
 				}
 				
-				print('<input type="text" name="suggestion" value="' . $this->suggestion . '" class="autofocus" size="100" maxlength="511">');
+				print('<input type="text" name="suggestion" value="' . ggattr($this->suggestion) . '" class="autofocus" size="100" maxlength="511">');
 				
 				print('<input type="hidden" name="suggestiontype" value="URL"/>');
 				
@@ -382,7 +382,7 @@
 				'value'=>'Comment',
 			];
 
-			print('<input type="hidden" name="userid" id="userid" class="userid" value="' . $this->authentication_object->user_session['User.id'] . '">' . "\n\n");
+			print('<input type="hidden" name="userid" id="userid" class="userid" value="' . ggattr($this->authentication_object->user_session['User.id']) . '">' . "\n\n");
 			print('<input type="hidden" name="logout" id="logout" class="logout" value="' . htmlspecialchars($this->Param('logout'), ENT_QUOTES, 'UTF-8') . '">' . "\n\n");
 			
 			$form->DisplayFormField($type_args);
@@ -417,7 +417,7 @@
 		print('<div class="border-2px background-color-gray13 margin-5px horizontal-center width-50percent font-family-tahoma">');
 		
 		$new_url = str_replace('/view.php', '/view.php#comments', $_SERVER['SCRIPT_URL']);
-		print('<p><b><a href="' . $this->domain_object->GetPrimaryDomain(['secure'=>1, 'lowercase'=>0, 'www'=>1]) . $new_url . '">Login to Comment</a></b></p>');
+		print('<p><b><a href="' . $this->domain_object->GetPrimaryDomain(['secure'=>1, 'lowercase'=>0, 'www'=>1]) . ggurl($new_url) . '">Login to Comment</a></b></p>');
 		
 		print('</div>');
 		print('</center>');

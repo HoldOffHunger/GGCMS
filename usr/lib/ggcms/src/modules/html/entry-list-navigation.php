@@ -31,7 +31,7 @@
 			print('<nav class="block page-wide pager" aria-label="Pages of results">');
 
 			if($current > 1) {
-				print('<a class="pager-step" rel="prev" href="' . $this->PageURL(['page'=>$current - 1, 'list'=>$args]) . '"><span aria-hidden="true">&larr;</span> Previous</a>');
+				print('<a class="pager-step" rel="prev" href="' . ggurl($this->PageURL(['page'=>$current - 1, 'list'=>$args])) . '"><span aria-hidden="true">&larr;</span> Previous</a>');
 			}
 
 			print('<ol class="pager-pages">');
@@ -46,7 +46,7 @@
 				if($number === $current) {
 					print('<li><span class="pager-current" aria-current="page">' . $number . '</span></li>');
 				} else {
-					print('<li><a href="' . $this->PageURL(['page'=>$number, 'list'=>$args]) . '">' . $number . '</a></li>');
+					print('<li><a href="' . ggurl($this->PageURL(['page'=>$number, 'list'=>$args])) . '">' . $number . '</a></li>');
 				}
 
 				$last = $number;
@@ -55,7 +55,7 @@
 			print('</ol>');
 
 			if($current < $total) {
-				print('<a class="pager-step" rel="next" href="' . $this->PageURL(['page'=>$current + 1, 'list'=>$args]) . '">Next <span aria-hidden="true">&rarr;</span></a>');
+				print('<a class="pager-step" rel="next" href="' . ggurl($this->PageURL(['page'=>$current + 1, 'list'=>$args])) . '">Next <span aria-hidden="true">&rarr;</span></a>');
 			}
 
 			print('</nav>');

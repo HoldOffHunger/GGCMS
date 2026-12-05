@@ -287,7 +287,7 @@
 			$this->displayDefaultIncludes(['includetype'=>'css']);
 
 			foreach($this->PreloadedFonts() as $font) {
-				print("\n\t" . '<link rel="preload" href="' . $font . '" as="font" type="font/woff2" crossorigin>');
+				print("\n\t" . '<link rel="preload" href="' . ggurl($font) . '" as="font" type="font/woff2" crossorigin>');
 			}
 
 			print("\n\t" . '<link type="text/css" rel="stylesheet" href="' . htmlspecialchars($this->BuiltStylesheet(), ENT_QUOTES, 'UTF-8') . '">');
@@ -327,21 +327,21 @@
 			$domain = $this->domain_object->GetPrimaryDomain(['secure'=>$this->secure_script, 'www'=>0, 'lowercased'=>TRUE]);
 			
 			if($include_type === 'css') {
-				print("\n\t" . '<link type="text/css" rel="stylesheet" href="' . $domain . '/css/jquery-ui.min.css">');
-				print("\n\t" . '<link type="text/css" rel="stylesheet" href="' . $domain . '/css/jquery-ui.structure.min.css">');
-				print("\n\t" . '<link type="text/css" rel="stylesheet" href="' . $domain . '/css/jquery-ui.theme.min.css">');
-				print("\n\t" . '<link type="text/css" rel="stylesheet" href="' . $domain . '/css/jquery.timepicker.min.css">');
+				print("\n\t" . '<link type="text/css" rel="stylesheet" href="' . ggurl($domain) . '/css/jquery-ui.min.css">');
+				print("\n\t" . '<link type="text/css" rel="stylesheet" href="' . ggurl($domain) . '/css/jquery-ui.structure.min.css">');
+				print("\n\t" . '<link type="text/css" rel="stylesheet" href="' . ggurl($domain) . '/css/jquery-ui.theme.min.css">');
+				print("\n\t" . '<link type="text/css" rel="stylesheet" href="' . ggurl($domain) . '/css/jquery.timepicker.min.css">');
 			} elseif($include_type === 'javascript') {
-				print("\n\t" . '<script src="' . $domain . '/javascript/jquery.min.js"></script>');
-				print("\n\t" . '<script src="' . $domain . '/javascript/jquery-ui.min.js"></script>');
-				print("\n\t" . '<script src="' . $domain . '/javascript/tooltip.js"></script>');
+				print("\n\t" . '<script src="' . ggurl($domain) . '/javascript/jquery.min.js"></script>');
+				print("\n\t" . '<script src="' . ggurl($domain) . '/javascript/jquery-ui.min.js"></script>');
+				print("\n\t" . '<script src="' . ggurl($domain) . '/javascript/tooltip.js"></script>');
 
 				if($this->HumanBeaconEnabled()) {
-					print("\n\t" . '<script src="' . $domain . '/javascript/humanbeacon.js" async></script>');
+					print("\n\t" . '<script src="' . ggurl($domain) . '/javascript/humanbeacon.js" async></script>');
 				}
 
 				if($this->CarriesLanguageInLinks()) {
-					print("\n\t" . '<script src="' . $domain . '/javascript/language-links.js" defer></script>');
+					print("\n\t" . '<script src="' . ggurl($domain) . '/javascript/language-links.js" defer></script>');
 				}
 
 				if($this->NightReadingEnabled()) {

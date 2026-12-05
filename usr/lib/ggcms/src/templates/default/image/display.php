@@ -131,7 +131,7 @@
 	$browsing_options = 'Results Per Page : <select id="perpage" name="perpage">';
 	
 	for($i = 10; $i <= 200; $i += 10) {
-		$browsing_options .= '<option value="' . $i . '"';
+		$browsing_options .= '<option value="' . ggattr($i) . '"';
 		
 		if($i == $this->perpage && !$this->custom_per_page_selected) {
 			$browsing_options .= ' SELECTED="SELECTED"';
@@ -146,7 +146,7 @@
 	}
 	$browsing_options .= '>Custom</option>';
 	$browsing_options .= '</select> ';
-	$browsing_options .= '<input id="CustomPerPage" name="CustomPerPage" type="text" size="5" value="' . $this->perpage . '"> ';
+	$browsing_options .= '<input id="CustomPerPage" name="CustomPerPage" type="text" size="5" value="' . ggattr($this->perpage) . '"> ';
 	$browsing_options .= '<input type="submit" value="Update"> ';
 	$browsing_options .= '<input type="hidden" name="page" value="1">';
 	

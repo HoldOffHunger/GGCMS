@@ -54,7 +54,7 @@
 
 			$random_quote = $quotes[array_rand($quotes, 1)];
 
-			return '&quot;' . str_replace('"', '\'', $random_quote['Quote']) . '&quot; -- ' . str_replace('"', '\'', $random_quote['Source']);
+			return '"' . $random_quote['Quote'] . '" -- ' . $random_quote['Source'];
 		}
 
 		public function DisplayIntroduction() {

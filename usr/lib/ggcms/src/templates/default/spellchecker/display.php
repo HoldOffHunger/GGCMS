@@ -342,7 +342,7 @@ print('<center><h4 class="margin-0px padding-0px font-family-tahoma">' . $list_t
 		}
 	}
 	
-print('<span class="font-family-arial" title="' . $strip_html_description_content . '">' . $strip_html_option_content . '</span>');
+print('<span class="font-family-arial" title="' . ggattr($strip_html_description_content) . '">' . $strip_html_option_content . '</span>');
 	
 	
 	$type_args = [

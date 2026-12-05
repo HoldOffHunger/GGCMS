@@ -10,7 +10,7 @@
 			print('<iframe');
 			
 			if($url) {
-				print(' src="' . $url . '"');
+				print(' src="' . ggurl($url) . '"');
 			}
 			
 			$class_text = $class;
@@ -24,11 +24,11 @@
 			}
 			
 			if($class_text) {
-				print(' class="' . $class_text . '"');
+				print(' class="' . ggattr($class_text) . '"');
 			}
 			
 			if($scrolling) {
-				print(' scrolling="' . $scrolling . '"');
+				print(' scrolling="' . ggattr($scrolling) . '"');
 			}
 			
 			print('>');

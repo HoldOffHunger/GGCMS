@@ -66,12 +66,12 @@
 			print('<select id="perpage" name="perpage">');
 
 			for($i = 10; $i <= 200; $i += 10) {
-				print('<option value="' . $i . '"' . ($i === $perpage && !$custom ? ' selected' : '') . '>' . $i . '</option>');
+				print('<option value="' . ggattr($i) . '"' . ($i === $perpage && !$custom ? ' selected' : '') . '>' . $i . '</option>');
 			}
 
 			print('<option value="custom"' . ($custom ? ' selected' : '') . '>Custom</option>');
 			print('</select>');
-			print('<input id="CustomPerPage" name="CustomPerPage" type="number" min="1" value="' . $perpage . '" aria-label="How many per page">');
+			print('<input id="CustomPerPage" name="CustomPerPage" type="number" min="1" value="' . ggattr($perpage) . '" aria-label="How many per page">');
 			print('<input type="hidden" name="page" value="1">');
 			print('<button class="btn btn-line" type="submit">Update</button>');
 			print('</form>');

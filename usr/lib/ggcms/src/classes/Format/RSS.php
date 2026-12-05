@@ -90,7 +90,7 @@
 			if($this->version_float === 0.91) {
 				$xml_rss_content .= '<!DOCTYPE rss PUBLIC "-//Netscape Communications//DTD RSS 0.91//EN" "http://my.netscape.com/publish/formats/rss-0.91.dtd">' . $this->section_separator;
 			}
-			$xml_rss_content .= '<rss version="' . $this->version . '">' . $this->section_separator;
+			$xml_rss_content .= '<rss version="' . ggattr($this->version) . '">' . $this->section_separator;
 			
 			$xml_rss_content .= $this->indent_levels[1] . '<channel>' . $this->section_separator;
 			$xml_rss_content .= $this->indent_levels[2] . '<language>en</language>' . $this->line_separator;

@@ -61,7 +61,7 @@
 
 			$source = '/image/' . ($this->image_directory ? implode('/', str_split($display_image['FileDirectory'])) . '/' : '') . $display_image['IconFileName'];
 
-			$image = '<img alt="" loading="lazy" width="' . ($banner ? 200 : ceil($display_image['IconPixelWidth'] / 2)) . '" height="' . ($banner ? 50 : ceil($display_image['IconPixelHeight'] / 2)) . '" src="' . $source . '">';
+			$image = '<img alt="" loading="lazy" width="' . (int)($banner ? 200 : ceil($display_image['IconPixelWidth'] / 2)) . '" height="' . (int)($banner ? 50 : ceil($display_image['IconPixelHeight'] / 2)) . '" src="' . ggurl($source) . '">';
 
 			if($this->linked) {
 				print('<a class="entry-card-image' . ($banner ? ' entry-card-banner' : '') . '" href="' . $this->ChildURL() . '" tabindex="-1" aria-hidden="true">' . $image . '</a>');
@@ -148,7 +148,7 @@
 			}
 
 			if(!empty($author['Title'])) {
-				$meta[] = 'by <a href="' . $this->that->EntryAssociationURL(['section'=>$this->that->handler->globals->AssociationSectionCode(), 'code'=>$author['Code']]) . $this->link_suffix . '">' . $author['Title'] . '</a>';
+				$meta[] = 'by <a href="' . $this->that->EntryAssociationURL(['section'=>$this->that->handler->globals->AssociationSectionCode(), 'code'=>$author['Code']]) . ggurl($this->link_suffix) . '">' . $author['Title'] . '</a>';
 			}
 
 			return $meta;

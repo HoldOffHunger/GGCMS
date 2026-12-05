@@ -102,7 +102,7 @@
 		public function DisplayShareLink($args) {
 			$name = $args['name'];
 
-			print('<a class="share-link" href="' . $args['url'] . '" target="_blank" rel="nofollow noopener" title="' . htmlentities($this->that->share_with_text . ' ' . $name) . '">');
+			print('<a class="share-link" href="' . ggurl($args['url']) . '" target="_blank" rel="nofollow noopener" title="' . htmlentities($this->that->share_with_text . ' ' . $name) . '">');
 
 			if($this->that->text_only) {
 				print('Share on ' . $name);

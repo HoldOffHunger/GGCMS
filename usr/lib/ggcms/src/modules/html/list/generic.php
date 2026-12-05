@@ -135,15 +135,14 @@
 			print('<td');
 			
 			if($cell_class) {
-				print(' class="' . $cell_class . '"');
+				print(' class="' . ggattr($cell_class) . '"');
 			}
 			
 			if(is_array($contents)) {
 				$mouseover = $contents['mouseover'];
 				
 				if($mouseover) {
-					$mouseover = str_replace('"', '&quot;', $mouseover);
-					print(' title="' . $mouseover . '"');
+					print(' title="' . ggattr($mouseover) . '"');
 				}
 			}
 			
@@ -162,7 +161,7 @@
 			print('<tr');
 			
 			if($row_class) {
-				print(' class="' . $row_class . '"');
+				print(' class="' . ggattr($row_class) . '"');
 			}
 			
 			print('>');
@@ -184,7 +183,7 @@
 				print('<th');
 				
 				if($cell_class) {
-					print(' class="' . $cell_class . '"');
+					print(' class="' . ggattr($cell_class) . '"');
 				}
 				
 				print('>');
@@ -207,7 +206,7 @@
 			print('<table');
 			
 			if($table_class) {
-				print(' class="' . $table_class . '"');
+				print(' class="' . ggattr($table_class) . '"');
 			}
 			
 			print('>');

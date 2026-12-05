@@ -71,20 +71,20 @@
 			print('<article class="coll">');
 
 			if($site['image']) {
-				print('<a class="coll-image coll-image-whole" href="' . $url . '" tabindex="-1" aria-hidden="true">');
+				print('<a class="coll-image coll-image-whole" href="' . ggurl($url) . '" tabindex="-1" aria-hidden="true">');
 				print('<img alt="" loading="lazy" src="' . htmlspecialchars($this->ImageURL(['domain'=>$site['domain'], 'image'=>$site['image']]), ENT_QUOTES, 'UTF-8') . '">');
 				print('</a>');
 			}
 
 			print('<div class="coll-body">');
 			print('<p class="kicker">' . $site['domain'] . '</p>');
-			print('<h3 class="coll-title"><a href="' . $url . '">' . $site['Title'] . '</a></h3>');
+			print('<h3 class="coll-title"><a href="' . ggurl($url) . '">' . $site['Title'] . '</a></h3>');
 
 			if($site['description'] !== '') {
 				print('<p class="coll-note">' . $site['description'] . '</p>');
 			}
 
-			print('<a class="coll-more" href="' . $url . '">Visit ' . $site['domain'] . ' &rarr;</a>');
+			print('<a class="coll-more" href="' . ggurl($url) . '">Visit ' . $site['domain'] . ' &rarr;</a>');
 			print('</div>');
 			print('</article>');
 

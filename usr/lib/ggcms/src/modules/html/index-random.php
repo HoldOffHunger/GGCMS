@@ -52,7 +52,7 @@
 				print('<div class="border-2px background-color-gray15 margin-5px float-left">');
 				print('<div class="height-100px width-100px background-color-gray0">');
 				print('<div class="vertical-specialcenter">');
-				print('<a href="' . $child['Code'] . '/view.php');
+				print('<a href="' . ggurl($child['Code']) . '/view.php');
 				
 				if($this->that->entry['ChildAction']) {
 					print('?action=' . $this->that->entry['ChildAction']);
@@ -91,7 +91,7 @@
 					$popup_title = 1;
 				}
 				
-				$child_title = '<a href="' . $child['Code'] . '/view.php';
+				$child_title = '<a href="' . ggurl($child['Code']) . '/view.php';
 				
 				if($this->that->entry['ChildAction']) {
 					$child_title .= '?action=' . $this->that->entry['ChildAction'];
@@ -101,7 +101,7 @@
 				
 				if($popup_title)
 				{
-					$child_title .= ' title="' . str_replace('"', '&quot;', $child['Title']) . '"';
+					$child_title .= ' title="' . ggattr($child['Title']) . '"';
 				}
 				
 				$child_title .= '>';
@@ -126,7 +126,7 @@
 					
 					if($popup_title)
 					{
-						$child_title .= ' title="' . str_replace('"', '&quot;', $author['Title']) . '"';
+						$child_title .= ' title="' . ggattr($author['Title']) . '"';
 					}
 					
 					$child_title .= '>';
@@ -175,7 +175,7 @@
 					}
 				}
 				
-				print('<div id="header_backgroundimageurl" class="border-2px background-color-gray15 margin-5px float-left" title="' . $div_mouseover . '"><div class="span-header-3"><h3 style="margin:5px;padding:5px;display: inline-block;border:black 2px solid;background-color:#FFFFFF;" class="header-3 padding-0px margin-5px horizontal-left font-family-tahoma">' . $child_title . '</h3></div></div>');
+				print('<div id="header_backgroundimageurl" class="border-2px background-color-gray15 margin-5px float-left" title="' . ggattr($div_mouseover) . '"><div class="span-header-3"><h3 style="margin:5px;padding:5px;display: inline-block;border:black 2px solid;background-color:#FFFFFF;" class="header-3 padding-0px margin-5px horizontal-left font-family-tahoma">' . $child_title . '</h3></div></div>');
 				
 				print('<p class="horizontal-left margin-5px font-family-arial">');
 				

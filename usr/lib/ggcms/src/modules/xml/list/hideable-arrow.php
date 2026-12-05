@@ -114,7 +114,7 @@
 			
 			if(strlen($link)) {
 				
-				$link_start_code = '<a href="' . $link . '" class="list-item-link-level-' . $level .'">';
+				$link_start_code = '<a href="' . ggurl($link) . '" class="list-item-link-level-' . $level .'">';
 				$link_end_code = '</a>';
 			} else {
 				$link_start_code = '';
@@ -122,12 +122,12 @@
 			}
 			
 			if($arrow) {
-				$arrow_code = '<span class="list-item-arrow-level-' . $level . ' noselect"><img src="' . $this->primary_domain . '/image/arrow.gif' . '" class="list-item-arrow-image-level-' . $level . ' noselect"></span>';
+				$arrow_code = '<span class="list-item-arrow-level-' . $level . ' noselect"><img src="' . ggurl($this->primary_domain) . '/image/arrow.gif' . '" class="list-item-arrow-image-level-' . $level . ' noselect"></span>';
 			} else {
-				$arrow_code = '<span class="list-item-noarrow-level-' . $level . ' noselect"><img src="' . $this->primary_domain . '/image/bullet-hole.gif' . '" class="list-item-noarrow-image-level-' . $level . ' noselect"></span>';
+				$arrow_code = '<span class="list-item-noarrow-level-' . $level . ' noselect"><img src="' . ggurl($this->primary_domain) . '/image/bullet-hole.gif' . '" class="list-item-noarrow-image-level-' . $level . ' noselect"></span>';
 			}
 			
-			print(	$tr_tabs . '<li class="list-item-row-level-' . $level . ' noselect" title="' . $mouseover .'">' );
+			print(	$tr_tabs . '<li class="list-item-row-level-' . $level . ' noselect" title="' . ggattr($mouseover) .'">' );
 			$this->DisplayDoubleLineBreak();
 			print(	$line_tabs . $arrow_code . $link_start_code . '<span class="list-item-row-text-level-' . $level . ' noselect">' . 
 				$title . '</span>' . $link_end_code
@@ -139,7 +139,7 @@
 			$link = $args['link'];
 			
 			if(strlen($link)) {
-				$link_start_code = '<a href="' . $this->primary_domain . $link . '" class="list-item-link-level-' . $level .'">';
+				$link_start_code = '<a href="' . ggurl($this->primary_domain) . ggurl($link) . '" class="list-item-link-level-' . $level .'">';
 				$link_end_code = '</a>';
 			} else {
 				$link_start_code = '';

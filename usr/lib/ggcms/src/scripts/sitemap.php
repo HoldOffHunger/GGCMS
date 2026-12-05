@@ -327,7 +327,7 @@
 						$new_sitemap_item = [[
 							'contents'=>
 								$this->NonBreakingSpace() . $this->Bullet() . $this->NonBreakingSpace() .
-								'<a href="' . $url . '">' .
+								'<a href="' . ggurl($url) . '">' .
 								$entry_title .
 								'</a>'
 							,
@@ -387,7 +387,7 @@
 					$sitemap[] = [[
 						'contents'=>
 							$this->NonBreakingSpace() . $this->Bullet() . $this->NonBreakingSpace() .
-							'<a href="' . $xml_url_piece['url']['loc'] . '">' .
+							'<a href="' . ggurl($xml_url_piece['url']['loc']) . '">' .
 							$xml_url_piece['url']['title'] .
 							'</a>'
 						,

@@ -94,7 +94,7 @@
 	
 	if($this->language_object->getLanguageCode() == 'en')
 	{
-		$sitemap_instructions_text = 'This is the site map.  You will find a list of every page on this site here.  The <a href="' . $primary_url . '/sitemap.xml">XML Sitemap</a> and a <a href="' . $primary_url . '/sitemap.xml?humanreadable=1">Human-Readable XML Sitemap</a> are also available, as well as a <a href="' . $primary_url . '/sitemap.txt">TXT Sitemap</a>.';
+		$sitemap_instructions_text = 'This is the site map.  You will find a list of every page on this site here.  The <a href="' . ggurl($primary_url) . '/sitemap.xml">XML Sitemap</a> and a <a href="' . ggurl($primary_url) . '/sitemap.xml?humanreadable=1">Human-Readable XML Sitemap</a> are also available, as well as a <a href="' . ggurl($primary_url) . '/sitemap.txt">TXT Sitemap</a>.';
 	}
 	else
 	{
@@ -106,7 +106,7 @@
 		}
 		else
 		{
-			$sitemap_instructions_text = 'This is the site map.  You will find a list of every page on this site here.  The <a href="' . $primary_url . '/sitemap.xml">XML Sitemap</a> and a <a href="' . $primary_url . '/sitemap.xml?humanreadable=1">Human-Readable XML Sitemap</a> are also available, as well as a <a href="' . $primary_url . '/sitemap.txt">TXT Sitemap</a>.';
+			$sitemap_instructions_text = 'This is the site map.  You will find a list of every page on this site here.  The <a href="' . ggurl($primary_url) . '/sitemap.xml">XML Sitemap</a> and a <a href="' . ggurl($primary_url) . '/sitemap.xml?humanreadable=1">Human-Readable XML Sitemap</a> are also available, as well as a <a href="' . ggurl($primary_url) . '/sitemap.txt">TXT Sitemap</a>.';
 		}
 	}
 	

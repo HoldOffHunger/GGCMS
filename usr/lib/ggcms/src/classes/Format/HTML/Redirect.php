@@ -105,7 +105,7 @@
 			if($this->ShowAlternateFormats(['script'=>$script])) {
 				foreach($this->GetAllVersionURLs() as $media => $url) {
 					print("\t");
-					print('<link rel="alternate" media="' . $media . '" href="' . $primary_domain . $url . '">');
+					print('<link rel="alternate" media="' . ggattr($media) . '" href="' . ggurl($primary_domain) . ggurl($url) . '">');
 					print("\n\n");
 				}
 			}
@@ -125,7 +125,8 @@
 
 				foreach($this->language->GetListOfSupportedLanguageCodes() as $language_code => $language_name) {
 					print("\t");
-					print('<link rel="alternate" hreflang="' . $language_code . '" href="' . $primary_domain . strtok((string)$_SERVER['REQUEST_URI'], '?') . '?language=' . $language_code . '">');
+					$alternate_url = $primary_domain . strtok((string)$_SERVER['REQUEST_URI'], '?') . '?language=' . $language_code;
+					print('<link rel="alternate" hreflang="' . ggattr($language_code) . '" href="' . ggurl($alternate_url) . '">');
 					print("\n");
 				}
 			}

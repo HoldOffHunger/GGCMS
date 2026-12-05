@@ -132,7 +132,7 @@
 	print('<tr><td width="99%">Record Type : </td><td><select name="record-type">');
 	for($i = 0; $i < $record_types_count; $i++) {
 		$record_type = $record_types[$i];
-		print('<option value="' . $record_type . '"');
+		print('<option value="' . ggattr($record_type) . '"');
 		
 		if($record_type == $this->recordtype) {
 			print(' SELECTED="SELECTED"');

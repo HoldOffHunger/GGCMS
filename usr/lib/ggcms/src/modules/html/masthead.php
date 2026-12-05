@@ -180,7 +180,7 @@
 
 			$hint = $this->search_hint ? $this->search_hint : 'Search';
 
-			print('<form class="masthead-search" role="search" action="' . $this->search_action . '" method="get">');
+			print('<form class="masthead-search" role="search" action="' . ggurl($this->search_action) . '" method="get">');
 			print('<label class="sr-only" for="masthead-search-input">Search</label>');
 			print('<input id="masthead-search-input" type="search" name="search" placeholder="' . htmlspecialchars($hint, ENT_QUOTES, 'UTF-8') . '">');
 			print('<button class="btn btn-primary" type="submit">' . $this->search_button . '</button>');

@@ -106,7 +106,7 @@
 			$opening_headers .= '<!DOCTYPE dtbook PUBLIC "-//NISO//DTD dtbook 2005-1//EN\"' . "\n";
 			$opening_headers .= '  "http://www.daisy.org/z3986/2005/dtbook-2005-1.dtd">' . "\n\n";
 			
-			$opening_headers .= '<package xmlns="http://openebook.org/namespaces/oeb-package/1.0/" unique-identifier="' . $this->domain_object->host . '_' . $this->daisy_filename . '">' . "\n\n";
+			$opening_headers .= '<package xmlns="http://openebook.org/namespaces/oeb-package/1.0/" unique-identifier="' . ggattr($this->domain_object->host) . '_' . $this->daisy_filename . '">' . "\n\n";
 			
 			$opening_headers .= "\t" . '<metadata>' . "\n\n";
 			

@@ -1019,7 +1019,7 @@
 					$url .= '?language=' . $language_code;
 				}
 
-				print('<a class="sister-card" href="' . $url . '" title="' . str_replace('"', '&quot;', $site_info_piece['description']) . '">');
+				print('<a class="sister-card" href="' . ggurl($url) . '" title="' . ggattr($site_info_piece['description']) . '">');
 				print('<span class="sister-card-name">' . $site_info_piece['title'] . '</span>');
 				print('<span class="sister-card-slogan">' . $site_info_piece['slogan'] . '</span>');
 				print('</a>');

@@ -73,14 +73,14 @@
 			print('<article class="coll">');
 
 			if($image) {
-				print('<a class="coll-image" href="' . $url . '" tabindex="-1" aria-hidden="true">');
+				print('<a class="coll-image" href="' . ggurl($url) . '" tabindex="-1" aria-hidden="true">');
 				print('<img alt="" loading="lazy" src="' . $this->ImageURL(['image'=>$image]) . '">');
 				print('</a>');
 			}
 
 			print('<div class="coll-body">');
 			print('<p class="kicker">' . $this->kicker . '</p>');
-			print('<h3 class="coll-title"><a href="' . $url . '">' . $child['Title'] . '</a></h3>');
+			print('<h3 class="coll-title"><a href="' . ggurl($url) . '">' . $child['Title'] . '</a></h3>');
 
 			if($child['Subtitle']) {
 				print('<p class="coll-subtitle">' . $child['Subtitle'] . '</p>');
@@ -92,7 +92,7 @@
 				print('<ul class="coll-list">');
 
 				foreach(array_slice($grandchildren, 0, 3) as $grandchild) {
-					print('<li><a href="' . $this->GrandChildURL(['child'=>$child, 'grandchild'=>$grandchild]) . '">' . $grandchild['Title'] . '</a>');
+					print('<li><a href="' . ggurl($this->GrandChildURL(['child'=>$child, 'grandchild'=>$grandchild])) . '">' . $grandchild['Title'] . '</a>');
 
 					$author = $this->Author(['entry'=>$grandchild]);
 
@@ -108,7 +108,7 @@
 				print('<p class="coll-note">' . preg_replace('/Image::(\d+)/', '', $child['description'][0]['Description']) . '</p>');
 			}
 
-			print('<a class="coll-more" href="' . $url . '">' . ($this->more ? $this->more : 'Browse ' . $child['Title']) . ' &rarr;</a>');
+			print('<a class="coll-more" href="' . ggurl($url) . '">' . ($this->more ? $this->more : 'Browse ' . $child['Title']) . ' &rarr;</a>');
 			print('</div>');
 			print('</article>');
 
@@ -170,7 +170,7 @@
 
 			print('<div class="stack-heading' . ($image ? ' has-image' : '') . '">');
 			print('<div class="stack-heading-text">');
-			print('<h3 class="stack-title"><a href="' . $url . '">' . $grandchild['Title'] . '</a></h3>');
+			print('<h3 class="stack-title"><a href="' . ggurl($url) . '">' . $grandchild['Title'] . '</a></h3>');
 
 			$author = $this->Author(['entry'=>$grandchild]);
 
@@ -181,7 +181,7 @@
 			print('</div>');
 
 			if($image) {
-				print('<a class="stack-image" href="' . $url . '" tabindex="-1" aria-hidden="true">');
+				print('<a class="stack-image" href="' . ggurl($url) . '" tabindex="-1" aria-hidden="true">');
 				print('<img alt="" loading="lazy" src="' . $this->ImageURL(['image'=>$image, 'icon'=>TRUE]) . '">');
 				print('</a>');
 			}

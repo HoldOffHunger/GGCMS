@@ -99,7 +99,7 @@
 				$link = $this->that->entry['link'][$i];
 
 				print('<li>');
-				print('<a href="' . $link['URL'] . '">');
+				print('<a href="' . ggurl($link['URL']) . '">');
 				print($link['Title'] ? $link['Title'] : $link['URL']);
 				print('</a>');
 

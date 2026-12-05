@@ -124,7 +124,7 @@
 		
 		if($this->language_object->getLanguageCode() == 'en')
 		{
-			$robots_instructions_text = 'This is the human-readable version of our robots.txt file.  The <a href="' . $primary_url . '/robots.txt">Robots.txt File</a> is what actual search engines will crawl.  An alternate <a href="' . $primary_url . '/robots.xml">Robots.xml File</a> has also been provided if you need something more machine-readable.  The XML version also has a <a href="' . $primary_url . '/robots.xml?humanreadable=1">Robots.xml Human-Readable File</a>.';
+			$robots_instructions_text = 'This is the human-readable version of our robots.txt file.  The <a href="' . ggurl($primary_url) . '/robots.txt">Robots.txt File</a> is what actual search engines will crawl.  An alternate <a href="' . ggurl($primary_url) . '/robots.xml">Robots.xml File</a> has also been provided if you need something more machine-readable.  The XML version also has a <a href="' . ggurl($primary_url) . '/robots.xml?humanreadable=1">Robots.xml Human-Readable File</a>.';
 		}
 		else
 		{
@@ -136,7 +136,7 @@
 			}
 			else
 			{
-				$robots_instructions_text = 'This is the human-readable version of our robots.txt file.  The <a href="' . $primary_url . '/robots.txt">Robots.txt File</a> is what actual search engines will crawl.  An alternate <a href="' . $primary_url . '/robots.xml">Robots.xml File</a> has also been provided if you need something more machine-readable.  The XML version also has a <a href="' . $primary_url . '/robots.xml?humanreadable=1">Robots.xml Human-Readable File</a>.';
+				$robots_instructions_text = 'This is the human-readable version of our robots.txt file.  The <a href="' . ggurl($primary_url) . '/robots.txt">Robots.txt File</a> is what actual search engines will crawl.  An alternate <a href="' . ggurl($primary_url) . '/robots.xml">Robots.xml File</a> has also been provided if you need something more machine-readable.  The XML version also has a <a href="' . ggurl($primary_url) . '/robots.xml?humanreadable=1">Robots.xml Human-Readable File</a>.';
 			}
 		}
 		

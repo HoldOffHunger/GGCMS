@@ -27,7 +27,7 @@
 			$that = $args['that'];
 			$mouseover = 'This is the total count of ' . $that->entry['ChildAdjective'] . ' ' . $that->entry['ChildNounPlural'] . '.';
 			
-			print('<div class="border-2px background-color-gray15 margin-5px float-left" title="' . $mouseover . '">');
+			print('<div class="border-2px background-color-gray15 margin-5px float-left" title="' . ggattr($mouseover) . '">');
 			print('<h3 class="horizontal-left margin-5px font-family-arial">');
 			
 			print($that->entry['ChildAdjective'] . ' ' . $that->entry['ChildNounPlural'] . ' : ' . number_format($that->children_count));

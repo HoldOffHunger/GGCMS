@@ -35,7 +35,7 @@
 			}
 			
 			header($_SERVER['SERVER_PROTOCOL'] . ' 200 OK');
-			header('Content-Disposition: inline; filename="' . addcslashes($image['filename'], '"\\') . '"');
+			header('Content-Disposition: inline; filename="' . ggattr(addcslashes($image['filename'], '"\\')) . '"');
 			header('Content-Type: ' . $image['mimetype']);
 			header('X-Content-Type-Options: nosniff');
 			

@@ -259,7 +259,7 @@
 
 			foreach($this->that->link as $link) {
 				if($link['URL']) {
-					$line = '&bull; <a href="' . $link['URL'] . '" target="_blank">' . $link['Title'];
+					$line = '&bull; <a href="' . ggurl($link['URL']) . '" target="_blank">' . $link['Title'];
 
 					if($link['Language']) {
 						$line .= ' (' . $link['Language'] . ')';

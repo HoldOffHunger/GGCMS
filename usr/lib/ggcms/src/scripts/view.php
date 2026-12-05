@@ -865,9 +865,9 @@
 						$image_code .= 'style="margin:0px;" ';
 						
 						if($real_height > 0) {
-							$image_code .= 'height="' . $real_height . '" ';
+							$image_code .= 'height="' . ggattr($real_height) . '" ';
 						} elseif($real_width > 0) {
-							$image_code .= 'width="' . $real_width . '" ';
+							$image_code .= 'width="' . ggattr($real_width) . '" ';
 						}
 						
 						$image_code .= '>';
@@ -967,9 +967,9 @@
 						$image_code .= 'style="margin:0px;" ';
 						
 						if($real_height > 0) {
-							$image_code .= 'height="' . $real_height . '" ';
+							$image_code .= 'height="' . ggattr($real_height) . '" ';
 						} elseif($real_width > 0) {
-							$image_code .= 'width="' . $real_width . '" ';
+							$image_code .= 'width="' . ggattr($real_width) . '" ';
 						}
 						
 						$image_code .= '>';

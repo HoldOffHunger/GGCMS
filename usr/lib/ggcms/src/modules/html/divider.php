@@ -6,17 +6,17 @@
 			
 			if($args['id'])
 			{
-				print(' id="' . $args['id'] . '"');
+				print(' id="' . ggattr($args['id']) . '"');
 			}
 			
 			if($args['class'])
 			{
-				print(' class="' . $args['class'] . '"');
+				print(' class="' . ggattr($args['class']) . '"');
 			}
 			
 			if($args['title'])
 			{
-				print(' title="' . $args['title'] . '"');
+				print(' title="' . ggattr($args['title']) . '"');
 			}
 			
 			print('>');

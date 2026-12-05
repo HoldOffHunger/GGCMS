@@ -47,7 +47,7 @@
 				print('</div>');
 			}
 
-			print('<input type="hidden" name="userid" id="userid" class="userid" value="' . $this->that->handler->authentication->user_session['User.id'] . '">' . "\n\n");
+			print('<input type="hidden" name="userid" id="userid" class="userid" value="' . ggattr($this->that->handler->authentication->user_session['User.id']) . '">' . "\n\n");
 			print('<input type="hidden" name="logout" id="logout" class="logout" value="' . htmlspecialchars($this->that->Param('logout'), ENT_QUOTES, 'UTF-8') . '">' . "\n\n");
 
 			if($this->that->user_likedislike && $this->that->user_likedislike['id']) {
@@ -142,7 +142,7 @@
 				print('<li class="comment">');
 				print('<p class="comment-meta">');
 				print('<a class="comment-author" href="/users.php?action=viewuser&amp;user=' . urlencode($comment['user']['Username']) . '">' . $comment['user']['Username'] . '</a>');
-				print(' <time datetime="' . date('c', $date_epoch_time) . '">' . date("F j, Y", $date_epoch_time) . '</time>');
+				print(' <time datetime="' . ggattr(date('c', $date_epoch_time)) . '">' . date("F j, Y", $date_epoch_time) . '</time>');
 				print('</p>');
 
 				$comments_text = strip_tags($comment['Comment']);

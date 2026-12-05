@@ -427,7 +427,7 @@
 			
 			for($i = 0; $i < $associations_count; $i++) {
 				$association = $associations[$i];
-				print('<option title="[' . $association['id'] . ']" value="' . $association['id'] . '"');
+				print('<option title="[' . $association['id'] . ']" value="' . ggattr($association['id']) . '"');
 				if($selected === $association['id']) {
 					print(' SELECTED="SELECTED"');
 				}
@@ -463,7 +463,7 @@
 			for($i = 0; $i < $association_types_count; $i++) {
 				$association_type = $association_types[$i];
 				
-				$datalist .= '<option value="' . $association_type . '"></option>';
+				$datalist .= '<option value="' . ggattr($association_type) . '"></option>';
 			}
 			
 			$datalist .= '</datalist>';

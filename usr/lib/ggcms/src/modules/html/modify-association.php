@@ -75,7 +75,7 @@
 				return TRUE;
 			}
 
-			print('<select' . ($class ? ' class="' . $class . '"' : '') . ' name="' . $name . '">');
+			print('<select' . ($class ? ' class="' . ggattr($class) . '"' : '') . ' name="' . ggattr($name) . '">');
 			$this->that->displayAssociations($this->AssociationsArgs($args));
 			print('</select>');
 
@@ -97,7 +97,7 @@
 			// one, empty or not.
 
 		public function TypeInput($args) {
-			$input = '<input type="text" list="' . $args['list'] . '" name="' . $this->Name($args) . '" class="' . $args['name'] . '" size="40" maxlength="255"';
+			$input = '<input type="text" list="' . ggattr($args['list']) . '" name="' . ggattr($this->Name($args)) . '" class="' . ggattr($args['name']) . '" size="40" maxlength="255"';
 
 			if($args['mode'] !== 'hidden') {
 				$input .= ' value="' . htmlspecialchars((string)($args['record'][$args['field']] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') . '"';

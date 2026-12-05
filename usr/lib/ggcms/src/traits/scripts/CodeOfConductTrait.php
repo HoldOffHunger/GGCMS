@@ -3385,9 +3385,9 @@
 			$base_directory = $this->getImageBaseDirectory();
 			
 			$markup =
-				'<img src="' . $base_directory .
+				'<img src="' . ggurl($base_directory) .
 				$image['filename'] .
-				'" title="' . $this->handler->abstractglobals->language_script->ImageIconTextDesignedBy() . ' ' .
+				'" title="' . ggattr($this->handler->abstractglobals->language_script->ImageIconTextDesignedBy()) . ' ' .
 				$image['creator'] . ', ' .
 				$image['license'] . ' ' . $this->handler->abstractglobals->language_script->ImageIconTextLicense() . ', ' .
 				$this->handler->abstractglobals->language_script->ImageIconTextFrom() . ' ' .
@@ -3409,9 +3409,9 @@
 			$base_directory = $this->getImageBaseDirectory();
 			
 			$markup =
-				'<img src="' . $base_directory .
+				'<img src="' . ggurl($base_directory) .
 				$image['filename'] .
-				'" title="' . $this->handler->abstractglobals->language_script->ImageIconTextDesignedBy() . ' ' .
+				'" title="' . ggattr($this->handler->abstractglobals->language_script->ImageIconTextDesignedBy()) . ' ' .
 				$image['creator'] . ', ' .
 				$image['license'] . ' ' . $this->handler->abstractglobals->language_script->ImageIconTextLicense() . ', ' .
 				$this->handler->abstractglobals->language_script->ImageIconTextFrom() . ' ' .

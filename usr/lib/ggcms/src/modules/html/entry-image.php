@@ -107,16 +107,16 @@
 
 				$directory = '/image/' . implode('/', str_split($image['FileDirectory'])) . '/';
 				$whole = ((int) $image['PixelWidth'] > 0 && (int) $image['PixelWidth'] <= $largest_inline_width);
-				$alt = htmlentities((string) ($image['Title'] ?: $this->that->entry['Title']));
+				$alt = (string) ($image['Title'] ?: $this->that->entry['Title']);
 
 				print('<figure class="lead-picture' . ($whole ? '' : ' is-scan') . '">');
-				print('<a href="' . $directory . $image['FileName'] . '" target="_blank">');
+				print('<a href="' . ggurl($directory) . ggurl($image['FileName']) . '" target="_blank">');
 
 				if($whole) {
-					print('<img alt="' . $alt . '" width="' . (int) $image['PixelWidth'] . '" height="' . (int) $image['PixelHeight'] . '" src="' . $directory . $image['FileName'] . '">');
+					print('<img alt="' . ggattr($alt) . '" width="' . (int) $image['PixelWidth'] . '" height="' . (int) $image['PixelHeight'] . '" src="' . ggurl($directory) . ggurl($image['FileName']) . '">');
 				}
 				else {
-					print('<img alt="' . $alt . '" width="' . (int) $image['IconPixelWidth'] . '" height="' . (int) $image['IconPixelHeight'] . '" src="' . $directory . $image['IconFileName'] . '">');
+					print('<img alt="' . ggattr($alt) . '" width="' . (int) $image['IconPixelWidth'] . '" height="' . (int) $image['IconPixelHeight'] . '" src="' . ggurl($directory) . ggurl($image['IconFileName']) . '">');
 				}
 
 				print('</a>');
@@ -133,7 +133,7 @@
 					}
 
 					if(!$whole) {
-						print('<a href="' . $directory . $image['FileName'] . '" target="_blank">The full scan, ' . number_format((int) $image['PixelWidth']) . ' &times; ' . number_format((int) $image['PixelHeight']) . ' pixels</a>');
+						print('<a href="' . ggurl($directory) . ggurl($image['FileName']) . '" target="_blank">The full scan, ' . number_format((int) $image['PixelWidth']) . ' &times; ' . number_format((int) $image['PixelHeight']) . ' pixels</a>');
 					}
 
 					print('</figcaption>');

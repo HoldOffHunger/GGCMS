@@ -103,7 +103,7 @@
 					$format = $formats[$type];
 					$label = !empty($format['label']) ? $format['label'] : $labels[$type];
 
-					print('<li><a href="' . $format['url'] . '" rel="nofollow">' . $label . '</a></li>');
+					print('<li><a href="' . ggurl($format['url']) . '" rel="nofollow">' . $label . '</a></li>');
 				}
 
 				print('</ul>');

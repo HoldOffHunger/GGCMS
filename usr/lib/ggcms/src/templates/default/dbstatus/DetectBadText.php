@@ -199,19 +199,19 @@ print('<center>');
 	print('<br>');
 	
 	print('First Correction To Test : ');
-	print('<input type="text" name="correction-id-start" value="' . $this->correction_start_id . '"> (first: 1)');
+	print('<input type="text" name="correction-id-start" value="' . ggattr($this->correction_start_id) . '"> (first: 1)');
 	print('<br>');
 	
 	print('Last Correction To Test : ');
-	print('<input type="text" name="correction-id-last" value="' . $this->correction_end_id . '"> (normal-last: ' . $this->misspellingscount . '; intensive-last: ' . $this->intensivemisspellingscount . ')');
+	print('<input type="text" name="correction-id-last" value="' . ggattr($this->correction_end_id) . '"> (normal-last: ' . $this->misspellingscount . '; intensive-last: ' . $this->intensivemisspellingscount . ')');
 	print('<br>');
 	
 	print('First Entry To Test : ');
-	print('<input type="text" name="entry-id-start" value="' . $this->maxmin['min'] . '">');
+	print('<input type="text" name="entry-id-start" value="' . ggattr($this->maxmin['min']) . '">');
 	print('<br>');
 	
 	print('Last Entry To Test : ');
-	print('<input type="text" name="entry-id-last" value="' . $this->maxmin['max'] . '">');
+	print('<input type="text" name="entry-id-last" value="' . ggattr($this->maxmin['max']) . '">');
 	print('<br>');
 	
 	$type_args = [

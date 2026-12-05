@@ -272,7 +272,7 @@
 					}
 
 					foreach(($child['link'] ?? []) as $link) {
-						$document .= '<p><a href="' . $link['URL'] . '">' . $link['URL'] . '</a></p>';
+						$document .= '<p><a href="' . ggurl($link['URL']) . '">' . $link['URL'] . '</a></p>';
 					}
 
 					if(!empty($child['textbody'])) {
@@ -299,7 +299,7 @@
 
 				foreach($entry['link'] as $link) {
 					$document .= '<blockquote> &bull; <b>' . $link['Title'] . '</b><br>';
-					$document .= '<a href="' . $link['URL'] . '">' . $link['URL'] . '</a>';
+					$document .= '<a href="' . ggurl($link['URL']) . '">' . $link['URL'] . '</a>';
 					$document .= '</blockquote>' . "\n";
 				}
 			}

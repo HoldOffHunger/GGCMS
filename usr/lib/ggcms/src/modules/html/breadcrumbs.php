@@ -102,7 +102,7 @@
 						
 						$link_list .= '/' . $record['Code'];
 						
-						print('<a href="' . $this->that->handler->domain->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]) . $link_list . '/view.php');
+						print('<a href="' . $this->that->handler->domain->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]) . ggurl($link_list) . '/view.php');
 						
 						if($this->action) {
 							print('?action=' . $this->action);

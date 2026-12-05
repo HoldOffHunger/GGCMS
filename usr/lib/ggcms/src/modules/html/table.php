@@ -20,39 +20,39 @@
 			print('<table');
 			
 			if($table_id) {
-				print(' id="' . $table_id . '"');
+				print(' id="' . ggattr($table_id) . '"');
 			}
 			
 			if($table_class) {
-				print(' class="' . $table_class . '"');
+				print(' class="' . ggattr($table_class) . '"');
 			}
 			
 			if($table_title) {
-				print(' title="' . $table_title . '"');
+				print(' title="' . ggattr($table_title) . '"');
 			}
 			
 			if($table_align) {
-				print(' align="' . $table_align . '"');
+				print(' align="' . ggattr($table_align) . '"');
 			}
 			
 			if($table_bgcolor) {
-				print(' bgcolor="' . $table_bgcolor . '"');
+				print(' bgcolor="' . ggattr($table_bgcolor) . '"');
 			}
 			
 			if($table_border) {
-				print(' border="' . $table_border . '"');
+				print(' border="' . ggattr($table_border) . '"');
 			}
 			
 			if($table_cellpadding) {
-				print(' cellpadding="' . $table_cellpadding . '"');
+				print(' cellpadding="' . ggattr($table_cellpadding) . '"');
 			}
 			
 			if($table_cellspacing) {
-				print(' cellspacing="' . $table_cellspacing . '"');
+				print(' cellspacing="' . ggattr($table_cellspacing) . '"');
 			}
 			
 			if($table_width) {
-				print(' width="' . $table_width . '"');
+				print(' width="' . ggattr($table_width) . '"');
 			}
 			
 			print('>');
@@ -143,47 +143,47 @@
 			}
 			
 			if($cell_id) {
-				print(' id="' . $cell_id . '"');
+				print(' id="' . ggattr($cell_id) . '"');
 			}
 			
 			if($cell_class) {
-				print(' class="' . $cell_class . '"');
+				print(' class="' . ggattr($cell_class) . '"');
 			}
 			
 			if($cell_title) {
-				print(' title="' . $cell_title . '"');
+				print(' title="' . ggattr($cell_title) . '"');
 			}
 			
 			if($cell_align) {
-				print(' align="' . $cell_align . '"');
+				print(' align="' . ggattr($cell_align) . '"');
 			}
 			
 			if($cell_bgcolor) {
-				print(' bgcolor="' . $cell_bgcolor . '"');
+				print(' bgcolor="' . ggattr($cell_bgcolor) . '"');
 			}
 			
 			if($cell_colspan) {
-				print(' colspan="' . $cell_colspan . '"');
+				print(' colspan="' . ggattr($cell_colspan) . '"');
 			}
 			
 			if($cell_headers) {
-				print(' headers="' . $cell_headers . '"');
+				print(' headers="' . ggattr($cell_headers) . '"');
 			}
 			
 			if($cell_height) {
-				print(' height="' . $cell_height . '"');
+				print(' height="' . ggattr($cell_height) . '"');
 			}
 			
 			if($cell_rowspan) {
-				print(' rowspan="' . $cell_rowspan . '"');
+				print(' rowspan="' . ggattr($cell_rowspan) . '"');
 			}
 			
 			if($cell_valign) {
-				print(' valign="' . $cell_valign . '"');
+				print(' valign="' . ggattr($cell_valign) . '"');
 			}
 			
 			if($cell_width) {
-				print(' width="' . $cell_width . '"');
+				print(' width="' . ggattr($cell_width) . '"');
 			}
 			
 			print('>');
@@ -203,27 +203,27 @@
 			print('<tr');
 			
 			if($row_id) {
-				print(' id="' . $row_id . '"');
+				print(' id="' . ggattr($row_id) . '"');
 			}
 			
 			if($row_class) {
-				print(' class="' . $row_class . '"');
+				print(' class="' . ggattr($row_class) . '"');
 			}
 			
 			if($row_title) {
-				print(' title="' . $row_title . '"');
+				print(' title="' . ggattr($row_title) . '"');
 			}
 			
 			if($row_align) {
-				print(' align="' . $row_align . '"');
+				print(' align="' . ggattr($row_align) . '"');
 			}
 			
 			if($row_bgcolor) {
-				print(' bgcolor="' . $row_bgcolor . '"');
+				print(' bgcolor="' . ggattr($row_bgcolor) . '"');
 			}
 			
 			if($row_valign) {
-				print(' valign="' . $row_valign . '"');
+				print(' valign="' . ggattr($row_valign) . '"');
 			}
 			
 			print('>');
