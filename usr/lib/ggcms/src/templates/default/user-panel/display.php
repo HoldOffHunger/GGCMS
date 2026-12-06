@@ -68,7 +68,9 @@
 	
 	$entryindexheader->Display();
 	
-	print('<p class="horizontal-center"><a href="/user-preferences.php">Reader preferences</a></p>');
+	$preferences_text = $this->handler->globals->mainmenu['preferences']['text'] ?? [];
+	$preferences_label = $preferences_text[$this->language_object->getLanguageCode()] ?? ($preferences_text['en'] ?? 'Preferences');
+	print('<p class="horizontal-center"><a href="/user-preferences.php">' . htmlspecialchars($preferences_label, ENT_QUOTES, 'UTF-8') . '</a></p>');
 
 			// Basic Divider Arguments
 		
