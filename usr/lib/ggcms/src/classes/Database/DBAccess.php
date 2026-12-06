@@ -57,8 +57,11 @@
 			$this->hardcoded_table_entries = $hardcoded_table_entries;
 			
 			if($this->handler->globals->useDBFileCache()) {
-				ggreq('classes/Database/DBFileCache.php');
-				
+					// warroom.php and dbstatus.php open one DBAccess per site.
+				if(!class_exists('DBFileCache', FALSE)) {
+					ggreq('classes/Database/DBFileCache.php');
+				}
+
 				$this->db_file_cache = new DBFileCache($args);
 			}
 			

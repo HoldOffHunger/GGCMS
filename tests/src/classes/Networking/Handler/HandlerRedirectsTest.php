@@ -382,10 +382,19 @@
 				[['1'], 0],
 			];
 
+			$_SERVER['REQUEST_URI'] = '/?id=1';
+
 			foreach($cases as [$value, $expected]) {
 				$redirects->handler->query = new HandlerRedirectsTestQuery($value);
 
 				$this->assertSame($expected, $redirects->PermalinkId(), 'id ' . var_export($value, TRUE));
+			}
+
+				// A named script keeps its own id.
+			$redirects->handler->query = new HandlerRedirectsTestQuery('1745');
+			foreach(['/?id=1745'=>1745, '/english/myth/?id=1745'=>1745, '/warroom.php?action=viewError&id=1745'=>0, '/News.PHP?id=1745'=>0] as $uri=>$expected) {
+				$_SERVER['REQUEST_URI'] = $uri;
+				$this->assertSame($expected, $redirects->PermalinkId(), $uri);
 			}
 		}
 

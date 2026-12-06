@@ -550,10 +550,11 @@
 			];
 			
 			$client_db = new DBAccess($client_db_args);
-			
+			$client_db->DBStart();
+
 			return $client_db;
 		}
-		
+
 				// ** HTML FORMAT DATA ** //
 		
 			// Title

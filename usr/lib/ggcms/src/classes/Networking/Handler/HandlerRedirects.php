@@ -1247,9 +1247,21 @@
 				Digits, or nothing.  An id that is not a number is ignored
 				entirely rather than read as one: (int) made '12abc' a permalink
 				to assignment 12, and logged 'abc' as a bad permalink 0.
+
+				And never on a named script.  Every permalink the engine writes
+				is /?id=N, but warroom.php, news.php and the other tools use id
+				for their own records, so warroom.php?action=viewError&id=1745
+				was answered with entry 1745 -- a War and Peace chapter on
+				RevoltLib -- and no error's details could be opened.
 			*/
 
 		public function PermalinkId() {
+			$path = strtok((string)($_SERVER['REQUEST_URI'] ?? '/'), '?');
+
+			if(str_ends_with(strtolower((string)$path), '.php')) {
+				return 0;
+			}
+
 			$id = $this->handler->query->Parameter(['parameter'=>'id']);
 
 			if(!is_string($id) && !is_int($id)) {

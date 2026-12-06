@@ -177,24 +177,30 @@
 			// View All Primary Hosts
 			// -------------------------------------------------
 			
-		public function ViewAllPrimaryHosts() {
-			$primary_directory_location = GGCMS_DIR;
-			
-			$primary_directory_location_contents = scandir($primary_directory_location);
-			
+			/*
+				Every installed site, as revoltlib.com and so on.
+
+				This used to look for folders named like revoltlib.com in the
+				engine's own directory, which is where sites lived before the
+				engine moved to /usr/lib/ggcms and their settings to
+				/etc/ggcms/com.<site>.php.  After the move it found nothing, so
+				warroom.php reported "No unresolved errors" and dbstatus.php
+				listed no hosts, whatever the tables held.  The settings file is
+				what makes a site installed, so that is what is read.
+			*/
+
+		public function ViewAllPrimaryHosts($args=[]) {
+			$directory = $args['directory'] ?? GGCMS_CONFIG_DIR;
 			$primary_hosts = [];
-			$acceptable_host_extensions = ['com'];
-			
-			foreach($primary_directory_location_contents as $primary_item) {
-				if($primary_item != '.' && $primary_item != '..') {
-					foreach($acceptable_host_extensions as $acceptable_host_extension) {
-						if(preg_match("#\." . $acceptable_host_extension . "$#", $primary_item)) {
-							$primary_hosts [] = $primary_item;
-						}
-					}
+
+			foreach((array) @scandir($directory) as $item) {
+				if(preg_match('/^com\.([a-z0-9\-]+)\.php$/i', (string) $item, $matches)) {
+					$primary_hosts[] = $matches[1] . '.com';
 				}
 			}
-			
+
+			sort($primary_hosts);
+
 			return $primary_hosts;
 		}
 		

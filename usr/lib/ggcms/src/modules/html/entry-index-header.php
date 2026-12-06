@@ -17,7 +17,8 @@
 			$this->sub2_text = $args['sub2_text'];
 			$this->sub_title = $args['sub_title'];
 			
-			$this->record_list_count = count($this->that->record_list);
+				// The dbstatus.php pages borrow this header and have no record list.
+			$this->record_list_count = is_countable($this->that->record_list ?? NULL) ? count($this->that->record_list) : 0;
 		}
 		
 			/*
