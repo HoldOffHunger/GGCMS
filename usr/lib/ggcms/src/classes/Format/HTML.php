@@ -170,7 +170,7 @@
 
 		public function StartHTML_HTML_Start() {
 			print('<!DOCTYPE html>' . "\n");
-			print('<html lang="' . $this->html_data['contentlanguage'] . '">');
+			print('<html lang="' . ggattr($this->html_data['contentlanguage']) . '">');
 		}
 		
 			// HTML Head
@@ -364,7 +364,7 @@
 				
 				print("\t");
 				print('<meta property="og:title" content="');
-				print(str_replace('"', '&quot;', $this->html_data['title']));
+				print(ggattr($this->html_data['title']));
 				print('">');
 			}
 			$this->script->HTMLHeadDisplayExtra_Title();
@@ -423,13 +423,13 @@
 			if($this->html_data['description']) {
 				print("\t");
 				print('<meta name="description" content="');
-				print(str_replace('"', '&quot;', $this->html_data['description']));
+				print(ggattr($this->html_data['description']));
 				print('">');
 				print("\n");
 				
 				print("\t");
 				print('<meta property="og:description" content="');
-				print(str_replace('"', '&quot;', $this->html_data['description']));
+				print(ggattr($this->html_data['description']));
 				print('">');
 				print("\n");
 			}
@@ -437,7 +437,7 @@
 			if($this->html_data['abstract']) {
 				print("\t");
 				print('<meta name="abstract" content="');
-				print(str_replace('"', '&quot;', $this->html_data['abstract']));
+				print(ggattr($this->html_data['abstract']));
 				print('">');
 				print("\n");
 			}
@@ -445,7 +445,7 @@
 			if($this->html_data['keywords']) {
 				print("\t");
 				print('<meta name="keywords" content="');
-				print(str_replace('"', '&quot;', $this->html_data['keywords']));
+				print(ggattr($this->html_data['keywords']));
 				print('">');
 				print("\n");
 			}
@@ -453,7 +453,7 @@
 			if($this->html_data['newskeywords']) {
 				print("\t");
 				print('<meta name="news_keywords" content="');
-				print(str_replace('"', '&quot;', $this->html_data['newskeywords']));
+				print(ggattr($this->html_data['newskeywords']));
 				print('">');
 				print("\n");
 			}
@@ -461,7 +461,7 @@
 			if($this->html_data['classification']) {
 				print("\t");
 				print('<meta name="classification" content="');
-				print(str_replace('"', '&quot;', $this->html_data['classification']));
+				print(ggattr($this->html_data['classification']));
 				print('">');
 				print("\n");
 			}
@@ -485,7 +485,7 @@
 			if($this->html_data['author']) {
 				print("\t");
 				print('<meta name="author" content="');
-				print(str_replace('"', '&quot;', $this->html_data['author']));
+				print(ggattr($this->html_data['author']));
 				print('">');
 				print("\n");
 			}
@@ -493,7 +493,7 @@
 			if($this->html_data['contact']) {
 				print("\t");
 				print('<meta name="contact" content="');
-				print(str_replace('"', '&quot;', $this->html_data['contact']));
+				print(ggattr($this->html_data['contact']));
 				print('">');
 				print("\n");
 			}
@@ -501,7 +501,7 @@
 			if($this->html_data['replyto']) {
 				print("\t");
 				print('<meta name="reply-to" content="');
-				print(str_replace('"', '&quot;', $this->html_data['replyto']));
+				print(ggattr($this->html_data['replyto']));
 				print('">');
 				print("\n");
 			}
@@ -509,7 +509,7 @@
 			if($this->html_data['webauthor']) {
 				print("\t");
 				print('<meta name="web_author" content="');
-				print(str_replace('"', '&quot;', $this->html_data['webauthor']));
+				print(ggattr($this->html_data['webauthor']));
 				print('">');
 				print("\n");
 			}
@@ -517,7 +517,7 @@
 			if($this->html_data['copyright']) {
 				print("\t");
 				print('<meta name="copyright" content="');
-				print(str_replace('"', '&quot;', $this->html_data['copyright']));
+				print(ggattr($this->html_data['copyright']));
 				print('">');
 				print("\n");
 			}
@@ -833,7 +833,7 @@
 			if($this->html_data['dctitle']) {
 				print("\t");
 				print('<meta name="dc.title" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dctitle']));
+				print(ggattr($this->html_data['dctitle']));
 				print('">');
 				print("\n");
 			}
@@ -841,7 +841,7 @@
 			if($this->html_data['dccreator']) {
 				print("\t");
 				print('<meta name="dc.creator" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dccreator']));
+				print(ggattr($this->html_data['dccreator']));
 				print('">');
 				print("\n");
 			}
@@ -849,7 +849,7 @@
 			if($this->html_data['dcsubject']) {
 				print("\t");
 				print('<meta name="dc.subject" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dcsubject']));
+				print(ggattr($this->html_data['dcsubject']));
 				print('">');
 				print("\n");
 			}
@@ -857,7 +857,7 @@
 			if($this->html_data['dcdescription']) {
 				print("\t");
 				print('<meta name="dc.description" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dcdescription']));
+				print(ggattr($this->html_data['dcdescription']));
 				print('">');
 				print("\n");
 			}
@@ -865,7 +865,7 @@
 			if($this->html_data['dcpublisher']) {
 				print("\t");
 				print('<meta name="dc.publisher" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dcpublisher']));
+				print(ggattr($this->html_data['dcpublisher']));
 				print('">');
 				print("\n");
 			}
@@ -873,7 +873,7 @@
 			if($this->html_data['dccontributor']) {
 				print("\t");
 				print('<meta name="dc.contributor" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dccontributor']));
+				print(ggattr($this->html_data['dccontributor']));
 				print('">');
 				print("\n");
 			}
@@ -881,7 +881,7 @@
 			if($this->html_data['dcdate']) {
 				print("\t");
 				print('<meta name="dc.date" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dcdate']));
+				print(ggattr($this->html_data['dcdate']));
 				print('">');
 				print("\n");
 			}
@@ -889,7 +889,7 @@
 			if($this->html_data['dctype']) {
 				print("\t");
 				print('<meta name="dc.type" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dctype']));
+				print(ggattr($this->html_data['dctype']));
 				print('">');
 				print("\n");
 			}
@@ -897,7 +897,7 @@
 			if($this->html_data['dcformat']) {
 				print("\t");
 				print('<meta name="dc.format" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dcformat']));
+				print(ggattr($this->html_data['dcformat']));
 				print('">');
 				print("\n");
 			}
@@ -905,7 +905,7 @@
 			if($this->html_data['dcidentifier']) {
 				print("\t");
 				print('<meta name="dc.identifier" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dcidentifier']));
+				print(ggattr($this->html_data['dcidentifier']));
 				print('">');
 				print("\n");
 			}
@@ -913,7 +913,7 @@
 			if($this->html_data['dcsource']) {
 				print("\t");
 				print('<meta name="dc.source" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dcsource']));
+				print(ggattr($this->html_data['dcsource']));
 				print('">');
 				print("\n");
 			}
@@ -929,7 +929,7 @@
 			if($this->html_data['dcrelation']) {
 				print("\t");
 				print('<meta name="dc.relation" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dcrelation']));
+				print(ggattr($this->html_data['dcrelation']));
 				print('">');
 				print("\n");
 			}
@@ -937,7 +937,7 @@
 			if($this->html_data['dccoverage']) {
 				print("\t");
 				print('<meta name="dc.coverage" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dccoverage']));
+				print(ggattr($this->html_data['dccoverage']));
 				print('">');
 				print("\n");
 			}
@@ -945,7 +945,7 @@
 			if($this->html_data['dcrights']) {
 				print("\t");
 				print('<meta name="dc.rights" content="');
-				print(str_replace('"', '&quot;', $this->html_data['dcrights']));
+				print(ggattr($this->html_data['dcrights']));
 				print('">');
 				print("\n");
 			}
@@ -1011,83 +1011,83 @@
 			$primary_domain = $this->handler->domain->GetPrimaryDomain(['www'=>1, 'secure'=>$this->domain_object->secure]);
 			
 			if(data_isfile('favicon.ico', $this->handler)) {
-				print("\t" . '<link rel="icon" href="' . $primary_domain . '/favicon.ico" type="image/x-icon">' . "\n");
-				print("\t" . '<link rel="shortcut icon" href="' . $primary_domain . '/favicon.ico" type="image/x-icon">' . "\n");
+				print("\t" . '<link rel="icon" href="' . ggurl($primary_domain) . '/favicon.ico" type="image/x-icon">' . "\n");
+				print("\t" . '<link rel="shortcut icon" href="' . ggurl($primary_domain) . '/favicon.ico" type="image/x-icon">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('apple-touch-icon-57x57.png', $this->handler)) {
-				print("\t" . '<link rel="apple-touch-icon" sizes="57x57" href="' . $primary_domain . '/apple-touch-icon-57x57.png">' . "\n");
+				print("\t" . '<link rel="apple-touch-icon" sizes="57x57" href="' . ggurl($primary_domain) . '/apple-touch-icon-57x57.png">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('apple-touch-icon-60x60.png', $this->handler)) {
-				print("\t" . '<link rel="apple-touch-icon" sizes="60x60" href="' . $primary_domain . '/apple-touch-icon-60x60.png">' . "\n");
+				print("\t" . '<link rel="apple-touch-icon" sizes="60x60" href="' . ggurl($primary_domain) . '/apple-touch-icon-60x60.png">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('apple-touch-icon-72x72.png', $this->handler)) {
-				print("\t" . '<link rel="apple-touch-icon" sizes="72x72" href="' . $primary_domain . '/apple-touch-icon-72x72.png">' . "\n");
+				print("\t" . '<link rel="apple-touch-icon" sizes="72x72" href="' . ggurl($primary_domain) . '/apple-touch-icon-72x72.png">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('apple-touch-icon-76x76.png', $this->handler)) {
-				print("\t" . '<link rel="apple-touch-icon" sizes="76x76" href="' . $primary_domain . '/apple-touch-icon-76x76.png">' . "\n");
+				print("\t" . '<link rel="apple-touch-icon" sizes="76x76" href="' . ggurl($primary_domain) . '/apple-touch-icon-76x76.png">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('apple-touch-icon-114x114.png', $this->handler)) {
-				print("\t" . '<link rel="apple-touch-icon" sizes="114x114" href="' . $primary_domain . '/apple-touch-icon-114x114.png">' . "\n");
+				print("\t" . '<link rel="apple-touch-icon" sizes="114x114" href="' . ggurl($primary_domain) . '/apple-touch-icon-114x114.png">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('apple-touch-icon-120x120.png', $this->handler)) {
-				print("\t" . '<link rel="apple-touch-icon" sizes="120x120" href="' . $primary_domain . '/apple-touch-icon-120x120.png">' . "\n");
+				print("\t" . '<link rel="apple-touch-icon" sizes="120x120" href="' . ggurl($primary_domain) . '/apple-touch-icon-120x120.png">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('apple-touch-icon-144x144.png', $this->handler)) {
-				print("\t" . '<link rel="apple-touch-icon" sizes="144x144" href="' . $primary_domain . '/apple-touch-icon-144x144.png">' . "\n");
+				print("\t" . '<link rel="apple-touch-icon" sizes="144x144" href="' . ggurl($primary_domain) . '/apple-touch-icon-144x144.png">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('apple-touch-icon-152x152.png', $this->handler)) {
-				print("\t" . '<link rel="apple-touch-icon" sizes="152x152" href="' . $primary_domain . '/apple-touch-icon-152x152.png">' . "\n");
+				print("\t" . '<link rel="apple-touch-icon" sizes="152x152" href="' . ggurl($primary_domain) . '/apple-touch-icon-152x152.png">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('apple-touch-icon-180x180.png', $this->handler)) {
-				print("\t" . '<link rel="apple-touch-icon" sizes="180x180" href="' . $primary_domain . '/apple-touch-icon-180x180.png">' . "\n");
+				print("\t" . '<link rel="apple-touch-icon" sizes="180x180" href="' . ggurl($primary_domain) . '/apple-touch-icon-180x180.png">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('favicon-32x32.png', $this->handler)) {
-				print("\t" . '<link rel="icon" type="image/png" href="' . $primary_domain . '/favicon-32x32.png" sizes="32x32">' . "\n");
+				print("\t" . '<link rel="icon" type="image/png" href="' . ggurl($primary_domain) . '/favicon-32x32.png" sizes="32x32">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('android-chrome-192x192.png', $this->handler)) {
-				print("\t" . '<link rel="icon" type="image/png" href="' . $primary_domain . '/android-chrome-192x192.png" sizes="192x192">' . "\n");
+				print("\t" . '<link rel="icon" type="image/png" href="' . ggurl($primary_domain) . '/android-chrome-192x192.png" sizes="192x192">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('favicon-96x96.png', $this->handler)) {
-				print("\t" . '<link rel="icon" type="image/png" href="' . $primary_domain . '/favicon-96x96.png" sizes="96x96">' . "\n");
+				print("\t" . '<link rel="icon" type="image/png" href="' . ggurl($primary_domain) . '/favicon-96x96.png" sizes="96x96">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('favicon-16x16.png', $this->handler)) {
-				print("\t" . '<link rel="icon" type="image/png" href="' . $primary_domain . '/favicon-16x16.png" sizes="16x16">' . "\n");
+				print("\t" . '<link rel="icon" type="image/png" href="' . ggurl($primary_domain) . '/favicon-16x16.png" sizes="16x16">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('manifest.json', $this->handler)) {
-				print("\t" . '<link rel="manifest" href="' . $primary_domain .  '/manifest.json">' . "\n");
+				print("\t" . '<link rel="manifest" href="' . ggurl($primary_domain) .  '/manifest.json">' . "\n");
 				$displayed = 1;
 			}
 			
 			if(data_isfile('safari-pinned-tab.svg', $this->handler)) {
-				print("\t" . '<link rel="mask-icon" href="' . $primary_domain . '/safari-pinned-tab.svg" color="#5bbad5">' . "\n");
+				print("\t" . '<link rel="mask-icon" href="' . ggurl($primary_domain) . '/safari-pinned-tab.svg" color="#5bbad5">' . "\n");
 				$displayed = 1;
 			}
 			
@@ -1105,7 +1105,7 @@
 			
 			if($displayed) {
 				print("\t" . '<meta name="msapplication-TileColor" content="#da532c">' . "\n");
-				print("\t" . '<meta name="msapplication-TileImage" content="' . $primary_domain . '/mstile-144x144.png">' . "\n");
+				print("\t" . '<meta name="msapplication-TileImage" content="' . ggattr($primary_domain) . '/mstile-144x144.png">' . "\n");
 				print("\t" . '<meta name="theme-color" content="#ffffff">');
 			} else {
 				print("\t" . '<!-- Not Available -->');

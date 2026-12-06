@@ -1164,13 +1164,13 @@
 					
 					print('<!DOCTYPE HTML><HTML><HEAD>');
 					print('<META HTTP-EQUIV="REFRESH" CONTENT="0; URL=' . $this->handler->redirect_url . '"/>');
-					print('<LINK REL="CANONICAL" HREF="' . $this->handler->redirect_url . '"/>');
+					print('<LINK REL="CANONICAL" HREF="' . ggurl($this->handler->redirect_url) . '"/>');
 					
 					print('</HEAD>');
 					print('<BODY STYLE="font-family:arial;">');
 					print('<!-- Note: don\'t tell people to `click` the link, just tell them that it is a link. -->');
 					print('<h3><i><strong>Redirecting...</strong></i></h3>');
-					print('<p>If you are not redirected automatically, follow this <a href="' . $this->handler->redirect_url . '">' . $this->handler->redirect_url . '</a>.</p>');
+					print('<p>If you are not redirected automatically, follow this <a href="' . ggurl($this->handler->redirect_url) . '">' . $this->handler->redirect_url . '</a>.</p>');
 					print('</BODY>');
 					print('</HTML>');
 				}

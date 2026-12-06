@@ -89,7 +89,7 @@
 				}
 
 				$url .= '/view.php?headless=1&amp;action=browse';
-				print('<iframe class="entry-browser" title="' . htmlspecialchars((string) $this->header, ENT_QUOTES, 'UTF-8') . '" src="' . $url . '"></iframe>');
+				print('<iframe class="entry-browser" title="' . htmlspecialchars((string) $this->header, ENT_QUOTES, 'UTF-8') . '" src="' . ggurl($url) . '"></iframe>');
 			} else {
 				$children_display = $this->entrysort->Sort(['entries'=>$entries, 'sort_field'=>$date_field]);
 
@@ -171,14 +171,14 @@
 			print('>');
 
 			if($display_image) {
-				print('<a class="entry-card-image" target="_parent" href="' . $href . '" tabindex="-1" aria-hidden="true">');
+				print('<a class="entry-card-image" target="_parent" href="' . ggurl($href) . '" tabindex="-1" aria-hidden="true">');
 				print('<img alt="" loading="lazy" width="' . ceil($display_image['IconPixelWidth'] / 2) . '" height="' . ceil($display_image['IconPixelHeight'] / 2) . '" src="/image/' . implode('/', str_split($display_image['FileDirectory'])) . '/' . $display_image['IconFileName'] . '">');
 				print('</a>');
 			}
 
 			print('<div class="entry-card-body">');
 
-			print('<h3 class="entry-card-title"><a target="_parent" href="' . $href . '">');
+			print('<h3 class="entry-card-title"><a target="_parent" href="' . ggurl($href) . '">');
 			print($title);
 
 			if($child['Subtitle']) {
@@ -363,7 +363,7 @@
 			}
 
 			if($this->that->handler->authentication->user_session['UserAdmin.id']) {
-				$meta[] = '<a class="admin-link" target="_parent" href="' . $link . '/modify.php?action=Edit">Edit</a>';
+				$meta[] = '<a class="admin-link" target="_parent" href="' . ggurl($link) . '/modify.php?action=Edit">Edit</a>';
 			}
 
 			return $meta;

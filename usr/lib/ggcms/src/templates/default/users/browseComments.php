@@ -46,13 +46,13 @@
 	if($this->entry['quote'] && $this->entry['quote'][0]) {
 		$random_quote = $this->entry['quote'][array_rand($this->entry['quote'], 1)];
 		
-		$div_mouseover = '&quot;' . str_replace('"', '\'', $random_quote['Quote']) . '&quot; -- ' . str_replace('"', '\'', $random_quote['Source']);
+		$div_mouseover = '"' . $random_quote['Quote'] . '" -- ' . $random_quote['Source'];
 	}
 	
 	if($this->entry['description'] && $this->entry['description'][0]) {
 		$description = $this->entry['description'][0];
 		
-		$image_mouseover = str_replace('"', '\'', $description['Description']);
+		$image_mouseover = $description['Description'];
 	}
 	
 			// Display Header
@@ -182,7 +182,7 @@
 	$browsing_options = 'Results Per Page : <select id="perpage" name="perpage">';
 	
 	for($i = 10; $i <= 200; $i += 10) {
-		$browsing_options .= '<option value="' . $i . '"';
+		$browsing_options .= '<option value="' . ggattr($i) . '"';
 		
 		if($i == $this->perpage && !$this->custom_per_page_selected) {
 			$browsing_options .= ' SELECTED="SELECTED"';
@@ -197,7 +197,7 @@
 	}
 	$browsing_options .= '>Custom</option>';
 	$browsing_options .= '</select> ';
-	$browsing_options .= '<input id="CustomPerPage" name="CustomPerPage" type="text" size="5" value="' . $this->perpage . '"> ';
+	$browsing_options .= '<input id="CustomPerPage" name="CustomPerPage" type="text" size="5" value="' . ggattr($this->perpage) . '"> ';
 	$browsing_options .= '<input type="submit" value="Update"> ';
 	$browsing_options .= '<input type="hidden" name="page" value="1">';
 	

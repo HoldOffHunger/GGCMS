@@ -80,9 +80,9 @@
 			$date_epoch_time = strtotime($newest_entry['OriginalCreationDate']);
 
 			print('<li>');
-			print('<time class="ledger-date" datetime="' . date('Y-m-d', $date_epoch_time) . '">' . date('j M Y', $date_epoch_time) . '</time>');
+			print('<time class="ledger-date" datetime="' . ggattr(date('Y-m-d', $date_epoch_time)) . '">' . date('j M Y', $date_epoch_time) . '</time>');
 			print('<span class="ledger-tag">' . ($last_parent ? $last_parent['Title'] : '') . '</span>');
-			print('<a class="ledger-title" href="' . implode('/', $parent_codes) . '/' . $newest_entry['Code'] . '/">' . $newest_entry['Title'] . '</a>');
+			print('<a class="ledger-title" href="' . ggurl(implode('/', $parent_codes)) . '/' . $newest_entry['Code'] . '/">' . $newest_entry['Title'] . '</a>');
 			print('</li>');
 
 			return TRUE;

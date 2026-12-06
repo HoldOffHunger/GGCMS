@@ -56,14 +56,14 @@
 			$count = (int) $args['count'];
 
 			if($this->signed_in) {
-				print('<button type="button" id="' . $args['id'] . '-button-container" class="vote ' . $args['id'] . '">');
+				print('<button type="button" id="' . ggattr($args['id']) . '-button-container" class="vote ' . $args['id'] . '">');
 			} else {
-				print('<a id="' . $args['id'] . '-button-container" class="vote ' . $args['id'] . '" href="/login.php" rel="nofollow">');
+				print('<a id="' . ggattr($args['id']) . '-button-container" class="vote ' . $args['id'] . '" href="/login.php" rel="nofollow">');
 			}
 
-			print('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="' . $args['path'] . '"/></svg>');
+			print('<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="' . ggattr($args['path']) . '"/></svg>');
 			print('<span class="vote-label">' . $args['label'] . '</span>');
-			print('<span id="' . $args['spanid'] . '" class="vote-count' . ($count ? '' : ' is-zero') . '">' . number_format($count) . '</span>');
+			print('<span id="' . ggattr($args['spanid']) . '" class="vote-count' . ($count ? '' : ' is-zero') . '">' . number_format($count) . '</span>');
 
 			print($this->signed_in ? '</button>' : '</a>');
 

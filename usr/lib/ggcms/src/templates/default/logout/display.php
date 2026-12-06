@@ -99,7 +99,7 @@
 	$redirect = $this->param('redirect');
 	
 	if($this->validateRedirect(['url'=>$redirect])) {
-		print('<input type="hidden" id="redirect" name="redirect" value="' . $redirect . '">');
+		print('<input type="hidden" id="redirect" name="redirect" value="' . ggattr($redirect) . '">');
 	}
 	
 	ggreq('modules/html/navigation.php');

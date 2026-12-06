@@ -7,6 +7,19 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 4
+
+- The hand-built attributes now go through `ggattr()` or `ggurl()`.
+  `check_attribute_escaping.php` fails when a new one does not. Quote hovers
+  pass the written marks through, and the header escapes them once.
+
+## 2026, December 1
+
+- Attribute values from data now have one escaper, `ggattr()`, and URLs built
+  from them have `ggurl()`. The old copies in the text tool and the importer
+  call it. A scan the same day found 627 attributes still built by hand across
+  152 files; those call sites were escaped on 4 December.
+
 ## 2026, November 25
 
 - Every site now has an ads.txt, made by `ads.php` the way `robots.php` makes

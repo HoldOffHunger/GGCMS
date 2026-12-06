@@ -84,7 +84,7 @@
 								$child_group_url_so_far .= 'quotes/';
 							}
 							
-							$child_group_url[] = '<a target="_parent" href="' . $child_group_url_so_far . 'view.php">' . $first_child_parent['Title'] . '</a>';
+							$child_group_url[] = '<a target="_parent" href="' . ggurl($child_group_url_so_far) . 'view.php">' . $first_child_parent['Title'] . '</a>';
 						}
 					}
 					$index++;
@@ -175,13 +175,13 @@
 			print('>');
 
 			if($display_image) {
-				print('<a class="entry-card-image" target="_parent" href="' . $link . '/view.php" tabindex="-1" aria-hidden="true">');
+				print('<a class="entry-card-image" target="_parent" href="' . ggurl($link) . '/view.php" tabindex="-1" aria-hidden="true">');
 				print('<img alt="" loading="lazy" width="' . ceil($display_image['IconPixelWidth'] / 2) . '" height="' . ceil($display_image['IconPixelHeight'] / 2) . '" src="/image/' . implode('/', str_split($display_image['FileDirectory'])) . '/' . $display_image['IconFileName'] . '">');
 				print('</a>');
 			}
 
 			print('<div class="entry-card-body">');
-			print('<h3 class="entry-card-title"><a target="_parent" href="' . $link . '/view.php">' . $this->ChildTitle(['child'=>$child, 'args'=>$list_args]) . '</a></h3>');
+			print('<h3 class="entry-card-title"><a target="_parent" href="' . ggurl($link) . '/view.php">' . $this->ChildTitle(['child'=>$child, 'args'=>$list_args]) . '</a></h3>');
 
 			$meta = $this->ChildMeta(['child'=>$child, 'args'=>$list_args, 'codes'=>$codes, 'parent_count'=>$parent_count, 'link'=>$link]);
 
@@ -351,7 +351,7 @@
 			}
 
 			if($this->that->handler->authentication->user_session['UserAdmin.id']) {
-				$meta[] = '<a class="admin-link" target="_parent" href="' . $args['link'] . '/modify.php?action=Edit">Edit</a>';
+				$meta[] = '<a class="admin-link" target="_parent" href="' . ggurl($args['link']) . '/modify.php?action=Edit">Edit</a>';
 			}
 
 			return $meta;

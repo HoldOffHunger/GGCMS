@@ -196,7 +196,7 @@
 				"\t" . '<manifest>' . "\n\n" .
 				
 				"\t\t" . '<item href="css/view.css" id="css1" media-type="text/css"/>' . "\n" .
-				"\t\t" . '<item href="' . $this->epub_filename . '.xhtml" id="document" media-type="application/xhtml+xml"/>' . "\n\n" .
+				"\t\t" . '<item href="' . ggurl($this->epub_filename) . '.xhtml" id="document" media-type="application/xhtml+xml"/>' . "\n\n" .
 				
 				"\t" . '<spine>' . "\n\n" .
 				

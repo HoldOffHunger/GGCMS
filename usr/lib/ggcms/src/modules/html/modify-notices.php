@@ -109,7 +109,7 @@
 		public function EntryLink($args) {
 			$entry = $args['entry'];
 
-			$link = '<a href="' . $entry['Code'] . '/view.php">' . $entry['Title'];
+			$link = '<a href="' . ggurl($entry['Code']) . '/view.php">' . $entry['Title'];
 
 			if($entry['Subtitle']) {
 				$link .= ' : ' . $entry['Subtitle'];

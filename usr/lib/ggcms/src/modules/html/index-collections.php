@@ -153,7 +153,7 @@
 
 			print('<h2 class="horizontal-left margin-5px font-family-arial font-size-250percent">');
 			print('<strong>');
-			print('<a href="' . $url . '">' . $child['Title'] . ' : ' . $child['Subtitle'] . '</a>');
+			print('<a href="' . ggurl($url) . '">' . $child['Title'] . ' : ' . $child['Subtitle'] . '</a>');
 			print('</strong>');
 			print('</h2>');
 

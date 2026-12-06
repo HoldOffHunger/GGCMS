@@ -154,7 +154,7 @@
 	
 	print('Entry Level : <select name="level">');
 	for($i = 1; $i < 6; $i++) {
-		print('<option value="' . $i . '">' . $i . '</option>');
+		print('<option value="' . ggattr($i) . '">' . $i . '</option>');
 	}
 	print('</select>');
 	

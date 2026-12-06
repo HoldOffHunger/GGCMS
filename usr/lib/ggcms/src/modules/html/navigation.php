@@ -36,7 +36,7 @@
 				return '<span aria-current="page">' . $args['text'] . '</span>';
 			}
 
-			return '<a href="' . $args['url'] . '">' . $args['text'] . '</a>';
+			return '<a href="' . ggurl($args['url']) . '">' . $args['text'] . '</a>';
 		}
 
 		public function DisplayBottomNavigation_Links($args) {

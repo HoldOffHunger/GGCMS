@@ -79,7 +79,7 @@
 			$alt = $icon_alt_hash[$eventdate['Title']];
 			
 			if($icon) {
-				print('<img class="timeline-icon" src="/image/events/' . $icon . '.png" alt="' . $alt . '" width="22" height="22">');
+				print('<img class="timeline-icon" src="/image/events/' . $icon . '.png" alt="' . ggattr($alt) . '" width="22" height="22">');
 			}
 			
 			return TRUE;

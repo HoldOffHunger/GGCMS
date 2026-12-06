@@ -67,7 +67,7 @@
 		{
 			$random_quote = $this->entry['quote'][array_rand($this->entry['quote'], 1)];
 			
-			$div_mouseover = '&quot;' . str_replace('"', '\'', $random_quote['Quote']) . '&quot; -- ' . str_replace('"', '\'', $random_quote['Source']);
+			$div_mouseover = '"' . $random_quote['Quote'] . '" -- ' . $random_quote['Source'];
 		}
 	}
 	

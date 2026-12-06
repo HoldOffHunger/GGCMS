@@ -123,7 +123,7 @@
 	
 	print('<b>Master Table Code :</b> <input type="text" name="master-table"');
 	if($this->master_table) {
-		print(' value="' . $this->master_table . '"');
+		print(' value="' . ggattr($this->master_table) . '"');
 	}
 	print('> ');
 	

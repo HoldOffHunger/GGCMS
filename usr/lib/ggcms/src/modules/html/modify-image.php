@@ -38,7 +38,7 @@
 
 			parent::Display();
 
-			print('<input type="hidden" id="image_lastindex" value="' . $this->index . '">');
+			print('<input type="hidden" id="image_lastindex" value="' . ggattr($this->index) . '">');
 
 			return TRUE;
 		}
@@ -104,9 +104,9 @@
 			}
 
 			if($args['mode'] === 'row') {
-				print('<button type="button" id="index-adjustment-' . $this->index . '" class="index-adjustment" data-type="image" data-index="' . $this->index . '">');
+				print('<button type="button" id="index-adjustment-' . $this->index . '" class="index-adjustment" data-type="image" data-index="' . ggattr($this->index) . '">');
 			} elseif($args['mode'] === 'hidden') {
-				print('<button type="button" class="index-adjustment" data-type="image" data-index="' . $this->index . '">');
+				print('<button type="button" class="index-adjustment" data-type="image" data-index="' . ggattr($this->index) . '">');
 			} else {
 				return FALSE;
 			}

@@ -3333,7 +3333,7 @@
 				return '';
 			}
 			
-			return '<img src="' . $image . '" />';
+			return '<img src="' . ggurl($image) . '" />';
 		}
 		
 		public function getImageIconMarkup($args) {
@@ -3343,7 +3343,7 @@
 				return '';
 			}
 			
-			return '<img width="25" src="' . $image . '" />';
+			return '<img width="25" src="' . ggurl($image) . '" />';
 		}
 		
 						// HTML Data

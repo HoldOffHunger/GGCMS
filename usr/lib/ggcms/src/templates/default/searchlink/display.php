@@ -301,7 +301,7 @@
 			print('<div class="border-2px background-color-gray15 margin-5px float-left">');
 			print('<div class="height-100px width-100px background-color-gray0">');
 			print('<div class="vertical-specialcenter">');
-			print('<a href="' . $parent_code_url . '/view.php');
+			print('<a href="' . ggurl($parent_code_url) . '/view.php');
 			if($extra_action)
 			{
 				print('?action=' . $extra_action);
@@ -361,7 +361,7 @@
 			
 			if($popup_title)
 			{
-				$entry_title .= ' title="' . str_replace('"', '&quot;', $child_title_source) . '"';
+				$entry_title .= ' title="' . ggattr($child_title_source) . '"';
 			}
 			
 			$entry_title .= '>';
@@ -460,7 +460,7 @@
 			print('<BR><BR>');
 			
 			print('<div class="float-right font-family-courier font-size-150percent">');
-			print('<a href="' . $entry['link'][0]['URL'] . '" target="_blank">');
+			print('<a href="' . ggurl($entry['link'][0]['URL']) . '" target="_blank">');
 			print($entry['link'][0]['URL']);
 			print('</a>');
 			print('</div>');

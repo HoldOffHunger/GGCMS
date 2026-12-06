@@ -59,7 +59,7 @@
 			$header_text = !empty($args['header']) ? $args['header'] : 'Works';
 			$anchor = !empty($args['anchor']) ? $args['anchor'] : 'associated';
 
-			print('<section class="block children associated" id="' . $anchor . '">');
+			print('<section class="block children associated" id="' . ggattr($anchor) . '">');
 			print('<div class="block-head">');
 			print('<h2 class="block-title">' . $header_text . '</h2>');
 
@@ -103,7 +103,7 @@
 					}
 				}
 
-				print('<iframe class="entry-browser" title="' . htmlspecialchars($header_text, ENT_QUOTES, 'UTF-8') . '" src="' . $url . '" onload="resizeIframe(this)"></iframe>');
+				print('<iframe class="entry-browser" title="' . htmlspecialchars($header_text, ENT_QUOTES, 'UTF-8') . '" src="' . ggurl($url) . '" onload="resizeIframe(this)"></iframe>');
 				print('
 					<script>
 						function resizeIframe(obj) {

@@ -100,14 +100,14 @@
 			$level = $args['level'];
 			
 			if(strlen($link)) {
-				$link_start_code = '<a href="' . $link . '" class="list-item-link-level-' . $level .'">';
+				$link_start_code = '<a href="' . ggurl($link) . '" class="list-item-link-level-' . $level .'">';
 				$link_end_code = '</a>';
 			} else {
 				$link_start_code = '';
 				$link_end_code = '';
 			}
 			
-			print('<li class="list-item-row-level-' . $level . '" title="' . $mouseover .'">' . "\n\n" .
+			print('<li class="list-item-row-level-' . $level . '" title="' . ggattr($mouseover) .'">' . "\n\n" .
 				$link_start_code . '<span class="list-item-row-text-level-' . $level . '">' . 
 				$title . '</span>' . $link_end_code . "\n\n"
 			);
@@ -117,7 +117,7 @@
 			$link = $args['link'];
 			
 			if(strlen($link)) {
-				$link_start_code = '<a href="' . $link . '" class="list-item-link-level-' . $level .'">';
+				$link_start_code = '<a href="' . ggurl($link) . '" class="list-item-link-level-' . $level .'">';
 				$link_end_code = '</a>';
 			} else {
 				$link_start_code = '';

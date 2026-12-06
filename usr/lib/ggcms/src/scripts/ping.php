@@ -114,7 +114,7 @@
 			
 			$primary_domain_url = $this->handler->domain->GetPrimaryDomain(['www'=>1]) . '/';
 			
-			$this->backup_url = '<a href="' . $primary_domain_url . 'curl/' . urlencode(urlencode($this->url)) . '" target="_blank">Backup</a>';
+			$this->backup_url = '<a href="' . ggurl($primary_domain_url) . 'curl/' . urlencode(urlencode($this->url)) . '" target="_blank">Backup</a>';
 			
 				// A URL too long for a file name fails to open; fwrite(FALSE) was a TypeError
 			$curl_backup_file = @fopen($curl_backup_filename, 'w+');

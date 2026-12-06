@@ -87,13 +87,13 @@
 							// Start Div
 							// -------------------------------------------------------
 				
-				print('<div class="float-left margin-0px" title="' . $this->share_with_text . ' ' . $social_media_nice_name . '"></div>');
+				print('<div class="float-left margin-0px" title="' . ggattr($this->share_with_text) . ' ' . $social_media_nice_name . '"></div>');
 				
 							// Display Language Option
 							// -------------------------------------------------------
 				
 				print('<div class="font-family-tahoma margin-0px web-icons-image-div">');
-				print('<a href="' . $social_media_share_link . '" target="_blank" rel="nofollow">');
+				print('<a href="' . ggurl($social_media_share_link) . '" target="_blank" rel="nofollow">');
 				
 				if($this->text_only) {
 					print('Share on ' . $social_media_nice_name);

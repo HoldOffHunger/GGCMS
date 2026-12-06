@@ -66,10 +66,10 @@
 			$url = $this->that->EntrySiblingURL(['code'=>$sibling['Code']]);
 			$image = $this->SiblingImage(['sibling'=>$sibling]);
 
-			print('<a class="' . $args['class'] . '" href="' . $url . '">');
+			print('<a class="' . ggattr($args['class']) . '" href="' . ggurl($url) . '">');
 
 			if($image) {
-				print('<img class="sibling-card-image" alt="" loading="lazy" src="' . $image . '">');
+				print('<img class="sibling-card-image" alt="" loading="lazy" src="' . ggurl($image) . '">');
 			}
 
 			print('<span class="sibling-card-label">' . $args['label'] . '</span>');

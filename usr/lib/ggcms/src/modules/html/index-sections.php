@@ -95,7 +95,7 @@
 			foreach($this->that->images_random as $image) {
 				$title = $this->EntryTitle(['item'=>$image]);
 
-				print('<li><a href="' . $this->EntryURL(['code'=>$image['Entry.Code']]) . '" title="' . htmlspecialchars(strip_tags($title), ENT_QUOTES, 'UTF-8') . '">');
+				print('<li><a href="' . ggurl($this->EntryURL(['code'=>$image['Entry.Code']])) . '" title="' . htmlspecialchars(strip_tags($title), ENT_QUOTES, 'UTF-8') . '">');
 				print('<img alt="' . htmlspecialchars(strip_tags($title), ENT_QUOTES, 'UTF-8') . '" loading="lazy" width="' . ceil($image['IconPixelWidth']) . '" height="' . ceil($image['IconPixelHeight']) . '" src="/image/' . implode('/', str_split($image['FileDirectory'])) . '/' . $image['IconFileName'] . '">');
 				print('</a></li>');
 			}
@@ -209,8 +209,8 @@
 			$url = $this->EntryURL(['code'=>$item['Entry.Code']]);
 
 			print('<figure class="passage ' . $args['class'] . '">');
-			print('<blockquote><a href="' . $url . '">' . $args['text'] . '</a></blockquote>');
-			print('<figcaption><a href="' . $url . '">' . $this->EntryTitle(['item'=>$item]) . '</a></figcaption>');
+			print('<blockquote><a href="' . ggurl($url) . '">' . $args['text'] . '</a></blockquote>');
+			print('<figcaption><a href="' . ggurl($url) . '">' . $this->EntryTitle(['item'=>$item]) . '</a></figcaption>');
 			print('</figure>');
 
 			return TRUE;
@@ -243,7 +243,7 @@
 				}
 
 				print('</time> ');
-				print('<a class="timeline-text" href="' . $url . '">' . $eventdate['Title'] . ' of ' . $this->EventSubject(['eventdate'=>$eventdate]) . '.</a>');
+				print('<a class="timeline-text" href="' . ggurl($url) . '">' . $eventdate['Title'] . ' of ' . $this->EventSubject(['eventdate'=>$eventdate]) . '.</a>');
 				print('</li>');
 			}
 
@@ -288,7 +288,7 @@
 
 				print('<li>');
 				print('<span class="ledger-date">' . number_format($like['counts']['likes']) . ' upvotes</span>');
-				print('<a class="ledger-title" href="' . $url . '">' . $this->EntryTitle(['item'=>$like]) . '</a>');
+				print('<a class="ledger-title" href="' . ggurl($url) . '">' . $this->EntryTitle(['item'=>$like]) . '</a>');
 				print('</li>');
 			}
 

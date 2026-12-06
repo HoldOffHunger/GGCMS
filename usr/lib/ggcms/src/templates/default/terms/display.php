@@ -200,7 +200,7 @@
 		$header_primary_args = [
 			'title'=>$this->header_title_text,
 			'divmouseover'=>$div_mouseover,
-			'imagemouseover'=>'&quot;' . $quote_text . '&quot;',
+			'imagemouseover'=>'"' . $quote_text . '"',
 			'level'=>1,
 			'divclass'=>'horizontal-center width-100percent border-2px margin-top-5px background-color-' . $primary_color,
 			'textclass'=>'padding-0px margin-0px horizontal-center vertical-center padding-top-22px',

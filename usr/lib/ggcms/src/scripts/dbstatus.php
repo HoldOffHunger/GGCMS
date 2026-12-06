@@ -174,7 +174,7 @@
 					$new_dir = str_replace('/', '', $new_dir);
 					#print('|' . $new_dir . '|');
 
-					$sql = 'SELECT * FROM Image where FileDirectory = "' . $new_dir. '" AND (FileName = "' . $file->getFilename() . '" OR IconFileName = "' . $file->getFilename() . '" OR StandardFileName = "' . $file->getFilename() . '")';
+					$sql = 'SELECT * FROM Image where FileDirectory = "' . ggattr($new_dir). '" AND (FileName = "' . ggattr($file->getFilename()) . '" OR IconFileName = "' . ggattr($file->getFilename()) . '" OR StandardFileName = "' . ggattr($file->getFilename()) . '")';
 					
 					$results = $this->db_access_object->RunQuery([
 						'sql'=>$sql,
@@ -408,8 +408,8 @@
 				$primary_public_domain_url = $this->domain_object->GetPrimaryDomain(['www'=>1, 'insecure'=>1, 'domain'=>$primary_host_name]) . '/';
 				
 				if($primary_host_name !== GGCMS_REFERENCE_DOMAIN) {
-					$primary_domain_index_link = '<a href="' . $primary_public_domain_url . '" target="_blank">' . $primary_host_name . '</a>';
-					$primary_domain_master_control_program_link = '<a href="' . $primary_domain_url . 'master-c.php" target="_blank">MCP</a>';
+					$primary_domain_index_link = '<a href="' . ggurl($primary_public_domain_url) . '" target="_blank">' . $primary_host_name . '</a>';
+					$primary_domain_master_control_program_link = '<a href="' . ggurl($primary_domain_url) . 'master-c.php" target="_blank">MCP</a>';
 				} else {
 					$primary_domain_index_link = $primary_host_name;
 					$primary_domain_master_control_program_link = 'N/A';
@@ -456,8 +456,8 @@
 				$primary_public_domain_url = $this->domain_object->GetPrimaryDomain(['www'=>1, 'insecure'=>1, 'domain'=>$primary_host_name]) . '/';
 				
 				if($primary_host_name !== GGCMS_REFERENCE_DOMAIN) {
-					$primary_domain_index_link = '<a href="' . $primary_public_domain_url . '" target="_blank">' . $primary_host_name . '</a>';
-					$primary_domain_master_control_program_link = '<a href="' . $primary_domain_url . 'master-c.php" target="_blank">MCP</a>';				
+					$primary_domain_index_link = '<a href="' . ggurl($primary_public_domain_url) . '" target="_blank">' . $primary_host_name . '</a>';
+					$primary_domain_master_control_program_link = '<a href="' . ggurl($primary_domain_url) . 'master-c.php" target="_blank">MCP</a>';				
 				} else {
 					$primary_domain_index_link = $primary_host_name;
 					$primary_domain_master_control_program_link = 'N/A';
@@ -472,7 +472,7 @@
 					
 					$full_error_display = $this->FormatErrors_ErrorNumberAndMessage($error_number_and_message_args);
 					
-					$primary_domain_database_results = '<span title="' . $full_error_display . '">FAIL</span>';
+					$primary_domain_database_results = '<span title="' . ggattr($full_error_display) . '">FAIL</span>';
 				}
 				
 				if($primary_host_data['schema_status']['results']) {
@@ -484,7 +484,7 @@
 					
 					$full_error_display = $this->FormatErrors_ErrorNumberAndMessage($error_number_and_message_args);
 					
-					$primary_domain_schema_results = '<span title="' . $full_error_display . '">FAIL</span>';
+					$primary_domain_schema_results = '<span title="' . ggattr($full_error_display) . '">FAIL</span>';
 				}
 				
 				if($primary_host_data['admin_account_status']['results']) {
@@ -496,7 +496,7 @@
 					
 					$full_error_display = $this->FormatErrors_ErrorNumberAndMessage($error_number_and_message_args);
 					
-					$primary_domain_admin_results = '<span title="' . $full_error_display . '">FAIL</span>';
+					$primary_domain_admin_results = '<span title="' . ggattr($full_error_display) . '">FAIL</span>';
 				}
 				
 				if($primary_host_data['static_files_status']['results']) {
@@ -508,7 +508,7 @@
 					
 					$full_error_display = $this->FormatErrors_ErrorNumberAndMessage($error_number_and_message_args);
 					
-					$primary_domain_files_results = '<span title="' . $full_error_display . '">FAIL</span>';
+					$primary_domain_files_results = '<span title="' . ggattr($full_error_display) . '">FAIL</span>';
 				}
 				
 				if($primary_host_data['master_entry_status']['results']) {
@@ -520,7 +520,7 @@
 					
 					$full_error_display = $this->FormatErrors_ErrorNumberAndMessage($error_number_and_message_args);
 					
-					$primary_domain_master_entry_results = '<span title="' . $full_error_display . '">FAIL</span>';
+					$primary_domain_master_entry_results = '<span title="' . ggattr($full_error_display) . '">FAIL</span>';
 				}
 				
 				$primary_host_displayable_information[] = [

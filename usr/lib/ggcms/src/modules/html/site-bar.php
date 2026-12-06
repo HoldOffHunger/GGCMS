@@ -46,7 +46,7 @@
 			$logo = $this->Logo();
 
 			if($logo) {
-				print('<img class="site-brand-mark" src="' . $logo . '" alt="" width="40" height="40">');
+				print('<img class="site-brand-mark" src="' . ggurl($logo) . '" alt="" width="40" height="40">');
 			}
 
 			print('<span class="site-brand-name">' . $this->SiteName() . '</span>');

@@ -44,7 +44,7 @@
 
 	print('<div class="clear-float"></div>');
 
-	$h = function($value) { return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); };
+	$h = function($value) { return ggattr($value); };
 
 			// The Report
 

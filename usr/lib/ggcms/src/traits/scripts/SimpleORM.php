@@ -2425,7 +2425,7 @@
 			
 			$entry_url = $this->GetEntryViewURL($entry_view_url_args);
 			
-			return '<a href="' . $entry_url . '">' . $entry_title . '</a>';
+			return '<a href="' . ggurl($entry_url) . '">' . $entry_title . '</a>';
 		}
 		
 		public function GetHyperlinkedMainIndex($args) {

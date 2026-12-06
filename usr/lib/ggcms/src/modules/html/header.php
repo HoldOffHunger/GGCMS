@@ -29,7 +29,7 @@
 			}
 			
 			if($header_style) {
-				$header_text_style = ' style="' . $header_style . '"';
+				$header_text_style = ' style="' . ggattr($header_style) . '"';
 			} elseif($level == 1) {
 				$header_text_style = ' style="display: inline-block;margin-top:15px;"';
 			} else {
@@ -37,19 +37,19 @@
 			}
 			
 			if($class) {
-				$class_text = ' class="' . $class . '"';
+				$class_text = ' class="' . ggattr($class) . '"';
 			} else {
 				$class_text = '';
 			}
 			
 			if($style) {
-				$style_text = ' style="' . $style . '"';
+				$style_text = ' style="' . ggattr($style) . '"';
 			} else {
 				$style_text = '';
 			}
 			
 			if($div_mouseover) {
-				$div_text = ' title="' . $div_mouseover . '"';
+				$div_text = ' title="' . ggattr($div_mouseover) . '"';
 			} else {
 				$div_text = '';
 			}
@@ -81,7 +81,7 @@
 			print('<h' . $level . ' style="margin:5px;padding:5px;display: inline-block;border:black 2px solid;background-color:#FFFFFF;" class="header-' . $level . $text_class . '">');
 			
 			if($link) {
-				print('<a href="' . $link . '" class="header-link-url">');
+				print('<a href="' . ggurl($link) . '" class="header-link-url">');
 			}
 			
 			print($title);
@@ -139,19 +139,19 @@
 			$right_image = $args['rightimage'];
 			
 			if($image_mouseover) {
-				$image_text = ' title="' . $image_mouseover . '"';
+				$image_text = ' title="' . ggattr($image_mouseover) . '"';
 			} else {
 				$image_text = '';
 			}
 			
 			if($image_div_class) {
-				$image_divclass_text = ' class="' . $image_div_class . '"';
+				$image_divclass_text = ' class="' . ggattr($image_div_class) . '"';
 			} else {
 				$image_divclass_text = '';
 			}
 			
 			if($image_class) {
-				$left_image_class_text = ' class="' . $image_class . '"';
+				$left_image_class_text = ' class="' . ggattr($image_class) . '"';
 				$right_image_class_text = ' class="flip-image ' . $image_class . '"';
 			} else {
 				$left_image_class_text = '';
@@ -213,7 +213,7 @@
 			$image_text = $args['imagetext'];
 			$image_class_text = $args['imageclasstext'];
 			
-			print('<img src="' . $primary_domain . '/image/' . $image . '"' . $image_text . $image_class_text . '>');
+			print('<img src="' . ggurl($primary_domain) . '/image/' . $image . '"' . $image_text . $image_class_text . '>');
 			$this->DisplayDoubleLineBreak();
 		}
 		

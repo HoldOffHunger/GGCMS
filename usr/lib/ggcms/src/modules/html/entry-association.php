@@ -102,7 +102,7 @@
 			print('<article class="author-card">');
 
 			if($display_image) {
-				print('<a class="author-card-image" href="' . $url . '" tabindex="-1" aria-hidden="true">');
+				print('<a class="author-card-image" href="' . ggurl($url) . '" tabindex="-1" aria-hidden="true">');
 				print('<img alt="" loading="lazy" src="/image/' . implode('/', str_split($display_image['FileDirectory'])) . '/' . $display_image['IconFileName'] . '">');
 				print('</a>');
 			}
@@ -115,7 +115,7 @@
 
 			$name = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F-\x9F]/u', '', $child['Title']);
 
-			print('<h3 class="author-card-name"><a href="' . $url . '">' . $name . '</a>');
+			print('<h3 class="author-card-name"><a href="' . ggurl($url) . '">' . $name . '</a>');
 
 			$time_frame = $this->LifeYears(['child'=>$child]);
 

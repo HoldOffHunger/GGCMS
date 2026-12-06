@@ -120,7 +120,7 @@
 					$actual_extension = $actual_extension_pieces[0];
 					$opds_body .= '    <link rel="http://opds-spec.org/acquisition"' . "\n";
 					$opds_body .= '          href="' . $this->XMLEscape($base_url) . 'view.' . $this->XMLEscape($supported_format_extension) . '"' . "\n";
-					$opds_body .= '          type="' . $extension_mimetypes[$actual_extension] . '">' . "\n";
+					$opds_body .= '          type="' . ggattr($extension_mimetypes[$actual_extension]) . '">' . "\n";
 					$opds_body .= '    </link>' . "\n";
 				}
 			}
@@ -145,14 +145,14 @@
 				
 				$opds_body .= '    <link rel="http://opds-spec.org/image"' . "\n";
 				$opds_body .= '          href="' . $this->domain_object->GetPrimaryDomain(['insecure'=>1, 'lowercase'=>0, 'www'=>1]) . '/image/' . $image_directory . rawurlencode($image['FileName']) . '"' . "\n";
-				$opds_body .= '          type="' . $extension_mimetypes[$image_extension] . '" />' . "\n";
+				$opds_body .= '          type="' . ggattr($extension_mimetypes[$image_extension]) . '" />' . "\n";
 				
 				$image_icon_extension_pieces = explode('.', $image['IconFileName']);
 				$image_icon_extension = $image_icon_extension_pieces[(count($image_icon_extension_pieces) - 1)];
 				
 				$opds_body .= '    <link rel="http://opds-spec.org/image/thumbnail"' . "\n";
 				$opds_body .= '          href="' . $this->domain_object->GetPrimaryDomain(['insecure'=>1, 'lowercase'=>0, 'www'=>1]) . '/image/' . $image_directory . rawurlencode($image['IconFileName']) . '"' . "\n";
-				$opds_body .= '          type="' . $extension_mimetypes[$image_icon_extension] . '" />' . "\n";
+				$opds_body .= '          type="' . ggattr($extension_mimetypes[$image_icon_extension]) . '" />' . "\n";
 			}
 			
 			$opds_body .= '  </entry>' . "\n";
