@@ -87,13 +87,22 @@
 		
 		public function mylog($error, $errlvl, $stack_trace) {
 			if($errlvl === 'fatal') {
-				$this->indicateError(['error'=>$error]);
-				
-				$this->displayErrorToAdmin(['error'=>$error, 'stack_trace'=>$stack_trace,]);
-				
-				$this->backupError(['error'=>$error, 'stacktrace'=>$stack_trace,]);
+				$is_admin = $this->IsSignedInAdmin();
+				$instance_id = FALSE;
+				if($this->ShouldRecordError(['admin'=>$is_admin, 'override'=>$_GET['ignoredevstatus'] ?? NULL])) {
+					$instance_id = $this->backupError(['error'=>$error, 'stacktrace'=>$stack_trace]);
+				} else {
+					error_log('GGCMS skipped an administrator error on ' . $this->ErrorScript() .
+						' [' . $this->ErrorSignature(['script'=>$this->ErrorScript(), 'error'=>$error]) . ']');
+				}
+				$this->indicateError([
+					'error'=>$error,
+					'stack_trace'=>$stack_trace,
+					'admin'=>$is_admin,
+					'instance'=>$instance_id,
+				]);
 			}
-			
+
 			return TRUE;
 		}
 		
@@ -149,7 +158,7 @@
 			$error = $args['error'];
 			$stack_trace = $args['stacktrace'] ?? (new Exception)->getTraceAsString();
 			
-			if(!$this->handler->globals->EnableErrorLogging()) {
+			if(empty($this->handler->globals) || !$this->handler->globals->EnableErrorLogging()) {
 				return FALSE;
 			}
 			
@@ -165,6 +174,7 @@
 				'type'=>'InternalServerError',
 				'instancetype'=>'InternalServerErrorInstance',
 				'instancefield'=>'Errorid',
+				'returninstanceid'=>TRUE,
 				'url'=>$loggable_request['url'],
 				'definition'=>[
 					'Signature'=>$this->ErrorSignature([
@@ -219,64 +229,97 @@
 				'error'=>$error,
 				'trace'=>$args['trace'] ?? '',
 			], JSON_INVALID_UTF8_SUBSTITUTE));
-			print('<p>Unable to save the error report.</p>');
 			return TRUE;
 		}
 		
 		public function indicateError($args) {
-			$error = $args['error'];
-			
 			http_response_code(500);
-			
-			load_config('error/errormessage_globals.php', $this->handler->domain->primary_domain_lowercased);
-			
+			header('Cache-Control: no-store');
+			header('Content-Type: text/html; charset=utf-8');
+
+			if(!class_exists('ErrorPage', FALSE)) {
+				ggreq('classes/Error/ErrorPage.php');
+			}
+			$page = new ErrorPage(['handler'=>$this->handler]);
+			$page->Start(['title'=>'Something went wrong']);
+
+			$domain = $this->handler->domain->primary_domain_lowercased ?? '';
+			if(!class_exists('AbstractGlobals_type_error_errormessage', FALSE)) {
+				load_config('error/errormessage_globals.php', $domain);
+			}
 			$error_message_globals = new AbstractGlobals_type_error_errormessage();
-			
 			print($error_message_globals->GetServer500ErrorMessage());
-			
+
+			$instance = $args['instance'] ?? FALSE;
+			if($instance && $domain !== '') {
+				try {
+					if(!class_exists('ErrorReportStore', FALSE)) {
+						ggreq('classes/Error/ErrorReportStore.php');
+					}
+					$secret = ErrorReportStore::Secret(['directory'=>ErrorReportStore::Directory(['domain'=>$domain])]);
+					if($secret) {
+						$token = ErrorReportStore::Token(['secret'=>$secret, 'domain'=>$domain, 'id'=>$instance]);
+						print('<form method="post" action="/errorreport.php">');
+						print('<input type="hidden" name="instance" value="' . (int)$instance . '">');
+						print('<input type="hidden" name="token" value="' . $token . '">');
+						print('<label for="error-message">What were you doing when this happened?</label>');
+						print('<textarea id="error-message" name="message" maxlength="2000" rows="5" required></textarea>');
+						print('<button type="submit">Send report</button></form>');
+					}
+				} catch(Throwable $throwable) {
+					error_log('GGCMS could not prepare the reader report form.');
+				}
+			}
+
+			$this->displayErrorToAdmin($args);
+			$page->Navigation(['sections'=>FALSE]);
+			$page->Finish();
 			return TRUE;
 		}
-		
+
+		public function ShouldRecordError($args) {
+			return !$args['admin'] || in_array($args['override'], ['1', 1], TRUE);
+		}
+
+		public function IsSignedInAdmin() {
+			if(($_SERVER['HTTPS'] ?? '') !== 'on') {
+				return FALSE;
+			}
+			$session = $this->handler->authentication->user_session ?? NULL;
+			if($session) {
+				return !empty($session['UserAdmin.id']);
+			}
+			$token = $_COOKIE['AuthenticationToken'] ?? '';
+			if(!is_string($token) || $token === '' || empty($this->handler->db_access)) {
+				return FALSE;
+			}
+			try {
+				$session = $this->handler->db_access->GetRecords([
+					'type'=>'UserSession',
+					'definition'=>[
+						'CookieToken'=>$token,
+						'RAW'=>['LastAccess'=>['>', 'DATE_SUB(NOW(), INTERVAL 160 HOUR)']],
+					],
+					'limit'=>1,
+					'joins'=>[
+						'LEFT JOIN'=>[
+							'User'=>'User.id = UserSession.Userid',
+							'UserAdmin'=>'UserAdmin.Userid = UserSession.Userid',
+						],
+					],
+				])[0] ?? NULL;
+				return !empty($session['User.id']) && !empty($session['UserAdmin.id']);
+			} catch(Throwable $throwable) {
+				return FALSE;
+			}
+		}
+
 		public function displayErrorToAdmin($args) {
 			$error = $args['error'];
 			$stack_trace = $args['stack_trace'];
-			
-			$show_errors = FALSE;
-			
-			if(($_SERVER['HTTP_HOST'] ?? '') === 'localhost' && ($_SERVER['SERVER_NAME'] ?? '') === 'localhost') {
-				$show_errors = TRUE;
-			} elseif(($_SERVER['HTTPS'] ?? '') === 'on') {
-				$authentication_token = $_COOKIE['AuthenticationToken'] ?? '';
-				$user_session = NULL;
-				
-				if(is_string($authentication_token) && $authentication_token) {
-					$user_session_record_args = [
-						'type'=>'UserSession',
-						'definition'=>[
-							'CookieToken'=>$authentication_token,
-							'RAW'=>[
-								'LastAccess'=>[
-									'>',
-									'DATE_SUB(NOW(), INTERVAL 4 HOUR)',
-								],
-							],
-						],
-						'limit'=>1,
-						'joins'=>[
-							'LEFT JOIN'=>[
-								'User'=>'User.id = UserSession.Userid',
-								'UserAdmin'=>'UserAdmin.Userid = UserSession.Userid',
-							],
-						],
-					];
-					$user_session = $this->handler->db_access->GetRecords($user_session_record_args)[0] ?? NULL;
-				}
-				
-				if(!empty($user_session['User.id']) && !empty($user_session['UserAdmin.id'])) {
-					$show_errors = TRUE;
-				}
-			}
-			
+			$localhost = ($_SERVER['HTTP_HOST'] ?? '') === 'localhost' && ($_SERVER['SERVER_NAME'] ?? '') === 'localhost';
+			$show_errors = $localhost || ($args['admin'] ?? $this->IsSignedInAdmin());
+
 			if($show_errors) {
 				$utf8_characters = $this->handler->cleanser->utf8_characters ?? new UTF8Characters();
 				$charset = $utf8_characters->SystemCharSet();

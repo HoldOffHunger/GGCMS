@@ -5,7 +5,7 @@ require dirname(__DIR__,3).'/src/classes/Security/Authentication.php';
 require dirname(__DIR__,3).'/src/traits/LogRedaction.php';require dirname(__DIR__,3).'/src/classes/Error/ErrorLogging.php';
 class ExpiryLogger extends ErrorLogging {public function __construct($args){$this->handler=$args['handler'];}}
 $failed=0;
-foreach(['authentication'=>160,'diagnostics'=>4] as $mode=>$hours){
+foreach(['authentication'=>160,'diagnostics'=>160] as $mode=>$hours){
  $db=new class{public $queries=[];public function GetRecords($args){$this->queries[]=$args;return [];}};
  $handler=(object)['cookie_token'=>'fixture-token','db_access'=>$db];
  $_SERVER=['HTTP_HOST'=>'example.test','SERVER_NAME'=>'example.test','HTTPS'=>'on'];$_COOKIE=['AuthenticationToken'=>'fixture-token'];

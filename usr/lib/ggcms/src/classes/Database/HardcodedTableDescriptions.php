@@ -1895,6 +1895,16 @@
 					'Extra' => '',
 				],
 				
+				'UserReport' => [
+					'Type' => 'text',
+					'TypeBase' => 'text',
+					'TypeAttribute' => '',
+					'Null' => 'NO',
+					'Key' => '',
+					'Default' => NULL,
+					'Extra' => '',
+				],
+
 				'OriginalCreationDate' => [
 					'Type' => 'datetime',
 					'TypeBase' => 'datetime',

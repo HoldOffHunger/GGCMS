@@ -16,6 +16,7 @@
 		public $issues;
 		public $error;
 		public $error_instances;
+		public $error_reports;
 		public $comment;
 		public $suggestion;
 		public $client;
@@ -47,7 +48,8 @@
 			
 			$comment_sql = $select_sql . 'Comment WHERE Approved = 0 AND Rejected = 0 ' . $order_sql;
 			$suggestion_sql = $select_sql . 'Suggestion WHERE Approved = 0 AND Rejected = 0 ' . $order_sql;
-			$error_sql = $select_sql . 'InternalServerError WHERE Resolved = 0 ' . $order_sql;
+			$error_sql = $select_sql . 'InternalServerError WHERE Resolved = 0 ' .
+				$this->getOrderBySQL(['recent'=>TRUE]);
 			$issue_sql = $select_sql . 'InternalServerIssue WHERE Resolved = 0 ' . $order_sql;
 
 			$primary_hosts = $this->getPrimaryHosts();
@@ -130,8 +132,9 @@
 			return $primary_hosts;
 		}
 		
-		public function getOrderBySQL() {
-			$order_sql = 'ORDER BY OriginalCreationDate DESC, id DESC ';
+		public function getOrderBySQL($args=[]) {
+			$date = empty($args['recent']) ? 'OriginalCreationDate' : 'LastModificationDate';
+			$order_sql = 'ORDER BY ' . $date . ' DESC, id DESC ';
 			
 			$limit = (int) $this->Param('limit');
 			
@@ -192,6 +195,19 @@
 				'id'=>$id,
 			]);
 			
+			$this->error_reports = [];
+			if($acceptable_table === 'InternalServerError') {
+				$columns = $client_db->GetRecordDescription_QueryDB(['type'=>'InternalServerErrorInstance']);
+				if($columns && in_array('UserReport', array_column($columns->fetch_all(MYSQLI_ASSOC), 'Field'), TRUE)) {
+					$this->error_reports = $client_db->GetRecords([
+						'type'=>'InternalServerErrorInstance',
+						'definition'=>['Errorid'=>$id, 'UserReport'=>['!=', '']],
+						'orderby'=>'OriginalCreationDate DESC, id DESC',
+						'limit'=>50,
+					]);
+				}
+			}
+
 			return TRUE;
 		}
 		
@@ -216,7 +232,7 @@
 			
 			$sql = 'SELECT * FROM ' . $instance_table[0];
 			$sql .= ' WHERE ' . $instance_table[1] . ' = ?';
-			$sql .= ' ORDER BY OriginalCreationDate DESC LIMIT 50';
+			$sql .= ' ORDER BY OriginalCreationDate DESC, id DESC LIMIT 50';
 
 				//  The instances live in the client's database, beside the ticket
 				//  they belong to -- not in the warroom's own.
