@@ -38,6 +38,16 @@
 			$this->assertStringContainsString('$title', $findings[0]);
 		}
 
+		public function testAnAttributeSplitAcrossStatementsIsFound() {
+			$directory = $this->emptyScratchDirectory();
+			file_put_contents($directory . '/sample.php', "<?php\n\$code .= 'title=\"';\n\$code .= \$image['Title'];\n\$code .= ' - more';\n\$code .= '\" ';\n\$code .= \$after;\n\$code .= 'alt=\" ';\n\$code .= ggattr(\$image['Title']);\n\$code .= '\" ';\n");
+
+			$findings = $this->checker()->findings(['roots'=>[$directory]]);
+
+			$this->assertCount(1, $findings);
+			$this->assertStringContainsString(':3 title $image[\'Title\']', $findings[0]);
+		}
+
 		public function testAnEscapedAttributeIsQuiet() {
 			$directory = $this->emptyScratchDirectory();
 			file_put_contents($directory . '/sample.php', "<?php\nprint('<a href=\"' . ggurl(\$title) . '\" title=\"' . ggattr(\$title) . '\">');\n");

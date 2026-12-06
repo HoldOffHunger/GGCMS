@@ -623,7 +623,7 @@
 			}
 			
 			$entry_title = '<a href="';
-			$entry_title .= $parent_code_url;
+			$entry_title .= ggurl($parent_code_url);
 			$entry_title .= '/view.php';
 			
 			if($extra_action)
@@ -636,12 +636,12 @@
 			if($title_popup)
 			{
 				$entry_title .= ' title="';
-				$entry_title .= $original_full_like_title;
+				$entry_title .= ggattr($original_full_like_title);
 				
 				if($last_parent)
 				{
 					$entry_title .= ' (From ';
-					$entry_title .= $last_parent['Title'];
+					$entry_title .= ggattr($last_parent['Title']);
 					$entry_title .= ')';
 				}
 				

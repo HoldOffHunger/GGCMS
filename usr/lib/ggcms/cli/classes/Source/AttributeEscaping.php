@@ -23,6 +23,7 @@
 						continue;
 					}
 					$lines = file($path);
+					$findings = array_merge($findings, $this->splitFindings(['path'=>$path, 'lines'=>$lines]));
 					foreach($lines as $number => $line) {
 						if($this->isComment(['line'=>$line]) || !preg_match_all('/([A-Za-z_:][\w:.-]*)\s*=\s*(["\'])([\'"])\s*\.\s*/', $line, $matches, PREG_OFFSET_CAPTURE)) {
 							continue;
@@ -34,6 +35,48 @@
 									$findings[] = $path . ':' . ($number + 1) . ' ' . $matches[1][$index][0] . ' ' . trim($piece);
 								}
 							}
+						}
+					}
+				}
+			}
+			return $findings;
+		}
+
+			/*
+				An attribute opened by one statement and filled by the next:
+
+					$html .= 'title="';
+					$html .= $image['Title'];
+					$html .= '" ';
+
+				The one-line scan above never saw these, and the J-333 canary
+				found image captions going raw into title and alt this way in
+				view.php.  Every appended value up to the statement that
+				closes the quote is checked like any other piece.
+			*/
+
+		public function splitFindings($args) {
+			$findings = [];
+			$lines = $args['lines'];
+			$count = count($lines);
+			foreach($lines as $number => $line) {
+				if($this->isComment(['line'=>$line]) || !preg_match('/\.=\s*\'[^\']*?([A-Za-z_:][\w:.-]*)\s*=\s*"\s*\'\s*;\s*$/', $line, $open)) {
+					continue;
+				}
+				for($next = $number + 1; $next < $count && $next <= $number + 12; $next++) {
+					if(!preg_match('/^\s*\$\w+\s*\.=\s*(.+);\s*$/', $lines[$next], $append)) {
+						break;
+					}
+					$expr = trim($append[1]);
+					if(preg_match('/^\'([^\']*)\'$/', $expr, $literal)) {
+						if(str_contains($literal[1], '"')) {
+							break;
+						}
+						continue;
+					}
+					foreach($this->splitPieces(['expr'=>$expr]) as $piece) {
+						if(!$this->isAcceptable(['piece'=>$piece])) {
+							$findings[] = $args['path'] . ':' . ($next + 1) . ' ' . $open[1] . ' ' . trim($piece);
 						}
 					}
 				}

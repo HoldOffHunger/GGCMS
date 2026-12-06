@@ -305,9 +305,9 @@
 				$html_document .= '</b>';
 				$html_document .= '<br>';
 				$html_document .= '<a href="';
-				$html_document .= $link['URL'];
+				$html_document .= ggurl($link['URL']);
 				$html_document .= '">';
-				$html_document .= $link['URL'];
+				$html_document .= ggattr($link['URL']);
 				$html_document .= '</a>';
 				$html_document .= '</blockquote>';
 				$html_document .= "\n";

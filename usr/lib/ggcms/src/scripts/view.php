@@ -838,7 +838,7 @@
 						$image_code .= $orientation;
 						$image_code .= '" ';
 						$image_code .= 'title="';
-						$image_code .= $image['Title'];
+						$image_code .= ggattr($image['Title']);
 						$image_code .= ' ';
 						$image_code .= ' - (Click to View Full Image)';
 						$image_code .= '" ';
@@ -847,19 +847,17 @@
 						$image_directory = '/image/' . implode('/', str_split($image['FileDirectory'])) . '/';
 						
 						$image_code .= '<a href="';
-						$image_code .= $image_directory;
-						$image_code .= $image['FileName'];
+						$image_code .= ggurl($image_directory . $image['FileName']);
 						$image_code .= '" target="_blank">';
 						
 						$image_code .= '<img ';
 						$image_code .= 'class="document-image" ';
 						$image_code .= 'src="';
-						$image_code .= $image_directory;
-						$image_code .= $image['StandardFileName'];
+						$image_code .= ggurl($image_directory . $image['StandardFileName']);
 						$image_code .= '" ';
 						
 						$image_code .= 'alt=" ';
-						$image_code .= $image['Title'];
+						$image_code .= ggattr($image['Title']);
 						$image_code .= '" ';
 						
 						$image_code .= 'style="margin:0px;" ';
@@ -877,11 +875,11 @@
 						$image_code .= '<p ';
 						$image_code .= 'class="margin-2px font-family-arial font-size-75percent horizontal-center" ';
 						$image_code .= 'style="';
-						$image_code .= 'max-width:' . $perceived_width . 'px;';
+						$image_code .= 'max-width:' . (int)$perceived_width . 'px;';
 						$image_code .= 'font-size:12px;';
 						$image_code .= '">';
 						
-						$image_title = $image['Title'];
+						$image_title = ggattr($image['Title']);
 						$image_title = str_replace(', CC ', ',<BR>CC ', $image_title);
 						$image_code .= $image_title;
 						$image_code .= '</p>';
@@ -940,7 +938,7 @@
 						$image_code .= '<center>';
 						$image_code .= '<div ';
 						$image_code .= 'title="';
-						$image_code .= $image['Title'];
+						$image_code .= ggattr($image['Title']);
 						$image_code .= ' ';
 						$image_code .= ' - (Click to View Full Image)';
 						$image_code .= '" ';
@@ -949,19 +947,17 @@
 						$image_directory = '/image/' . implode('/', str_split($image['FileDirectory'])) . '/';
 						
 						$image_code .= '<a href="';
-						$image_code .= $image_directory;
-						$image_code .= $image['FileName'];
+						$image_code .= ggurl($image_directory . $image['FileName']);
 						$image_code .= '" target="_blank">';
 						
 						$image_code .= '<img ';
 						$image_code .= 'class="document-image" ';
 						$image_code .= 'src="';
-						$image_code .= $image_directory;
-						$image_code .= $image['StandardFileName'];
+						$image_code .= ggurl($image_directory . $image['StandardFileName']);
 						$image_code .= '" ';
 						
 						$image_code .= 'alt=" ';
-						$image_code .= $image['Title'];
+						$image_code .= ggattr($image['Title']);
 						$image_code .= '" ';
 						
 						$image_code .= 'style="margin:0px;" ';
