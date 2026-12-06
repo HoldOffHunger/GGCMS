@@ -68,6 +68,7 @@
 			$rider = new importerrow($constructor_args);
 			$rider->entry_modification_stop_before_save = !empty($args['stop']);
 			$rider->import_removes = isset($args['removes']) ? $args['removes'] : [];
+			$rider->import_touched = $args['touched'] ?? NULL;
 
 			$verb = $args['verb'];
 
@@ -465,6 +466,7 @@
 				'verb'=>'UpdateEntry',
 				'stop'=>TRUE,
 				'removes'=>$changes['removedtypes'],
+				'touched'=>$changes['touched'],
 			]);
 
 			$failure = $this->ImportRiderFailure(['rider'=>$check]);
@@ -498,6 +500,7 @@
 					'verb'=>'UpdateEntry',
 					'stop'=>FALSE,
 					'removes'=>$changes['removedtypes'],
+					'touched'=>$changes['touched'],
 				]);
 
 				$failure = $this->ImportRiderFailure(['rider'=>$rider]);
@@ -945,7 +948,8 @@
 			$primary_fields = $rider->GetRecordsPrimaryFields();
 
 			foreach($rider->GetRecordTypes() as $formal => $variable_name) {
-				if(isset($touched[$formal]) || !isset($primary_fields[$formal])) {
+				if(isset($touched[$formal]) || !isset($primary_fields[$formal])
+						|| $rider->ImportKeepsChildType(['type'=>$formal])) {
 					continue;
 				}
 
