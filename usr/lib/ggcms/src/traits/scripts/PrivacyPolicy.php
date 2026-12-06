@@ -439,14 +439,17 @@
 			$header_index = $args['headerindex'];
 			$image = $args['image'];
 			
+			$language_script = $this->handler->abstractglobals->language_script;
+			$download_link = '<a href="/user-panel.php?action=mydata">' .
+				htmlspecialchars($language_script->SectionText_DownloadMyData(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>';
+			$download_text = htmlspecialchars($language_script->SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite(), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
 			$data_portability_section = [
 				'<h3><a name="data-portability"></a>' .
 				$this->getImageMarkup(['image'=>$image]) .
 				$this->getSectionText(['headerindex'=>$header_index]) . ' : ' . $this->handler->abstractglobals->language_script->HeaderText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() . '</h3>',
 				
-				'<p>' . $this->handler->abstractglobals->language_script->SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() . ' ' . 'https://www.' . $this->master_record['Code'] . '/users.php?action=exportuser&user=(' . $this->handler->abstractglobals->language_script->SectionText_YourUserNameHere() . ')</p>',
-				
-				'<blockquote><a href="https://www.' . $this->domain_object->host . '.com/users.php?action=exportuser&user=holdoffhunger" target="_blank">https://www.' . $this->master_record['Code'] . '/users.php?action=exportuser&user=holdoffhunger</a></blockquote>',
+				'<p>' . sprintf($download_text, $download_link) . '</p>',
 			];
 			
 			return $data_portability_section;

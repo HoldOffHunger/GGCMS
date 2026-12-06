@@ -201,14 +201,12 @@
 			return 'Эта служба Google помогает нам отслеживать трафик и использование нашего веб-сайта.';
 		}
 		
-				// If you would like to download what information we have collected, you can do so by inserting your username into the URL:
 		public function SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() {
-			return 'Если вы хотите загрузить собранную нами информацию, вы можете сделать это, вставив свое имя пользователя в URL-адрес:';
+			return 'Войдите в аккаунт и выберите «%s», чтобы получить копию данных аккаунта, комментариев, реакций и сохранённых настроек.';
 		}
-		
-				// Your Username Here
-		public function SectionText_YourUserNameHere() {
-			return 'Ваше имя пользователя здесь';
+
+		public function SectionText_DownloadMyData() {
+			return 'Скачать мои данные';
 		}
 		
 				// If you have a user account, you may update your user information through your user information panel after logging in.

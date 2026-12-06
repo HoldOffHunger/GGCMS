@@ -67,6 +67,7 @@
 	]);
 	
 	$entryindexheader->Display();
+	print('<p class="horizontal-center"><a href="/user-panel.php?action=mydata">Download my data</a></p>');
 	
 	$preferences_text = $this->handler->globals->mainmenu['preferences']['text'] ?? [];
 	$preferences_label = $preferences_text[$this->language_object->getLanguageCode()] ?? ($preferences_text['en'] ?? 'Preferences');

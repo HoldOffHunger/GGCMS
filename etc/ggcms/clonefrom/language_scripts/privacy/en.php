@@ -163,11 +163,11 @@
 		}
 		
 		public function SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() {
-			return 'If you would like to download what information we have collected, you can do so by inserting your username into the URL:';
+			return 'Sign in and choose %s for a copy of your account details, comments, reactions and saved settings.';
 		}
-		
-		public function SectionText_YourUserNameHere() {
-			return 'Your Username Here';
+
+		public function SectionText_DownloadMyData() {
+			return 'Download my data';
 		}
 		
 		public function SectionText_HowDoIUpdateMyPersonalInformationOnThisSite() {

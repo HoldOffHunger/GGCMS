@@ -201,14 +201,12 @@
 			return 'Met deze Google-service kunnen wij het verkeer en het gebruik van onze website monitoren.';
 		}
 		
-				// If you would like to download what information we have collected, you can do so by inserting your username into the URL:
 		public function SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() {
-			return 'Als u wilt downloaden welke informatie we hebben verzameld, kunt u dit doen door uw gebruikersnaam in de URL in te voeren:';
+			return 'Meld u aan en kies %s om een kopie van uw accountgegevens, reacties op berichten, waarderingen en opgeslagen instellingen te ontvangen.';
 		}
-		
-				// Your Username Here
-		public function SectionText_YourUserNameHere() {
-			return 'Uw gebruikersnaam hier';
+
+		public function SectionText_DownloadMyData() {
+			return 'Mijn gegevens downloaden';
 		}
 		
 				// If you have a user account, you may update your user information through your user information panel after logging in.

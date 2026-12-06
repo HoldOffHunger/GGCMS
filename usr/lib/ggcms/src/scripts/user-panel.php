@@ -5,6 +5,7 @@
 	class userpanel extends view {
 		public $unpublished_submissions;
 		public $submission_counts;
+		public $my_data;
 		
 						// Security Data
 						// ---------------------------------------------
@@ -35,6 +36,92 @@
 			return TRUE;	# not done; FIXME
 		}
 		
+		public function mydata() {
+			$user_id = (int)($this->handler->authentication->user_account['id'] ?? 0);
+			header('Cache-Control: private, no-store');
+			if($user_id <= 0 || !in_array($this->script_format_lower, ['html', 'json', 'csv'], TRUE)) {
+				return FALSE;
+			}
+
+			$this->SetORMBasics();
+			$this->SetRecordTree();
+			if(!$this->ValidateOrm()) {
+				return FALSE;
+			}
+
+			$this->my_data = $this->MyDataForUser(['userid'=>$user_id]);
+
+			return $this->my_data !== FALSE;
+		}
+
+		protected function MyDataForUser($args) {
+			$user_id = $args['userid'];
+			$db = $this->handler->db_access;
+			$account = $db->RunQuery([
+				'sql'=>'SELECT id, Username, EmailAddress, OriginalCreationDate, LastModificationDate FROM User WHERE id = ?',
+				'args'=>[$user_id],
+			])[0] ?? [];
+			if((int)($account['id'] ?? 0) !== $user_id) {
+				return FALSE;
+			}
+
+			$data = [
+				'id'=>$user_id,
+				'Username'=>$account['Username'],
+				'EmailAddress'=>$account['EmailAddress'],
+				'OriginalCreationDate'=>$account['OriginalCreationDate'],
+				'LastModificationDate'=>$account['LastModificationDate'],
+			];
+			$entry_fields = ', Entry.Title AS EntryTitle, (SELECT MIN(Assignment.id) FROM Assignment WHERE Assignment.Childid = Entry.id) AS Permalinkid ';
+			$queries = [
+				'Comments'=>'SELECT Comment.id, Comment.Userid, Comment.Entryid, Comment.Comment, Comment.Language, Comment.Approved, Comment.Rejected, Comment.OriginalCreationDate, Comment.LastModificationDate' . $entry_fields .
+					'FROM Comment LEFT JOIN Entry ON Entry.id = Comment.Entryid AND Entry.Publish = 1 WHERE Comment.Userid = ? ORDER BY Comment.id',
+				'Reactions'=>'SELECT LikeDislike.id, LikeDislike.Userid, LikeDislike.Entryid, LikeDislike.LikeOrDislike, LikeDislike.OriginalCreationDate' . $entry_fields .
+					'FROM LikeDislike LEFT JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE LikeDislike.Userid = ? ORDER BY LikeDislike.id',
+				'HiddenHouseAds'=>'SELECT id, Userid, AdCode, OriginalCreationDate, LastModificationDate FROM UserHiddenHouseAd WHERE Userid = ? ORDER BY id',
+			];
+
+			foreach($queries as $key => $sql) {
+				$rows = $db->RunQuery(['sql'=>$sql, 'args'=>[$user_id]]);
+				if(!is_array($rows) || isset($rows['line'])) {
+					throw new RuntimeException('Unable to prepare the personal data export.');
+				}
+				$data[$key] = [];
+				foreach($rows as $row) {
+					if((int)($row['Userid'] ?? 0) === $user_id) {
+						$data[$key][] = $this->MyDataRecord(['kind'=>$key, 'row'=>$row]);
+					}
+				}
+			}
+
+			return $data;
+		}
+
+		protected function MyDataRecord($args) {
+			$kind = $args['kind'];
+			$row = $args['row'];
+			$record = ['id'=>(int)$row['id'], 'OriginalCreationDate'=>$row['OriginalCreationDate']];
+			if($kind === 'HiddenHouseAds') {
+				return $record + ['AdCode'=>$row['AdCode'], 'LastModificationDate'=>$row['LastModificationDate']];
+			}
+
+			$record += [
+				'Entryid'=>(int)$row['Entryid'],
+				'EntryTitle'=>$row['EntryTitle'] ?? '',
+				'EntryAddress'=>!empty($row['Permalinkid']) ? '/?id=' . (int)$row['Permalinkid'] : '',
+			];
+			if($kind === 'Comments') {
+				return $record + [
+					'State'=>!empty($row['Rejected']) ? 'refused' : (!empty($row['Approved']) ? 'approved' : 'waiting'),
+					'Comment'=>$row['Comment'],
+					'Language'=>$row['Language'],
+					'LastModificationDate'=>$row['LastModificationDate'],
+				];
+			}
+
+			return $record + ['Reaction'=>(int)$row['LikeOrDislike'] === 1 ? 'like' : 'dislike'];
+		}
+
 		public function setUnpublishedEntrySubmissions() {
 			if($this->submission_counts['Unpublished_Count'] === 0) {
 				return $this->unpublished_submissions = [];

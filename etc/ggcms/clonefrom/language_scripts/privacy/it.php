@@ -201,14 +201,12 @@
 			return 'Questo servizio di Google ci aiuta a monitorare il traffico e l\'utilizzo del nostro sito web.';
 		}
 		
-				// If you would like to download what information we have collected, you can do so by inserting your username into the URL:
 		public function SectionText_HowDoIGetACopyOfMyPersonalInformationOnThisSite() {
-			return 'Se desideri scaricare le informazioni che abbiamo raccolto, puoi farlo inserendo il tuo nome utente nell\'URL:';
+			return 'Accedi e scegli %s per ottenere una copia dei dati del tuo account, dei commenti, delle reazioni e delle impostazioni salvate.';
 		}
-		
-				// Your Username Here
-		public function SectionText_YourUserNameHere() {
-			return 'Il tuo nome utente qui';
+
+		public function SectionText_DownloadMyData() {
+			return 'Scarica i miei dati';
 		}
 		
 				// If you have a user account, you may update your user information through your user information panel after logging in.
