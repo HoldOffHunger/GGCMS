@@ -1,0 +1,103 @@
+<?php
+
+	class ORMSearchFakeDB {
+		public $calls = [];
+		public $rows = [];
+
+		public function FillArraysFromDB($args) {
+			$this->calls[] = $args;
+
+			return $this->rows;
+		}
+	}
+
+	class ORMSearchTest extends GGCMSTestCase {
+		public function orm() {
+			$this->requireEngine(['file'=>'classes/Database/ORMSearch.php']);
+			$database = new ORMSearchFakeDB();
+
+			return [new ORMSearch(['dbaccessobject'=>$database]), $database];
+		}
+
+		public function testSearch() {
+			[$search, $database] = $this->orm();
+			$database->rows = [
+				['TextBody_Entryid'=>4, 'score'=>9],
+			];
+
+			$rows = $search->Search(['searchterms'=>['bakunin'], 'startindex'=>1, 'endindex'=>10]);
+			$sql = $database->calls[0]['query'];
+
+			$this->assertSame($database->rows, $rows);
+			$this->assertStringContainsString('(MAX(parts.exact_score) + MAX(parts.title_score) * 80 + MAX(parts.text_score)) AS score', $sql);
+			$this->assertStringContainsString('LOWER(Entry.Title) = LOWER(?)', $sql);
+			$this->assertStringContainsString('MATCH(Entry.Title, Entry.Subtitle)', $sql);
+			$this->assertStringContainsString('MATCH(TextBody.Text)', $sql);
+			$this->assertStringContainsString('Entry.Publish = 1', $sql);
+			$this->assertStringContainsString('GROUP BY parts.id', $sql);
+			$this->assertStringContainsString('NATURAL LANGUAGE MODE', $sql);
+			$this->assertStringContainsString('LIMIT 0, 10', $sql);
+			$this->assertStringNotContainsString('Description', $sql);
+			$this->assertStringNotContainsString('Quote', $sql);
+			$this->assertSame('sssss', $database->calls[0]['sqlbindstring']);
+			$this->assertSame(['bakunin', 'bakunin', 'bakunin', 'bakunin', 'bakunin'], $database->calls[0]['recordvalues']);
+		}
+
+		public function testSearchResultsCount() {
+			[$search, $database] = $this->orm();
+			$database->rows = [
+				['count'=>3],
+			];
+
+			$this->assertSame(3, $search->SearchResultsCount(['searchterm'=>'mutual aid']));
+			$sql = $database->calls[0]['query'];
+			$this->assertStringContainsString('SELECT COUNT(*) AS count FROM (', $sql);
+			$this->assertStringNotContainsString('LIMIT', $sql);
+			$this->assertSame(['mutual aid', 'mutual aid', 'mutual aid', 'mutual aid', 'mutual aid'], $database->calls[0]['recordvalues']);
+		}
+
+		public function testSearchMode() {
+			[$search, $database] = $this->orm();
+
+			$this->assertSame('NATURAL LANGUAGE', $search->SearchMode(['mode'=>'']));
+			$this->assertSame('NATURAL LANGUAGE', $search->SearchMode(['mode'=>'UNION SELECT']));
+			$this->assertSame('BOOLEAN', $search->SearchMode(['mode'=>'BOOLEAN']));
+
+			$search->Search(['searchterms'=>['bakunin'], 'mode'=>'BOOLEAN', 'startindex'=>1, 'endindex'=>10]);
+			$this->assertStringContainsString('IN BOOLEAN MODE', $database->calls[0]['query']);
+			$this->assertStringNotContainsString('UNION SELECT', $database->calls[0]['query']);
+		}
+
+		public function testBooleanSearchTerm() {
+			[$search] = $this->orm();
+
+			$this->assertSame('"a("', $search->BooleanSearchTerm(['term'=>'a(']));
+			$this->assertSame('".*"', $search->BooleanSearchTerm(['term'=>'.*']));
+			$this->assertSame('"mutual" "aid"', $search->BooleanSearchTerm(['term'=>'mutual aid']));
+		}
+
+		public function testSuggestTitles() {
+			[$search, $database] = $this->orm();
+			$database->rows = [
+				['id'=>7, 'Title'=>'Peter Kropotkin', 'Subtitle'=>''],
+				['id'=>8, 'Title'=>'The Conquest of Bread', 'Subtitle'=>''],
+			];
+
+			$suggestions = $search->SuggestTitles(['words'=>['Kroptkin']]);
+
+			$this->assertCount(1, $suggestions);
+			$this->assertSame(7, $suggestions[0]['id']);
+			$this->assertSame(1, $suggestions[0]['distance']);
+			$this->assertStringContainsString('LIKE ?', $database->calls[0]['query']);
+			$this->assertSame(['Kro%', 'Kro%'], $database->calls[0]['recordvalues']);
+		}
+
+		public function testTitleDistance() {
+			[$search] = $this->orm();
+
+			$this->assertSame(1, $search->TitleDistance(['words'=>['Kroptkin'], 'title'=>'Peter Kropotkin', 'subtitle'=>'']));
+			$this->assertNull($search->TitleDistance(['words'=>['Kroptkin'], 'title'=>'The Conquest of Bread', 'subtitle'=>'']));
+		}
+	}
+
+?>

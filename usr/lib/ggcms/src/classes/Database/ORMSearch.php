@@ -1,113 +1,283 @@
 <?php
 
-/*
-SELECT Entry.id, Entry.Title, TextBody.id as TextBody_id, TextBody.Source as TextBody_Source, MATCH (TextBody.Text) AGAINST ('vegetarian' IN NATURAL LANGUAGE MODE) AS score
-FROM TextBody
-JOIN Entry ON Entry.id = TextBody.Entryid
-HAVING score > 0
-ORDER BY score DESC;
+	/*
+		Site search over published entries.
 
-ALTER TABLE TextBody ADD FULLTEXT INDEX `Text`  (`Text` DESC); 
+		A title or subtitle match counts eighty times a text match
+		($title_weight). Measured on RevoltLib, 6 December 2026: a title
+		score of about 6 has to clear a text score of about 435, or the
+		page named for the search stays under a text that repeats the word.
+		An exact title match ($exact_title_bonus) leads, so "Bakunin" is
+		the page titled Bakunin. The text score is the strongest single
+		text body. Description and Quote are not searched.
 
-*/
+		The words are bound parameters. The mode is only ever one of the two
+		names SearchMode() returns, never the request itself.
+	*/
 
 	class ORMSearch {
 		public $dbaccessobject;
-		
-		
-			// Construction
-			// -------------------------------------------------
-		
+		public $title_weight = 80;
+		public $exact_title_bonus = 100000;
+
 		public function __construct($args) {
 			$this->dbaccessobject = $args['dbaccessobject'];
 		}
-		
-		public function Search($args) {
-			$search_terms = $args['searchterms'];
-			$start_index = $args['startindex'];
-			$end_index = $args['endindex'];
-			$mode = $args['mode'];
-			
-			if(!$mode) {
-				$mode = 'NATURAL LANGUAGE';
-			}
-			
-			$sql = 'SELECT ';
-			
-			$sql .= 'TextBody.id as TextBody_id, ';
-			$sql .= 'TextBody.Entryid as TextBody_Entryid, ';
+
+			// Search()
+			// Tests: ORMSearchTest::testSearch()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
 			/*
-			$sql .= 'TextBody.Text as TextBody_Text, ';
-			$sql .= 'TextBody.Source as TextBody_Source, ';
-			$sql .= 'TextBody.WordCount as TextBody_WordCount, ';
-			$sql .= 'TextBody.CharacterCount as TextBody_CharacterCount, ';
-			$sql .= 'TextBody.Language as TextBody_Language, ';
-			$sql .= 'TextBody.OriginalCreationDate as TextBody_OriginalCreationDate, ';
-			$sql .= 'TextBody.LastModificationDate as TextBody_LastModificationDate, ';
-			
-			$sql .= 'Entry.id as Entry_id, ';
-			$sql .= 'Entry.Title as Entry_Title, ';
-			$sql .= 'Entry.Subtitle as Entry_Subtitle, ';
-			$sql .= 'Entry.ListTitle as Entry_ListTitle, ';
-			$sql .= 'Entry.Code as Entry_Code, ';
-			$sql .= 'Entry.OriginalCreationDate as Entry_OriginalCreationDate, ';
-			$sql .= 'Entry.LastModificationDate as Entry_LastModificationDate, ';
+				One row per published entry, highest score first.
 			*/
-			$sql .= 'MATCH (TextBody.Text) AGAINST (? IN ' . $mode . ' MODE) AS score ';
-			
+
+		public function Search($args) {
+			$term = $this->SearchTerm(['searchterms'=>$args['searchterms']]);
+			$mode = $this->SearchMode(['mode'=>isset($args['mode']) ? $args['mode'] : '']);
+			$start_index = isset($args['startindex']) ? (int)$args['startindex'] : 0;
+			$limit = isset($args['endindex']) ? (int)$args['endindex'] : 0;
+
+			$sql = $this->RankedEntriesSQL(['mode'=>$mode]);
+
+			if($start_index > 0 && $limit > 0) {
+				$sql .= 'LIMIT ' . ($start_index - 1) . ', ' . $limit . ' ';
+			}
+
+			return $this->Fill(['sql'=>$sql . ';', 'term'=>$term]);
+		}
+
+			// SearchResultsCount()
+			// Tests: ORMSearchTest::testSearchResultsCount()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
+			/*
+				Counts entries, not text bodies.
+			*/
+
+		public function SearchResultsCount($args) {
+			$mode = $this->SearchMode(['mode'=>isset($args['mode']) ? $args['mode'] : '']);
+			$sql = 'SELECT COUNT(*) AS count FROM (' . $this->RankedEntriesSQL(['mode'=>$mode]) . ') AS found;';
+			$results = $this->Fill(['sql'=>$sql, 'term'=>$args['searchterm']]);
+
+			if(!$results || !isset($results[0]['count'])) {
+				return 0;
+			}
+
+			return (int)$results[0]['count'];
+		}
+
+			// SearchMode()
+			// Tests: ORMSearchTest::testSearchMode()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
+
+		public function SearchMode($args) {
+			if(isset($args['mode']) && $args['mode'] === 'BOOLEAN') {
+				return 'BOOLEAN';
+			}
+
+			return 'NATURAL LANGUAGE';
+		}
+
+			// BooleanSearchTerm()
+			// Tests: ORMSearchTest::testBooleanSearchTerm()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
+			/*
+				Each word optional, and quoted so a parenthesis or a star is
+				a letter and not a boolean operator.
+			*/
+
+		public function BooleanSearchTerm($args) {
+			$term = isset($args['term']) ? (string)$args['term'] : '';
+			$words = preg_split('/\s+/u', trim($term));
+			$safe = [];
+
+			if(!$words) {
+				return '';
+			}
+
+			foreach($words as $word) {
+				$word = str_replace('"', '', trim((string)$word));
+
+				if($word === '') {
+					continue;
+				}
+
+				$safe[] = '"' . $word . '"';
+			}
+
+			return implode(' ', $safe);
+		}
+
+			// SuggestTitles()
+			// Tests: ORMSearchTest::testSuggestTitles()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
+			/*
+				Misspellings such as Kroptkin. Candidates are titles that share
+				the word's first three letters; Levenshtein keeps a distance
+				of two or less. Latin words only: SOUNDEX and levenshtein()
+				do not measure other scripts.
+			*/
+
+		public function SuggestTitles($args) {
+			$words = isset($args['words']) ? $args['words'] : [];
+			$candidates = [];
+
+			foreach($words as $word) {
+				$word = trim((string)$word);
+
+				if(strlen($word) < 4 || strlen($word) !== mb_strlen($word)) {
+					continue;
+				}
+
+				$prefix = substr($word, 0, 3);
+				$like = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $prefix) . '%';
+				$rows = $this->Fill([
+					'sql'=>'SELECT Entry.id, Entry.Title, Entry.Subtitle FROM Entry WHERE Entry.Publish = 1 AND (Entry.Title LIKE ? OR Entry.Subtitle LIKE ?) LIMIT 200;',
+					'term'=>$like,
+					'bind'=>'ss',
+					'values'=>[$like, $like],
+				]);
+
+				if(!is_array($rows)) {
+					continue;
+				}
+
+				foreach($rows as $row) {
+					$candidates[(int)$row['id']] = $row;
+				}
+			}
+
+			$suggestions = [];
+
+			foreach($candidates as $row) {
+				$distance = $this->TitleDistance([
+					'words'=>$words,
+					'title'=>isset($row['Title']) ? $row['Title'] : '',
+					'subtitle'=>isset($row['Subtitle']) ? $row['Subtitle'] : '',
+				]);
+
+				if($distance === NULL) {
+					continue;
+				}
+
+				$suggestions[] = [
+					'id'=>(int)$row['id'],
+					'Title'=>$row['Title'],
+					'Subtitle'=>isset($row['Subtitle']) ? $row['Subtitle'] : '',
+					'distance'=>$distance,
+				];
+			}
+
+			usort($suggestions, function($left, $right) {
+				if($left['distance'] === $right['distance']) {
+					return strcmp($left['Title'], $right['Title']);
+				}
+
+				return $left['distance'] <=> $right['distance'];
+			});
+
+			return array_slice($suggestions, 0, 8);
+		}
+
+			// TitleDistance()
+			// Tests: ORMSearchTest::testTitleDistance()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
+
+		public function TitleDistance($args) {
+			$words = isset($args['words']) ? $args['words'] : [];
+			$haystack = trim((isset($args['title']) ? $args['title'] : '') . ' ' . (isset($args['subtitle']) ? $args['subtitle'] : ''));
+			$pieces = preg_split('/[^A-Za-z]+/', $haystack);
+			$best = NULL;
+
+			if(!$pieces) {
+				return NULL;
+			}
+
+			foreach($words as $word) {
+				$word = strtolower(trim((string)$word));
+
+				if(strlen($word) < 4 || strlen($word) > 255) {
+					continue;
+				}
+
+				foreach($pieces as $piece) {
+					$piece = strtolower($piece);
+
+					if(strlen($piece) < 4 || strlen($piece) > 255) {
+						continue;
+					}
+
+					if(abs(strlen($piece) - strlen($word)) > 2) {
+						continue;
+					}
+
+					$distance = levenshtein($word, $piece);
+
+					if($distance <= 2 && ($best === NULL || $distance < $best)) {
+						$best = $distance;
+					}
+				}
+			}
+
+			return $best;
+		}
+
+		public function SearchTerm($args) {
+			$search_terms = isset($args['searchterms']) ? $args['searchterms'] : [];
+
+			if(!is_array($search_terms)) {
+				return (string)$search_terms;
+			}
+
+			if(count($search_terms) > 1) {
+				return implode(' ', $search_terms);
+			}
+
+			if(!$search_terms) {
+				return '';
+			}
+
+			return (string)$search_terms[0];
+		}
+
+		public function RankedEntriesSQL($args) {
+			$mode = $this->SearchMode(['mode'=>$args['mode']]);
+			$weight = (int)$this->title_weight;
+			$exact = (int)$this->exact_title_bonus;
+
+			$sql = 'SELECT parts.id AS TextBody_Entryid, ';
+			$sql .= '(MAX(parts.exact_score) + MAX(parts.title_score) * ' . $weight . ' + MAX(parts.text_score)) AS score ';
+			$sql .= 'FROM (';
+			$sql .= 'SELECT Entry.id AS id, ';
+			$sql .= '(LOWER(Entry.Title) = LOWER(?)) * ' . $exact . ' AS exact_score, ';
+			$sql .= 'MATCH(Entry.Title, Entry.Subtitle) AGAINST (? IN ' . $mode . ' MODE) AS title_score, ';
+			$sql .= '0 AS text_score ';
+			$sql .= 'FROM Entry ';
+			$sql .= 'WHERE Entry.Publish = 1 AND MATCH(Entry.Title, Entry.Subtitle) AGAINST (? IN ' . $mode . ' MODE) ';
+			$sql .= 'UNION ALL ';
+			$sql .= 'SELECT Entry.id AS id, ';
+			$sql .= '0 AS exact_score, ';
+			$sql .= '0 AS title_score, ';
+			$sql .= 'MATCH(TextBody.Text) AGAINST (? IN ' . $mode . ' MODE) AS text_score ';
 			$sql .= 'FROM TextBody ';
 			$sql .= 'JOIN Entry ON Entry.id = TextBody.Entryid AND Entry.Publish = 1 ';
-			
-			$where = $args['where'];
-			
-			if($where) {
-				$sql .= 'WHERE ' . $where;
-			}
-			
+			$sql .= 'WHERE MATCH(TextBody.Text) AGAINST (? IN ' . $mode . ' MODE)';
+			$sql .= ') AS parts ';
+			$sql .= 'GROUP BY parts.id ';
 			$sql .= 'HAVING score > 0 ';
 			$sql .= 'ORDER BY score DESC ';
-			
-			if($start_index && $end_index) {
-				$sql .= 'LIMIT ' . ($start_index - 1) . ',' . ($end_index) ;
-			}
-			
-			if(count($search_terms) > 1) {
-				$search_terms = [implode(' ', $search_terms)];
-			}
-			
-			$sql .= ';';
-			
-			$fill_arrays_from_db_args = [
-				'query'=>$sql,
-				'sqlbindstring'=>'s',
-				'recordvalues'=>$search_terms,
-			];
-			
-			$codes = $this->dbaccessobject->FillArraysFromDB($fill_arrays_from_db_args);
-			
-			return $codes;
+
+			return $sql;
 		}
-		
-		public function SearchResultsCount($args) {
-			$search_term = $args['searchterm'];
-			
-			$sql = 'SELECT COUNT(*) as count ';
-			
-			$sql .= 'FROM TextBody ';
-			$sql .= 'JOIN Entry ON Entry.id = TextBody.Entryid AND Entry.Publish = 1 ';
-			$sql .= 'WHERE MATCH(Text) AGAINST (? IN NATURAL LANGUAGE MODE) ';
-			
-			$sql .= ';';
-			
-			$fill_arrays_from_db_args = [
-				'query'=>$sql,
-				'sqlbindstring'=>'s',
-				'recordvalues'=>[$search_term],
-			];
-			
-			$results = $this->dbaccessobject->FillArraysFromDB($fill_arrays_from_db_args);
-			
-			return $results[0]['count'];
+
+		public function Fill($args) {
+			$values = isset($args['values']) ? $args['values'] : array_fill(0, 5, $args['term']);
+			$bind = isset($args['bind']) ? $args['bind'] : str_repeat('s', count($values));
+
+			return $this->dbaccessobject->FillArraysFromDB([
+				'query'=>$args['sql'],
+				'sqlbindstring'=>$bind,
+				'recordvalues'=>$values,
+			]);
 		}
 	}
 

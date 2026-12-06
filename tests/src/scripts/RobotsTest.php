@@ -54,8 +54,14 @@
 			return $allowed;
 		}
 
-		#[RunInSeparateProcess]
-		#[PreserveGlobalState(FALSE)]
+		public function testGetDisallowedListRefusesSearch() {
+			$text = $this->robotsText(['globals'=>new class {}]);
+
+			$this->assertFalse($this->canFetch(['text'=>$text, 'path'=>'/search.php']));
+			$this->assertFalse($this->canFetch(['text'=>$text, 'path'=>'/search.php?search=bakunin']));
+			$this->assertTrue($this->canFetch(['text'=>$text, 'path'=>'/anarchism/view.php']));
+		}
+
 		public function testOnlyCachedQuizShapesAreAllowedOnEnabledSites() {
 			$text = $this->robotsText(['globals'=>new class {
 				public function AllowCachedQuizCrawling() { return TRUE; }

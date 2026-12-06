@@ -1,10 +1,24 @@
 <?php
 
-	ggreq('traits/scripts/DBFunctions.php');
-	ggreq('traits/scripts/SimpleErrors.php');
-	ggreq('traits/scripts/SimpleForms.php');
-	ggreq('traits/scripts/SimpleLookupLists.php');
-	ggreq('traits/scripts/SimpleORM.php');
+	if(!trait_exists('DBFunctions', FALSE)) {
+		ggreq('traits/scripts/DBFunctions.php');
+	}
+
+	if(!trait_exists('SimpleErrors', FALSE)) {
+		ggreq('traits/scripts/SimpleErrors.php');
+	}
+
+	if(!trait_exists('SimpleForms', FALSE)) {
+		ggreq('traits/scripts/SimpleForms.php');
+	}
+
+	if(!trait_exists('SimpleLookupLists', FALSE)) {
+		ggreq('traits/scripts/SimpleLookupLists.php');
+	}
+
+	if(!trait_exists('SimpleORM', FALSE)) {
+		ggreq('traits/scripts/SimpleORM.php');
+	}
 	
 	class robots extends basicscript {
 						// Traits
@@ -605,6 +619,11 @@
 				'/*mobilefriendly=',
 				'/*printerfriendly=',
 				'/*invertedcolors=',
+
+					//  Search is uncacheable and a crawler can invent a query
+					//  for every word.  The same budget lives in nginx.
+
+				'/search.php',
 			];
 		}
 
