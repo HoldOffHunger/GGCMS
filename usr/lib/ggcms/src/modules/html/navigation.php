@@ -120,6 +120,15 @@
 				$display_text .= $this->DisplayBottomNavigation_Link(['current'=>$this_page === 'ReturnPolicy', 'url'=>$primary_url . $this->globals->mainmenu['returnpolicy']['url'], 'text'=>$return_policy_content_text]);
 			}
 			
+			if(!empty($this->globals->mainmenu['preferences']['enabled'])) {
+				$display_text .= $url_divider;
+				$display_text .= $this->DisplayBottomNavigation_Link([
+					'current'=>$this_page === 'ReaderPreferences',
+					'url'=>$primary_url . $this->globals->mainmenu['preferences']['url'],
+					'text'=>$this->DisplayBottomNavigation_Links_PreferencesText(),
+				]);
+			}
+
 			$extra_link = $this->globals->SiteLinks_ExtraURL();
 			
 			if($extra_link) {
@@ -158,6 +167,11 @@
 			return $this->globals->mainmenu['privacypolicy']['text'][$this->language_object->getLanguageCode()];
 		}
 		
+		public function DisplayBottomNavigation_Links_PreferencesText() {
+			$text = $this->globals->mainmenu['preferences']['text'];
+			return $text[$this->language_object->getLanguageCode()] ?? $text['en'];
+		}
+
 		public function DisplayBottomNavigation_Links_ReturnPolicyText() {
 			return $this->globals->mainmenu['returnpolicy']['text'][$this->language_object->getLanguageCode()];
 		}

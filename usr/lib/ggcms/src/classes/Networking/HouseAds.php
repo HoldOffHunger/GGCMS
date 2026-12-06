@@ -102,6 +102,23 @@
 			return is_array($created) && empty($created['line']) && !empty($created['id']);
 		}
 
+		public function Restore($args) {
+			$code = $args['code'];
+			$user_id = $this->UserId();
+			if(!$user_id || !$this->ValidCode(['code'=>$code])) {
+				return FALSE;
+			}
+
+			$result = $this->handler->db_access->DeleteRecords([
+				'type'=>'UserHiddenHouseAd',
+				'where'=>'Userid = ? AND AdCode = ?',
+				'sqlbindstring'=>'is',
+				'wherevalues'=>[$user_id, $code],
+			]);
+
+			return $result === [];
+		}
+
 			/*
 				house-ads.js posts code=<ad> here when a signed-in reader
 				closes an ad.  The reader is looked up here because nothing

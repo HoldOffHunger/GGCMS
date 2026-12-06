@@ -67,6 +67,26 @@
 			$this->assertSame([], $signed_out->handler->db_access->rows);
 		}
 
+		public function testRestore() {
+			$reader = $this->newHouseAds(['userid'=>7]);
+			$other_reader = $this->newHouseAds(['userid'=>8]);
+			$other_reader->handler->db_access = $reader->handler->db_access;
+
+			$this->assertTrue($reader->Hide(['code'=>'revoltlib']));
+			$this->assertTrue($reader->Hide(['code'=>'autonomybooks-spain']));
+			$this->assertTrue($other_reader->Hide(['code'=>'revoltlib']));
+
+			$this->assertFalse($this->newHouseAds(['userid'=>0])->Restore(['code'=>'revoltlib']));
+			$this->assertFalse($reader->Restore(['code'=>['revoltlib']]));
+			$this->assertTrue($reader->Restore(['code'=>'revoltlib']));
+			$this->assertTrue($reader->Restore(['code'=>'revoltlib']), 'repeat submits are harmless');
+			$this->assertSame(['autonomybooks-spain'], $reader->HiddenCodes());
+			$this->assertSame(['revoltlib'], $other_reader->HiddenCodes());
+
+			$reader->handler->db_access->fail = TRUE;
+			$this->assertFalse($reader->Restore(['code'=>'autonomybooks-spain']));
+		}
+
 		public function testHiddenCodesSurvivesAFailedLookup() {
 			$house_ads = $this->newHouseAds(['userid'=>7]);
 			$house_ads->handler->db_access->fail = TRUE;
@@ -76,7 +96,7 @@
 	}
 
 		/*
-			UserHiddenHouseAd rows kept in memory, answering the two DBAccess
+			UserHiddenHouseAd rows kept in memory, answering the DBAccess
 			calls HouseAds makes.
 		*/
 
@@ -92,6 +112,21 @@
 			return array_values(array_filter($this->rows, function($row) use ($args) {
 				return $row['Userid'] === $args['definition']['Userid'];
 			}));
+		}
+
+		public function DeleteRecords($args) {
+			if($this->fail) {
+				return ['line'=>1];
+			}
+			if($args['type'] !== 'UserHiddenHouseAd' || $args['where'] !== 'Userid = ? AND AdCode = ?' || $args['sqlbindstring'] !== 'is') {
+				throw new LogicException('Restore must scope the write to one reader and ad.');
+			}
+			[$user_id, $code] = $args['wherevalues'];
+			$this->rows = array_values(array_filter($this->rows, function($row) use ($user_id, $code) {
+				return $row['Userid'] !== $user_id || $row['AdCode'] !== $code;
+			}));
+
+			return [];
 		}
 
 		public function CreateRecord($args) {
