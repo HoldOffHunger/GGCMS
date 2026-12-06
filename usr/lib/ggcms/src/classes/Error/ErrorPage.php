@@ -34,7 +34,7 @@
 			print('<meta name="viewport" content="width=device-width, initial-scale=1">');
 			print('<title>' . self::Escape(['value'=>$args['title']]) . ' | ' . self::Escape(['value'=>$site]) . '</title>');
 			if($css) {
-				print('<link rel="stylesheet" href="' . self::Escape(['value'=>$css]) . '">');
+				print('<link rel="stylesheet" href="' . ggattr($css) . '">');
 			}
 			print('<style>.error-page{box-sizing:border-box;max-width:48rem;margin:3rem auto;padding:0 1rem;overflow-wrap:anywhere}');
 			print('.error-page label,.error-page textarea{display:block}.error-page textarea{box-sizing:border-box;width:100%;margin:.5rem 0}');
@@ -49,7 +49,7 @@
 			print('<nav aria-label="Ways onward"><a href="/">Home</a>');
 			if($args['sections'] && $globals && method_exists($globals, 'SiteSections')) {
 				foreach($globals->SiteSections() as $section) {
-					print('<a href="' . self::Escape(['value'=>$section['url']]) . '">' . self::Escape(['value'=>$section['title']]) . '</a>');
+					print('<a href="' . ggattr($section['url']) . '">' . self::Escape(['value'=>$section['title']]) . '</a>');
 				}
 			}
 			print('</nav>');

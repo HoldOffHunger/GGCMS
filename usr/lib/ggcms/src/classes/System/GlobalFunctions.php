@@ -32,7 +32,7 @@
 	}
 
 	function depreq($filename) {
-		return require(GGCMS_DEP_DIR . $filename);
+		return require_once(GGCMS_DEP_DIR . $filename);
 	}
 
 	function gglog($filename, $mode) {

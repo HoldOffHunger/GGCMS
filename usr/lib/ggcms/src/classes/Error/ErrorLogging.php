@@ -261,7 +261,7 @@
 						$token = ErrorReportStore::Token(['secret'=>$secret, 'domain'=>$domain, 'id'=>$instance]);
 						print('<form method="post" action="/errorreport.php">');
 						print('<input type="hidden" name="instance" value="' . (int)$instance . '">');
-						print('<input type="hidden" name="token" value="' . $token . '">');
+						print('<input type="hidden" name="token" value="' . ggattr($token) . '">');
 						print('<label for="error-message">What were you doing when this happened?</label>');
 						print('<textarea id="error-message" name="message" maxlength="2000" rows="5" required></textarea>');
 						print('<button type="submit">Send report</button></form>');
