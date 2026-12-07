@@ -633,45 +633,64 @@
 
 				Only these exact combinations are matched: the same reader on a
 				phone, in Firefox, or on another screen is kept.
+
+				A sixth, from 2 December 2026, and the first off a 1080p screen:
+				a Mac on 1800x1125 running Chrome 148.0.0.0, en-US but set to
+				Asia/Shanghai, mouse first, never with a referrer, one page per
+				address from Chinese ranges.  In December's first week it sent
+				1,222 views from 511 addresses to wordweight, where it was
+				nearly every view counted as a person, and 80 to RevoltLib and
+				7 to EarthFluent.  No view on that screen and build came any
+				other way, on any site.
+
+				Each farm has an identifier, which farmName() returns, so the
+				stats can count each one by name instead of as one heap.
 			*/
 
 		public function isFarm($args) {
+			return $this->farmName($args) !== '';
+		}
+
+		public function farmName($args) {
 			$view = $args['view'];
-
-			if($view['screen'] !== '1920x1080') {
-				return FALSE;
-			}
-
-			if($view['language'] === 'zh-CN' && $view['timezone'] === 'Asia/Shanghai') {
-				return TRUE;
-			}
-
 			$agent = $view['agent'];
 			$desktop_chrome = strpos($agent, 'Chrome/') !== FALSE && strpos($agent, 'Edg/') === FALSE && strpos($agent, 'Mobile') === FALSE;
 
+			if($view['screen'] === '1800x1125' && $desktop_chrome && strpos($agent, 'Macintosh') !== FALSE && strpos($agent, 'Chrome/148.0.0.0') !== FALSE && $view['language'] === 'en-US' && $view['timezone'] === 'Asia/Shanghai' && $view['referrer'] === '') {
+				return 'mac-chrome-148-shanghai';
+			}
+
+			if($view['screen'] !== '1920x1080') {
+				return '';
+			}
+
+			if($view['language'] === 'zh-CN' && $view['timezone'] === 'Asia/Shanghai') {
+				return 'shanghai-1080p';
+			}
+
 			if($desktop_chrome && strpos($agent, 'Linuxx86_64') !== FALSE && strpos($agent, 'Android') === FALSE && $view['event'] === 'keydown') {
-				return TRUE;
+				return 'linux-chrome-key-first';
 			}
 
 			if($desktop_chrome && strpos($agent, 'WindowsNT') !== FALSE && $view['language'] === 'en-US' && $view['referrer'] === '' && ($view['timezone'] === 'UTC' || strpos($view['timezone'], 'Asia/') === 0)) {
-				return TRUE;
+				return 'windows-chrome-asia-utc';
 			}
 
 			if($desktop_chrome && strpos($agent, 'Linuxx86_64') !== FALSE && strpos($agent, 'Android') === FALSE && $view['language'] === 'en-US' && strpos($view['timezone'], 'America/') === 0) {
-				return TRUE;
+				return 'linux-chrome-us';
 			}
 
 			if($view['language'] === 'en-US' && $view['referrer'] === '') {
 				if($desktop_chrome && strpos($agent, 'WindowsNT') !== FALSE && strpos($agent, 'Chrome/151.0.0.0') !== FALSE) {
-					return TRUE;
+					return 'windows-chrome-151';
 				}
 
 				if($desktop_chrome && strpos($agent, 'WindowsNT') !== FALSE && strpos($agent, 'Chrome/154.0.0.0') !== FALSE) {
-					return TRUE;
+					return 'windows-chrome-154';
 				}
 			}
 
-			return FALSE;
+			return '';
 		}
 
 			/*

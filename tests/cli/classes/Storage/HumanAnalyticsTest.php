@@ -30,8 +30,12 @@
 			$windows_151 = 'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/151.0.0.0Safari/537.36';
 			$edge_151 = 'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/151.0.0.0Safari/537.36Edg/151.0.0.0';
 			$windows_154 = 'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/154.0.0.0Safari/537.36';
+			$mac_148 = 'Mozilla/5.0(Macintosh;IntelMacOSX10_15_7)AppleWebKit/537.36(KHTML,likeGecko)Chrome/148.0.0.0Safari/537.36';
+			$mac_153 = 'Mozilla/5.0(Macintosh;IntelMacOSX10_15_7)AppleWebKit/537.36(KHTML,likeGecko)Chrome/153.0.0.0Safari/537.36';
+			$mac = ['screen'=>'1800x1125', 'agent'=>$mac_148, 'timezone'=>'Asia/Shanghai'];
 
 			$farm = [
+				'Mac Chrome 148, en-US, Shanghai, from nowhere' => $mac,
 				'the first farm' => ['language'=>'zh-CN', 'timezone'=>'Asia/Shanghai'],
 				'Linux Chrome, key first' => ['agent'=>$linux, 'event'=>'keydown'],
 				'Windows Chrome, en-US, Asia, from nowhere' => ['timezone'=>'Asia/Singapore'],
@@ -60,6 +64,11 @@
 				'Windows Chrome 154, from Wikipedia' => ['agent'=>$windows_154, 'referrer'=>'https://en.wikipedia.org/'],
 				'Windows Chrome 154, en-GB' => ['agent'=>$windows_154, 'language'=>'en-GB', 'timezone'=>'Europe/London'],
 				'Windows Chrome 154 on another screen' => ['agent'=>$windows_154, 'screen'=>'2560x1440'],
+				'Mac Chrome 148 in Shanghai, from Baidu' => array_merge($mac, ['referrer'=>'https://www.baidu.com/']),
+				'Mac Chrome 148 in Shanghai, zh-CN' => array_merge($mac, ['language'=>'zh-CN']),
+				'Mac Chrome 148 in New York' => array_merge($mac, ['timezone'=>'America/New_York']),
+				'Mac Chrome 153 in Shanghai' => array_merge($mac, ['agent'=>$mac_153]),
+				'Mac Chrome 148 in Shanghai on another screen' => array_merge($mac, ['screen'=>'1440x900']),
 			];
 
 			foreach($farm as $label => $fields) {
@@ -68,6 +77,34 @@
 
 			foreach($readers as $label => $fields) {
 				$this->assertFalse($analytics->isFarm(['view'=>$this->view($fields)]), $label);
+			}
+		}
+
+			/*
+				Each farm answers to its own identifier, and a reader to none.
+			*/
+
+		public function testFarmName() {
+			$analytics = $this->newWithoutConstructor(['class'=>'HumanAnalytics']);
+
+			$mac_148 = 'Mozilla/5.0(Macintosh;IntelMacOSX10_15_7)AppleWebKit/537.36(KHTML,likeGecko)Chrome/148.0.0.0Safari/537.36';
+			$linux = 'Mozilla/5.0(X11;Linuxx86_64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/154.0.0.0Safari/537.36';
+			$windows_151 = 'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/151.0.0.0Safari/537.36';
+			$windows_154 = 'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/154.0.0.0Safari/537.36';
+
+			$names = [
+				'mac-chrome-148-shanghai' => ['screen'=>'1800x1125', 'agent'=>$mac_148, 'timezone'=>'Asia/Shanghai'],
+				'shanghai-1080p' => ['language'=>'zh-CN', 'timezone'=>'Asia/Shanghai'],
+				'linux-chrome-key-first' => ['agent'=>$linux, 'event'=>'keydown', 'timezone'=>'Europe/London'],
+				'windows-chrome-asia-utc' => ['timezone'=>'UTC'],
+				'linux-chrome-us' => ['agent'=>$linux],
+				'windows-chrome-151' => ['agent'=>$windows_151],
+				'windows-chrome-154' => ['agent'=>$windows_154],
+				'' => [],
+			];
+
+			foreach($names as $name => $fields) {
+				$this->assertSame($name, $analytics->farmName(['view'=>$this->view($fields)]), $name === '' ? 'a reader' : $name);
 			}
 		}
 	}
