@@ -78,6 +78,34 @@
 			}
 		}
 
+			// A reader signing up or logging in must not empty the site's page cache (RevoltLib, 8 Dec 2026)
+		public function testMarkPageCacheDirtyIgnoresAccounts() {
+			foreach(['User', 'UserSession', 'LoginAttempt'] as $type) {
+				$db_access = $this->newWithoutConstructor(['class'=>'DBAccess']);
+
+				$this->assertFalse($db_access->MarkPageCacheDirty(['type'=>$type]), $type . ' is not content');
+				$this->assertNull($db_access->page_cache_dirty, $type . ' leaves the page cache alone');
+			}
+		}
+
+			// A comment refreshes the cache when it is approved, and only then (Ben, 8 Dec 2026)
+		public function testMarkPageCacheDirtyOnlyForApprovedComments() {
+			$submitted = $this->newWithoutConstructor(['class'=>'DBAccess']);
+			$this->assertFalse($submitted->MarkPageCacheDirty(['type'=>'Comment', 'definition'=>['Entryid'=>1, 'Comment'=>'hello', 'Approved'=>0]]), 'a submitted comment shows nowhere yet');
+			$this->assertNull($submitted->page_cache_dirty);
+
+			$rejected = $this->newWithoutConstructor(['class'=>'DBAccess']);
+			$this->assertFalse($rejected->MarkPageCacheDirty(['type'=>'Comment', 'update'=>['Approved'=>0, 'Rejected'=>1], 'where'=>['id'=>5]]), 'a rejected comment shows nowhere');
+			$this->assertNull($rejected->page_cache_dirty);
+
+			$approved = $this->newWithoutConstructor(['class'=>'DBAccess']);
+			$this->assertTrue($approved->MarkPageCacheDirty(['type'=>'Comment', 'update'=>['Approved'=>1, 'Rejected'=>0], 'where'=>['id'=>5]]), 'an approved comment refreshes the cache');
+			$this->assertSame('domain', $approved->page_cache_dirty_scope, 'approval is made from userstatus.php, not the entry, so the whole site');
+
+			$deleted = $this->newWithoutConstructor(['class'=>'DBAccess']);
+			$this->assertTrue($deleted->MarkPageCacheDirty(['type'=>'Comment', 'where'=>['id'=>5]]), 'a deleted comment may have been showing');
+		}
+
 			// An import flushes after every entry; each flush must be of what came since the last
 		public function testFlushRowCacheNowForgetsWhatItFlushed() {
 			$db_access = $this->newWithoutConstructor(['class'=>'DBAccess']);

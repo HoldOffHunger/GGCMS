@@ -1160,6 +1160,20 @@
 				'InternalServerErrorInstance',
 				'InternalServerIssueInstance',
 				'UserSession',
+
+					/*
+						An account, made or changed.  Signing up writes a User
+						row, and so does a login whose old password hash is
+						upgraded (Authentication), and each one flushed the
+						whole site's page cache.  On RevoltLib on 8 Dec 2026 a
+						reader signing up at 21:52:23 emptied 15,338 freshly
+						warmed pages, and the database sat near 100% CPU under
+						a crawl while they came back one request at a time; the
+						signup on 7 Dec had done the same.  Cached pages are
+						only ever rendered for anonymous visitors, so no User
+						row is ever part of one.
+					*/
+				'User',
 				'LoginAttempt',		# or every wrong password would flush the site's page cache
 				'UserHiddenHouseAd',	# a reader's own choice; cached pages are anonymous and never show it
 
@@ -1476,6 +1490,10 @@
 				return FALSE;
 			}
 
+			if($args['type'] === 'Comment') {
+				return $this->MarkPageCacheDirty_Comment($args);
+			}
+
 				/*
 					Domain wins.  A request that edits content and records a
 					like needs the wider flush, so once the scope is 'domain'
@@ -1487,6 +1505,44 @@
 			} elseif($this->page_cache_dirty_scope !== 'domain') {
 				$this->page_cache_dirty_scope = 'page';
 			}
+
+			if($this->page_cache_dirty) {
+				return TRUE;
+			}
+
+			$this->page_cache_dirty = TRUE;
+
+			register_shutdown_function([$this, 'FlushPageCacheNow']);
+
+			return TRUE;
+		}
+
+			/*
+				A comment reaches a page only once it is approved, so only its
+				approval refreshes the cache (Ben, 8 Dec 2026).  A comment is
+				submitted with Approved 0, and that submission used to flush
+				the page it was written from; a rejection never shows on any
+				page.
+
+				The approval is made from userstatus.php, so a 'page' flush
+				would clear that admin page rather than the entry the comment
+				belongs to.  It flushes the domain instead: approvals are rare
+				and made by hand.  A delete carries no Approved to read, and
+				the comment may have been showing, so it flushes too.
+
+				Not caught: un-approving an approved comment sets Approved to
+				0 and is skipped like a rejection, so the page keeps showing it
+				until the next flush.
+			*/
+
+		public function MarkPageCacheDirty_Comment($args) {
+			$values = $args['update'] ?? $args['definition'] ?? NULL;
+
+			if(is_array($values) && (int)($values['Approved'] ?? 0) !== 1) {
+				return FALSE;
+			}
+
+			$this->page_cache_dirty_scope = 'domain';
 
 			if($this->page_cache_dirty) {
 				return TRUE;
