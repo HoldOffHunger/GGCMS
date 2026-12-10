@@ -129,6 +129,15 @@
 				]);
 			}
 
+			$site = $this->domain_object->handler->abstractglobals->site ?? NULL;
+			if(is_callable([$site, 'FooterLinksToOnlineCourses']) && $site->FooterLinksToOnlineCourses()) {
+				$display_text .= $this->DisplayBottomNavigation_Link([
+					'current'=>$this_page === 'OnlineCourses',
+					'url'=>'/online-courses.php',
+					'text'=>'Online courses',
+				]);
+			}
+
 			$extra_link = $this->globals->SiteLinks_ExtraURL();
 			
 			if($extra_link) {
