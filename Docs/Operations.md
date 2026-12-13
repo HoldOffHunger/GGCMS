@@ -435,3 +435,15 @@ A 404 of 162 bytes is nginx answering. A 404 of 334 bytes is GGCMS answering,
 which means the request reached Apache and whatever was supposed to stop it did
 not.
 
+## GGCMS HTTPS response headers
+
+The private nginx configuration applies HSTS for one year on HTTPS without
+subdomains or preload. HTTPS responses also send `nosniff`, the
+`strict-origin-when-cross-origin` referrer policy, `SAMEORIGIN` frame protection
+and a permissions policy disabling camera, microphone and geolocation.
+
+The baseline page CSP is report-only. Browser violations can be inspected in
+DevTools for the rollout. The existing restrictive tenant-SVG policy remains
+enforced. The shared header include is repeated in locations declaring their
+own `add_header` so that nginx also attaches the policy to cached pages, files
+and errors.

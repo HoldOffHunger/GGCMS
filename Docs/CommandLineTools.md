@@ -1559,3 +1559,18 @@ or other child-record change causes the exact edit to be refused. Ordinary
 
 Run the isolated fixture with `bash tests/cli/integration/exact_textbody.sh
 --local-fixture` against a local test MySQL instance.
+
+## Wrap legacy user password hashes
+
+`wrap_legacy_passwords.php DOMAIN|--all [--apply]` previews by default. It
+selects the remaining legacy SHA-256 values only when the modern hash column
+is empty. On apply it stores a bcrypt hash of the old digest with the
+`sha256-bcrypt$` prefix and clears the old column in the same guarded update.
+A subsequent run skips completed rows. A concurrent credential change wins and
+is counted without displaying user details or hashes.
+
+Deploy the compatible authentication code first, then preview, review the
+site counts and apply. Sign-in verifies the wrapper using the old password and
+upgrades it to a normal password hash when bcrypt can preserve the entire
+password. Longer legacy passwords stay wrapped. Use existing CLI database
+configuration for access.

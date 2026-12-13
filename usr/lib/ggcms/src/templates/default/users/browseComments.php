@@ -63,7 +63,7 @@
 	ggreq('modules/html/entry-index-header.php');
 	$entryindexheader = new module_entryindexheader([
 		'that'=>$this,
-		'main_text'=>'Browsing Comments by ' . $this->user['Username'],
+		'main_text'=>'Browsing Comments by ' . htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
 	]);
 	
 	$entryindexheader->Display();
@@ -109,7 +109,7 @@
 			$breadcrumbs_title .= '&userid=' . $this->user['id'];
 		}
 		$breadcrumbs_title .= '">';
-		$breadcrumbs_title .= $this->user['Username'];
+		$breadcrumbs_title .= htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 		$breadcrumbs_title .= '</a>';
 		$breadcrumbs_title .= ' &gt;&gt; ';
 		$breadcrumbs_title .= 'Browsing Comments';

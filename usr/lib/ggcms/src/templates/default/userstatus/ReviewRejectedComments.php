@@ -92,7 +92,7 @@
 		
 		print('IP Address : ' . $comment['IPAddress'] . '<br>');
 		
-		print('User : <a href="' . $this->domain_object->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]) . '/users.cgi?action=viewuser&user=' . urlencode($comment['user']['Username']) . '">' . $comment['user']['Username'] . ' (' . $comment['user']['EmailAddress'] . ')</a><br>');
+		print('User : <a href="' . $this->domain_object->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]) . '/users.cgi?action=viewuser&user=' . urlencode($comment['user']['Username']) . '">' . htmlspecialchars($comment['user']['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' (' . $comment['user']['EmailAddress'] . ')</a><br>');
 		
 		$parent_codes = [];
 		$parents = $comment['entry']['parents'];

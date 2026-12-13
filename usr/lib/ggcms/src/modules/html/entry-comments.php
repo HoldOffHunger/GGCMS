@@ -82,7 +82,7 @@
 			if($this->that->username_record_conflict) {
 				print('<div class="notice notice-error">');
 				print('<p>That username is already taken:</p>');
-				print('<p><em>' . str_replace("\n", "<br>\n", strip_tags($this->that->Param('Username'))) . '</em></p>');
+				print('<p><em>' . str_replace("\n", "<br>\n", htmlspecialchars($this->that->Param('Username'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')) . '</em></p>');
 				print('</div>');
 			}
 
@@ -141,12 +141,12 @@
 
 				print('<li class="comment">');
 				print('<p class="comment-meta">');
-				print('<a class="comment-author" href="/users.php?action=viewuser&amp;user=' . urlencode($comment['user']['Username']) . '">' . $comment['user']['Username'] . '</a>');
+				print('<a class="comment-author" href="/users.php?action=viewuser&amp;user=' . urlencode($comment['user']['Username']) . '">' . htmlspecialchars($comment['user']['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>');
 				print(' <time datetime="' . ggattr(date('c', $date_epoch_time)) . '">' . date("F j, Y", $date_epoch_time) . '</time>');
 				print('</p>');
 
 				$comments_text = strip_tags($comment['Comment']);
-				$comments_text = $this->that->HyperlinkizeText(['text'=>$comments_text]);
+				$comments_text = $this->that->HyperlinkizeText(['text'=>$comments_text, 'usercontent'=>TRUE]);
 				$comments_text = str_replace("\n", "<br>\n", $comments_text);
 
 				print('<div class="comment-body">' . $comments_text . '</div>');

@@ -92,7 +92,7 @@
 		
 		print('IP Address : ' . $suggestion['IPAddress'] . '<br>');
 		
-		print('User : <a href="' . $this->domain_object->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]) . '/users.cgi?action=viewuser&user=' . urlencode($suggestion['user']['Username']) . '">' . $suggestion['user']['Username'] . ' (' . $suggestion['user']['EmailAddress'] . ')</a><br>');
+		print('User : <a href="' . $this->domain_object->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]) . '/users.cgi?action=viewuser&user=' . urlencode($suggestion['user']['Username']) . '">' . htmlspecialchars($suggestion['user']['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' (' . $suggestion['user']['EmailAddress'] . ')</a><br>');
 		
 		$parent_codes = [];
 		$parents = $suggestion['entry']['parents'];

@@ -1,6 +1,7 @@
 <?php
 
 	class Authentication {
+		public const WRAPPED_SHA256_PREFIX = 'sha256-bcrypt$';
 		public $handler;
 		public $script;
 		public $redirect_type;
@@ -320,6 +321,10 @@
 			
 			$password_hash = (string)($user_account['PasswordHash'] ?? '');
 			
+			if(str_starts_with($password_hash, self::WRAPPED_SHA256_PREFIX)) {
+				$bcrypt_hash = substr($password_hash, strlen(self::WRAPPED_SHA256_PREFIX));
+				return password_verify(hash('sha256', $password), $bcrypt_hash);
+			}
 			if(strlen($password_hash)) {
 				return password_verify($password, $password_hash);
 			}
@@ -344,6 +349,11 @@
 			$password_hash = (string)($user_account['PasswordHash'] ?? '');
 			
 			if(strlen($password_hash) && !password_needs_rehash($password_hash, PASSWORD_DEFAULT)) {
+				return FALSE;
+			}
+
+			// Plain bcrypt cannot preserve a legacy password with NUL bytes or more than 72 bytes.
+			if(PASSWORD_DEFAULT === PASSWORD_BCRYPT && (strlen($password) > 72 || str_contains($password, "\0"))) {
 				return FALSE;
 			}
 			
