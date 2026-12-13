@@ -4,9 +4,15 @@
 		return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 	};
 
+	$site = $this->handler->abstractglobals->site ?? NULL;
+	$intro = is_callable([$site, 'OnlineCoursesIntro']) ? $site->OnlineCoursesIntro() : [
+		'heading'=>'Online courses and resources',
+		'description'=>'Choose a language course, explore a library, or find a tool for working with text.',
+	];
+
 	print('<div class="course-directory">');
-	print('<h1>Online courses and resources</h1>');
-	print('<p>Choose a language course, explore a library, or find a tool for working with text.</p>');
+	print('<h1>' . $escape($intro['heading']) . '</h1>');
+	print('<p>' . $escape($intro['description']) . '</p>');
 
 	foreach($this->course_directory as $group) {
 		print('<section class="block">');
