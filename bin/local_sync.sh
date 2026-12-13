@@ -79,6 +79,11 @@ sed -i 's/^Listen 8080$/# Listen 8080  (local_sync: unused)/' /etc/apache2/ports
 
 echo "==> nginx"
 [ -f "$CONFIG/etc/nginx/nginx.conf" ] && rsync -a "$CONFIG/etc/nginx/nginx.conf" /etc/nginx/nginx.conf
+		#  Snippets the site blocks include, such as the security headers
+		#  (J-253), go across as they are; only ggcms.conf is rewritten below.
+for inc in "$CONFIG"/etc/nginx/sites-available/*.inc; do
+	if [ -f "$inc" ]; then rsync -a "$inc" /etc/nginx/sites-available/; fi
+done
 
 		#  Everything above the first server block -- the cache maps, the bot
 		#  rules, the rate limits, the upstream -- verbatim.  Then the first
