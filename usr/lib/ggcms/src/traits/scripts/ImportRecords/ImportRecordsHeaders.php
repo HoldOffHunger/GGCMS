@@ -101,6 +101,8 @@
 				}
 
 				if($variable_name === 'textbody') {
+					$fields['TextBody_ExactTextBase64'] = 'Optional byte-exact UTF-8 body, encoded as base64. Requires an existing TextBody id and the exact SHA-256 guard.';
+					$fields['TextBody_ExactCurrentSHA256'] = 'SHA-256 of the entire current stored TextBody, including surrounding bytes.';
 					foreach($this->TextBodyQueryOptions() as $parameter => $field) {
 						$fields['TextBody_' . $field] = '1 or 0: ' . $field . ' for this text.';
 					}
@@ -231,6 +233,9 @@
 
 			if($field === 'entryid') {
 				return ['kind'=>'entryid'];
+			}
+			if($variable_name === 'textbody' && in_array($field, ['exacttextbase64', 'exactcurrentsha256'], TRUE)) {
+				return ['kind'=>'childfield', 'table'=>$table, 'variablename'=>$variable_name, 'parameter'=>$field, 'field'=>$field];
 			}
 
 			foreach($this->RecordQueryDefinitions()[$variable_name]['objectdefinition'] as $parameter) {

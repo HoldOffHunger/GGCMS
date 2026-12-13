@@ -365,6 +365,74 @@
 			return $this->ChangeRecordsSaveImage();
 		}
 
+		public $import_exact_text = [];
+		public $import_exact_side_effects;
+
+		public function FinishExactTextImportPreparation() {
+			if(!$this->RestorePreparedImportTextBody()) {
+				return FALSE;
+			}
+			if($this->import_exact_side_effects) {
+				$changes = ($this->import_exact_side_effects)($this);
+				if($changes) {
+					$this->errors[] = array_merge(['Exact TextBody update refused during apply:'], $changes);
+					return FALSE;
+				}
+			}
+			return TRUE;
+		}
+
+		private function RestorePreparedImportTextBody() {
+			$prepared = $this->textbody;
+			if(!$prepared || !$this->import_exact_text) {
+				return $prepared;
+			}
+
+			$old = array_column($this->entry_unset['textbody'], 'Text', 'id');
+			$matched = [];
+			foreach($prepared as $index => $record) {
+				$id = $record['id'];
+				if(!isset($this->import_exact_text[$id])) {
+					continue;
+				}
+				$exact = $this->import_exact_text[$id];
+				if(!isset($old[$id]) || !hash_equals($exact['hash'], hash('sha256', $old[$id]))) {
+					$this->errors[] = ['Exact TextBody ' . $id . ' refused: the current body changed before save preparation.'];
+					return FALSE;
+				}
+				$prepared_comparison = $this->ExactTextComparison($record['Text']);
+				if($prepared_comparison === NULL || $prepared_comparison !== $this->ExactTextComparison($exact['text'])) {
+					$this->errors[] = ['Exact TextBody ' . $id . ' refused: preparation changed more than line endings, outer whitespace, paragraph padding or Unicode entity representation.'];
+					return FALSE;
+				}
+				$prepared[$index]['Text'] = $exact['text'];
+				$prepared[$index]['CharacterCount'] = strlen($exact['text']);
+				$matched[$id] = TRUE;
+			}
+			if(count($matched) !== count($this->import_exact_text)) {
+				$this->errors[] = ['One or more exact TextBody records did not survive the regular save preparation.'];
+				return FALSE;
+			}
+			return $this->textbody = $prepared;
+		}
+
+		private function ExactTextComparison($text) {
+			$text = trim(str_replace(["\r\n", "\r"], "\n", $text), " \t\n");
+			// The normal preparer also trims padding inside bare paragraph tags.
+			// Do not fold padding inside literal blocks, comments or tag attributes.
+			$paragraph_padding = <<<'REGEX'
+~<!--.*?(?:-->|$)(*SKIP)(*F)|<(pre|script|style|textarea)\b[^>]*>.*?(?:</\1\s*>|$)(*SKIP)(*F)|(<p>)[ \t]+|[ \t]+(</p>)|<[a-z!/?](?:[^"'<>]++|"[^"]*"|'[^']*')*>(*SKIP)(*F)~is
+REGEX;
+			$text = preg_replace($paragraph_padding, '$2$3', $text);
+			if($text === NULL) {
+				return NULL;
+			}
+			return preg_replace_callback('/&(?:#[0-9]+|#x[0-9a-f]+|[a-z][a-z0-9]+);/i', static function($match) {
+				$value = html_entity_decode($match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+				return preg_match('/^[^\x00-\x7f]+$/D', $value) ? $value : $match[0];
+			}, $text);
+		}
+
 			/*
 				Remove leaves alone a type the site's form does not show, so an
 				Update cannot wipe what nobody saw.  A record the import file
