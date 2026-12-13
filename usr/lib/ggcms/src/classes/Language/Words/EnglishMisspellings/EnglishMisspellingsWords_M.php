@@ -16798,6 +16798,7 @@
 				'munitions'=>[
 					'munitoins',
 					'munitons',
+					'munnitions',
 				],
 				'muonic'=>[
 					'monic',

@@ -17464,6 +17464,7 @@
 				'approved'=>[
 					'appproved',
 					'aproved',
+					'apporved',
 				],
 				'approver'=>[
 					'appprover',

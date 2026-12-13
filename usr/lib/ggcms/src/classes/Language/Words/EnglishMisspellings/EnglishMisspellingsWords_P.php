@@ -6804,6 +6804,7 @@
 					'peoplc',
 					'peopte',
 					'eople',
+					'peoplle',
 				],
 				'peopled'=>[
 					'poepled',
@@ -15086,6 +15087,7 @@
 				'polluted'=>[
 					'pollluted',
 					'poluted',
+					'pollutted',
 				],
 				'polluter'=>[
 					'pollluter',

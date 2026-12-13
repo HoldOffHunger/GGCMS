@@ -9744,6 +9744,9 @@
 				'totalities'=>[
 					'totaliteis',
 				],
+				'totality'=>[
+					'totallity',
+				],
 				'totalled'=>[
 					'totallled',
 				],
