@@ -592,6 +592,25 @@
 			
 					//start redirects
 			
+			// Store callbacks must see the original body, before page rendering
+			// or referral checks. Only a configured store can claim these routes.
+			$store_path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+			if(method_exists($this->globals, 'ShopCheckoutEnabled') && $this->globals->ShopCheckoutEnabled()
+				&& ($store_path === '/merchant_feed.tsv' || str_starts_with((string)$store_path, '/shop/'))) {
+				ini_set('display_errors', '0');
+				header('Cache-Control: private, no-store');
+				try {
+					$this->globals->ShopCheckout($this)->route($store_path, $this);
+				} catch(InvalidArgumentException $error) {
+					http_response_code(400);
+					print('Invalid checkout request.');
+				} catch(Throwable $error) {
+					http_response_code(503);
+					print('Test checkout temporarily unavailable. No action is required until the order is verified.');
+				}
+				exit; // Never write order or callback responses to the page cache.
+			}
+
 			if(!$this->ValidateReferrals()) {
 				return FALSE;
 			}
