@@ -270,6 +270,8 @@
 		*/
 
 		public function IsCacheable($args) {
+			$site = $this->handler->globals ?? NULL;
+			if($site && method_exists($site,'ShopCheckoutEnabled') && $site->ShopCheckoutEnabled()) return FALSE;
 			$output = $args['output'];
 
 			if(!$this->IsCacheable_Method()) {

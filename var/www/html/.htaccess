@@ -78,6 +78,10 @@ RewriteRule ^_cache/ - [L]
 		#  internal redirect has happened.  [L] does not help here: it ends the
 		#  current pass, not the re-run.
 
+# The isolated store checks inventory on every request, including cached book URLs.
+RewriteCond %{HTTP_HOST} ^autonomybooks\.com:8443$ [NC]
+RewriteRule ^(shop/|books/|merchant_feed\.tsv$) index.php [END,QSA]
+
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
 RewriteCond %{REQUEST_METHOD} =GET
 RewriteCond %{QUERY_STRING} ^$
