@@ -122,6 +122,27 @@
 
 			print('</p>');
 		}
+
+		if($this->search_suggestions) {
+			print('<h2 class="block-title">Closest titles</h2>');
+			print('<div class="entry-list">');
+
+			foreach($this->search_suggestions as $entry) {
+				$url = $this->SearchEntryURL(['entry'=>$entry]);
+				$title = !empty($entry['Title']) ? $entry['Title'] : '';
+				print('<article class="entry-card"><div class="entry-card-body"><h3 class="entry-card-title">');
+
+				if($url) {
+					print('<a href="' . $this->EscapeSearchText(['text'=>$url]) . '">' . $this->EscapeSearchText(['text'=>$title]) . '</a>');
+				} else {
+					print($this->EscapeSearchText(['text'=>$title]));
+				}
+
+				print('</h3></div></article>');
+			}
+
+			print('</div>');
+		}
 	} elseif($this->search_term) {
 		print('<p>Nothing matched.</p>');
 

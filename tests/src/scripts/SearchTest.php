@@ -83,6 +83,28 @@
 			$this->assertSame(1000, $search->Search_MaxPages());
 		}
 
+		public function testOffersClosestTitles() {
+			$search = $this->search();
+
+			$this->assertTrue($search->OffersClosestTitles([
+				'count'=>4,
+				'words'=>['Kroptkin'],
+				'titles'=>['A letter', 'Another text', 'A third', 'A fourth'],
+			]));
+			$this->assertFalse($search->OffersClosestTitles([
+				'count'=>4,
+				'words'=>['Kroptkin'],
+				'titles'=>['A letter', 'The Kroptkin papers'],
+			]));
+			$this->assertFalse($search->OffersClosestTitles([
+				'count'=>10,
+				'words'=>['Kroptkin'],
+				'titles'=>['A letter'],
+			]));
+			$this->assertFalse($search->TitleHasSearchWord(['title'=>'Peter Kropotkin', 'words'=>['Kroptkin']]));
+			$this->assertTrue($search->TitleHasSearchWord(['title'=>'The Kroptkin papers', 'words'=>['Kroptkin']]));
+		}
+
 		public function testGetHTMLFormatData_Robots() {
 			$search = $this->search();
 

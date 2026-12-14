@@ -29,8 +29,10 @@
 			$sql = $database->calls[0]['query'];
 
 			$this->assertSame($database->rows, $rows);
-			$this->assertStringContainsString('(MAX(parts.exact_score) + MAX(parts.title_score) * 80 + MAX(parts.text_score)) AS score', $sql);
+			$this->assertStringContainsString('(MAX(parts.exact_score) + MAX(parts.name_score) + MAX(parts.title_score) * 80 + MAX(parts.text_score)) AS score', $sql);
 			$this->assertStringContainsString('LOWER(Entry.Title) = LOWER(?)', $sql);
+			$this->assertStringContainsString('AS name_score', $sql);
+			$this->assertStringContainsString('SUBSTRING_INDEX(Entry.Title', $sql);
 			$this->assertStringContainsString('MATCH(Entry.Title, Entry.Subtitle)', $sql);
 			$this->assertStringContainsString('MATCH(TextBody.Text)', $sql);
 			$this->assertStringContainsString('Entry.Publish = 1', $sql);
@@ -39,8 +41,8 @@
 			$this->assertStringContainsString('LIMIT 0, 10', $sql);
 			$this->assertStringNotContainsString('Description', $sql);
 			$this->assertStringNotContainsString('Quote', $sql);
-			$this->assertSame('sssss', $database->calls[0]['sqlbindstring']);
-			$this->assertSame(['bakunin', 'bakunin', 'bakunin', 'bakunin', 'bakunin'], $database->calls[0]['recordvalues']);
+			$this->assertSame('sssssss', $database->calls[0]['sqlbindstring']);
+			$this->assertSame(['bakunin', 'bakunin', 'bakunin', 'bakunin', 'bakunin', 'bakunin', 'bakunin'], $database->calls[0]['recordvalues']);
 		}
 
 		public function testSearchResultsCount() {
@@ -53,7 +55,7 @@
 			$sql = $database->calls[0]['query'];
 			$this->assertStringContainsString('SELECT COUNT(*) AS count FROM (', $sql);
 			$this->assertStringNotContainsString('LIMIT', $sql);
-			$this->assertSame(['mutual aid', 'mutual aid', 'mutual aid', 'mutual aid', 'mutual aid'], $database->calls[0]['recordvalues']);
+			$this->assertSame(['mutual aid', 'mutual aid', 'mutual aid', 'mutual aid', 'mutual aid', 'mutual aid', 'mutual aid'], $database->calls[0]['recordvalues']);
 		}
 
 		public function testSearchMode() {

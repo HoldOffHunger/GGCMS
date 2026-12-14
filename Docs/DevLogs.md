@@ -7,6 +7,16 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 14
+
+- A person's own page leads a search for their surname. The title is that
+  word plus one other, and the page sits in a directory whose published
+  children are mostly two-word titles. On RevoltLib that puts Mikhail
+  Bakunin, Peter Kropotkin and Emma Goldman first. A search with fewer
+  than ten hits, none of them using a search word in the title, also
+  offers the closest titles, so "Kroptkin" offers Kropotkin beside the
+  four texts that contain the misspelling.
+
 ## 2026, December 6
 
 - Site search reads titles and subtitles as well as text. A title match

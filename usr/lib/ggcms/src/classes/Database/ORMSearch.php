@@ -7,8 +7,13 @@
 		($title_weight). Measured on RevoltLib, 6 December 2026: a title
 		score of about 6 has to clear a text score of about 435, or the
 		page named for the search stays under a text that repeats the word.
-		An exact title match ($exact_title_bonus) leads, so "Bakunin" is
-		the page titled Bakunin. The text score is the strongest single
+		An exact title match ($exact_title_bonus) leads a text that only
+		mentions the words. A person's own page still leads that: the title
+		is the search word plus one other word, and the page is filed in a
+		directory whose published children are mostly two-word titles
+		($named_page_bonus). Measured on RevoltLib, 14 December 2026:
+		"Mikhail Bakunin", "Peter Kropotkin" and "Emma Goldman" are each
+		first for their surname. The text score is the strongest single
 		text body. Description and Quote are not searched.
 
 		The words are bound parameters. The mode is only ever one of the two
@@ -19,6 +24,7 @@
 		public $dbaccessobject;
 		public $title_weight = 80;
 		public $exact_title_bonus = 100000;
+		public $named_page_bonus = 200000;
 
 		public function __construct($args) {
 			$this->dbaccessobject = $args['dbaccessobject'];
@@ -244,18 +250,30 @@
 			$weight = (int)$this->title_weight;
 			$exact = (int)$this->exact_title_bonus;
 
+			$name = (int)$this->named_page_bonus;
+			$directory = 'SELECT a.Parentid AS parent_id FROM Assignment a ';
+			$directory .= 'JOIN Entry child ON child.id = a.Childid AND child.Publish = 1 ';
+			$directory .= 'GROUP BY a.Parentid HAVING COUNT(*) > 1 AND ';
+			$directory .= 'SUM((LENGTH(child.Title) - LENGTH(REPLACE(child.Title, \' \', \'\'))) = 1) * 2 > COUNT(*)';
+
 			$sql = 'SELECT parts.id AS TextBody_Entryid, ';
-			$sql .= '(MAX(parts.exact_score) + MAX(parts.title_score) * ' . $weight . ' + MAX(parts.text_score)) AS score ';
+			$sql .= '(MAX(parts.exact_score) + MAX(parts.name_score) + MAX(parts.title_score) * ' . $weight . ' + MAX(parts.text_score)) AS score ';
 			$sql .= 'FROM (';
 			$sql .= 'SELECT Entry.id AS id, ';
 			$sql .= '(LOWER(Entry.Title) = LOWER(?)) * ' . $exact . ' AS exact_score, ';
+			$sql .= '(directory.parent_id IS NOT NULL AND (LENGTH(Entry.Title) - LENGTH(REPLACE(Entry.Title, \' \', \'\'))) = 1 AND (';
+			$sql .= 'LOWER(SUBSTRING_INDEX(Entry.Title, \' \', 1)) = LOWER(?) OR LOWER(SUBSTRING_INDEX(Entry.Title, \' \', -1)) = LOWER(?)';
+			$sql .= ')) * ' . $name . ' AS name_score, ';
 			$sql .= 'MATCH(Entry.Title, Entry.Subtitle) AGAINST (? IN ' . $mode . ' MODE) AS title_score, ';
 			$sql .= '0 AS text_score ';
 			$sql .= 'FROM Entry ';
+			$sql .= 'LEFT JOIN Assignment place ON place.Childid = Entry.id ';
+			$sql .= 'LEFT JOIN (' . $directory . ') AS directory ON directory.parent_id = place.Parentid ';
 			$sql .= 'WHERE Entry.Publish = 1 AND MATCH(Entry.Title, Entry.Subtitle) AGAINST (? IN ' . $mode . ' MODE) ';
 			$sql .= 'UNION ALL ';
 			$sql .= 'SELECT Entry.id AS id, ';
 			$sql .= '0 AS exact_score, ';
+			$sql .= '0 AS name_score, ';
 			$sql .= '0 AS title_score, ';
 			$sql .= 'MATCH(TextBody.Text) AGAINST (? IN ' . $mode . ' MODE) AS text_score ';
 			$sql .= 'FROM TextBody ';
@@ -270,7 +288,7 @@
 		}
 
 		public function Fill($args) {
-			$values = isset($args['values']) ? $args['values'] : array_fill(0, 5, $args['term']);
+			$values = isset($args['values']) ? $args['values'] : array_fill(0, substr_count($args['sql'], '?'), $args['term']);
 			$bind = isset($args['bind']) ? $args['bind'] : str_repeat('s', count($values));
 
 			return $this->dbaccessobject->FillArraysFromDB([

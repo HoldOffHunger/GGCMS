@@ -127,6 +127,16 @@
 						$this->FormatSearchTermInput();
 						$this->SetEntrySearchText();
 						$this->SetTagCounts();
+
+						if($this->OffersClosestTitles([
+							'count'=>$this->search_results_count,
+							'words'=>$this->SearchWords(['term'=>$this->search_term]),
+							'titles'=>array_map(function($entry) {
+								return isset($entry['Title']) ? $entry['Title'] : '';
+							}, $this->entries),
+						])) {
+							$this->SetSearchSuggestions();
+						}
 					}
 				}
 			}
@@ -269,6 +279,55 @@
 
 		public function SetSearchEntryChildRecords() {
 			return $this->entries = $this->GetChildRecords(['entries'=>$this->entries]);
+		}
+
+			// OffersClosestTitles()
+			// Tests: SearchTest::testOffersClosestTitles()
+			// Test file: tests/src/scripts/SearchTest.php
+			/*
+				A few hits that never use the search word in a title are the
+				misspelling case: "Kroptkin" finds four texts that contain
+				that spelling, and none of them is Kropotkin. Offer the
+				closest titles as well. A full page of results does not.
+			*/
+
+		public function OffersClosestTitles($args) {
+			$count = isset($args['count']) ? (int)$args['count'] : 0;
+			$words = isset($args['words']) ? $args['words'] : [];
+			$titles = isset($args['titles']) ? $args['titles'] : [];
+
+			if($count < 1 || $count >= 10) {
+				return FALSE;
+			}
+
+			foreach($titles as $title) {
+				if($this->TitleHasSearchWord(['title'=>$title, 'words'=>$words])) {
+					return FALSE;
+				}
+			}
+
+			return TRUE;
+		}
+
+		public function TitleHasSearchWord($args) {
+			$title = isset($args['title']) ? (string)$args['title'] : '';
+			$words = isset($args['words']) ? $args['words'] : [];
+
+			foreach($words as $word) {
+				$word = trim((string)$word);
+
+				if($word === '') {
+					continue;
+				}
+
+				$pattern = '/(?<![\p{L}\p{N}])' . preg_quote($word, '/') . '(?![\p{L}\p{N}])/iu';
+
+				if(preg_match($pattern, $title)) {
+					return TRUE;
+				}
+			}
+
+			return FALSE;
 		}
 
 		public function SetSearchSuggestions() {
