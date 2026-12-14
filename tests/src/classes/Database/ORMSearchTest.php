@@ -33,6 +33,7 @@
 			$this->assertStringContainsString('LOWER(Entry.Title) = LOWER(?)', $sql);
 			$this->assertStringContainsString('AS name_score', $sql);
 			$this->assertStringContainsString('SUBSTRING_INDEX(Entry.Title', $sql);
+			$this->assertStringNotContainsString('REPLACE(Entry.Title', $sql);
 			$this->assertStringContainsString('MATCH(Entry.Title, Entry.Subtitle)', $sql);
 			$this->assertStringContainsString('MATCH(TextBody.Text)', $sql);
 			$this->assertStringContainsString('Entry.Publish = 1', $sql);
@@ -68,6 +69,14 @@
 			$search->Search(['searchterms'=>['bakunin'], 'mode'=>'BOOLEAN', 'startindex'=>1, 'endindex'=>10]);
 			$this->assertStringContainsString('IN BOOLEAN MODE', $database->calls[0]['query']);
 			$this->assertStringNotContainsString('UNION SELECT', $database->calls[0]['query']);
+		}
+
+		public function testNamedPageTitle() {
+			[$search] = $this->orm();
+
+			$this->assertTrue($search->NamedPageTitle(['title'=>'Voltairine De Cleyre', 'term'=>'cleyre']));
+			$this->assertTrue($search->NamedPageTitle(['title'=>'Mikhail Bakunin', 'term'=>'Bakunin']));
+			$this->assertFalse($search->NamedPageTitle(['title'=>'The Ideas of Bakunin Today', 'term'=>'bakunin']));
 		}
 
 		public function testBooleanSearchTerm() {

@@ -8,12 +8,13 @@
 		score of about 6 has to clear a text score of about 435, or the
 		page named for the search stays under a text that repeats the word.
 		An exact title match ($exact_title_bonus) leads a text that only
-		mentions the words. A person's own page still leads that: the title
-		is the search word plus one other word, and the page is filed in a
-		directory whose published children are mostly two-word titles
-		($named_page_bonus). Measured on RevoltLib, 14 December 2026:
-		"Mikhail Bakunin", "Peter Kropotkin" and "Emma Goldman" are each
-		first for their surname. The text score is the strongest single
+		mentions the words. A person's own page still leads that: the
+		search word is the title's first or last word, however many words
+		the name has, and the page is filed in a directory whose published
+		children are mostly two-word titles ($named_page_bonus). Measured
+		on RevoltLib, 14 December 2026: "Mikhail Bakunin", "Peter Kropotkin"
+		and "Emma Goldman" are each first for their surname, and so is
+		"Voltairine De Cleyre" for cleyre. The text score is the strongest single
 		text body. Description and Quote are not searched.
 
 		The words are bound parameters. The mode is only ever one of the two
@@ -261,7 +262,7 @@
 			$sql .= 'FROM (';
 			$sql .= 'SELECT Entry.id AS id, ';
 			$sql .= '(LOWER(Entry.Title) = LOWER(?)) * ' . $exact . ' AS exact_score, ';
-			$sql .= '(directory.parent_id IS NOT NULL AND (LENGTH(Entry.Title) - LENGTH(REPLACE(Entry.Title, \' \', \'\'))) = 1 AND (';
+			$sql .= '(directory.parent_id IS NOT NULL AND (';
 			$sql .= 'LOWER(SUBSTRING_INDEX(Entry.Title, \' \', 1)) = LOWER(?) OR LOWER(SUBSTRING_INDEX(Entry.Title, \' \', -1)) = LOWER(?)';
 			$sql .= ')) * ' . $name . ' AS name_score, ';
 			$sql .= 'MATCH(Entry.Title, Entry.Subtitle) AGAINST (? IN ' . $mode . ' MODE) AS title_score, ';
@@ -285,6 +286,30 @@
 			$sql .= 'ORDER BY score DESC ';
 
 			return $sql;
+		}
+
+			// NamedPageTitle()
+			// Tests: ORMSearchTest::testNamedPageTitle()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
+			/*
+				The search word is the title's first or last word. A
+				three-word name qualifies: "Voltairine De Cleyre" for cleyre.
+				A word only in the middle does not.
+			*/
+
+		public function NamedPageTitle($args) {
+			$title = trim((string)(isset($args['title']) ? $args['title'] : ''));
+			$term = mb_strtolower(trim((string)(isset($args['term']) ? $args['term'] : '')));
+
+			if($title === '' || $term === '') {
+				return FALSE;
+			}
+
+			$words = preg_split('/\s+/u', $title);
+			$first = mb_strtolower($words[0]);
+			$last = mb_strtolower($words[count($words) - 1]);
+
+			return $first === $term || $last === $term;
 		}
 
 		public function Fill($args) {

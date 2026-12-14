@@ -9,10 +9,11 @@ live installation rather than estimated.
 
 ## 2026, December 14
 
-- A person's own page leads a search for their surname. The title is that
-  word plus one other, and the page sits in a directory whose published
-  children are mostly two-word titles. On RevoltLib that puts Mikhail
-  Bakunin, Peter Kropotkin and Emma Goldman first. A search with fewer
+- A person's own page leads a search for their surname. The search word
+  is the title's first or last word, however long the name, and the page
+  sits in a directory whose published children are mostly two-word titles.
+  On RevoltLib that puts Mikhail Bakunin, Peter Kropotkin, Emma Goldman
+  and Voltairine De Cleyre first. A search with fewer
   than ten hits, none of them using a search word in the title, also
   offers the closest titles, so "Kroptkin" offers Kropotkin beside the
   four texts that contain the misspelling.
