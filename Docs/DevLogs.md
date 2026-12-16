@@ -7,6 +7,35 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 14
+
+- A person's own page leads a search for their surname. The search word
+  is the title's first or last word, however long the name, and the page
+  sits in a directory whose published children are mostly two-word titles.
+  On RevoltLib that puts Mikhail Bakunin, Peter Kropotkin, Emma Goldman
+  and Voltairine De Cleyre first. A search with fewer
+  than ten hits, none of them using a search word in the title, also
+  offers the closest titles, so "Kroptkin" offers Kropotkin beside the
+  four texts that contain the misspelling.
+
+## 2026, December 6
+
+- Site search reads titles and subtitles as well as text. A title match
+  counts eighty times the strongest text-body match, and a title that is
+  the whole search leads. The count is entries.
+  The excerpt is escaped before the matched words are wrapped in `<mark>`.
+  A search with no match tries each word as optional, then titles within a
+  Levenshtein distance of two, then the site's sections. Results stop at
+  `Search_MaxPages()`, 1000 unless a site sets its own. The page asks not to
+  be indexed, and `robots.txt` disallows `/search.php`.
+
+- New installs take a FULLTEXT index on `Entry(Title, Subtitle)` from
+  `clonefrom.sql`. Databases that already exist take it from J-319's patch,
+  which adds the index only when Entry exists and `information_schema.STATISTICS`
+  does not already have a FULLTEXT index on those two columns. A site with no
+  Entry table is left alone. Teaching `clonefrom_push.php` to add a missing
+  index is a separate follow-up.
+
 ## 2026, December 4
 
 - The hand-built attributes now go through `ggattr()` or `ggurl()`.

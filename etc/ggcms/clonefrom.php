@@ -681,6 +681,16 @@
 		public function MainMenu_Enabled_Search() {
 			return FALSE;
 		}
+
+			/*
+				The last page of results a search will show. A request past
+				this, or past the last page that exists, shows the last
+				allowed page. Search stays off until a site switches it on.
+			*/
+
+		public function Search_MaxPages() {
+			return 1000;
+		}
 		
 		public function MainMenu_Enabled_Languages() {
 			return FALSE;

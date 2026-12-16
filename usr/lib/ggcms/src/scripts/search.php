@@ -1,23 +1,40 @@
 <?php
 
-	ggreq('traits/scripts/DBFunctions.php');
-	ggreq('traits/scripts/SimpleErrors.php');
-	ggreq('traits/scripts/SimpleForms.php');
-	ggreq('traits/scripts/SimpleLookupLists.php');
-	ggreq('traits/scripts/SimpleORM.php');
-	ggreq('traits/scripts/SimpleSocialMedia.php');
+	if(!trait_exists('DBFunctions', FALSE)) {
+		ggreq('traits/scripts/DBFunctions.php');
+	}
+
+	if(!trait_exists('SimpleErrors', FALSE)) {
+		ggreq('traits/scripts/SimpleErrors.php');
+	}
+
+	if(!trait_exists('SimpleForms', FALSE)) {
+		ggreq('traits/scripts/SimpleForms.php');
+	}
+
+	if(!trait_exists('SimpleLookupLists', FALSE)) {
+		ggreq('traits/scripts/SimpleLookupLists.php');
+	}
+
+	if(!trait_exists('SimpleORM', FALSE)) {
+		ggreq('traits/scripts/SimpleORM.php');
+	}
+
+	if(!trait_exists('SimpleSocialMedia', FALSE)) {
+		ggreq('traits/scripts/SimpleSocialMedia.php');
+	}
 
 	class search extends basicscript {
 						// Traits
 						// ---------------------------------------------
-		
+
 		use DBFunctions;
 		use SimpleErrors;
 		use SimpleForms;
 		use SimpleLookupLists;
 		use SimpleORM;
 		use SimpleSocialMedia;
-		
+
 		public $search_term;
 		public $orm_search;
 		public $search_results_count;
@@ -33,44 +50,75 @@
 		public $total_pages;
 		public $total_results_viewed;
 		public $total_results_left;
-		
+		public $search_relaxed;
+		public $search_boolean_term;
+		public $search_suggestions;
+		public $search_sections;
+
 						// Security Data
 						// ---------------------------------------------
-		
+
 		public function IsSecure() {
 			return FALSE;
 		}
-		
+
 		public function RequiresLogin() {
 			return FALSE;
 		}
-		
+
+			// GetHTMLFormatData_Robots()
+			// Tests: SearchTest::testGetHTMLFormatData_Robots()
+			// Test file: tests/src/scripts/SearchTest.php
+			/*
+				Search results are a crawl of every query. They stay out of
+				the index, and the links on the page may still be followed.
+			*/
+
+		public function GetHTMLFormatData_Robots() {
+			return 'noindex, follow';
+		}
+
 						// View Functionality
 						// ---------------------------------------------
-		
+
 		public function display() {
-			print '';
-			return FALSE;
 			$this->SetORMBasics();
 			$this->SetRecordTree();
-			
+
 			if(!$this->ValidateOrm()) {
 				return FALSE;	# 404
 			}
-			
+
 			$this->SetEntryChildRecordStats([]);
-			
+
+			$this->search_relaxed = FALSE;
+			$this->search_boolean_term = '';
+			$this->search_suggestions = [];
+			$this->search_sections = [];
+			$this->search_results = [];
+			$this->entries = [];
+			$this->search_results_count = 0;
+
 			$this->SetSearchTerm();
-			
+
 			if($this->search_term) {
 				$this->SetORMSearch();
-				$this->SetSearchResultCount();
+				$this->SetSearchResultCount([]);
+
+				if(!$this->search_results_count) {
+					$this->SetRelaxedSearch();
+				}
+
+				if(!$this->search_results_count) {
+					$this->SetSearchSuggestions();
+				}
+
 				$this->SetBrowseParameters();
-				$this->PerformSearch();
-				if($this->search_results) {
-					$search_results_count = count($this->search_results);
-					
-					if($search_results_count) {
+
+				if($this->search_results_count) {
+					$this->PerformSearch();
+
+					if($this->search_results) {
 						$this->SetSearchEntries();
 						$this->SetEntryScoreList();
 						$this->SetSearchEntryScores();
@@ -79,70 +127,119 @@
 						$this->FormatSearchTermInput();
 						$this->SetEntrySearchText();
 						$this->SetTagCounts();
+
+						if($this->OffersClosestTitles([
+							'count'=>$this->search_results_count,
+							'words'=>$this->SearchWords(['term'=>$this->search_term]),
+							'titles'=>array_map(function($entry) {
+								return isset($entry['Title']) ? $entry['Title'] : '';
+							}, $this->entries),
+						])) {
+							$this->SetSearchSuggestions();
+						}
 					}
 				}
 			}
-			
+
+			if($this->search_term && !$this->search_results_count) {
+				$this->SetSearchSections();
+			}
+
 			return TRUE;
 		}
-		
+
 		public function SetSearchTerm() {
-			return $this->search_term = urldecode($this->Param('search'));
+			return $this->search_term = urldecode((string)$this->Param('search'));
 		}
-		
+
 		public function SetORMSearch() {
 			ggreq('classes/Database/ORMSearch.php');
-			
+
 			return $this->orm_search = new ORMSearch(['dbaccessobject'=>$this->handler->db_access]);
 		}
-		
-		public function SetSearchResultCount() {
+
+		public function SetSearchResultCount($args) {
+			$mode = isset($args['mode']) ? $args['mode'] : '';
+			$term = isset($args['searchterm']) ? $args['searchterm'] : $this->search_term;
+
 			return $this->search_results_count = $this->orm_search->SearchResultsCount([
-				'searchterm'=>$this->search_term,
+				'searchterm'=>$term,
+				'mode'=>$mode,
 			]);
 		}
-		
+
+		public function SetRelaxedSearch() {
+			$term = $this->orm_search->BooleanSearchTerm(['term'=>$this->search_term]);
+
+			if($term === '') {
+				return FALSE;
+			}
+
+			$this->search_boolean_term = $term;
+			$this->search_relaxed = TRUE;
+
+			return $this->SetSearchResultCount([
+				'searchterm'=>$term,
+				'mode'=>'BOOLEAN',
+			]);
+		}
+
 		public function PerformSearch() {
+			$term = $this->search_relaxed ? $this->search_boolean_term : $this->search_term;
+			$mode = $this->search_relaxed ? 'BOOLEAN' : '';
+
 			return $this->search_results = $this->orm_search->Search([
-				'searchterms'=>[$this->search_term],
+				'searchterms'=>[$term],
 				'startindex'=>$this->search_record_start_index,
 				'endindex'=>$this->perpage,
+				'mode'=>$mode,
 			]);
 		}
-		
+
 		public function SetEntryScoreList() {
 			$entry_scores = [];
-			
+
 			foreach($this->search_results as $search_result) {
 				$entry_scores[$search_result['TextBody_Entryid']] = $search_result['score'];
 			}
-			
+
 			return $this->entry_scores = $entry_scores;
 		}
-		
+
 		public function SetSearchEntryScores() {
 			$entry_scores = $this->entry_scores;
-			
+
 			foreach($this->entries as $entry_key => $entry) {
-				$this->entries[$entry_key]['score'] = $entry_scores[$entry['id']];
+				$score = 0;
+
+				if(isset($entry_scores[$entry['id']])) {
+					$score = $entry_scores[$entry['id']];
+				}
+
+				$this->entries[$entry_key]['score'] = $score;
 			}
-			
+
 			return TRUE;
 		}
-		
+
 		public function SetSearchEntries() {
-			$search_results_count = count($this->search_results);
-			
-			$search_results = $this->search_results;
 			$entry_ids = [];
-			
-			for($i = 0; $i < $search_results_count; $i++) {
-				$search_result = $search_results[$i];
-				
-				$entry_ids[] = $search_result['TextBody_Entryid'];
+
+			foreach($this->search_results as $search_result) {
+				$entry_id = (int)$search_result['TextBody_Entryid'];
+
+				if($entry_id) {
+					$entry_ids[$entry_id] = $entry_id;
+				}
 			}
-			
-			$get_record_where = [
+
+			$entry_ids = array_values($entry_ids);
+
+			if(!$entry_ids) {
+				return $this->entries = [];
+			}
+
+			$entries = $this->handler->db_access->GetRecords([
 				'type'=>'Entry',
 				'definition'=>[
 					'RAW'=>[
@@ -153,209 +250,481 @@
 					],
 				],
 				'limit'=>count($entry_ids),
-			];
-			
-			return $this->entries = $this->handler->db_access->GetRecords($get_record_where);
+			]);
+
+			$by_id = [];
+
+			foreach($entries as $entry) {
+				$by_id[(int)$entry['id']] = $entry;
+			}
+
+			$ordered = [];
+
+			foreach($entry_ids as $entry_id) {
+				if(isset($by_id[$entry_id])) {
+					$ordered[] = $by_id[$entry_id];
+				}
+			}
+
+			return $this->entries = $ordered;
 		}
-		
+
 		public function SetEntryParents() {
 			foreach($this->entries as $entry_key => $entry) {
 				$this->entries[$entry_key]['parents'] = $this->GetEntryParents(['entry'=>$entry])['parents'];
 			}
-			
+
 			return TRUE;
 		}
-		
+
 		public function SetSearchEntryChildRecords() {
 			return $this->entries = $this->GetChildRecords(['entries'=>$this->entries]);
 		}
-		
-		public function FormatSearchTermInput() {
-			$search_term = $this->search_term;
-			$search_term_pieces = explode(' ', $search_term);
-			
-			foreach($search_term_pieces as $search_term_piece_key => $search_term_piece) {
-				$search_term_pieces[$search_term_piece_key] = trim($search_term_pieces[$search_term_piece_key]);
-				
-				if(!$search_term_pieces[$search_term_piece_key]) {
-					unset($search_term_pieces[$search_term_piece_key]);
+
+			// OffersClosestTitles()
+			// Tests: SearchTest::testOffersClosestTitles()
+			// Test file: tests/src/scripts/SearchTest.php
+			/*
+				A few hits that never use the search word in a title are the
+				misspelling case: "Kroptkin" finds four texts that contain
+				that spelling, and none of them is Kropotkin. Offer the
+				closest titles as well. A full page of results does not.
+			*/
+
+		public function OffersClosestTitles($args) {
+			$count = isset($args['count']) ? (int)$args['count'] : 0;
+			$words = isset($args['words']) ? $args['words'] : [];
+			$titles = isset($args['titles']) ? $args['titles'] : [];
+
+			if($count < 1 || $count >= 10) {
+				return FALSE;
+			}
+
+			foreach($titles as $title) {
+				if($this->TitleHasSearchWord(['title'=>$title, 'words'=>$words])) {
+					return FALSE;
 				}
 			}
-			
-			return $this->search_term_pieces = $search_term_pieces;
-		}
-		
-		public function SetEntrySearchText() {
-			foreach($this->entries as $entry_key => $entry) {
-				$text = $entry['textbody'][0]['Text'];
-				unset($this->entries[$entry_key]['textbody'][0]['Text']);
-				$this->entries[$entry_key]['matchedtext'] = $this->SetSingleEntrySearchText(['text'=>$text]);
-				
-				$parents = $entry['parents'];
-				
-				foreach($parents as $parent_key => $parent) {
-					unset($parents[$parent_key]['textbody'][0]['Text']);
-				}
-				
-				$this->entries[$entry_key]['parents'] = $parents;
-			}
-			
+
 			return TRUE;
 		}
-		
-		public function SetSingleEntrySearchText($args) {
-			$text = trim(html_entity_decode(strip_tags($args['text'])));
-			$search_term = $this->search_term;
-			
-			$text_pieces = preg_split('/' . $search_term . '/i', $text);
-			$text_pieces_count = count($text_pieces);
-			
-			$search_text = '';
-			
-			$string_length = 350;
-			
-				// The search term "anarchist communism" matches.
-			if($text_pieces_count > 1) {
-				$text_left_side = $text_pieces[0];
-				$text_right_side = $text_pieces[1];
-				
-				$search_text =
-					substr($text_left_side, (-1 * $string_length)) .
-					'<strong><em>' .
-					$search_term .
-					'</em></strong>' .
-					substr($text_right_side, 0, $string_length);
-				
-				$search_text = '...' . trim($search_text) . '...';
-				
-				$earlyexit = 0;
-				for($i = 2; $i < $text_pieces_count; $i++) {
-					if(strlen($search_text) < (2 * $string_length) && $text_pieces[$i]) {
-						$text_right_side = $text_pieces[$i];
-						
-						$search_text .=
-							'<strong><em>' .
-							$search_term .
-							'</em></strong>' .
-							substr($text_right_side, 0, $string_length);
-							
-						$search_text .= '...';
-					} else {
-						$i = $text_pieces_count;
-						$earlyexit = 1;
-					}
+
+		public function TitleHasSearchWord($args) {
+			$title = isset($args['title']) ? (string)$args['title'] : '';
+			$words = isset($args['words']) ? $args['words'] : [];
+
+			foreach($words as $word) {
+				$word = trim((string)$word);
+
+				if($word === '') {
+					continue;
 				}
-			} else {
-					// The search terms "anarchist" or "communist" match.
-				$search_term_pieces = $this->search_term_pieces;
-				$search_term_piece_count = count($search_term_pieces);
-				
-				for($i = 0; $i < $search_term_piece_count; $i++) {
-					$search_term_piece = $search_term_pieces[$i];
-					
-					$search_term_piece_text_pieces = preg_split('/' . $search_term_piece . '/i', $text);
-					$search_term_piece_text_pieces_count = count($search_term_piece_text_pieces);
-					
-					if($search_term_piece_text_pieces_count > 1) {
-						$text_left_side = $search_term_piece_text_pieces[0];
-						$text_right_side = $search_term_piece_text_pieces[1];
-						$search_term_text =
-							substr($text_left_side, (-1 * $string_length)) .
-							'<strong><em>' .
-							$search_term_piece .
-							'</em></strong>' .
-							substr($text_right_side, 0, $string_length);
-						
-						$search_term_text = '...' . trim($search_term_text) . '...';
-						
-						$earlyexit = 0;
-						for($j = 2; $j < $search_term_piece_text_pieces_count; $j++) {
-							if(strlen($search_term_text) < (2 * $string_length) && $search_term_piece_text_pieces[$j]) {
-								$text_left_side = $search_term_piece_text_pieces[$j - 1];
-								$text_right_side = $search_term_piece_text_pieces[$j];
-								
-								$search_term_text .=
-									substr($text_left_side, (-1 * $string_length)) .
-									'<strong><em>' .
-									$search_term_piece .
-									'</em></strong>' .
-									mb_strcut($text_right_side, 0, $string_length) . '...';
-							} else {
-								$j = $search_term_piece_text_pieces_count;
-								$earlyexit = 1;
-							}
-						}
-						
-						$search_text .= $search_term_text;
-					}
+
+				$pattern = '/(?<![\p{L}\p{N}])' . preg_quote($word, '/') . '(?![\p{L}\p{N}])/iu';
+
+				if(preg_match($pattern, $title)) {
+					return TRUE;
 				}
 			}
-			
-			return $search_text;
+
+			return FALSE;
 		}
-		
+
+		public function SetSearchSuggestions() {
+			$words = $this->SearchWords(['term'=>$this->search_term]);
+			$rows = $this->orm_search->SuggestTitles(['words'=>$words]);
+			$entry_ids = [];
+			$distance = [];
+
+			if(!$rows) {
+				return $this->search_suggestions = [];
+			}
+
+			foreach($rows as $row) {
+				$entry_id = (int)$row['id'];
+				$entry_ids[] = $entry_id;
+				$distance[$entry_id] = (int)$row['distance'];
+			}
+
+			$entries = $this->handler->db_access->GetRecords([
+				'type'=>'Entry',
+				'definition'=>[
+					'RAW'=>[
+						'id'=>[
+							'IN',
+							'(' . implode(',', $entry_ids) . ')',
+						],
+					],
+				],
+				'limit'=>count($entry_ids),
+			]);
+
+			$by_id = [];
+
+			foreach($entries as $entry) {
+				$by_id[(int)$entry['id']] = $entry;
+			}
+
+			$ordered = [];
+
+			foreach($entry_ids as $entry_id) {
+				if(!isset($by_id[$entry_id])) {
+					continue;
+				}
+
+				$entry = $by_id[$entry_id];
+				$entry['parents'] = $this->GetEntryParents(['entry'=>$entry])['parents'];
+				$entry['suggestion_distance'] = $distance[$entry_id];
+				$ordered[] = $entry;
+			}
+
+			return $this->search_suggestions = $ordered;
+		}
+
+		public function SetSearchSections() {
+			$sections = [];
+
+			if($this->handler && $this->handler->globals && method_exists($this->handler->globals, 'SiteSections')) {
+				$sections = $this->handler->globals->SiteSections();
+			}
+
+			if(!is_array($sections)) {
+				$sections = [];
+			}
+
+			return $this->search_sections = $sections;
+		}
+
+		public function FormatSearchTermInput() {
+			return $this->search_term_pieces = $this->SearchWords(['term'=>$this->search_term]);
+		}
+
+			// SearchWords()
+			// Tests: SearchTest::testSearchWords()
+			// Test file: tests/src/scripts/SearchTest.php
+
+		public function SearchWords($args) {
+			$term = isset($args['term']) ? (string)$args['term'] : '';
+			$pieces = preg_split('/\s+/u', trim($term));
+			$words = [];
+
+			if(!$pieces) {
+				return [];
+			}
+
+			foreach($pieces as $piece) {
+				$piece = trim($piece);
+
+				if($piece !== '') {
+					$words[] = $piece;
+				}
+			}
+
+			return $words;
+		}
+
+		public function SetEntrySearchText() {
+			foreach($this->entries as $entry_key => $entry) {
+				$text = '';
+
+				if(!empty($entry['textbody'][0]['Text'])) {
+					$text = $entry['textbody'][0]['Text'];
+					unset($this->entries[$entry_key]['textbody'][0]['Text']);
+				}
+
+				$this->entries[$entry_key]['matchedtext'] = $this->SetSingleEntrySearchText(['text'=>$text]);
+
+				if(empty($entry['parents'])) {
+					continue;
+				}
+
+				$parents = $entry['parents'];
+
+				foreach($parents as $parent_key => $parent) {
+					if(isset($parents[$parent_key]['textbody'][0]['Text'])) {
+						unset($parents[$parent_key]['textbody'][0]['Text']);
+					}
+				}
+
+				$this->entries[$entry_key]['parents'] = $parents;
+			}
+
+			return TRUE;
+		}
+
+			// SetSingleEntrySearchText()
+			// Tests: SearchTest::testSetSingleEntrySearchText()
+			// Test file: tests/src/scripts/SearchTest.php
+
+		public function SetSingleEntrySearchText($args) {
+			return $this->HighlightExcerpt([
+				'text'=>isset($args['text']) ? $args['text'] : '',
+				'words'=>$this->SearchWords(['term'=>$this->search_term]),
+			]);
+		}
+
+			// HighlightExcerpt()
+			// Tests: SearchTest::testHighlightExcerpt()
+			// Test file: tests/src/scripts/SearchTest.php
+			/*
+				Strip tags, decode entities, find each word through preg_quote,
+				cut around the first match, escape, then wrap the matches in
+				<mark>. Escaping comes before the mark, so a stored
+				&lt;script&gt; is text.
+			*/
+
+		public function HighlightExcerpt($args) {
+			$text = isset($args['text']) ? (string)$args['text'] : '';
+			$words = isset($args['words']) ? $args['words'] : [];
+			$plain = trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+			if($plain === '') {
+				return '';
+			}
+
+			$pattern = $this->HighlightPattern(['words'=>$words]);
+			$radius = 160;
+
+			if($pattern === '' || !preg_match($pattern, $plain, $found, PREG_OFFSET_CAPTURE)) {
+				return $this->EscapeSearchText(['text'=>mb_substr($plain, 0, $radius * 2)]);
+			}
+
+			$start_byte = $found[0][1];
+			$prefix_length = mb_strlen(substr($plain, 0, $start_byte));
+			$from = $prefix_length - $radius;
+
+			if($from < 0) {
+				$from = 0;
+			}
+
+			$window = mb_substr($plain, $from, $radius * 2);
+
+			if(!preg_match_all($pattern, $window, $hits, PREG_OFFSET_CAPTURE) || empty($hits[0])) {
+				return $this->EscapeSearchText(['text'=>$window]);
+			}
+
+			$html = '';
+			$cursor = 0;
+
+			foreach($hits[0] as $hit) {
+				$byte = $hit[1];
+				$length = strlen($hit[0]);
+				$html .= $this->EscapeSearchText(['text'=>substr($window, $cursor, $byte - $cursor)]);
+				$html .= '<mark>' . $this->EscapeSearchText(['text'=>$hit[0]]) . '</mark>';
+				$cursor = $byte + $length;
+			}
+
+			$html .= $this->EscapeSearchText(['text'=>substr($window, $cursor)]);
+			$lead = $from > 0 ? '...' : '';
+			$tail = mb_strlen($plain) > ($from + mb_strlen($window)) ? '...' : '';
+
+			return $lead . $html . $tail;
+		}
+
+		public function HighlightPattern($args) {
+			$words = isset($args['words']) ? $args['words'] : [];
+			$quoted = [];
+
+			foreach($words as $word) {
+				$word = trim((string)$word);
+
+				if($word === '') {
+					continue;
+				}
+
+				$quoted[] = preg_quote($word, '/');
+			}
+
+			if(!$quoted) {
+				return '';
+			}
+
+			return '/' . implode('|', $quoted) . '/iu';
+		}
+
+		public function EscapeSearchText($args) {
+			return htmlspecialchars((string)$args['text'], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+		}
+
+		public function SearchPageHref($args) {
+			return 'search.php?' . http_build_query([
+				'search'=>$this->search_term,
+				'page'=>(int)$args['page'],
+				'perpage'=>(int)$this->perpage,
+			]);
+		}
+
+		public function SearchEntryURL($args) {
+			$entry = $args['entry'];
+			$codes = [];
+			$parents = isset($entry['parents']) && is_array($entry['parents']) ? $entry['parents'] : [];
+
+			foreach($parents as $parent) {
+				if(!empty($parent['Code'])) {
+					$codes[] = $parent['Code'];
+				}
+			}
+
+			if(!$codes) {
+				return '';
+			}
+
+			$url = '/' . implode('/', $codes) . '/view.php';
+
+			if(count($codes) === 1) {
+				$url .= '?action=index';
+			}
+
+			return $url;
+		}
+
 		public function SetBrowseParameters() {
 			$this->SetBrowseParameters_PageAndPerPage();
 			$this->SetBrowseParameters_TotalPages();
 			$this->SetBrowseParameters_RemainingPages();
 		}
-		
+
 		public function SetBrowseParameters_PageAndPerPage() {
 			$this->page = (int)$this->Param('page');
 			$possible_per_page = $this->Param('perpage');
+
 			if($possible_per_page == 'custom') {
 				$this->custom_per_page_selected = true;
 				$possible_per_page = $this->Param('CustomPerPage');
 			}
+
 			$this->perpage = (int)$possible_per_page;
-			
-			if($this->page < 1) {
-				$this->page = 1;
-			}
-			
-			if($this->perpage < 0) {
-				$this->perpage = $this->browse_DefaultPerPage();
-			}
-			
+
 			if($this->perpage < $this->browse_MinPerPage()) {
 				$this->perpage = $this->browse_DefaultPerPage();
 			} elseif($this->perpage > $this->browse_MaxPerPage()) {
 				$this->perpage = $this->browse_MaxPerPage();
 			}
-			
-			$search_record_start_index = ($this->page - 1) * $this->perpage + 1;
-			if($search_record_start_index > $this->search_results_count) {
-				$this->page = 1;
-				$this->perpage = $this->browse_DefaultPerPage();
-				$search_record_start_index = 1;
+
+			$this->page = $this->CapSearchPage([
+				'page'=>$this->page,
+				'totalpages'=>$this->UncappedSearchPages(),
+				'maxpages'=>$this->Search_MaxPages(),
+			]);
+
+			if($this->search_results_count < 1) {
+				$this->search_record_start_index = 0;
+				$this->search_record_end_index = 0;
+
+				return TRUE;
 			}
-			$search_record_end_index = $search_record_start_index + $this->perpage - 1;
-			
-			if($search_record_end_index > $this->search_results_count) {
-				$search_record_end_index = $this->search_results_count;
+
+			$this->search_record_start_index = ($this->page - 1) * $this->perpage + 1;
+			$this->search_record_end_index = $this->search_record_start_index + $this->perpage - 1;
+
+			if($this->search_record_end_index > $this->search_results_count) {
+				$this->search_record_end_index = $this->search_results_count;
 			}
-			
-			$this->search_record_start_index = $search_record_start_index;
-			$this->search_record_end_index = $search_record_end_index;
+
+			return TRUE;
 		}
-		
+
 		public function SetBrowseParameters_TotalPages() {
-			$this->total_pages = ceil($this->search_results_count / $this->perpage);
+			$pages = $this->UncappedSearchPages();
+			$max_pages = $this->Search_MaxPages();
+
+			if($pages > $max_pages) {
+				$pages = $max_pages;
+			}
+
+			return $this->total_pages = $pages;
 		}
-		
+
+		public function UncappedSearchPages() {
+			if($this->perpage < 1 || $this->search_results_count < 1) {
+				return 0;
+			}
+
+			return (int)ceil($this->search_results_count / $this->perpage);
+		}
+
 		public function SetBrowseParameters_RemainingPages() {
 			$this->total_results_viewed = $this->perpage * ($this->page - 1);
-			$this->total_results_left = $this->search_results_count - $this->total_results_viewed - ($this->search_record_end_index - $this->search_record_start_index + 1);
+
+			if($this->search_results_count < 1) {
+				$this->total_results_left = 0;
+
+				return 0;
+			}
+
+			$shown = $this->search_record_end_index - $this->search_record_start_index + 1;
+
+			return $this->total_results_left = $this->search_results_count - $this->total_results_viewed - $shown;
 		}
-		
+
+			// CapSearchPage()
+			// Tests: SearchTest::testCapSearchPage()
+			// Test file: tests/src/scripts/SearchTest.php
+			/*
+				A page past the cap, or past the last page of results, shows
+				the last allowed page.
+			*/
+
+		public function CapSearchPage($args) {
+			$page = (int)$args['page'];
+			$total_pages = (int)$args['totalpages'];
+			$max_pages = (int)$args['maxpages'];
+
+			if($max_pages < 1) {
+				$max_pages = 1000;
+			}
+
+			if($page < 1) {
+				$page = 1;
+			}
+
+			$last = $total_pages;
+
+			if($last < 1) {
+				$last = 1;
+			}
+
+			if($last > $max_pages) {
+				$last = $max_pages;
+			}
+
+			if($page > $last) {
+				$page = $last;
+			}
+
+			return $page;
+		}
+
+			// Search_MaxPages()
+			// Tests: SearchTest::testSearch_MaxPages()
+			// Test file: tests/src/scripts/SearchTest.php
+
+		public function Search_MaxPages() {
+			$globals = NULL;
+
+			if($this->handler && isset($this->handler->globals)) {
+				$globals = $this->handler->globals;
+			}
+
+			if($globals && method_exists($globals, 'Search_MaxPages')) {
+				$max_pages = (int)$globals->Search_MaxPages();
+
+				if($max_pages > 0) {
+					return $max_pages;
+				}
+			}
+
+			return 1000;
+		}
+
 		public function browse_DefaultPerPage() {
 			return 10;
 		}
-		
+
 		public function browse_MinPerPage() {
 			return 1;
 		}
-		
+
 		public function browse_MaxPerPage() {
 			return 200;
 		}

@@ -333,6 +333,7 @@ CREATE TABLE `Entry` (
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `Title` (`Title`),
+  FULLTEXT KEY `Title_Subtitle` (`Title`, `Subtitle`),
   KEY `Code` (`Code`),
   KEY `LastModificationDate` (`LastModificationDate`),
   KEY `OriginalCreationDate` (`OriginalCreationDate`),
