@@ -635,6 +635,29 @@ a repeated constant as a candidate for review. Filter by `--table`,
 `--field`, or `--min` missing entries or rows. Use `--all` to include fully
 used rows.
 
+**Chapter candidates**
+
+~~~bash
+find_chapter_candidates.php example.com --limit=50
+find_chapter_candidates.php --all --limit=50 --json
+~~~
+
+Read only. Scans one configured domain or every configured site, streaming
+one text body at a time. Excludes entries with any assigned child, even
+non-chapter children, to avoid proposing another split. Each body of at least
+40,000 characters after markup removal and whitespace normalisation scores
+one point per 10,000 characters (up to 60), two per distinct heading (up to
+20), three more per numbered marker (up to 15), and five for a contents
+label or five page references in the first 8,000 bytes. Heading evidence
+includes h1 to h4, numbered chapters, parts and books, and standalone upper
+case Roman numerals. Page references can be mistaken for dates.
+
+Ten results per site by default. Ties favour longer bodies then lower body
+IDs. The console previews headings. JSON emits one object per site with
+the full heading list and possible contents entries separately. Confirm
+each boundary by reading the text before using chapterify.php separately.
+No writes, splits or automatic recommendations to publish.
+
 `check_orphan_entries.php DOMAIN [--summary]` reports entries without an
 assignment, entries with a nonzero missing parent, and broken `Entryid`
 references by child table. The full report lists the entry ID, title and code.
