@@ -19,9 +19,15 @@
 		file each site uses.  ClientSideIncludes reads that to print the
 		<link>.
 
-		Old builds are left in place for a month.  A page in the page cache
-		names the stylesheet it was rendered with, and deleting that file
-		would unstyle the page until the cache is replaced.
+		Old builds are never deleted.  A page in the page cache names the
+		stylesheet it was rendered with, the cache is warmed rather than
+		flushed, and a page can stay cached for months; deleting the file
+		it names unstyles that page until it is replaced.  Until 18
+		December 2026 builds were deleted a month after they stopped being
+		current, which is a month too early for a page cached before then
+		(J-692).  A build is about 70 KB, so keeping every one costs a few
+		megabytes a year.  Only a half-written ".partial" left by a build
+		that died is removed.
 	*/
 
 	class StylesheetBuilder {
@@ -55,8 +61,8 @@
 			];
 		}
 
-		public function KeepOldBuildsForSeconds() {
-			return 30 * 24 * 60 * 60;
+		public function UnfinishedBuildAgeInSeconds() {
+			return 60 * 60;
 		}
 
 			// Building
@@ -94,7 +100,7 @@
 			file_put_contents($manifest_file . '.partial', $manifest_json);
 			rename($manifest_file . '.partial', $manifest_file);
 
-			$this->RemoveOldBuilds(['keep'=>array_values($manifest)]);
+			$this->RemoveUnfinishedBuilds();
 
 			foreach($manifest as $site=>$file) {
 				$this->Say(['text'=>str_pad($site, 24) . ' ' . $file]);
@@ -183,13 +189,16 @@
 			return trim($css) . "\n";
 		}
 
-		public function RemoveOldBuilds($args) {
-			$keep = array_flip($args['keep']);
-			$cutoff = time() - $this->KeepOldBuildsForSeconds();
+			// A finished build is never removed: see the top of this file.
+			// Only a ".partial" an interrupted build left behind goes, once
+			// it is old enough that no build can still be writing it.
 
-			foreach((array) glob($this->output_dir . '*.css') as $built) {
-				if(!isset($keep[basename($built)]) && filemtime($built) < $cutoff) {
-					unlink($built);
+		public function RemoveUnfinishedBuilds() {
+			$cutoff = time() - $this->UnfinishedBuildAgeInSeconds();
+
+			foreach((array) glob($this->output_dir . '*.partial') as $partial) {
+				if(filemtime($partial) < $cutoff) {
+					unlink($partial);
 				}
 			}
 

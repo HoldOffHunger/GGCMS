@@ -56,23 +56,40 @@
 		}
 
 			/*
-				A cached page names the stylesheet it was rendered with, so an
-				old build is kept until it is a month old.
+				A cached page names the stylesheet it was rendered with, and
+				a page can stay cached for months, so no finished build is
+				ever deleted, however old (J-692: five sites' pages lost
+				their stylesheet).  Only an interrupted build's ".partial"
+				goes.
 			*/
 
-		public function testRemoveOldBuilds() {
+		public function testOldBuildsAreNeverRemoved() {
 			$builder = $this->newBuilder(['themes'=>[]]);
 			$manifest = $builder->Build();
 
 			file_put_contents($builder->output_dir . 'default.0000000000.css', 'old');
-			file_put_contents($builder->output_dir . 'default.1111111111.css', 'older');
-			touch($builder->output_dir . 'default.1111111111.css', time() - 40 * 24 * 60 * 60);
+			file_put_contents($builder->output_dir . 'default.1111111111.css', 'a year old');
+			touch($builder->output_dir . 'default.1111111111.css', time() - 365 * 24 * 60 * 60);
 
 			$builder->Build();
 
 			$this->assertFileExists($builder->output_dir . 'default.0000000000.css', 'a recent old build stays');
-			$this->assertFileDoesNotExist($builder->output_dir . 'default.1111111111.css', 'a month-old one goes');
+			$this->assertFileExists($builder->output_dir . 'default.1111111111.css', 'a year-old build stays too');
 			$this->assertFileExists($builder->output_dir . $manifest['default'], 'the current one stays');
+		}
+
+		public function testOnlyStaleUnfinishedBuildsAreRemoved() {
+			$builder = $this->newBuilder(['themes'=>[]]);
+			$builder->Build();
+
+			file_put_contents($builder->output_dir . 'default.2222222222.css.partial', 'died half-way');
+			touch($builder->output_dir . 'default.2222222222.css.partial', time() - 2 * 60 * 60);
+			file_put_contents($builder->output_dir . 'default.3333333333.css.partial', 'still being written');
+
+			$builder->Build();
+
+			$this->assertFileDoesNotExist($builder->output_dir . 'default.2222222222.css.partial', 'an hours-old partial goes');
+			$this->assertFileExists($builder->output_dir . 'default.3333333333.css.partial', 'one that may still be written stays');
 		}
 	}
 

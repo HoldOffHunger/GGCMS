@@ -40,9 +40,16 @@ drew every page in quirks mode.
 `cli/scripts/internal/style/build_stylesheets.php` (class `StylesheetBuilder`)
 joins the layers per site, strips comments, and names each file by its
 content's hash, so Cloudflare's four-hour `max-age` can never serve a stale
-one. `deploy.sh` and `local_sync.sh` both run it. Old builds are kept for a
-month, because a page in the page cache names the stylesheet it was rendered
-with.
+one. `deploy.sh` and `local_sync.sh` both run it. Old builds are never
+deleted, because a page in the page cache names the stylesheet it was rendered
+with and can stay cached for months (J-692). Each is about 70 KB.
+
+A page warmed on int names **int's** build, so a warm that lays int's pages
+over production's cache must carry those builds with it: `warm_site.sh`
+gathers the stylesheets the warmed pages name, `pack.sh` packs them as
+`stylesheets.tgz`, and `ship_pages.sh` installs them before the pages. In
+December 2026 five sites' pages were shipped without them and served
+unstyled (J-692).
 
 `legacy.css` is written once by `build_legacy_css.php`, which runs style.php's
 own methods over the union of every manifest on every site. Run it again only

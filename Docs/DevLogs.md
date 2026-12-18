@@ -7,6 +7,17 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 18
+
+- Stylesheet builds are no longer deleted. The builder removed a build a
+  month after it stopped being current, which is too soon for a page that
+  stays cached for months. And a warm lays pages rendered on int, naming
+  int's builds, over production's cache, so pages shipped in December named
+  eighteen builds production never had: thirteen sites served some pages
+  unstyled, WordWeight about 99% of them. Now only an interrupted build's
+  `.partial` is removed, and the ship scripts carry the builds a warm's
+  pages name (J-692).
+
 ## 2026, December 14
 
 - A person's own page leads a search for their surname. The search word
