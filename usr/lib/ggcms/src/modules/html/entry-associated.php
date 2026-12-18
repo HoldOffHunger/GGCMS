@@ -99,7 +99,7 @@
 
 				foreach(['ignore_parent', 'parents', 'item_title', 'list_author', 'stats_prefix'] as $parameter) {
 					if(!empty($args[$parameter])) {
-						$url .= '&amp;' . $parameter . '=' . urlencode($args[$parameter]);
+						$url .= '&' . $parameter . '=' . urlencode($args[$parameter]);
 					}
 				}
 

@@ -88,7 +88,10 @@
 					$url .= '/' . $record['Code'];
 				}
 
-				$url .= '/view.php?headless=1&amp;action=browse';
+					// A bare &: ggurl() escapes it for the attribute.  Escaping it here too
+					// sent "amp;action", so the frame drew the whole page, frames and all.
+
+				$url .= '/view.php?headless=1&action=browse';
 				print('<iframe class="entry-browser" title="' . htmlspecialchars((string) $this->header, ENT_QUOTES, 'UTF-8') . '" src="' . ggurl($url) . '"></iframe>');
 			} else {
 				$children_display = $this->entrysort->Sort(['entries'=>$entries, 'sort_field'=>$date_field]);
