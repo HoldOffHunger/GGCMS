@@ -201,7 +201,15 @@
 		}
 		
 		public function handleMatchingCodeRedirect() {
-			$path = pathinfo(explode('?', $this->RequestPath(), 2)[0], PATHINFO_FILENAME);
+			$request_path = explode('?', $this->RequestPath(), 2)[0];
+
+				# J-37: for view.brf and the other formats, the code is the
+				# piece before the script, as it is for the HTML page.
+			if($this->FormatScriptForRedirect() !== '' && preg_match('#/view\.[A-Za-z0-9]+$#', $request_path)) {
+				$request_path = substr($request_path, 0, strrpos($request_path, '/') + 1);
+			}
+
+			$path = pathinfo($request_path, PATHINFO_FILENAME);
 			
 			$new_url_pieces = explode('/', $path);
 			$last_piece = array_pop($new_url_pieces);
@@ -415,7 +423,14 @@
 			$possible_script = parse_url($possible_script, PHP_URL_PATH);
 			
 			$filename = pathinfo($possible_script, PATHINFO_FILENAME); // returns 'filename' for 'filename.md'
-			
+
+				# J-37: view.brf, view.sgml and the rest are view.php in another
+				# format, not a misplaced script.  Turning them into view.php
+				# sent a reader asking for Braille to the HTML page.
+			if($filename === 'view' && $this->FormatScriptForRedirect() !== '') {
+				return FALSE;
+			}
+
 			if(is_file(GGCMS_DIR . '/scripts/' . $filename . '.php') || is_file(GGCMS_DIR . '/scripts/' . $possible_script)) {
 				if($possible_script === 'view.php') {
 					$possible_script = '';
@@ -1413,14 +1428,45 @@
 					$redirect_url .= 'view.php';
 				}
 				$redirect_url .= '?action=' . $this->handler->desired_action;
-			} elseif(!empty($args['legacy_code'])) {
-				$quiz = $this->LegacyQuizQuery(['depth'=>$entry_record_count]);
+			} else {
+				$quiz = !empty($args['legacy_code']) ? $this->LegacyQuizQuery(['depth'=>$entry_record_count]) : '';
+
 				if($quiz) {
 					$redirect_url .= 'view.php?' . $quiz;
+				} elseif($action !== 'Edit') {
+					$redirect_url .= $this->FormatScriptForRedirect();
 				}
 			}
-			
+
 			return $this->handler->redirect_url = $redirect_url;
+		}
+
+			/*
+				J-37, 18 December 2026.  An old or shortened address that asked
+				for another format -- view.brf, view.sgml, view.txt?wrapped=1 --
+				used to be sent to the entry's HTML page, so a reader asking for
+				Braille got HTML, and a crawler asked again tomorrow.  At least
+				4,200 a day on production.  Keep the format, and the few query
+				settings the formats themselves read; nothing else from the query
+				travels.
+			*/
+
+		public function FormatScriptForRedirect() {
+			$extension = strtolower((string)($this->handler->script_extension ?? ''));
+
+			if(($this->handler->script_file ?? '') !== 'view' || $extension === '' || $extension === 'php' || !preg_match('/^[a-z0-9]{1,8}$/', $extension)) {
+				return '';
+			}
+
+			$kept = [];
+
+			foreach(['wrapped', 'mode', 'mobilefriendly'] as $setting) {
+				if(isset($_GET[$setting]) && is_string($_GET[$setting]) && preg_match('/^[A-Za-z0-9_-]{1,20}$/', $_GET[$setting])) {
+					$kept[$setting] = $_GET[$setting];
+				}
+			}
+
+			return 'view.' . $extension . (count($kept) ? '?' . http_build_query($kept) : '');
 		}
 
 		public function LegacyQuizQuery($args) {

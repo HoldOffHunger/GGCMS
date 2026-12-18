@@ -458,6 +458,53 @@
 			$this->assertFalse($redirects->RedirectsToSelf(['url'=>'https://example.com/a/b']), 'a different path');
 			$this->assertFalse($redirects->RedirectsToSelf(['url'=>'']));
 		}
+
+			// J-37: a redirect keeps the format asked for, and only the settings the formats read
+		public function testFormatScriptForRedirect() {
+			$redirects = $this->newRedirects();
+			$handler = $redirects->handler;
+			$saved_get = $_GET;
+
+			$cases = [
+				['view', 'brf', [], 'view.brf'],
+				['view', 'BRF', ['mode'=>'dotted', 'evil'=>'1'], 'view.brf?mode=dotted'],
+				['view', 'txt', ['wrapped'=>'1'], 'view.txt?wrapped=1'],
+				['view', 'pdf', ['mobilefriendly'=>'1', 'action'=>'browseByTag'], 'view.pdf?mobilefriendly=1'],
+				['view', 'sgml', ['mode'=>"dotted\r\nX: y"], 'view.sgml'],
+				['view', 'php', [], ''],
+				['view', '', [], ''],
+				['modify', 'brf', [], ''],
+				['view', 'b/rf', [], ''],
+			];
+
+			foreach($cases as [$file, $extension, $get, $expected]) {
+				$handler->script_file = $file;
+				$handler->script_extension = $extension;
+				$_GET = $get;
+
+				$this->assertSame($expected, $redirects->FormatScriptForRedirect(), $file . '.' . $extension);
+			}
+
+			$_GET = $saved_get;
+		}
+
+			// J-37: view.brf is view.php in Braille, not a misplaced script
+		public function testMisplacedScriptLeavesFormatsAlone() {
+			$redirects = $this->newRedirects();
+			$handler = $redirects->handler;
+			$saved_uri = $_SERVER['REQUEST_URI'] ?? NULL;
+
+			$_SERVER['REQUEST_URI'] = '/anarchism/characters/view.brf';
+			$handler->script_name = 'view.brf';
+			$handler->script_file = 'view';
+			$handler->script_extension = 'brf';
+			$handler->redirect_url = '';
+
+			$this->assertFalse($redirects->handleMisplacedScriptRedirect());
+			$this->assertSame('', $handler->redirect_url);
+
+			$_SERVER['REQUEST_URI'] = $saved_uri;
+		}
 	}
 
 ?>
