@@ -426,8 +426,9 @@
 
 				# J-37: view.brf, view.sgml and the rest are view.php in another
 				# format, not a misplaced script.  Turning them into view.php
-				# sent a reader asking for Braille to the HTML page.
-			if($filename === 'view' && $this->FormatScriptForRedirect() !== '') {
+				# sent a reader asking for Braille to the HTML page.  At the root,
+				# /view.pdf has no entry to keep a format for, and still goes home.
+			if($filename === 'view' && $this->FormatScriptForRedirect() !== '' && count(array_filter($new_url_pieces, 'strlen')) > 0) {
 				return FALSE;
 			}
 
