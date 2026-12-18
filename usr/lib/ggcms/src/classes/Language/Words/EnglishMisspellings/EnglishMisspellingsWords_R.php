@@ -591,6 +591,9 @@
 				'radiography'=>[
 					'radoigraphy',
 				],
+				'radiohalos'=>[
+					'radiohaloes',
+				],
 				'radioimmunosorbent'=>[
 					'radioimmunosorbant',
 				],
@@ -738,6 +741,7 @@
 				],
 				'radios'=>[
 					'radois',
+					'radioes',
 				],
 				'radioscope'=>[
 					'radiocope',
@@ -2089,6 +2093,7 @@
 				],
 				'ratios'=>[
 					'ratois',
+					'ratioes',
 				],
 				'ratlines'=>[
 					'ralines',
@@ -2413,6 +2418,18 @@
 				],
 				'raúl'=>[
 					'raul',
+				],
+				're-emergence'=>[
+					're-emergance',
+				],
+				're-establishment'=>[
+					're-esteblishment',
+				],
+				're-evaluates'=>[
+					're-evalautes',
+				],
+				're-evaluation'=>[
+					're-evalaution',
 				],
 				'reabsorb'=>[
 					'raebsorb',
@@ -2978,6 +2995,7 @@
 				],
 				'reaggregate'=>[
 					'reagregate',
+					'reaggragate',
 				],
 				'reaggregated'=>[
 					'reagregated',
@@ -3139,6 +3157,7 @@
 					'realiy',
 					'reallv',
 					'reatly',
+					'raelly',
 				],
 				'realm'=>[
 					'relm',
@@ -3570,6 +3589,9 @@
 					'raescend',
 					'reacend',
 					'reasend',
+				],
+				'reascendance'=>[
+					'reascendence',
 				],
 				'reascended'=>[
 					'raescended',
@@ -4375,6 +4397,7 @@
 				'recension'=>[
 					'recensoin',
 					'recenson',
+					'recention',
 				],
 				'recent'=>[
 					'recant',
@@ -4679,6 +4702,7 @@
 				'recognition'=>[
 					'recognitoin',
 					'recogniton',
+					'recognision',
 				],
 				'recognitions'=>[
 					'recognitoins',
@@ -5902,6 +5926,9 @@
 				'redeployment'=>[
 					'redeploymant',
 				],
+				'redescribed'=>[
+					'redecribed',
+				],
 				'redescriptions'=>[
 					'redecriptions',
 					'redecsriptions',
@@ -6024,6 +6051,12 @@
 				],
 				'redispersibility'=>[
 					'redispersability',
+				],
+				'redispersible'=>[
+					'redispersable',
+				],
+				'redispersion'=>[
+					'redispertion',
 				],
 				'redissolve'=>[
 					'redisolve',
@@ -7459,6 +7492,9 @@
 				'regardant'=>[
 					'regardent',
 				],
+				'regarded'=>[
+					'regerded',
+				],
 				'regarding'=>[
 					'regarcling',
 				],
@@ -8072,6 +8108,7 @@
 					'reinder',
 					'reideer',
 					'reineer',
+					'raindeer',
 				],
 				'reindeers'=>[
 					'reindeeers',
@@ -8744,6 +8781,7 @@
 				'related'=>[
 					'realted',
 					'relatecl',
+					'releted',
 				],
 				'relatedness'=>[
 					'relatednes',
@@ -8828,6 +8866,9 @@
 				'relaxations'=>[
 					'relaxatoins',
 					'relaxatons',
+				],
+				'relaxed'=>[
+					'relexed',
 				],
 				'relaxosome'=>[
 					'relaxasome',
@@ -9209,6 +9250,9 @@
 					'reniains',
 					'remians',
 				],
+				'remake'=>[
+					'remeke',
+				],
 				'remandment'=>[
 					'remandmant',
 				],
@@ -9231,6 +9275,8 @@
 				],
 				'remarkable'=>[
 					'remarkible',
+					'remarkeble',
+					'remerkable',
 				],
 				'remarkableness'=>[
 					'remarkablenes',
@@ -9531,10 +9577,13 @@
 				],
 				'remnant'=>[
 					'remnent',
+					'remant',
 				],
 				'remnants'=>[
 					'remanants',
 					'remnents',
+					'remants',
+					'renmants',
 				],
 					# remodelled: an accepted spelling, not a slip (AmericanBritishWords_R: remodeled)
 			#	'remodeled'=>[
@@ -9699,6 +9748,7 @@
 					'rennaisance',
 					'renaisssance',
 					'reniassance',
+					'reneissance',
 				],
 				'renaissances'=>[
 					'renaisances',
@@ -9708,6 +9758,7 @@
 				],
 				'renamed'=>[
 					'renammed',
+					'renemed',
 				],
 				'renascence'=>[
 					'renacence',
@@ -9724,6 +9775,9 @@
 					'renacent',
 					'renascant',
 					'renasent',
+				],
+				'renate'=>[
+					'renete',
 				],
 				'renationalized'=>[
 					'renatoinalized',
@@ -9843,6 +9897,9 @@
 				],
 				'renominations'=>[
 					'renominitions',
+				],
+				'renormalizable'=>[
+					'renormalizible',
 				],
 				'renormalization'=>[
 					'renormalizatoin',
@@ -10737,6 +10794,7 @@
 				],
 				'representatives'=>[
 					'representives',
+					'representetives',
 				],
 				'representativity'=>[
 					'representivity',
@@ -10830,6 +10888,9 @@
 				],
 				'reprieving'=>[
 					'repreiving',
+				],
+				'reprimanded'=>[
+					'reprimended',
 				],
 				'reprise'=>[
 					'reprize',
@@ -11292,6 +11353,9 @@
 					'recsale',
 					'resale',
 				],
+				'rescaled'=>[
+					'recaled',
+				],
 				'rescales'=>[
 					'recales',
 				],
@@ -11393,6 +11457,7 @@
 					'recuers',
 					'resceurs',
 					'resuers',
+					'recsuers',
 				],
 				'rescues'=>[
 					'recues',
@@ -12135,6 +12200,9 @@
 				'restartable'=>[
 					'restartible',
 				],
+				'restarted'=>[
+					'resterted',
+				],
 				'restarts'=>[
 					'resarts',
 					'restrts',
@@ -12160,6 +12228,7 @@
 					'restauranter',
 					'restaurantuer',
 					'restuaranteur',
+					'restaurenteur',
 				],
 				'restauranteurs'=>[
 					'restaurantuers',
@@ -12841,6 +12910,9 @@
 				],
 				'retinopathy'=>[
 					'reinopathy',
+				],
+				'retinoschisin'=>[
+					'retinoshisin',
 				],
 				'retinoscope'=>[
 					'retinocope',
@@ -14995,6 +15067,7 @@
 				],
 				'rivalry'=>[
 					'rivarly',
+					'rivaly',
 				],
 				'rivastigmine'=>[
 					'revastigmine',

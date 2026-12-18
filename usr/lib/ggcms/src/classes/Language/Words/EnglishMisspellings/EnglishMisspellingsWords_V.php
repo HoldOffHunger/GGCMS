@@ -436,6 +436,7 @@
 				'valerian'=>[
 					'valeran',
 					'valerain',
+					'valarian',
 				],
 				'valerianaceous'=>[
 					'valerainaceous',
@@ -919,6 +920,7 @@
 				'variegated'=>[
 					'vareigated',
 					'varigated',
+					'variagated',
 				],
 				'variegates'=>[
 					'vareigates',
@@ -1042,6 +1044,9 @@
 					'vacular',
 					'vasculer',
 					'vasular',
+				],
+				'vascularised'=>[
+					'vacularised',
 				],
 				'vascularity'=>[
 					'vacularity',
@@ -1325,6 +1330,9 @@
 				'vegetational'=>[
 					'vegetatoinal',
 					'vegetatonal',
+				],
+				'vegetative'=>[
+					'vegetetive',
 				],
 				'vegetatively'=>[
 					'vegetativly',
@@ -2091,6 +2099,7 @@
 				],
 				'versatile'=>[
 					'versitile',
+					'versetile',
 				],
 				'versatilely'=>[
 					'versatilly',
@@ -2125,6 +2134,7 @@
 					'verison',
 					'versione',
 					'versoin',
+					'vertion',
 				],
 				'versions'=>[
 					'versoins',
@@ -2742,6 +2752,9 @@
 				'videos'=>[
 					'vidoes',
 				],
+				'videoscopy'=>[
+					'videocopy',
+				],
 				'videotape'=>[
 					'videoape',
 					'videtape',
@@ -3218,6 +3231,7 @@
 				],
 				'vinery'=>[
 					'viniry',
+					'vinary',
 				],
 				'vines'=>[
 					'vinis',
@@ -4049,6 +4063,9 @@
 					'vivandeire',
 					# vivandire: an accepted spelling, not a slip (AmericanBritishWords_V: vivandier)
 				#	'vivandire',
+				],
+				'vivant'=>[
+					'vivent',
 				],
 				'vivaria'=>[
 					'vivarai',

@@ -265,6 +265,9 @@
 					'saccloth',
 					'sackloth',
 				],
+				'sacrae'=>[
+					'sacrea',
+				],
 				'sacrament'=>[
 					'sacramant',
 				],
@@ -870,6 +873,9 @@
 				'saith'=>[
 					'siath',
 				],
+				'sakau'=>[
+					'sakua',
+				],
 				'salaam'=>[
 					'salaaam',
 				],
@@ -1445,6 +1451,9 @@
 				],
 				'samurai'=>[
 					'samuria',
+				],
+				'samvega'=>[
+					'samvaga',
 				],
 				'san diego'=>[
 					'san deigo',
@@ -2452,6 +2461,9 @@
 				'saturninely'=>[
 					'saturninly',
 				],
+				'satuwa'=>[
+					'satwa',
+				],
 				'satyagraha'=>[
 					'satyagraa',
 				],
@@ -2787,6 +2799,9 @@
 					'sawtoth',
 					'satooth',
 					'sawooth',
+				],
+				'saxaul'=>[
+					'saxual',
 				],
 				'saxophone'=>[
 					'saxaphone',
@@ -5730,6 +5745,9 @@
 					'scorpeanids',
 					'sorpaenids',
 				],
+				'scorpaeniform'=>[
+					'scorpeaniform',
+				],
 				'scorpaenoid'=>[
 					'scorpaeniod',
 					'scorpeanoid',
@@ -7694,6 +7712,7 @@
 				],
 				'seamen'=>[
 					'saemen',
+					'seemen',
 				],
 				'seamier'=>[
 					'saemier',
@@ -7743,6 +7762,7 @@
 					'saemstress',
 					'seamtress',
 					'seastress',
+					'seemstress',
 				],
 				'seamstresses'=>[
 					'seamstreses',
@@ -7871,6 +7891,7 @@
 					'saescapes',
 					'seacapes',
 					'seasapes',
+					'seescapes',
 				],
 				'seashell'=>[
 					'seashel',
@@ -9968,6 +9989,9 @@
 				'senatorian'=>[
 					'senatoran',
 				],
+				'sence'=>[
+					'sance',
+				],
 				'send'=>[
 					'send send',
 					'send send send',
@@ -11076,6 +11100,9 @@
 					'serviceomen',
 					'servicwomen',
 				],
+				'servient'=>[
+					'serviant',
+				],
 				'serviette'=>[
 					'serveitte',
 					'servitte',
@@ -11433,6 +11460,7 @@
 				],
 				'sexagenary'=>[
 					'sexagenery',
+					'sexegenary',
 				],
 				'sexcentenary'=>[
 					'sexcentenery',
@@ -12171,6 +12199,9 @@
 				],
 				'shares'=>[
 					'sliares',
+				],
+				'shareware'=>[
+					'sharewere',
 				],
 				'sharia'=>[
 					'sharai',
@@ -15302,6 +15333,7 @@
 				],
 				'signing'=>[
 					'figning',
+					'siging',
 				],
 				'signora'=>[
 					'signoura',
@@ -17416,6 +17448,7 @@
 				],
 				'sleaze'=>[
 					'slaeze',
+					'sleeze',
 				],
 				'sleazebag'=>[
 					'slaezebag',
@@ -17427,6 +17460,7 @@
 					'sleazebal',
 					'sleazeballl',
 					'slaezeball',
+					'sleezeball',
 				],
 				'sleazeballs'=>[
 					'sleazeballls',
@@ -18535,6 +18569,7 @@
 				],
 				'smallmouth'=>[
 					'smalmouth',
+					'smalImouth',
 				],
 				'smallness'=>[
 					'smallnes',
@@ -18727,6 +18762,7 @@
 				],
 				'smith'=>[
 					'fmith',
+					'smiht',
 				],
 				'smithereens'=>[
 					'smithereeens',
@@ -20779,6 +20815,7 @@
 				],
 				'solemnly'=>[
 					'solemnely',
+					'solemly',
 				],
 				'solemnness'=>[
 					'solemness',
@@ -20819,6 +20856,9 @@
 				],
 				'solicited'=>[
 					'folicited',
+				],
+				'solicitor'=>[
+					'solictor',
 				],
 				'solicitous'=>[
 					'solicituos',
@@ -21046,6 +21086,9 @@
 					'sonie',
 					'sorne',
 				],
+				'somea'=>[
+					'somae',
+				],
 				'somebodies'=>[
 					'sombodies',
 					'somebodeis',
@@ -21103,6 +21146,7 @@
 					'sornething',
 					'somehing',
 					'somthing',
+					'somehting',
 				],
 				'somethings'=>[
 					'somehings',
@@ -21164,6 +21208,9 @@
 				'somnambulation'=>[
 					'somnambulatoin',
 					'somnambulaton',
+				],
+				'somnambulent'=>[
+					'sonambulent',
 				],
 				'somnambulistically'=>[
 					'somnambulisticallly',
@@ -21540,6 +21587,9 @@
 				'soppy'=>[
 					'sopy',
 					'sopppy',
+				],
+				'sorbent'=>[
+					'sorbant',
 				],
 				'sorbitol'=>[
 					'sorbital',
@@ -22217,6 +22267,7 @@
 					'fouthern',
 					'soutliern',
 					'suothern',
+					'southtern',
 				],
 				'southerner'=>[
 					'suotherner',
@@ -23614,6 +23665,12 @@
 				'spermary'=>[
 					'spermery',
 				],
+				'spermatheca'=>[
+					'spermetheca',
+				],
+				'spermathecae'=>[
+					'spermathacae',
+				],
 				'spermatium'=>[
 					'spermatuim',
 				],
@@ -23708,6 +23765,9 @@
 				'sphygmomanometer'=>[
 					'sphygmanometer',
 					'sphygomanometer',
+				],
+				'spicae'=>[
+					'spicea',
 				],
 				'spiccato'=>[
 					'spicato',
@@ -26284,6 +26344,9 @@
 					'stacatos',
 					'stacccatos',
 				],
+				'stadholderian'=>[
+					'stadholdarian',
+				],
 				'stadia'=>[
 					'stadai',
 				],
@@ -26702,6 +26765,9 @@
 				],
 				'stammers'=>[
 					'stammmers',
+				],
+				'stammtisch'=>[
+					'stammtish',
 				],
 				'stance'=>[
 					'stence',
@@ -30851,6 +30917,7 @@
 				],
 				'studios'=>[
 					'studois',
+					'studioes',
 				],
 				'studious'=>[
 					'studous',
@@ -31687,6 +31754,7 @@
 					'subdivison',
 					'subivision',
 					'sudivision',
+					'subdivition',
 				],
 				'subdivisions'=>[
 					'subdivisoins',
@@ -33020,6 +33088,7 @@
 					'subterranian',
 					'subterrranean',
 					'subterranaen',
+					'subterrenean',
 				],
 				'subterraneanly'=>[
 					'subteraneanly',
@@ -35245,6 +35314,12 @@
 				],
 				'superconfident'=>[
 					'superconfidant',
+				],
+				'superconscious'=>[
+					'superconcious',
+				],
+				'superconsciousness'=>[
+					'superconciousness',
 				],
 				'supercontinent'=>[
 					'supercontinant',
@@ -37727,6 +37802,9 @@
 					'suceptive',
 					'suseptive',
 				],
+				'suscitated'=>[
+					'sucitated',
+				],
 				'suspected'=>[
 					'fufpected',
 				],
@@ -37934,6 +38012,9 @@
 				],
 				'sutured'=>[
 					'suturd',
+				],
+				'suwars'=>[
+					'swars',
 				],
 				'suzerain'=>[
 					'suzerian',
@@ -39607,6 +39688,9 @@
 				'systematization'=>[
 					'systematizatoin',
 					'systematizaton',
+				],
+				'systematized'=>[
+					'systemetized',
 				],
 				'systemically'=>[
 					'systemicallly',

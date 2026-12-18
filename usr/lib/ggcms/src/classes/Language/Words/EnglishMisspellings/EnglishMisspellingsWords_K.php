@@ -206,6 +206,9 @@
 				'kalsomining'=>[
 					'kalsominang',
 				],
+				'kalua'=>[
+					'kalau',
+				],
 				'kamaaina'=>[
 					'kamaaaina',
 					'kamaina',
@@ -988,6 +991,7 @@
 				'kibbutz'=>[
 					'kibutz',
 					'kibbbutz',
+					'kibbuz',
 				],
 				'kibbutzes'=>[
 					'kibbbutzes',
@@ -1311,6 +1315,9 @@
 					'kilowats',
 					'kilowattts',
 				],
+				'kimonos'=>[
+					'kiminos',
+				],
 				'kinara'=>[
 					'kinira',
 				],
@@ -1432,6 +1439,7 @@
 				'kinesiology'=>[
 					'kinisiology',
 					'kinesoilogy',
+					'kineseology',
 				],
 				'kinesis'=>[
 					'kinisis',
@@ -2343,6 +2351,7 @@
 					'kuowledge',
 					'knoledge',
 					'knowedge',
+					'knolwedge',
 				],
 				'knowledgeable'=>[
 					'knowlegeable',
@@ -2501,6 +2510,9 @@
 				],
 				'koshered'=>[
 					'kosherd',
+				],
+				'kosmische'=>[
+					'kosmiche',
 				],
 				'koss'=>[
 					'kos',

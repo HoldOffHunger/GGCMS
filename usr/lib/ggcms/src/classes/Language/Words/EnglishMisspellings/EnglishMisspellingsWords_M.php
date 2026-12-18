@@ -198,6 +198,7 @@
 				],
 				'machines'=>[
 					'macliines',
+					'mashines',
 				],
 				'machinist'=>[
 					'machinast',
@@ -219,6 +220,9 @@
 				],
 				'mackintosh'=>[
 					'mackntosh',
+				],
+				'macraucheniid'=>[
+					'macruacheniid',
 				],
 				'macroaggregate'=>[
 					'macroagregate',
@@ -270,6 +274,9 @@
 					'macrionstruction',
 					'macroinstructoin',
 					'macroinstructon',
+				],
+				'macroinvertebrates'=>[
+					'macroinvertabrates',
 				],
 				'macromolecular'=>[
 					'macromoleculer',
@@ -467,6 +474,7 @@
 				],
 				'maestros'=>[
 					'meastros',
+					'maestroes',
 				],
 				'maffick'=>[
 					'mafffick',
@@ -504,6 +512,9 @@
 				],
 				'magazine'=>[
 					'magazini',
+				],
+				'magazines'=>[
+					'magazins',
 				],
 				'magenta'=>[
 					'maganta',
@@ -1256,6 +1267,9 @@
 				'makar'=>[
 					'makkar',
 				],
+				'makara'=>[
+					'makera',
+				],
 				'make'=>[
 					'amke',
 					'make make',
@@ -1280,6 +1294,9 @@
 				],
 				'makeovers'=>[
 					'makoevers',
+				],
+				'makery'=>[
+					'makary',
 				],
 				'makes'=>[
 					'mades',
@@ -1338,6 +1355,9 @@
 				],
 				'malaccas'=>[
 					'malacas',
+				],
+				'malacologist'=>[
+					'malocologist',
 				],
 				'malacostracan'=>[
 					'malacostracean',
@@ -2024,6 +2044,7 @@
 				],
 				'manager'=>[
 					'ihanager',
+					'manaager',
 				],
 				'manageress'=>[
 					'manageres',
@@ -2207,6 +2228,9 @@
 				'mangrove'=>[
 					'magrove',
 					'manrove',
+				],
+				'mangroves'=>[
+					'magroves',
 				],
 				'manhandle'=>[
 					'mahandle',
@@ -2403,6 +2427,9 @@
 					'mamade',
 					'manade',
 				],
+				'manmaker'=>[
+					'manaker',
+				],
 				'mann'=>[
 					'mannn',
 				],
@@ -2540,6 +2567,9 @@
 				'manoeuvre and maneuver'=>[
 					'manoever',
 				],
+				'manoeuvres'=>[
+					'manoevres',
+				],
 				'manorial'=>[
 					'manourial',
 					'manorail',
@@ -2569,6 +2599,7 @@
 				],
 				'mansion'=>[
 					'mansoin',
+					'manison',
 				],
 				'mansions'=>[
 					'mansoins',
@@ -2712,6 +2743,7 @@
 				],
 				'manufactured'=>[
 					'manufacturd',
+					'manfactured',
 				],
 				'manumission'=>[
 					'manumision',
@@ -3024,6 +3056,8 @@
 				],
 				'marijuana'=>[
 					'marijauna',
+					'marijana',
+					'marijuanna',
 				],
 				'marina'=>[
 					'marini',
@@ -3062,6 +3096,12 @@
 					'marionetes',
 					'marionetttes',
 					'maroinettes',
+				],
+				'marisca'=>[
+					'marica',
+				],
+				'marital'=>[
+					'maritial',
 				],
 				'maritally'=>[
 					'maritallly',
@@ -3196,6 +3236,7 @@
 				'marquesses'=>[
 					'marquessses',
 					'marqeusses',
+					'marquisses',
 				],
 				'marqueterie'=>[
 					'marqeuterie',
@@ -3431,6 +3472,7 @@
 				'martyred'=>[
 					'martryed',
 					'martyrd',
+					'martyed',
 				],
 				'martyring'=>[
 					'martring',
@@ -3622,6 +3664,7 @@
 				'masonry'=>[
 					'masonary',
 					'masonery',
+					'masony',
 				],
 				'masque'=>[
 					'masqeu',
@@ -4001,6 +4044,7 @@
 				],
 				'matches'=>[
 					'matchs',
+					'mathces',
 				],
 				'matchless'=>[
 					'matchles',
@@ -4064,6 +4108,9 @@
 					'matenal',
 					'materail',
 				],
+				'materialised'=>[
+					'materalised',
+				],
 				'materialism'=>[
 					'materailism',
 				],
@@ -4095,6 +4142,7 @@
 				],
 				'materialize'=>[
 					'materailize',
+					'materalize',
 				],
 				'materialized'=>[
 					'materailized',
@@ -4118,6 +4166,7 @@
 					'inaterials',
 					'matenals',
 					'materails',
+					'materilas',
 				],
 				'materiel'=>[
 					'matereil',
@@ -4152,6 +4201,7 @@
 					'mathematican',
 					'mathmatician',
 					'mathematicain',
+					'mathamatician',
 				],
 				'mathematicians'=>[
 					'matheticians',
@@ -4204,12 +4254,16 @@
 				'matriarchy'=>[
 					'matrairchy',
 				],
+				'matrices'=>[
+					'matricies',
+				],
 				'matriculant'=>[
 					'matriculent',
 				],
 				'matriculation'=>[
 					'matriculatoin',
 					'matriculaton',
+					'metriculation',
 				],
 				'matrilineage'=>[
 					'matrilinaege',
@@ -4254,6 +4308,9 @@
 				],
 				'matsahs'=>[
 					'matsas',
+				],
+				'matsci'=>[
+					'matsi',
 				],
 				'matt'=>[
 					'mattt',
@@ -4419,6 +4476,7 @@
 				'mausoleum'=>[
 					'mausoluem',
 					'muasoleum',
+					'mousoleum',
 				],
 				'mausoleums'=>[
 					'mausoluems',
@@ -4471,6 +4529,7 @@
 				],
 				'maximum'=>[
 					'maximium',
+					'maximun',
 				],
 				'maximumly'=>[
 					'maximumally',
@@ -4775,6 +4834,8 @@
 					'meauing',
 					'nieaning',
 					'maening',
+					'meaing',
+					'meanig',
 				],
 				'meaningful'=>[
 					'meaningfull',
@@ -5090,6 +5151,9 @@
 					'machanism',
 					'mechanisim',
 				],
+				'mechanisms'=>[
+					'mechanims',
+				],
 				'mechanistically'=>[
 					'mechanisticallly',
 					'mechanisticaly',
@@ -5111,6 +5175,9 @@
 			#	'medalist'=>[
 			#		'medallist',
 			#	],
+				'mechatronics'=>[
+					'mecatronics',
+				],
 				'medallion'=>[
 					'medalion',
 					'medalllion',
@@ -5174,6 +5241,9 @@
 					'medival',
 					'medaieval',
 					'medieaval',
+				],
+				'mediaevalist'=>[
+					'medieavalist',
 				],
 				'mediaevally'=>[
 					'mediaevallly',
@@ -5287,6 +5357,7 @@
 					'medieveal',
 					'mid-evil',
 					'midevil',
+					'mediaval',
 				],
 				'medievalism'=>[
 					'medeivalism',
@@ -5303,6 +5374,9 @@
 					'medievallly',
 					'medievaly',
 					'medeivally',
+				],
+				'medimnoi'=>[
+					'medinmoi',
 				],
 				'medina'=>[
 					'medini',
@@ -5531,6 +5605,9 @@
 				'megafauna'=>[
 					'megafuana',
 				],
+				'megagametogenesis'=>[
+					'megagemetogenesis',
+				],
 				'megahertz'=>[
 					'megaertz',
 				],
@@ -5566,6 +5643,9 @@
 				],
 				'megalomaniacs'=>[
 					'megalomanaics',
+				],
+				'megaloschizonts'=>[
+					'megaloshizonts',
 				],
 				'megaparsec'=>[
 					'megapersec',
@@ -5688,6 +5768,9 @@
 				'meitnerium'=>[
 					'mietnerium',
 					'meitneruim',
+				],
+				'melaena'=>[
+					'meleena',
 				],
 				'melamine'=>[
 					'melamini',
@@ -5959,6 +6042,7 @@
 					'meniber',
 					'niember',
 					'rnember',
+					'membe',
 				],
 				'membered'=>[
 					'mbered',
@@ -6094,6 +6178,7 @@
 				'memorialise'=>[
 					'memourialise',
 					'morialise',
+					'memoralise',
 				],
 				'memorialised'=>[
 					'memourialised',
@@ -6238,6 +6323,9 @@
 					'mens',
 					'mens\'',
 				],
+				'menace'=>[
+					'menance',
+				],
 				'menaced'=>[
 					'meaced',
 					'menced',
@@ -6345,6 +6433,9 @@
 				],
 				'meningothelial'=>[
 					'meningiothelial',
+				],
+				'meniscectomy'=>[
+					'menisectomy',
 				],
 				'menisci'=>[
 					'menici',
@@ -6500,6 +6591,7 @@
 					'mcntion',
 					'mentiou',
 					'mentoin',
+					'mension',
 				],
 				'mentionable'=>[
 					'mentionible',
@@ -6514,6 +6606,7 @@
 					'nientioned',
 					'mentiond',
 					'mentoined',
+					'mantioned',
 				],
 				'mentioning'=>[
 					'mentoining',
@@ -6592,6 +6685,7 @@
 					# merchandize: an accepted spelling, not a slip (AmericanBritishWords_M: merchandise)
 				#	'merchandize',
 					'merchandife',
+					'merchendise',
 				],
 					# merchandizes: an accepted spelling, not a slip (AmericanBritishWords_M: merchandises)
 			#	'merchandises'=>[
@@ -6618,6 +6712,7 @@
 				],
 				'merchants'=>[
 					'merchents',
+					'marchants',
 				],
 				'mercies'=>[
 					'merceis',
@@ -7225,6 +7320,9 @@
 				'metalanguages'=>[
 					'metalangauges',
 				],
+				'metalimnetic'=>[
+					'metalinetic',
+				],
 				'metalinguistic'=>[
 					'metalingiustic',
 				],
@@ -7287,6 +7385,7 @@
 				],
 				'metallotolerant'=>[
 					'metalotolerant',
+					'metallotolerent',
 				],
 				'metallurgic'=>[
 					'metalurgic',
@@ -7361,6 +7460,9 @@
 				'metamorphous'=>[
 					'metamorphuos',
 				],
+				'metanephric'=>[
+					'metenephric',
+				],
 				'metanoia'=>[
 					'metanioa',
 					'metanoai',
@@ -7398,6 +7500,9 @@
 				],
 				'metasequoias'=>[
 					'metaseqoias',
+				],
+				'metasomatized'=>[
+					'metesomatized',
 				],
 				'metastability'=>[
 					'metastibility',
@@ -7490,6 +7595,9 @@
 				],
 				'metered'=>[
 					'meterd',
+				],
+				'meters'=>[
+					'metters',
 				],
 				'methacrylate'=>[
 					'metacrylate',
@@ -7622,6 +7730,9 @@
 				],
 				'metralgia'=>[
 					'metralgai',
+				],
+				'metres'=>[
+					'metrees',
 				],
 				'metrical'=>[
 					'meterical',
@@ -7760,6 +7871,9 @@
 					'miasmicaly',
 					'maismically',
 				],
+				'micaschists'=>[
+					'micashists',
+				],
 				'micellar'=>[
 					'miceller',
 				],
@@ -7785,8 +7899,17 @@
 				'mickeys'=>[
 					'miceys',
 				],
+				'micro'=>[
+					'mirco',
+				],
+				'microabscesses'=>[
+					'microabcesses',
+				],
 				'microaerobic'=>[
 					'microanaerobic',
+				],
+				'microaggressions'=>[
+					'microagressions',
 				],
 				'microalbuminuria'=>[
 					'microalbinuria',
@@ -8151,6 +8274,9 @@
 				'micrometeorites'=>[
 					'micrometoerites',
 				],
+				'micrometeoroids'=>[
+					'micrometeroids',
+				],
 				'micrometeorology'=>[
 					'micrometoerology',
 				],
@@ -8366,6 +8492,7 @@
 				'microvascular'=>[
 					'microvasculer',
 					'micovascular',
+					'microvacular',
 				],
 				'microvasculature'=>[
 					'microvasculture',
@@ -8542,6 +8669,7 @@
 				],
 				'midfielder'=>[
 					'midfeilder',
+					'midfilder',
 				],
 				'midfielders'=>[
 					'midfeilders',
@@ -8911,6 +9039,7 @@
 					'mileu',
 					'miliu',
 					'miliue',
+					'millieu',
 				],
 				'milieus'=>[
 					'mileius',
@@ -8979,6 +9108,7 @@
 				],
 				'militias'=>[
 					'militais',
+					'militas',
 				],
 				'milium'=>[
 					'miluim',
@@ -9271,6 +9401,7 @@
 				'millimeters'=>[
 					'milimeters',
 					'milllimeters',
+					'millimters',
 				],
 				'millimicron'=>[
 					'milimicron',
@@ -9504,14 +9635,21 @@
 					'mimeticallly',
 					'mimeticaly',
 				],
+				'mimicked'=>[
+					'mimiced',
+				],
 				'mimicking'=>[
 					'mimiking',
+					'mimicing',
 				],
 				'mimicries'=>[
 					'mimicreis',
 				],
 				'mimicry'=>[
 					'mimickry',
+				],
+				'mimics'=>[
+					'mimicks',
 				],
 				'mimosaceous'=>[
 					'mimosaceuos',
@@ -9528,6 +9666,7 @@
 				],
 				'minae'=>[
 					'minie',
+					'minea',
 				],
 				'minaret'=>[
 					'miniret',
@@ -9728,6 +9867,7 @@
 				],
 				'miniatures'=>[
 					'minaitures',
+					'minatures',
 				],
 				'miniaturist'=>[
 					'minaiturist',
@@ -9945,6 +10085,9 @@
 					'minians',
 					'minvans',
 				],
+				'minmax'=>[
+					'minax',
+				],
 				'minnie'=>[
 					'minnnie',
 					'minnei',
@@ -9957,6 +10100,7 @@
 				],
 				'minor'=>[
 					'rninor',
+					'minior',
 				],
 				'minotaur'=>[
 					'minotuar',
@@ -10153,6 +10297,7 @@
 				],
 				'minority'=>[
 					'minourity',
+					'minoirty',
 				],
 				'minstrelsy'=>[
 					'minstrelcy',
@@ -10642,6 +10787,7 @@
 					'misellanea',
 					'miscelllanea',
 					'miscellanae',
+					'miscellenea',
 				],
 				'miscellaneous'=>[
 					'micellaneous',
@@ -10653,6 +10799,7 @@
 					'miscelllaneous',
 					'miscellaneuos',
 					'miscellanoeus',
+					'miscelleneous',
 				],
 				'miscellaneously'=>[
 					'micellaneously',
@@ -11247,6 +11394,7 @@
 				'misidentified'=>[
 					'misidantified',
 					'misidentifeid',
+					'misidentifed',
 				],
 				'misidentifies'=>[
 					'misidantifies',
@@ -11642,6 +11790,7 @@
 					'misssionary',
 					'missoinary',
 					'missonary',
+					'missionnary',
 				],
 				'missioner'=>[
 					'misioner',
@@ -12071,10 +12220,14 @@
 				],
 				'mnemonic'=>[
 					'mneumonic',
+					'memonic',
 				],
 				'mnemonically'=>[
 					'mnemonicallly',
 					'mnemonicaly',
+				],
+				'mnestic'=>[
+					'mestic',
 				],
 				'mo ghile mear'=>[
 					'mo ghille mear',
@@ -12535,6 +12688,9 @@
 				'molested'=>[
 					'molefted',
 				],
+				'molester'=>[
+					'molestor',
+				],
 				'molesting'=>[
 					'moleting',
 					'molsting',
@@ -12693,6 +12849,10 @@
 				],
 				'molybdenous'=>[
 					'molybdenuos',
+				],
+				'molybdenum'=>[
+					'molybenum',
+					'molydenum',
 				],
 				'molybdopterin'=>[
 					'molydopterin',
@@ -12878,6 +13038,9 @@
 				'monetizations'=>[
 					'monetizatoins',
 					'monetizatons',
+				],
+				'monetized'=>[
+					'monitized',
 				],
 				'money'=>[
 					'moeny',
@@ -13612,6 +13775,7 @@
 					'monthely',
 					'monthlly',
 					'monthy',
+					'montly',
 				],
 				'months'=>[
 					'monthes',
@@ -15104,6 +15268,7 @@
 					'motiviation',
 					'motivatoin',
 					'motivaton',
+					'movitation',
 				],
 				'motivational'=>[
 					'motivatoinal',
@@ -15295,6 +15460,8 @@
 					'monntain',
 					'mouutain',
 					'muontain',
+					'mointain',
+					'mountaine',
 				],
 				'mountain-based'=>[
 					'mountain based',
@@ -15625,6 +15792,7 @@
 					'moutharts',
 					'moutparts',
 					'muothparts',
+					'mouhtparts',
 				],
 				'mouthpiece'=>[
 					'mouthpeice',
@@ -15726,6 +15894,7 @@
 				'moved'=>[
 					'inoved',
 					'nioved',
+					'mvoed',
 				],
 				'movement'=>[
 					'movemant',
@@ -15853,6 +16022,9 @@
 				'mucopurulent'=>[
 					'mucopurelent',
 					'mucopurulant',
+				],
+				'mucosae'=>[
+					'mucosea',
 				],
 				'mucosal'=>[
 					'mucousal',
@@ -16182,6 +16354,7 @@
 					'mujaideen',
 					'mujahideeen',
 					'mujahiden',
+					'mujihadeen',
 				],
 				'mujahidin'=>[
 					'mujaidin',
@@ -16384,6 +16557,9 @@
 				'multiethnic'=>[
 					'multeithnic',
 					'multithnic',
+				],
+				'multifaceted'=>[
+					'multifacted',
 				],
 				'multifamily'=>[
 					'multifamially',
@@ -16762,6 +16938,8 @@
 					'municipalty',
 					'municipaly',
 					'municpality',
+					'minicipality',
+					'municiaplity',
 				],
 				'municipally'=>[
 					'municipallly',
@@ -16824,6 +17002,7 @@
 					'inurdered',
 					'mnrdered',
 					'murderd',
+					'murdere',
 				],
 				'murderer'=>[
 					'muderer',
@@ -16982,10 +17161,16 @@
 				'muscats'=>[
 					'musats',
 				],
+				'muscavado'=>[
+					'mucavado',
+				],
 				'muscid'=>[
 					'mucssid',
 					'mucsid',
 					'musid',
+				],
+				'muscine'=>[
+					'musine',
 				],
 				'muscle'=>[
 					'mucle',
@@ -17089,6 +17274,8 @@
 					'musseum',
 					'musuem',
 					'musueum',
+					'museam',
+					'musem',
 				],
 				'museums'=>[
 					'musuems',
@@ -17947,6 +18134,9 @@
 				],
 				'myxococcal'=>[
 					'myxoccocal',
+				],
+				'myxoflagellates'=>[
+					'myxoflagelletes',
 				],
 				'myxopapillary'=>[
 					'mixopapillary',

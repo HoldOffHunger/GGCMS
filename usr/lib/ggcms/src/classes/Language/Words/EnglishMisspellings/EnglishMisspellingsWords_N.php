@@ -251,6 +251,7 @@
 				'named'=>[
 					'nained',
 					'nanied',
+					'nammed',
 				],
 				'namedrop'=>[
 					'namdrop',
@@ -542,6 +543,7 @@
 				'narrative'=>[
 					'narative',
 					'narrrative',
+					'narrtive',
 				],
 				'narratives'=>[
 					'naratives',
@@ -718,6 +720,7 @@
 				],
 				'nationalist'=>[
 					'natoinalist',
+					'nationlist',
 				],
 				'nationalistic'=>[
 					'natoinalistic',
@@ -1093,6 +1096,7 @@
 				#	'neer',
 					'ner',
 					'iiear',
+					'neaer',
 				],
 				'nearby'=>[
 					'near by',
@@ -1110,6 +1114,7 @@
 				'nearest'=>[
 					'neareft',
 					'naerest',
+					'nearst',
 				],
 				'nearing'=>[
 					'naering',
@@ -1834,6 +1839,12 @@
 				],
 				'neighbourhood'=>[
 					'neighboorhood',
+					'neghbourhood',
+					'neighbourood',
+					'neighourhood',
+				],
+				'neighbourhoods'=>[
+					'neighourhoods',
 				],
 				'neighed'=>[
 					'nieghed',
@@ -2085,6 +2096,9 @@
 				'neotype'=>[
 					'noetype',
 				],
+				'neovascularization'=>[
+					'neovasularization',
+				],
 				'nepalese-occupied'=>[
 					'nepalese occupied',
 				],
@@ -2334,6 +2348,7 @@
 				'neurasthenia'=>[
 					'neurasthenai',
 					'nuerasthenia',
+					'neuresthenia',
 				],
 				'neurasthenic'=>[
 					'nuerasthenic',
@@ -2793,6 +2808,7 @@
 				],
 				'newscaster'=>[
 					'newsaster',
+					'newcaster',
 				],
 				'newscasters'=>[
 					'newcasters',
@@ -2871,11 +2887,13 @@
 					'nejvspaper',
 					'newpaper',
 					'newsaper',
+					'newspeper',
 				],
 				'newspapers'=>[
 					'newspaners',
 					'newpapers',
 					'newsapers',
+					'newspepers',
 				],
 				'newspaperwoman'=>[
 					'newspaperoman',
@@ -4023,6 +4041,9 @@
 			#	'non-communist'=>[
 			#		'noncommunist',
 			#	],
+				'non-compliance'=>[
+					'non-complience',
+				],
 				'non-hierarchical'=>[
 					'nonheirarchical',
 					'nonhierarchical',
@@ -4035,6 +4056,9 @@
 			#	'non-political'=>[
 			#		'nonpolitical',
 			#	],
+				'non-retractable'=>[
+					'non-retractible',
+				],
 				'non-western'=>[
 					'nonwestern',
 				],
@@ -4701,6 +4725,9 @@
 				'noncorrosive'=>[
 					'noncorosive',
 					'noncorrrosive',
+				],
+				'noncovalent'=>[
+					'noncovalant',
 				],
 				'noncreativities'=>[
 					'noncretivities',
@@ -7341,6 +7368,7 @@
 					'norteastern',
 					'northaestern',
 					'northastern',
+					'norhteastern',
 				],
 				'northeasters'=>[
 					'nourtheasters',
@@ -7435,6 +7463,7 @@
 					'nourthwestern',
 					'northestern',
 					'nortwestern',
+					'northtwestern',
 				],
 				'northwesters'=>[
 					'nourthwesters',
@@ -7639,6 +7668,9 @@
 					'note note',
 					'note note note',
 				],
+				'notea'=>[
+					'notae',
+				],
 				'notebook'=>[
 					'notebok',
 					'noteboook',
@@ -7686,6 +7718,7 @@
 					'notewothy',
 					'noteorthy',
 					'notworthy',
+					'noteworhty',
 				],
 				'nothing'=>[
 					'nothing nothing',

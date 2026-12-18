@@ -199,6 +199,9 @@
 				'paclobutrazol'=>[
 					'paclabutrazol',
 				],
+				'pacsin'=>[
+					'pacin',
+				],
 				'paction'=>[
 					'pactoin',
 					'pacton',
@@ -363,6 +366,9 @@
 					'pagent',
 					'pagaent',
 				],
+				'pageantries'=>[
+					'pagaentries',
+				],
 				'pageantry'=>[
 					'pageentry',
 					'pagentry',
@@ -413,6 +419,7 @@
 					'paide',
 					'payed',
 					'paicl',
+					'paided',
 				],
 				'pailful'=>[
 					'pialful',
@@ -642,12 +649,21 @@
 					'paaces',
 					'palces',
 				],
+				'palaeodemographic'=>[
+					'paleaodemographic',
+				],
 				'palaeography'=>[
 					'palaoegraphy',
 					'paleaography',
 				],
 				'palaeontological'=>[
 					'palaeotological',
+				],
+				'palaeontology'=>[
+					'palaentology',
+				],
+				'palaeoscolecid'=>[
+					'palaeosolecid',
 				],
 				'palanquin'=>[
 					'palanqiun',
@@ -723,8 +739,14 @@
 					'palenes',
 					'palenesss',
 				],
+				'palenkas'=>[
+					'palankas',
+				],
 				'palenque'=>[
 					'palenqeu',
+				],
+				'paleoanthropologist'=>[
+					'paleanthropologist',
 				],
 				'paleobiologist'=>[
 					'paleoboilogist',
@@ -750,6 +772,9 @@
 				'paleoecology'=>[
 					'paleeocology',
 					'paloeecology',
+				],
+				'paleoenvironment'=>[
+					'paleoenviroment',
 				],
 				'paleoenvironmental'=>[
 					'paleoenviromental',
@@ -795,6 +820,7 @@
 				],
 				'paleontological'=>[
 					'paloentological',
+					'palentological',
 				],
 				'paleontologist'=>[
 					'paloentologist',
@@ -829,6 +855,9 @@
 				],
 				'palestinians'=>[
 					'palistinians',
+				],
+				'palestra'=>[
+					'palastra',
 				],
 				'palestrae'=>[
 					'palestrea',
@@ -943,6 +972,7 @@
 					'paliative',
 					'pallliative',
 					'pallaitive',
+					'pallative',
 				],
 				'palliatively'=>[
 					'palliativly',
@@ -1211,6 +1241,7 @@
 				],
 				'pandemic'=>[
 					'pandamic',
+					'pendemic',
 				],
 				'pandemonium'=>[
 					'pandemonuim',
@@ -2967,6 +2998,7 @@
 				],
 				'parentage'=>[
 					'perentage',
+					'parantage',
 				],
 				'parentages'=>[
 					'perentages',
@@ -3038,6 +3070,7 @@
 				'paresthesias'=>[
 					'peresthesias',
 					'paresthesais',
+					'parasthesias',
 				],
 				'pareu'=>[
 					'parue',
@@ -3662,6 +3695,7 @@
 				'participants'=>[
 					'perticipants',
 					'participents',
+					'participats',
 				],
 				'participate'=>[
 					'partecipate',
@@ -3672,6 +3706,7 @@
 					'partecipated',
 					'particpated',
 					'perticipated',
+					'partiicpated',
 				],
 				'participates'=>[
 					'perticipates',
@@ -3857,6 +3892,7 @@
 					'partitiond',
 					'partitoined',
 					'partitoned',
+					'partioned',
 				],
 				'partitioners'=>[
 					'pertitioners',
@@ -3865,6 +3901,7 @@
 					'pertitioning',
 					'partitoining',
 					'partitoning',
+					'partioning',
 				],
 				'partitionist'=>[
 					'pertitionist',
@@ -3903,6 +3940,8 @@
 				'partnership'=>[
 					'pertnership',
 					'partnersliip',
+					'parnership',
+					'partnerhsip',
 				],
 				'partnerships'=>[
 					'pertnerships',
@@ -4160,6 +4199,7 @@
 				'passes'=>[
 					'passses',
 					'passcs',
+					'passess',
 				],
 				'passible'=>[
 					'passable',
@@ -4567,6 +4607,7 @@
 				],
 				'paternal'=>[
 					'patemal',
+					'peternal',
 				],
 				'paternalistic'=>[
 					'patemalistic',
@@ -4630,6 +4671,9 @@
 				'pathologies'=>[
 					'pathologeis',
 				],
+				'pathologist'=>[
+					'pathalogist',
+				],
 				'pathophysiological'=>[
 					'pathophysical',
 				],
@@ -4642,6 +4686,7 @@
 				'pathways'=>[
 					'pathays',
 					'patways',
+					'pahtways',
 				],
 				'patience'=>[
 					'pateince',
@@ -5704,6 +5749,7 @@
 				],
 				'peddlers'=>[
 					'pedddlers',
+					'peddlars',
 				],
 				'peddles'=>[
 					'pedddles',
@@ -6091,6 +6137,9 @@
 				'pekoe'=>[
 					'pekeo',
 				],
+				'pekoes'=>[
+					'pekos',
+				],
 				'pelagian'=>[
 					'pelagain',
 				],
@@ -6280,6 +6329,7 @@
 				],
 				'pendentives'=>[
 					'pendantives',
+					'pendetives',
 				],
 				'pendently'=>[
 					'pendantly',
@@ -6303,6 +6353,7 @@
 				],
 				'pendulous'=>[
 					'penduluos',
+					'pendulus',
 				],
 				'pendulously'=>[
 					'pendulousely',
@@ -6613,6 +6664,7 @@
 				],
 				'pension'=>[
 					'pensoin',
+					'pention',
 				],
 				'pensionable'=>[
 					'pensionible',
@@ -7299,6 +7351,7 @@
 					'performence',
 					'preformance',
 					'perforniance',
+					'performace',
 				],
 				'performances'=>[
 					'performences',
@@ -7313,6 +7366,9 @@
 					'performmer',
 					'preformer',
 					'perormer',
+				],
+				'performers'=>[
+					'perfomers',
 				],
 				'performing'=>[
 					'peforming',
@@ -7519,6 +7575,9 @@
 					'perilousely',
 					'periluosly',
 				],
+				'perimenopause'=>[
+					'perimenopuase',
+				],
 				'perimicrovillar'=>[
 					'perimicrovilar',
 				],
@@ -7558,6 +7617,8 @@
 					'penod',
 					'periocl',
 					'peroid',
+					'perion',
+					'perios',
 				],
 				'periodate'=>[
 					'peroidate',
@@ -7636,6 +7697,7 @@
 				],
 				'peripatetic'=>[
 					'peripathetic',
+					'peripetetic',
 				],
 				'peripatetically'=>[
 					'peripateticallly',
@@ -7647,6 +7709,9 @@
 				],
 				'peripetia'=>[
 					'perpetia',
+				],
+				'peripheral'=>[
+					'periferal',
 				],
 				'peripheralization'=>[
 					'peripheralizatoin',
@@ -7822,10 +7887,12 @@
 					'permanet',
 					'permenant',
 					'premanent',
+					'perment',
 				],
 				'permanently'=>[
 					'permanantly',
 					'permanentely',
+					'permenently',
 				],
 				'permanents'=>[
 					'permanants',
@@ -7834,6 +7901,7 @@
 					'permebility',
 					'permaebility',
 					'permeibility',
+					'permeablity',
 				],
 				'permeabilized'=>[
 					'permeabelized',
@@ -8070,10 +8138,14 @@
 				],
 				'perpetrated'=>[
 					'perpertrated',
+					'perperated',
 				],
 				'perpetration'=>[
 					'perpetratoin',
 					'perpetraton',
+				],
+				'perpetrators'=>[
+					'perpatrators',
 				],
 				'perpetual'=>[
 					'perpetaul',
@@ -8155,6 +8227,7 @@
 					'perfecution',
 					'persecutoin',
 					'persecuton',
+					'persecusion',
 				],
 				'persecutions'=>[
 					'perfecutions',
@@ -8242,6 +8315,7 @@
 				],
 				'persona'=>[
 					'perfona',
+					'personna',
 				],
 				'personable'=>[
 					'personible',
@@ -8268,9 +8342,11 @@
 				],
 				'personalities'=>[
 					'personaliteis',
+					'personalites',
 				],
 				'personality'=>[
 					'personaiity',
+					'personnality',
 				],
 				'personalization'=>[
 					'personalizatoin',
@@ -8283,6 +8359,7 @@
 					'personallly',
 					'personaly',
 					'perfonally',
+					'personnally',
 				],
 				'personating'=>[
 					'personting',
@@ -8392,6 +8469,7 @@
 					'pursuaded',
 					'pursuded',
 					'perfuaded',
+					'persauded',
 				],
 				'persuaders'=>[
 					'persauders',
@@ -8413,6 +8491,7 @@
 					'perfuafion',
 					'persuasoin',
 					'persuason',
+					'persuation',
 				],
 				'persuasions'=>[
 					'perfuafions',
@@ -8635,6 +8714,9 @@
 					'peskines',
 					'peskinesss',
 				],
+				'pesos'=>[
+					'pesoes',
+				],
 				'pessaries'=>[
 					'pesaries',
 					'pesssaries',
@@ -8837,6 +8919,10 @@
 					'petrodolars',
 					'petrodolllars',
 				],
+				'petroglyphs'=>[
+					'petroglyps',
+					'petrogylphs',
+				],
 				'petroleum'=>[
 					'petrolium',
 					'petroluem',
@@ -9024,6 +9110,9 @@
 				'phalanstery'=>[
 					'phalanstary',
 				],
+				'phalerae'=>[
+					'phalarae',
+				],
 				'phalli'=>[
 					'phali',
 					'phallli',
@@ -9119,6 +9208,7 @@
 				'pharmaceutical'=>[
 					'pharmacuetical',
 					'pharmatheutical',
+					'pharmeceutical',
 				],
 				'pharmaceuticals'=>[
 					'pharmacueticals',
@@ -9140,6 +9230,9 @@
 				],
 				'pharmacognosy'=>[
 					'pharmacognocy',
+				],
+				'pharmacological'=>[
+					'pharmocological',
 				],
 				'pharmacopeia'=>[
 					'pharmacopeai',
@@ -9226,6 +9319,12 @@
 				],
 				'phenacaine'=>[
 					'phenaciane',
+				],
+				'phenakistiscope'=>[
+					'phenakisticope',
+				],
+				'phenakistiscopes'=>[
+					'phenakisticopes',
 				],
 				'phenanthrene'=>[
 					'phenenthrene',
@@ -10139,6 +10238,9 @@
 					'photoreconniassance',
 					'photreconnaissance',
 				],
+				'photos'=>[
+					'photoes',
+				],
 				'photoscanning'=>[
 					'photoscaning',
 				],
@@ -10297,6 +10399,7 @@
 				],
 				'phylactery'=>[
 					'phylactary',
+					'phylactory',
 				],
 				'phylar'=>[
 					'phyler',
@@ -10393,6 +10496,7 @@
 					'phisically',
 					'physicallly',
 					'physicaly',
+					'physcially',
 				],
 				'physician'=>[
 					'phvsician',
@@ -12319,6 +12423,9 @@
 					'pifalls',
 					'pitalls',
 				],
+				'pitha'=>[
+					'pihta',
+				],
 				'pithead'=>[
 					'pitead',
 				],
@@ -13045,6 +13152,9 @@
 				'plateaux'=>[
 					'plataeux',
 					'plateuax',
+				],
+				'plateia'=>[
+					'plataia',
 				],
 				'platelayer'=>[
 					'plateayer',
@@ -14662,6 +14772,7 @@
 					'poisining',
 					'posioning',
 					'piosoning',
+					'poisioning',
 				],
 					# poisson: a name (Siméon Poisson, the Poisson distribution) and French for fish, and names stay out of this list
 			#	'poisson'=>[
@@ -14864,6 +14975,9 @@
 				],
 				'polios'=>[
 					'polois',
+				],
+				'polisci'=>[
+					'polisi',
 				],
 				'polish-occupied'=>[
 					'polish occupied',
@@ -15236,6 +15350,7 @@
 				],
 				'polyethyleneimine'=>[
 					'polyethylenimine',
+					'polyehtyleneimine',
 				],
 				'polygamous'=>[
 					'polygamuos',
@@ -15416,6 +15531,9 @@
 				],
 				'polytonalities'=>[
 					'polytonaliteis',
+				],
+				'polyurethane'=>[
+					'polyurethene',
 				],
 				'polyvalence'=>[
 					'polyvalance',
@@ -16000,6 +16118,9 @@
 				],
 				'porcelains'=>[
 					'porcelians',
+				],
+				'porcelaneous'=>[
+					'porceleneous',
 				],
 				'porch'=>[
 					'porcli',
@@ -16979,6 +17100,9 @@
 					'postcripts',
 					'postsripts',
 				],
+				'postscutellar'=>[
+					'postcutellar',
+				],
 				'postseason'=>[
 					'postseson',
 					'posseason',
@@ -17252,6 +17376,7 @@
 				'potion'=>[
 					'potoin',
 					'poton',
+					'posion',
 				],
 				'potions'=>[
 					'potoins',
@@ -17939,6 +18064,7 @@
 					'precher',
 					'preaclier',
 					'praecher',
+					'preecher',
 				],
 				'preachers'=>[
 					'praechers',
@@ -18023,6 +18149,9 @@
 				],
 				'preadult'=>[
 					'praedult',
+				],
+				'preage'=>[
+					'praege',
 				],
 				'preagricultural'=>[
 					'pregricultural',
@@ -19116,6 +19245,9 @@
 					'pregnansy',
 					'pregnency',
 				],
+				'pregnanetriolone'=>[
+					'pregnenetriolone',
+				],
 				'pregnant'=>[
 					'pregnent',
 				],
@@ -19324,6 +19456,7 @@
 				],
 				'premiership'=>[
 					'premeirship',
+					'permiership',
 				],
 				'premierships'=>[
 					'premeirships',
@@ -20177,6 +20310,7 @@
 					'prefervation',
 					'preservatoin',
 					'preservaton',
+					'preservasion',
 				],
 				'preservationism'=>[
 					'preservatoinism',
@@ -20693,6 +20827,7 @@
 				'prevailing'=>[
 					'prevaihng',
 					'previaling',
+					'pervailing',
 				],
 				'prevailingly'=>[
 					'previalingly',
@@ -22630,6 +22765,9 @@
 					'progresivity',
 					'progresssivity',
 				],
+				'progymnasiums'=>[
+					'progymasiums',
+				],
 				'prohibit'=>[
 					'proliibit',
 				],
@@ -23179,6 +23317,9 @@
 				],
 				'propel'=>[
 					'propell',
+				],
+				'propellanes'=>[
+					'propellenes',
 				],
 				'propellant'=>[
 					'propelant',
@@ -23897,6 +24038,7 @@
 					'prostituion',
 					'prostitutoin',
 					'prostituton',
+					'prostitusion',
 				],
 				'prostomium'=>[
 					'prostonium',
@@ -24144,6 +24286,9 @@
 				],
 				'protocol'=>[
 					'protocal',
+				],
+				'protofascist'=>[
+					'protofacist',
 				],
 				'protohistorian'=>[
 					'protohistoran',
@@ -24648,6 +24793,9 @@
 				],
 				'psammon'=>[
 					'psamnon',
+				],
+				'pselaphines'=>[
+					'pselephines',
 				],
 				'psephologically'=>[
 					'psephologicallly',
@@ -25535,6 +25683,9 @@
 				],
 				'pullers'=>[
 					'pulllers',
+				],
+				'pullery'=>[
+					'pullary',
 				],
 				'pullet'=>[
 					'pulet',
@@ -26657,6 +26808,12 @@
 				'putschism'=>[
 					'putchism',
 				],
+				'putschist'=>[
+					'putchist',
+				],
+				'putschists'=>[
+					'putchists',
+				],
 				'putt'=>[
 					'puttt',
 				],
@@ -26804,6 +26961,9 @@
 				],
 				'pygmies'=>[
 					'pygmeis',
+				],
+				'pygmy'=>[
+					'pgymy',
 				],
 				'pyknoses'=>[
 					'pykoses',

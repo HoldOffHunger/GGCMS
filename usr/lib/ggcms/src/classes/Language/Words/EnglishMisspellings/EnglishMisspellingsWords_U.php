@@ -2247,6 +2247,9 @@
 				'uncrushable'=>[
 					'uncrushible',
 				],
+				'uncrystallizable'=>[
+					'uncrystallizible',
+				],
 				'uncrystallized'=>[
 					'uncrystalllized',
 				],
@@ -2429,6 +2432,9 @@
 				'under its'=>[
 					'under it\'s',
 					'under its\'',
+				],
+				'under the'=>[
+					'underthe',
 				],
 				'underachieve'=>[
 					'underacheive',
@@ -5555,6 +5561,9 @@
 					'unkenel',
 					'unkennnel',
 				],
+				'unkent'=>[
+					'unkant',
+				],
 				'unkindlier'=>[
 					'unkindleir',
 				],
@@ -8006,6 +8015,9 @@
 				'unseam'=>[
 					'unsaem',
 				],
+				'unseamanlike'=>[
+					'unseamenlike',
+				],
 				'unsearchable'=>[
 					'unsearchible',
 					'unserchable',
@@ -8798,6 +8810,9 @@
 					'unlil',
 					'uutil',
 				],
+				'until the'=>[
+					'untilthe',
+				],
 				'untilled'=>[
 					'untillled',
 				],
@@ -8873,6 +8888,12 @@
 				'untranslatable'=>[
 					'untranslateable',
 					'untranslatible',
+				],
+				'untransmissible'=>[
+					'untransmissable',
+				],
+				'untransparent'=>[
+					'untransparant',
 				],
 				'untravelled'=>[
 					'untravellled',
@@ -9400,6 +9421,9 @@
 					'iipon',
 					'upoii',
 				],
+				'upon the'=>[
+					'uponthe',
+				],
 				'upon, apron'=>[
 					'apon',
 				],
@@ -9680,6 +9704,7 @@
 				],
 				'uraei'=>[
 					'uraie',
+					'ureai',
 				],
 				'uraeus'=>[
 					'ureaus',

@@ -121,6 +121,9 @@
 				'zardaverine'=>[
 					'zadaverine',
 				],
+				'zareba'=>[
+					'zaraba',
+				],
 				'zarzuela'=>[
 					'zarzeula',
 				],

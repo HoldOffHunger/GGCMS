@@ -196,6 +196,8 @@
 				'facsimile'=>[
 					'facimile',
 					'facsimilie',
+					'fascimile',
+					'fasimile',
 				],
 				'facsimileing'=>[
 					'facsimilieng',
@@ -454,6 +456,9 @@
 				],
 				'faience'=>[
 					'faiance',
+				],
+				'failance'=>[
+					'failence',
 				],
 				'failed'=>[
 					'failcd',
@@ -1438,11 +1443,15 @@
 				],
 				'fascicular'=>[
 					'fasciculer',
+					'fasicular',
 				],
 				'fasciculated'=>[
 					'faciculated',
 					'facsiculated',
 					'fasiculated',
+				],
+				'fasciculation'=>[
+					'fasiculation',
 				],
 				'fasciculations'=>[
 					'faciculations',
@@ -1742,6 +1751,7 @@
 					'fathcr',
 					'fatlicr',
 					'fatlier',
+					'fahter',
 				],
 				'fathered'=>[
 					'fatherd',
@@ -2954,6 +2964,7 @@
 				'feminine'=>[
 					'feminane',
 					'feminini',
+					'femenine',
 				],
 				'femininely'=>[
 					'femininly',
@@ -3526,6 +3537,9 @@
 				'festschrift'=>[
 					'festchrift',
 					'festshrift',
+				],
+				'festschrifts'=>[
+					'festchrifts',
 				],
 				'fetation'=>[
 					'fetatoin',
@@ -7815,6 +7829,9 @@
 				'fluanisone'=>[
 					'fluanizone',
 				],
+				'fluates'=>[
+					'flautes',
+				],
 				'flubbed'=>[
 					'flubbbed',
 				],
@@ -8951,6 +8968,9 @@
 					'folow',
 					'folllow',
 					'follovv',
+				],
+				'follow-up'=>[
+					'folIow-up',
 				],
 				'followed'=>[
 					'follewed',
@@ -13838,6 +13858,7 @@
 					'frequensy',
 					'freqeuncy',
 					'frequancy',
+					'freqency',
 				],
 				'frequent'=>[
 					'freqent',
@@ -14496,6 +14517,7 @@
 				],
 				'from a'=>[
 					'fom a',
+					'froma',
 				],
 				'from across the'=>[
 					'from the across the',
@@ -15103,8 +15125,12 @@
 					'fulll',
 					'fiill',
 				],
+				'full-length'=>[
+					'full-lenght',
+				],
 				'full-time'=>[
 					'fulltime',
+					'fulI-time',
 				],
 				'fullback'=>[
 					'fulback',
@@ -15332,6 +15358,9 @@
 					'fundaising',
 					'fundriasing',
 					'funraising',
+				],
+				'funduscopy'=>[
+					'funducsopy',
 				],
 				'funeral'=>[
 					'fnneral',
@@ -15959,6 +15988,9 @@
 				],
 				'fusees'=>[
 					'fuseees',
+				],
+				'fuselage'=>[
+					'fuselege',
 				],
 				'fusibilities'=>[
 					'fuisbilities',

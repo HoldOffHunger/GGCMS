@@ -85,6 +85,9 @@
 				'ealdorman'=>[
 					'aeldorman',
 				],
+				'eales'=>[
+					'eeles',
+				],
 				'ear'=>[
 					'ear ear',
 					'ear ear ear',
@@ -1199,6 +1202,7 @@
 					'exstacy',
 					'extacy',
 					'extasy',
+					'ectasy',
 				],
 				'ecstatic'=>[
 					'estatic',
@@ -1266,6 +1270,9 @@
 					'edacous',
 					'edaciuos',
 					'edacoius',
+				],
+				'edamame'=>[
+					'edemame',
 				],
 				'edaphic'=>[
 					'eudaphic',
@@ -2730,9 +2737,12 @@
 				'elaborate'=>[
 					'elaborite',
 					'elabourate',
+					'eleborate',
 				],
 				'elaborated'=>[
 					'elabourated',
+					'elaboreted',
+					'eleborated',
 				],
 				'elaborately'=>[
 					'elaboratly',
@@ -3196,6 +3206,9 @@
 				'elephants'=>[
 					'elephents',
 				],
+				'elevatable'=>[
+					'elevatible',
+				],
 				'elevation'=>[
 					'elevatoin',
 					'elevaton',
@@ -3380,6 +3393,9 @@
 				'elopements'=>[
 					'elopemants',
 				],
+				'eloquate'=>[
+					'eloquete',
+				],
 				'eloquence'=>[
 					'eloquance',
 					'eloqeunce',
@@ -3527,6 +3543,7 @@
 				],
 				'emarginate'=>[
 					'emarginite',
+					'emerginate',
 				],
 				'emasculate'=>[
 					'emacsulate',
@@ -4125,6 +4142,7 @@
 				],
 				'embryos'=>[
 					'imbryos',
+					'embryoes',
 				],
 				'embryotomy'=>[
 					'imbryotomy',
@@ -4831,8 +4849,12 @@
 					'enalage',
 					'enalllage',
 				],
+				'enamel'=>[
+					'enemel',
+				],
 				'enamelled'=>[
 					'enamellled',
+					'enemelled',
 				],
 				'enameller'=>[
 					'enamelller',
@@ -4876,6 +4898,9 @@
 					'enantiomourphs',
 					'enentiomorphs',
 					'enantoimorphs',
+				],
+				'enantioselectivities'=>[
+					'enentioselectivities',
 				],
 				'enantioselectivity'=>[
 					'enantioselecitivity',
@@ -4948,6 +4973,7 @@
 				],
 				'encephalomyelitis'=>[
 					'incephalomyelitis',
+					'encephelomyelitis',
 				],
 				'encephalomyocarditis'=>[
 					'encephlomyocarditis',
@@ -5145,6 +5171,7 @@
 				'encompassed'=>[
 					'encompased',
 					'encompasssed',
+					'encompessed',
 				],
 				'encompasses'=>[
 					'encompases',
@@ -5390,6 +5417,7 @@
 					'enangered',
 					'endangerd',
 					'endngered',
+					'endengered',
 				],
 				'endangerment'=>[
 					'endangermant',
@@ -5902,6 +5930,7 @@
 				],
 				'endotracheal'=>[
 					'endotrachel',
+					'endotrachael',
 				],
 				'endowed'=>[
 					'endwed',
@@ -6925,6 +6954,7 @@
 				],
 				'entablature'=>[
 					'intablature',
+					'entableture',
 				],
 				'entablatures'=>[
 					'intablatures',
@@ -7042,6 +7072,9 @@
 				],
 				'enterocolitises'=>[
 					'anterocolitises',
+				],
+				'enterocutaneous'=>[
+					'enterocuteneous',
 				],
 				'enterocyte'=>[
 					'entherocyte',
@@ -8280,6 +8313,9 @@
 					'epineuruim',
 					'epinuerium',
 				],
+				'epiparietals'=>[
+					'epiperietals',
+				],
 				'epiphanies'=>[
 					'epiphaneis',
 				],
@@ -8953,6 +8989,7 @@
 				],
 				'eradicate'=>[
 					'erradicate',
+					'eredicate',
 				],
 				'eradication'=>[
 					'eradicatoin',
@@ -9353,6 +9390,7 @@
 				'escalated'=>[
 					'ecalated',
 					'esalated',
+					'escelated',
 				],
 				'escalates'=>[
 					'ecalates',
@@ -9440,6 +9478,7 @@
 					'efcaped',
 					'ecaped',
 					'esaped',
+					'ecsaped',
 				],
 				'escapee'=>[
 					'ecapee',
@@ -9659,6 +9698,9 @@
 					'escolllopes',
 					'escolopes',
 				],
+				'escopeta'=>[
+					'esopeta',
+				],
 				'escort'=>[
 					'ecort',
 					'ecsort',
@@ -9752,6 +9794,9 @@
 				'eskar'=>[
 					'esker',
 				],
+				'esomeprazole'=>[
+					'esomeprezole',
+				],
 				'esophageal'=>[
 					'esophagael',
 				],
@@ -9828,6 +9873,9 @@
 					'espoinage',
 					'esponage',
 					'esponiage',
+				],
+				'esplanade'=>[
+					'esplenade',
 				],
 				'espousal'=>[
 					'espuosal',
@@ -10016,6 +10064,7 @@
 					'estabhshment',
 					'establisbment',
 					'establisliment',
+					'esteblishment',
 				],
 				'establishmentarian'=>[
 					'establishmentarain',
@@ -10032,6 +10081,7 @@
 				],
 				'estate'=>[
 					'eftate',
+					'estete',
 				],
 				'esteem'=>[
 					'esteeem',
@@ -10085,6 +10135,7 @@
 				'estimated'=>[
 					'eftimated',
 					'estimatecl',
+					'estimeted',
 				],
 				'estimation'=>[
 					'eftimation',
@@ -10219,11 +10270,20 @@
 				'ethacrynic'=>[
 					'ethacrinic',
 				],
+				'ethanamine'=>[
+					'ethenamine',
+				],
+				'ethanol'=>[
+					'ehtanol',
+				],
 				'ethanolamine'=>[
 					'ethanolamini',
 				],
 				'ethanolamines'=>[
 					'ethanolaminis',
+				],
+				'ethel'=>[
+					'ehtel',
 				],
 				'ether'=>[
 					'etlier',
@@ -10299,6 +10359,12 @@
 				'ethnocentrism'=>[
 					'ethnocantrism',
 				],
+				'ethnographer'=>[
+					'ehtnographer',
+				],
+				'ethnographical'=>[
+					'ehtnographical',
+				],
 				'ethnographically'=>[
 					'ethnographicallly',
 					'ethnographicaly',
@@ -10316,6 +10382,9 @@
 					'ethnohistoreis',
 					'ethnohistoris',
 				],
+				'ethnolinguistic'=>[
+					'ehtnolinguistic',
+				],
 				'ethnologically'=>[
 					'ethnologicallly',
 					'ethnologicaly',
@@ -10330,6 +10399,9 @@
 					'ethnosciance',
 					'ethnoscince',
 					'ethnosience',
+				],
+				'ethos'=>[
+					'ehtos',
 				],
 				'etiolate'=>[
 					'etoilate',
@@ -10883,6 +10955,7 @@
 				],
 				'euros'=>[
 					'ueros',
+					'euroes',
 				],
 				'eurus'=>[
 					'uerus',
@@ -11112,6 +11185,7 @@
 				'evangelization'=>[
 					'evangelizatoin',
 					'evangelizaton',
+					'evengelization',
 				],
 				'evaporable'=>[
 					'evaporible',
@@ -11311,6 +11385,9 @@
 				],
 				'eversions'=>[
 					'eversoins',
+				],
+				'evertible'=>[
+					'evertable',
 				],
 				'every'=>[
 					'every every',
@@ -11528,6 +11605,7 @@
 				],
 				'exacerbated'=>[
 					'exerbated',
+					'exacarbated',
 				],
 				'exacerbation'=>[
 					'excerbation',
@@ -11683,6 +11761,9 @@
 				'exanthematic'=>[
 					'exenthematic',
 				],
+				'exaration'=>[
+					'exarasion',
+				],
 				'exasperated'=>[
 					'exasparated',
 				],
@@ -11692,6 +11773,9 @@
 				],
 				'excaudate'=>[
 					'excuadate',
+				],
+				'excavated'=>[
+					'excaveted',
 				],
 				'excavation'=>[
 					'excavatoin',
@@ -13039,6 +13123,9 @@
 				],
 				'expendable'=>[
 					'expendible',
+				],
+				'expensable'=>[
+					'expensible',
 				],
 				'expense'=>[
 					'expence',
