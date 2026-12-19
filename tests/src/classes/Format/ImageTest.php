@@ -43,6 +43,49 @@
 				$this->assertFalse($image->ImageRequest(['requesturi'=>'/image/j/6/' . $refused]), $refused . ' ends in the image 404');
 			}
 		}
+
+			/*
+				J-696: 7194-02+(843).jfif could never be served, because the +
+				in its name was read as a space.
+			*/
+
+		public function testAPlusInANameIsAPlus() {
+			$directory = $this->emptyScratchDirectory() . '/www/image/r/n/';
+			mkdir($directory, 0755, TRUE);
+			file_put_contents($directory . '7194-02+(843)-icon.jfif', 'x');
+			$image = new Image(['handler'=>(object)['domain'=>(object)['primary_domain_lowercased'=>'tests/ImageTest']]]);
+
+			foreach(['/image/r/n/7194-02+(843)-icon.jfif', '/image/r/n/7194-02%2B(843)-icon.jfif', '/image/r/n/7194-02%2B%28843%29-icon.jfif'] as $plus) {
+				$this->assertSame($directory . '7194-02+(843)-icon.jfif', $image->ImageRequest(['requesturi'=>$plus])['location'], $plus);
+			}
+		}
+
+			/*
+				J-696: on 7 September ImageFilenameRepairer gave 51 revoltlib
+				rows the "<Entryid>-" prefix their files carried, and old copies
+				of the pages still ask for the bare names, 42,714 times in
+				December.  Those redirect, but only to the one file that is the
+				same name with a number and a dash in front.
+			*/
+
+		public function testABareNameRedirectsToItsPrefixedFile() {
+			$directory = $this->emptyScratchDirectory() . '/www/image/m/n/';
+			mkdir($directory, 0755, TRUE);
+			foreach(['465-11115353283_o-icon.jpg', '7104--Camus.jpg', '7-a b+c.jpg', '1-twice.jpg', '2-twice.jpg', 'x-lettered.jpg'] as $file) {
+				file_put_contents($directory . $file, 'x');
+			}
+			$image = new Image(['handler'=>(object)['domain'=>(object)['primary_domain_lowercased'=>'tests/ImageTest']]]);
+
+			$this->assertSame(['redirect'=>'/image/m/n/465-11115353283_o-icon.jpg'], $image->ImageRequest(['requesturi'=>'/image/m/n/11115353283_o-icon.jpg']));
+			$this->assertSame(['redirect'=>'/image/m/n/7104--Camus.jpg'], $image->ImageRequest(['requesturi'=>'/image/m/n/-Camus.jpg']), 'the prefix is the number and one dash');
+			$this->assertSame(['redirect'=>'/image/m/n/7-a%20b%2Bc.jpg'], $image->ImageRequest(['requesturi'=>'/image/m/n/a%20b%2Bc.jpg']), 'the new address is encoded');
+			$this->assertSame($directory . '465-11115353283_o-icon.jpg', $image->ImageRequest(['requesturi'=>'/image/m/n/465-11115353283_o-icon.jpg'])['location'], 'the real name is served');
+
+			foreach(['twice.jpg'=>'two candidates', 'lettered.jpg'=>'not a number in front', 'Camus.jpg'=>'not the whole name after the dash', 'nothing.jpg'=>'nothing like it'] as $name=>$why) {
+				$this->assertFalse($image->ImageRequest(['requesturi'=>'/image/m/n/' . $name]), $name . ': ' . $why);
+			}
+			$this->assertFalse($image->ImageRequest(['requesturi'=>'/image/m/n/../n/11115353283_o-icon.jpg']), 'no way out of the folder');
+		}
 	}
 
 ?>
