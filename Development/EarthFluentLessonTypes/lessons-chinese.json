@@ -328,16 +328,16 @@
 				{"english": "I will listen", "foreign": "我会听", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "听", "features": {"who": "i", "when": "later"}},
 				{"english": "She listened", "foreign": "她听了", "mark": [{"text": "了", "role": "particle"}], "base": "听", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 7, "verb": "说", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我说了. 会 in front says it is still to come: 我会说.", "rows": [
+		{"job": "when", "part": 7, "verb": "说", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我说了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会说的.", "rows": [
 				{"english": "I speak", "foreign": "我说", "base": "说", "features": {"who": "i", "when": "now"}},
 				{"english": "I spoke", "foreign": "我说了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "说", "features": {"who": "i", "when": "before"}},
-				{"english": "I will speak", "foreign": "我会说", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "说", "features": {"who": "i", "when": "later"}},
+				{"english": "I will speak", "foreign": "我会说的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "说", "features": {"who": "i", "when": "later"}},
 				{"english": "She spoke", "foreign": "她说了", "mark": [{"text": "了", "role": "particle"}], "base": "说", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 8, "verb": "写", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我写了. 会 in front says it is still to come: 我会写.", "rows": [
+		{"job": "when", "part": 8, "verb": "写", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我写了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会写的.", "rows": [
 				{"english": "I write", "foreign": "我写", "base": "写", "features": {"who": "i", "when": "now"}},
 				{"english": "I wrote", "foreign": "我写了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "写", "features": {"who": "i", "when": "before"}},
-				{"english": "I will write", "foreign": "我会写", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "写", "features": {"who": "i", "when": "later"}},
+				{"english": "I will write", "foreign": "我会写的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "写", "features": {"who": "i", "when": "later"}},
 				{"english": "She wrote", "foreign": "她写了", "mark": [{"text": "了", "role": "particle"}], "base": "写", "features": {"who": "she", "when": "before"}}
 			]},
 		{"job": "when", "part": 9, "verb": "走", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我走了. 会 in front says it is still to come: 我会走.", "rows": [
@@ -400,22 +400,22 @@
 				{"english": "I will play", "foreign": "我会玩", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "玩", "features": {"who": "i", "when": "later"}},
 				{"english": "She played", "foreign": "她玩了", "mark": [{"text": "了", "role": "particle"}], "base": "玩", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 19, "verb": "唱歌", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我唱歌了. 会 in front says it is still to come: 我会唱歌.", "rows": [
+		{"job": "when", "part": 19, "verb": "唱歌", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我唱歌了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会唱歌的.", "rows": [
 				{"english": "I sing", "foreign": "我唱歌", "base": "唱歌", "features": {"who": "i", "when": "now"}},
 				{"english": "I sang", "foreign": "我唱歌了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "唱歌", "features": {"who": "i", "when": "before"}},
-				{"english": "I will sing", "foreign": "我会唱歌", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "唱歌", "features": {"who": "i", "when": "later"}},
+				{"english": "I will sing", "foreign": "我会唱歌的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "唱歌", "features": {"who": "i", "when": "later"}},
 				{"english": "She sang", "foreign": "她唱歌了", "mark": [{"text": "了", "role": "particle"}], "base": "唱歌", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 20, "verb": "跳舞", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我跳舞了. 会 in front says it is still to come: 我会跳舞.", "rows": [
+		{"job": "when", "part": 20, "verb": "跳舞", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我跳舞了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会跳舞的.", "rows": [
 				{"english": "I dance", "foreign": "我跳舞", "base": "跳舞", "features": {"who": "i", "when": "now"}},
 				{"english": "I danced", "foreign": "我跳舞了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "跳舞", "features": {"who": "i", "when": "before"}},
-				{"english": "I will dance", "foreign": "我会跳舞", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "跳舞", "features": {"who": "i", "when": "later"}},
+				{"english": "I will dance", "foreign": "我会跳舞的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "跳舞", "features": {"who": "i", "when": "later"}},
 				{"english": "She danced", "foreign": "她跳舞了", "mark": [{"text": "了", "role": "particle"}], "base": "跳舞", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 21, "verb": "游泳", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我游泳了. 会 in front says it is still to come: 我会游泳.", "rows": [
+		{"job": "when", "part": 21, "verb": "游泳", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我游泳了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会游泳的.", "rows": [
 				{"english": "I swim", "foreign": "我游泳", "base": "游泳", "features": {"who": "i", "when": "now"}},
 				{"english": "I swam", "foreign": "我游泳了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "游泳", "features": {"who": "i", "when": "before"}},
-				{"english": "I will swim", "foreign": "我会游泳", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "游泳", "features": {"who": "i", "when": "later"}},
+				{"english": "I will swim", "foreign": "我会游泳的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "游泳", "features": {"who": "i", "when": "later"}},
 				{"english": "She swam", "foreign": "她游泳了", "mark": [{"text": "了", "role": "particle"}], "base": "游泳", "features": {"who": "she", "when": "before"}}
 			]},
 		{"job": "when", "part": 22, "verb": "工作", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我工作了. 会 in front says it is still to come: 我会工作.", "rows": [
@@ -472,10 +472,10 @@
 				{"english": "I will travel", "foreign": "我会旅行", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "旅行", "features": {"who": "i", "when": "later"}},
 				{"english": "She travelled", "foreign": "她旅行了", "mark": [{"text": "了", "role": "particle"}], "base": "旅行", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 31, "verb": "做饭", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我做饭了. 会 in front says it is still to come: 我会做饭.", "rows": [
+		{"job": "when", "part": 31, "verb": "做饭", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我做饭了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会做饭的.", "rows": [
 				{"english": "I cook", "foreign": "我做饭", "base": "做饭", "features": {"who": "i", "when": "now"}},
 				{"english": "I cooked", "foreign": "我做饭了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "做饭", "features": {"who": "i", "when": "before"}},
-				{"english": "I will cook", "foreign": "我会做饭", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "做饭", "features": {"who": "i", "when": "later"}},
+				{"english": "I will cook", "foreign": "我会做饭的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "做饭", "features": {"who": "i", "when": "later"}},
 				{"english": "She cooked", "foreign": "她做饭了", "mark": [{"text": "了", "role": "particle"}], "base": "做饭", "features": {"who": "she", "when": "before"}}
 			]},
 		{"job": "when", "part": 32, "verb": "打电话", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我打电话了. 会 in front says it is still to come: 我会打电话.", "rows": [
@@ -484,10 +484,10 @@
 				{"english": "I will phone", "foreign": "我会打电话", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "打电话", "features": {"who": "i", "when": "later"}},
 				{"english": "She phoned", "foreign": "她打电话了", "mark": [{"text": "了", "role": "particle"}], "base": "打电话", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 33, "verb": "开车", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我开车了. 会 in front says it is still to come: 我会开车.", "rows": [
+		{"job": "when", "part": 33, "verb": "开车", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我开车了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会开车的.", "rows": [
 				{"english": "I drive", "foreign": "我开车", "base": "开车", "features": {"who": "i", "when": "now"}},
 				{"english": "I drove", "foreign": "我开车了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "开车", "features": {"who": "i", "when": "before"}},
-				{"english": "I will drive", "foreign": "我会开车", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "开车", "features": {"who": "i", "when": "later"}},
+				{"english": "I will drive", "foreign": "我会开车的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "开车", "features": {"who": "i", "when": "later"}},
 				{"english": "She drove", "foreign": "她开车了", "mark": [{"text": "了", "role": "particle"}], "base": "开车", "features": {"who": "she", "when": "before"}}
 			]},
 		{"job": "when", "part": 34, "verb": "坐", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我坐了. 会 in front says it is still to come: 我会坐.", "rows": [
@@ -502,10 +502,10 @@
 				{"english": "I will stand", "foreign": "我会站", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "站", "features": {"who": "i", "when": "later"}},
 				{"english": "She stood", "foreign": "她站了", "mark": [{"text": "了", "role": "particle"}], "base": "站", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 36, "verb": "飞", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我飞了. 会 in front says it is still to come: 我会飞.", "rows": [
+		{"job": "when", "part": 36, "verb": "飞", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我飞了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会飞的.", "rows": [
 				{"english": "I fly", "foreign": "我飞", "base": "飞", "features": {"who": "i", "when": "now"}},
 				{"english": "I flew", "foreign": "我飞了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "飞", "features": {"who": "i", "when": "before"}},
-				{"english": "I will fly", "foreign": "我会飞", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "飞", "features": {"who": "i", "when": "later"}},
+				{"english": "I will fly", "foreign": "我会飞的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "飞", "features": {"who": "i", "when": "later"}},
 				{"english": "She flew", "foreign": "她飞了", "mark": [{"text": "了", "role": "particle"}], "base": "飞", "features": {"who": "she", "when": "before"}}
 			]},
 		{"job": "when", "part": 37, "verb": "问", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我问了. 会 in front says it is still to come: 我会问.", "rows": [
@@ -556,16 +556,16 @@
 				{"english": "I will order", "foreign": "我会点菜", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "点菜", "features": {"who": "i", "when": "later"}},
 				{"english": "She ordered", "foreign": "她点菜了", "mark": [{"text": "了", "role": "particle"}], "base": "点菜", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 45, "verb": "画画", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我画画了. 会 in front says it is still to come: 我会画画.", "rows": [
+		{"job": "when", "part": 45, "verb": "画画", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我画画了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会画画的.", "rows": [
 				{"english": "I draw", "foreign": "我画画", "base": "画画", "features": {"who": "i", "when": "now"}},
 				{"english": "I drew", "foreign": "我画画了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "画画", "features": {"who": "i", "when": "before"}},
-				{"english": "I will draw", "foreign": "我会画画", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "画画", "features": {"who": "i", "when": "later"}},
+				{"english": "I will draw", "foreign": "我会画画的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "画画", "features": {"who": "i", "when": "later"}},
 				{"english": "She drew", "foreign": "她画画了", "mark": [{"text": "了", "role": "particle"}], "base": "画画", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 46, "verb": "说话", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我说话了. 会 in front says it is still to come: 我会说话.", "rows": [
+		{"job": "when", "part": 46, "verb": "说话", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我说话了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会说话的.", "rows": [
 				{"english": "I talk", "foreign": "我说话", "base": "说话", "features": {"who": "i", "when": "now"}},
 				{"english": "I talked", "foreign": "我说话了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "说话", "features": {"who": "i", "when": "before"}},
-				{"english": "I will talk", "foreign": "我会说话", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "说话", "features": {"who": "i", "when": "later"}},
+				{"english": "I will talk", "foreign": "我会说话的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "说话", "features": {"who": "i", "when": "later"}},
 				{"english": "She talked", "foreign": "她说话了", "mark": [{"text": "了", "role": "particle"}], "base": "说话", "features": {"who": "she", "when": "before"}}
 			]},
 		{"job": "when", "part": 47, "verb": "知道", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我知道了. 会 in front says it is still to come: 我会知道.", "rows": [
@@ -574,10 +574,10 @@
 				{"english": "I will know", "foreign": "我会知道", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "知道", "features": {"who": "i", "when": "later"}},
 				{"english": "She found out", "foreign": "她知道了", "mark": [{"text": "了", "role": "particle"}], "base": "知道", "features": {"who": "she", "when": "before"}}
 			]},
-		{"job": "when", "part": 48, "verb": "教", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我教了. 会 in front says it is still to come: 我会教.", "rows": [
+		{"job": "when", "part": 48, "verb": "教", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我教了. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: 我会教的.", "rows": [
 				{"english": "I teach", "foreign": "我教", "base": "教", "features": {"who": "i", "when": "now"}},
 				{"english": "I taught", "foreign": "我教了", "mark": [{"text": "了", "role": "particle"}], "from": 1, "base": "教", "features": {"who": "i", "when": "before"}},
-				{"english": "I will teach", "foreign": "我会教", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "教", "features": {"who": "i", "when": "later"}},
+				{"english": "I will teach", "foreign": "我会教的", "mark": [{"text": "会", "role": "helper word"}], "from": 1, "base": "教", "features": {"who": "i", "when": "later"}},
 				{"english": "She taught", "foreign": "她教了", "mark": [{"text": "了", "role": "particle"}], "base": "教", "features": {"who": "she", "when": "before"}}
 			]},
 		{"job": "when", "part": 49, "verb": "跳", "strategy": ["particle", "helper word"], "description": "The verb never changes for when. 了 after it says the thing is done: 我跳了. 会 in front says it is still to come: 我会跳.", "rows": [
@@ -1078,9 +1078,9 @@
 				{"english": "Do not talk!", "foreign": "别说话！", "mark": [{"text": "别", "role": "helper word"}], "from": 1, "base": "说话", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's talk!", "foreign": "我们说话吧！", "mark": [{"text": "吧", "role": "particle"}], "base": "说话", "features": {"command": "yes", "who": "we"}}
 			]},
-		{"job": "command", "part": 47, "verb": "教", "strategy": ["nothing", "helper word", "particle"], "description": "To tell someone to do it, say the verb on its own: 教！ 请 in front says please: 请教。 别 in front says don't: 别教！ And 吧 at the end says let's: 我们教吧！", "rows": [
+		{"job": "command", "part": 47, "verb": "教", "strategy": ["nothing", "helper word", "particle"], "description": "To tell someone to do it, say the verb on its own: 教！ 请 in front says please: 请你教。 别 in front says don't: 别教！ And 吧 at the end says let's: 我们教吧！", "rows": [
 				{"english": "Teach!", "foreign": "教！", "base": "教", "features": {"command": "yes", "who": "you"}},
-				{"english": "Please teach.", "foreign": "请教。", "mark": [{"text": "请", "role": "helper word"}], "base": "教", "features": {"command": "yes", "who": "you", "polite": "yes"}},
+				{"english": "Please teach.", "foreign": "请你教。", "mark": [{"text": "请", "role": "helper word"}], "base": "教", "features": {"command": "yes", "who": "you", "polite": "yes"}},
 				{"english": "Do not teach!", "foreign": "别教！", "mark": [{"text": "别", "role": "helper word"}], "from": 1, "base": "教", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's teach!", "foreign": "我们教吧！", "mark": [{"text": "吧", "role": "particle"}], "base": "教", "features": {"command": "yes", "who": "we"}}
 			]},

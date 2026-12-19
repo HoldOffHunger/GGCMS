@@ -36,6 +36,18 @@
 				{"english": "I {past}", "features": {"form": "done"}, "wrap": "我{}", "words": [{"text": "了", "role": "particle"}], "from": 1, "says": {"who": "i", "when": "before"}},
 				{"english": "I will {base}", "features": {"when": "later"}, "wrap": "我{}", "words": ["会"], "from": 1, "says": {"who": "i", "when": "later"}},
 				{"english": "She {past}", "features": {"form": "done"}, "wrap": "她{}", "words": [{"text": "了", "role": "particle"}], "says": {"who": "she", "when": "before"}}
+			],
+			"variants": [
+				{
+					"if_flag": "skill",
+					"description": "The verb never changes for when. 了 after it says the thing is done: {2}. For a skill like this one, 会 in front on its own says you can do it, so 的 at the end makes it something still to come: {3}.",
+					"rows": [
+						{"english": "I {base}", "features": {"form": "infinitive"}, "wrap": "我{}", "says": {"who": "i", "when": "now"}},
+						{"english": "I {past}", "features": {"form": "done"}, "wrap": "我{}", "words": [{"text": "了", "role": "particle"}], "from": 1, "says": {"who": "i", "when": "before"}},
+						{"english": "I will {base}", "features": {"when": "later"}, "wrap": "我{}的", "words": ["会"], "from": 1, "says": {"who": "i", "when": "later"}},
+						{"english": "She {past}", "features": {"form": "done"}, "wrap": "她{}", "words": [{"text": "了", "role": "particle"}], "says": {"who": "she", "when": "before"}}
+					]
+				}
 			]
 		},
 		"going": {
@@ -58,19 +70,30 @@
 				{"english": "Please {base}.", "features": {"command": "yes", "who": "you", "polite": "yes"}, "wrap": "{}。", "words": ["请"]},
 				{"english": "Do not {base}!", "features": {"command": "yes", "who": "you", "not": "yes"}, "wrap": "{}！", "words": ["别"], "from": 1},
 				{"english": "Let's {base}!", "features": {"command": "yes", "who": "we"}, "wrap": "{}！", "words": [{"text": "吧", "role": "particle"}]}
+			],
+			"variants": [
+				{
+					"if_flag": "please-you",
+					"rows": [
+						{"english": "{Base}!", "features": {"form": "infinitive"}, "wrap": "{}！", "says": {"command": "yes", "who": "you"}},
+						{"english": "Please {base}.", "features": {"form": "infinitive"}, "wrap": "请你{}。", "words": ["请"], "says": {"command": "yes", "who": "you", "polite": "yes"}},
+						{"english": "Do not {base}!", "features": {"command": "yes", "who": "you", "not": "yes"}, "wrap": "{}！", "words": ["别"], "from": 1},
+						{"english": "Let's {base}!", "features": {"command": "yes", "who": "we"}, "wrap": "{}！", "words": [{"text": "吧", "role": "particle"}]}
+					]
+				}
 			]
 		}
 	},
 	"verbs": {
-		"about": "The verbs lessons are made for, most used first, each with the English the learner reads: base, she-form, before, and the ing form. Part 1 of every job is the grid's own lesson, so the first verb here is Part 2. All of them stand on their own, without an object, so 我吃了 is a sentence and 我使了 would not be. `stative` verbs sound wrong in English as 'I am knowing' or 'Know!' and sit out those two jobs; `no-going` and `no-command` leave out one job each. The before of know is 'found out': 我知道了 is the moment of learning it. `no-going` marks the verbs that do not take 在 on their own (我在来, 我在坐): going and coming, sitting and standing, beginning and ending. Left out on purpose: 去, which the grid's own lessons teach; 是 and 有, which need lessons of their own; 要, 能 and 会, which are the want-can-must job; 读, whose English is the same now and before; and 睡觉, whose 了 says going to bed, not having slept.",
+		"about": "The verbs lessons are made for, most used first, each with the English the learner reads: base, she-form, before, and the ing form. Part 1 of every job is the grid's own lesson, so the first verb here is Part 2. All of them stand on their own, without an object, so 我吃了 is a sentence and 我使了 would not be. `stative` verbs sound wrong in English as 'I am knowing' or 'Know!' and sit out those two jobs; `no-going` and `no-command` leave out one job each. `skill` marks the verbs where 会 on its own reads as can (我会游泳, I can swim): their later takes 的 at the end, 我会游泳的. `please-you` is 教, whose please would be 请教, a word of its own for asking advice: it says 请你教 instead. The before of know is 'found out': 我知道了 is the moment of learning it. `no-going` marks the verbs that do not take 在 on their own (我在来, 我在坐): going and coming, sitting and standing, beginning and ending. Left out on purpose: 去, which the grid's own lessons teach; 是 and 有, which need lessons of their own; 要, 能 and 会, which are the want-can-must job; 读, whose English is the same now and before; and 睡觉, whose 了 says going to bed, not having slept.",
 		"list": [
 			["来", "come", "comes", "came", "coming", "no-going"],
 			["吃", "eat", "eats", "ate", "eating"],
 			["喝", "drink", "drinks", "drank", "drinking"],
 			["看", "watch", "watches", "watched", "watching"],
 			["听", "listen", "listens", "listened", "listening"],
-			["说", "speak", "speaks", "spoke", "speaking"],
-			["写", "write", "writes", "wrote", "writing"],
+			["说", "speak", "speaks", "spoke", "speaking", "skill"],
+			["写", "write", "writes", "wrote", "writing", "skill"],
 			["走", "walk", "walks", "walked", "walking"],
 			["跑", "run", "runs", "ran", "running"],
 			["买", "buy", "buys", "bought", "buying"],
@@ -81,9 +104,9 @@
 			["笑", "laugh", "laughs", "laughed", "laughing"],
 			["哭", "cry", "cries", "cried", "crying", "no-command"],
 			["玩", "play", "plays", "played", "playing"],
-			["唱歌", "sing", "sings", "sang", "singing"],
-			["跳舞", "dance", "dances", "danced", "dancing"],
-			["游泳", "swim", "swims", "swam", "swimming"],
+			["唱歌", "sing", "sings", "sang", "singing", "skill"],
+			["跳舞", "dance", "dances", "danced", "dancing", "skill"],
+			["游泳", "swim", "swims", "swam", "swimming", "skill"],
 			["工作", "work", "works", "worked", "working"],
 			["学习", "study", "studies", "studied", "studying"],
 			["休息", "rest", "rests", "rested", "resting"],
@@ -93,12 +116,12 @@
 			["出去", "go out", "goes out", "went out", "going out", "no-going"],
 			["进来", "come in", "comes in", "came in", "coming in", "no-going"],
 			["旅行", "travel", "travels", "travelled", "travelling"],
-			["做饭", "cook", "cooks", "cooked", "cooking"],
+			["做饭", "cook", "cooks", "cooked", "cooking", "skill"],
 			["打电话", "phone", "phones", "phoned", "phoning"],
-			["开车", "drive", "drives", "drove", "driving"],
+			["开车", "drive", "drives", "drove", "driving", "skill"],
 			["坐", "sit", "sits", "sat", "sitting", "no-going"],
 			["站", "stand", "stands", "stood", "standing", "no-going"],
-			["飞", "fly", "flies", "flew", "flying", "no-command"],
+			["飞", "fly", "flies", "flew", "flying", "no-command", "skill"],
 			["问", "ask", "asks", "asked", "asking"],
 			["回答", "answer", "answers", "answered", "answering"],
 			["忘记", "forget", "forgets", "forgot", "forgetting", "no-going"],
@@ -107,10 +130,10 @@
 			["搬家", "move house", "moves house", "moved house", "moving house", "no-command"],
 			["起床", "get up", "gets up", "got up", "getting up"],
 			["点菜", "order", "orders", "ordered", "ordering"],
-			["画画", "draw", "draws", "drew", "drawing"],
-			["说话", "talk", "talks", "talked", "talking"],
+			["画画", "draw", "draws", "drew", "drawing", "skill"],
+			["说话", "talk", "talks", "talked", "talking", "skill"],
 			["知道", "know", "knows", "found out", "knowing", "stative"],
-			["教", "teach", "teaches", "taught", "teaching"],
+			["教", "teach", "teaches", "taught", "teaching", "skill", "please-you"],
 			["跳", "jump", "jumps", "jumped", "jumping"],
 			["结束", "finish", "finishes", "finished", "finishing", "no-going"]
 		]

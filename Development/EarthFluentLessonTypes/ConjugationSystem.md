@@ -147,6 +147,7 @@ German and Dutch helper and command corrections. Nothing is waiting.
   `sortir` takes `être`) and many false alarms where a form is also another word (`camino`, `juego`). The Italian,
   Portuguese, German and Dutch runs (tasks 141 to 144) found three more, all fixed in `d4cb727`; Italian and Portuguese
   were clean. Expect it to flag every Dutch and German spoken past (`zij heeft gezien`) as the wrong tense: it is not.
+  The Spanish, French, Chinese, Russian and Polish runs (tasks 97, 98, 147 to 149) were read on 18 Dec 2026 (J-192): 45 of their suspects were already fixed by 17 Nov's regeneration and live; the rest were false alarms (forms that are also nouns, and every Russian description naming быть) except two Chinese kinds, now fixed by recipe: `skill` verbs say later with 的 (我会游泳 alone reads as I can swim), and 教 says please as 请你教 (请教 is asking advice). 的 is not lit, because make_lessons_update.py cannot add a piece to a live row. Still open, both in Russian and Polish: the positive commands of `finished` verbs are the doing verb's (Находи!, Zapominaj! for Find!, Forget!), gap 2 below; and Run! is Бегай!/Biegaj!, run around, where the plain command is Беги!/Biegnij! from the other verb of the pair.
 - **The part-of-speech worker** (`E:\AIWorkers\earthfluent_pos\`) found words filed under the wrong lesson type; 2,743
   corrections went live on 15 Nov. Its rule is unreliable for Chinese, Japanese, Korean, Hindi and Indonesian.
 
