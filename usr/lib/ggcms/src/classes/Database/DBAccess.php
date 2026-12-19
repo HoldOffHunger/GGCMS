@@ -19,6 +19,9 @@
 		public $page_cache_dirty_scope;
 		public $page_cache_dirty;
 
+			// TRUE while pages warm, so each query is timed and explained (QueryWatch, J-492)
+		public $query_watch = FALSE;
+
 			/*
 				Set for a run that has promised to re-render its own pages
 				(import_entries.php --keep-cache).  Static, because an import
@@ -56,6 +59,12 @@
 			$hardcoded_table_entries = new HardcodedTableDescriptions($args);
 			$this->hardcoded_table_entries = $hardcoded_table_entries;
 			
+			if(!class_exists('QueryWatch', FALSE)) {
+				ggreq('classes/Database/QueryWatch.php');
+			}
+			
+			$this->query_watch = QueryWatch::Enabled(['globals'=>$this->handler->globals ?? NULL]);
+
 			if($this->handler->globals->useDBFileCache()) {
 					// warroom.php and dbstatus.php open one DBAccess per site.
 				if(!class_exists('DBFileCache', FALSE)) {
@@ -226,7 +235,13 @@
 			$query = $args['query'];
 			$objects = [];
 			
+			$watch_started = $this->query_watch ? hrtime(TRUE) : 0;
 			$query_result = $this->db_link->query($query);
+			
+			if($watch_started && $query_result) {
+				QueryWatch::Saw(['db_access'=>$this, 'query'=>$query, 'nanoseconds'=>hrtime(TRUE) - $watch_started]);
+			}
+			
 			if($query_result) {
 				while ($row = $query_result->fetch_assoc()) {
 					$objects[] = $row;
@@ -456,6 +471,7 @@
 				$objects = [];
 	#			print_r($query);
 				$execute_line = __LINE__;
+				$watch_started = $this->query_watch ? hrtime(TRUE) : 0;
 				$executed = $this->ExecuteStatement(['statement'=>$statement, 'query'=>$query]);
 				
 				if($executed === NULL) {
@@ -475,6 +491,16 @@
 					return $this->GetError($get_error_args);
 				}
 				$result = $statement->get_result();
+				
+				if($watch_started) {
+					QueryWatch::Saw([
+						'db_access'=>$this,
+						'query'=>$query,
+						'nanoseconds'=>hrtime(TRUE) - $watch_started,
+						'sqlbindstring'=>$sqlbindstring,
+						'values'=>$recordvalues,
+					]);
+				}
 				
 				if($result) {
 					while ($row = $result->fetch_assoc()) {
@@ -644,8 +670,13 @@
 			
 			$record_schema_query = 'DESCRIBE ' . $record_type;
 			
+			$watch_started = $this->query_watch ? hrtime(TRUE) : 0;
 			$result = $this->db_link->query($record_schema_query);
 			
+			if($watch_started && $result) {
+				QueryWatch::Saw(['db_access'=>$this, 'query'=>$record_schema_query, 'nanoseconds'=>hrtime(TRUE) - $watch_started]);
+			}
+
 			return $result;
 		}
 		

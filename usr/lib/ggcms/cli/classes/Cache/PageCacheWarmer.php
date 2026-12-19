@@ -38,6 +38,7 @@
 	class PageCacheWarmer {
 		public $argv;
 		public $options;
+		public $handler;
 		
 
 			// Construction
@@ -59,6 +60,7 @@
 				'skip-cached'=>FALSE,
 				'dry-run'=>FALSE,
 				'quiet'=>FALSE,
+				'no-query-watch'=>FALSE,
 			];
 
 			foreach(array_slice((array) $this->argv, 1) as $argument) {
@@ -173,6 +175,7 @@
 			$handler = $this->BootHandler('/');
 
 			$this->RequireDatabase($handler);
+			$this->handler = $handler;
 
 			ggreq('classes/Database/ORMSiteMap.php');
 
@@ -337,7 +340,17 @@
 			// -------------------------------------------------
 
 		public function Orchestrate() {
+				/*
+					The warm watches its own renders' queries (QueryWatch, J-492):
+					the workers inherit the switch.  --no-query-watch turns it off,
+					to time a warm without it.
+				*/
+
+			$watching = !$this->options['no-query-watch'];
+			putenv('GGCMS_QUERY_WATCH=' . ($watching ? '1' : '0'));
+			
 			$paths = $this->CollectPaths();
+			$watch_since = $watching ? $this->DatabaseNow() : '';
 
 			if($this->options['skip-cached']) {
 				$paths = $this->DropAlreadyCached($paths);
@@ -386,7 +399,70 @@
 
 			printf("%d page(s) in %.1fs (%.2f pages/second)" . PHP_EOL, $done, $elapsed, $done > 0 ? $done / max($elapsed, 0.001) : 0);
 
+			if($watching) {
+				$this->PrintQueryWatch($watch_since);
+			}
+
 			return TRUE;
+		}
+			
+			// The queries this warm caught
+			// -------------------------------------------------
+		
+		public function DatabaseNow() {
+			$rows = $this->handler->db_access->FetchAllRows(['query'=>'SELECT NOW() AS now']);
+			
+			return $rows[0]['now'] ?? '';
+		}
+		
+		/*
+			Every SlowQuery and UnindexedQuery ticket this warm touched, worst
+			first: slow ones by their milliseconds, unindexed ones by the rows
+			they read.  The milliseconds are the ones the ticket was opened
+			with; its count says how often the shape has been seen since.
+		*/
+		
+		public function PrintQueryWatch($since) {
+			$rows = $this->handler->db_access->RunQuery([
+				'sql'=>"SELECT IssueType, IncidentCount, Description FROM InternalServerIssue WHERE IssueType IN ('SlowQuery', 'UnindexedQuery') AND LastModificationDate >= ?",
+				'args'=>[$since],
+			]);
+			
+			$found = $this->QueryWatchReport(is_array($rows) && empty($rows['line']) ? $rows : []);
+			
+			print('query watch: ' . $found['slow'] . ' slow and ' . $found['unindexed'] . ' unindexed query shape(s)' . ($found['slow'] + $found['unindexed'] ? '' : ': none') . PHP_EOL);
+			
+			foreach($found['lines'] as $line) {
+				print($line . PHP_EOL);
+			}
+		}
+		
+		public function QueryWatchReport($rows) {
+			$ranked = [];
+			$counts = ['SlowQuery'=>0, 'UnindexedQuery'=>0];
+			
+			foreach($rows as $row) {
+				$lines = explode("\n", (string)$row['Description'], 2);
+				$weight = 0;
+				
+				if(preg_match_all('/(\d+)(?: ms| rows)/', $lines[0], $numbers)) {
+					$weight = max(array_map('intval', $numbers[1]));
+				}
+				
+				$counts[$row['IssueType']] = ($counts[$row['IssueType']] ?? 0) + 1;
+				$ranked[] = [
+					'order'=>[$row['IssueType'] === 'SlowQuery' ? 0 : 1, -$weight],
+					'line'=>sprintf('  %-9s %8s  x%-5d %s', $row['IssueType'] === 'SlowQuery' ? 'slow' : 'unindexed', $row['IssueType'] === 'SlowQuery' ? $weight . ' ms' : $weight . ' rows', $row['IncidentCount'], mb_substr($lines[1] ?? '', 0, 160)),
+				];
+			}
+			
+			usort($ranked, function($a, $b) { return $a['order'] <=> $b['order']; });
+			
+			return [
+				'slow'=>$counts['SlowQuery'],
+				'unindexed'=>$counts['UnindexedQuery'],
+				'lines'=>array_column($ranked, 'line'),
+			];
 		}
 
 		public function SpawnWorker($path) {
