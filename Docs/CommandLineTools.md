@@ -315,6 +315,7 @@ the box and a wrong guess is worse than no guess. It names each one instead.
 | `backup_database.php` | Dumps databases |
 | `purge_database_archives.php` | Prunes old dumps so backups do not become the disk problem |
 | `show_table_sizes.php` | Table sizes, for spotting growth |
+| `show_common_404s.php` | The 404s real people hit, from nginx's access logs, with scanners, probes and bots taken out -- see below |
 | `list_databases.php` | Lists databases |
 | `mysql_connect.php` | Connection test |
 | `check_schema.php` | Confirms the tables exist, match the spine, and hold nothing the config forbids fetching |
@@ -323,6 +324,31 @@ the box and a wrong guess is worse than no guess. It names each one instead.
 | `add_child_table.php` | Names a new child table in every file of both repositories that has to name it -- see below |
 | `clonefrom_push.php` | Creates `clonefrom`'s tables in every site that lacks them -- see below |
 | `syncdown.php` | Copies production databases down to a workstation's MySQL -- see below |
+
+#### show_common_404s.php
+
+Reads nginx's access logs, rotated and gzipped ones included, and lists the
+404 addresses left once scanners are taken out. Read only; no visitor's
+address is printed. Name a site or ask for all of them:
+
+    show_common_404s.php --site=revoltlib.com
+    show_common_404s.php --all --days=7 --limit=25 --group=inbound,none
+    show_common_404s.php --all --json
+
+A 404 is dropped as a scanner's when it isn't a GET or HEAD, matches a probe
+pattern (`.env`, `wp-login`, `phpinfo.php`, sitemap guesses...), has a bot's
+or a script's user agent, carries a faked referrer (no scheme, an IP address,
+or a Google search for "testing"), 404ed on three or more of our sites in the
+period, or came from a visitor who asked for fifteen or more missing
+addresses in a day. A static file counts only when one of our own pages asked
+for it. What's left is grouped by referrer: **own** (a broken link on our own
+page), **inbound** (someone else's site), and **none**.
+
+There's no "did it load our stylesheet" test for a real browser: Cloudflare
+serves stylesheets, scripts and fonts from its own cache, so nginx sees about
+one asset load per twenty page loads.
+
+A week on production (to 19 Dec 2026) takes about 15 seconds and 130 MB.
 
 `check_schema.php` runs three checks and prints only what is wrong:
 

@@ -7,6 +7,18 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 19
+
+- `show_common_404s.php` lists the 404s people hit, with scanners taken out
+  (J-249). A week of production's logs had 139,681 404s on our sites; 89,000
+  were scanners, bots and probes, and of the rest almost none came from other
+  sites' links: 31 addresses, 35 hits. So AI-written suggestions for old
+  inbound links weren't built. What's left is broken links on our own pages
+  (5,311 addresses), and RevoltLib addresses in an old URL style,
+  `/anarchism/notes-[feb-1887]/view.php`, whose entries still exist under new
+  codes. Those visitors come round the clock as generic desktop Chrome, one
+  hit each: crawlers re-checking old links more than readers.
+
 ## 2026, December 18
 
 - Stylesheet builds are no longer deleted. The builder removed a build a
