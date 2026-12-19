@@ -7,6 +7,17 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 19
+
+- Users can no longer submit links or email addresses on `.xyz` domains. A
+  comment, a suggestion (its URL or its explanation) or a new Google sign-up
+  that names one is refused with a message saying why, and the text stays
+  in the box. The list is `BlockedTopLevelDomains()` in each site's globals,
+  `['xyz']` in `clonefrom.php`, and a site whose globals don't say gets
+  `['xyz']` too. Admins' own edits in `modify.php` aren't checked, existing
+  accounts on `.xyz` still sign in, nothing already saved is changed, and
+  links in from `.xyz` sites are fine (J-283).
+
 ## 2026, December 18
 
 - Stylesheet builds are no longer deleted. The builder removed a build a

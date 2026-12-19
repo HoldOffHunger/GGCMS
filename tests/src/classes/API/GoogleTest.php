@@ -90,6 +90,35 @@
 			$google->certificates = [];
 			$this->assertNull($google->VerifyIdToken(['token'=>$token]), 'certificates unavailable');
 		}
+
+			// J-283: no new account for an address on a blocked domain
+		public function testNoNewAccountOnABlockedDomain() {
+			$this->requireEngine(['file'=>'classes/Security/BlockedDomains.php']);
+			$google = $this->newGoogle();
+
+			$database = new class {
+				public $created = [];
+
+				public function GetRecords($args) {
+					return [];
+				}
+
+				public function CreateRecord($args) {
+					$this->created[] = $args;
+					return ['id'=>7];
+				}
+			};
+
+			$google->handler = (object)['db_access'=>$database, 'globals'=>new stdClass()];
+
+			$results = $google->AuthenticateOrDisauthenticateWithGoogle([
+				'token'=>$this->token(['claims'=>['email'=>'reader@mail.xyz']]),
+				'logout'=>NULL,
+			]);
+
+			$this->assertStringContainsString('.xyz', $results['refused']);
+			$this->assertSame([], $database->created, 'no account made');
+		}
 	}
 
 ?>

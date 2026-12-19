@@ -66,6 +66,12 @@
 		public function DisplayForm() {
 			print('<form action="view.php#comments" method="POST" id="comment-form" class="comment-form">');
 
+			if($this->that->handler->signup_refused) {
+				print('<div class="notice notice-error">');
+				print('<p>' . htmlspecialchars($this->that->handler->signup_refused, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</p>');
+				print('</div>');
+			}
+
 			if(!$this->that->handler->authentication->user_session) {
 				print('<div class="discussion-cta">');
 				print('<p>Sign in to join the discussion, and to upvote the texts that helped you.</p>');
@@ -83,6 +89,12 @@
 				print('<div class="notice notice-error">');
 				print('<p>That username is already taken:</p>');
 				print('<p><em>' . str_replace("\n", "<br>\n", htmlspecialchars($this->that->Param('Username'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')) . '</em></p>');
+				print('</div>');
+			}
+
+			if($this->that->comment_refused) {
+				print('<div class="notice notice-error">');
+				print('<p>' . htmlspecialchars($this->that->comment_refused, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' Your comment wasn\'t posted.</p>');
 				print('</div>');
 			}
 
@@ -107,7 +119,7 @@
 
 			$comment_value = '';
 
-			if($this->that->username_record_conflict) {
+			if($this->that->username_record_conflict || $this->that->comment_refused) {
 				$comment_value = $this->that->Param('Comments');
 			}
 

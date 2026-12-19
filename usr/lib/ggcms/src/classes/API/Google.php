@@ -72,6 +72,13 @@
 						$this->handler->authentication->Login_Successful(['useraccount'=>$user_account]);
 						$results['newuser'] = 0;
 					} else {
+							// J-283: no new accounts on blocked domains, .xyz to begin with
+						$blocked_domains = new BlockedDomains(['globals'=>$this->handler->globals]);
+						if($blocked_domains->IsBlockedDomain($email_address)) {
+							$results['refused'] = $blocked_domains->RefusalMessage([]) . ' Please sign up with another email address.';
+							return $results;
+						}
+						
 							/*
 								No password.  Every account made here used to get
 								SHA-256 of the password seed, one fixed string

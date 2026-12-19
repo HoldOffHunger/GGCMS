@@ -6,6 +6,7 @@
 		public $suggestion_definition;
 		public $suggestion_record;
 		public $suggestion;
+		public $suggestion_refused;
 		public $suggestionexplanation;
 		public $suggestiontype;
 		
@@ -33,6 +34,14 @@
 			}
 			
 			$this->SetSuggestion();
+			
+				// J-283: no links or addresses on blocked domains, .xyz to begin with
+			$blocked_domains = new BlockedDomains(['globals'=>$this->handler->globals]);
+			$blocked_found = $blocked_domains->FindBlockedDomains($this->suggestion . "\n" . $this->suggestionexplanation);
+			if(count($blocked_found)) {
+				$this->suggestion_refused = $blocked_domains->RefusalMessage($blocked_found);
+				return TRUE;
+			}
 			
 			if(strlen($this->suggestion) > 0 && strlen($this->suggestiontype) > 0) {
 				// make suggestion record

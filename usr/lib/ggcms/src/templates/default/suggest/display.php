@@ -211,6 +211,10 @@
 					print('(<span style="color:red;"><b>URL is a required field.</b></span>)');
 				}
 				
+				if($this->suggestion_refused) {
+					print('(<span style="color:red;"><b>' . htmlspecialchars($this->suggestion_refused, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</b></span>)');
+				}
+				
 				print('<input type="text" name="suggestion" value="' . ggattr($this->suggestion) . '" class="autofocus" size="100" maxlength="511">');
 				
 				print('<input type="hidden" name="suggestiontype" value="URL"/>');
@@ -221,7 +225,7 @@
 					
 				print('<BR><BR>');
 					
-				print('Explanation : <textarea name="suggestionexplanation" cols="80" rows="5" maxlength="1023"></textarea>');
+				print('Explanation : <textarea name="suggestionexplanation" cols="80" rows="5" maxlength="1023">' . ($this->suggestion_refused ? htmlspecialchars((string)$this->suggestionexplanation, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') : '') . '</textarea>');
 					
 				print('<BR><BR>');
 				

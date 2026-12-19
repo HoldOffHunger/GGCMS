@@ -38,6 +38,7 @@
 		public $script_location;
 		public $google_api;
 		public $logout_results;
+		public $signup_refused;
 		public $before_content;
 		public $error404redirect;
 		public $resolved_record_list;
@@ -558,7 +559,9 @@
 				'logout'=>$this->query->Parameter(['parameter'=>'logout']),
 			]);
 			
-			if($google_log_results['action'] === 'logout') {
+			$this->signup_refused = $google_log_results['refused'] ?? NULL;
+			
+			if(($google_log_results['action'] ?? NULL) === 'logout') {
 				$this->logout_results = TRUE;
 			}
 			

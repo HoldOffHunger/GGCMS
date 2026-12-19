@@ -132,6 +132,14 @@
 			return 'Your Encryption Authority in Domain Format';	# i.e., 'letsencrypt.org'
 		}
 		
+			// J-283: top-level domains whose links and email addresses users may not submit
+			// (comments, suggestions, Google sign-ups).  Admins' own edits aren't checked.
+		public function BlockedTopLevelDomains() {
+			return [
+				'xyz',
+			];
+		}
+		
 		public function EnableDictionaries() {
 			return TRUE;
 		}
