@@ -158,16 +158,37 @@ read-only mount must make the site slow, never broken.
 ## Path safety
 
 The cache key is the request URI, and the request URI is entirely
-attacker-controlled. `PageCache::SafePath()` rejects:
+attacker-controlled.
 
-* anything not matching `[A-Za-z0-9/_.,~()-]` — brackets are allowed because
-  browsers send them unencoded and 1,564 of revoltlink's entry codes have one
-* **any percent sign** — refused rather than decoded, because decoding after
-  validation is how `%2e%2e%2f` becomes `../`
+`PageCache::SafePath()` **decodes the path once, then checks the decoded
+string**. nginx's `try_files` looks for a file named after `$uri`, which is
+already percent-decoded, so the file PHP writes has to be named the same way.
+A browser may send `ø` as `%C3%B8`, and `'` as `%27` or as itself, and every
+spelling has to reach the one file. Checking only after decoding is what keeps
+`%2e%2e%2f` safe: it's refused as the `../` it becomes. Until 18 December 2026
+a percent sign was refused outright, which kept 3,582 pages with an apostrophe,
+an exclamation mark or a letter outside A–Z from ever being cached (J-553).
+
+It rejects:
+
+* a `%` still there after decoding (double encoding, `%252e`), and a path that
+  isn't valid UTF-8 once decoded
+* anything but letters, marks and numbers in any script, and `/_.,~()'!-`.
+  Brackets came in on 4 Oct 2026 for revoltlink's 1,564 codes. Apostrophes,
+  exclamation marks and other scripts' letters came in with J-553, for
+  EarthFluent's phrase pages and names such as `støen`. None of them separates
+  a path or means anything to the filesystem. Spaces, control characters,
+  `\`, `"`, `<`, `>`, the backtick, `|`, `*`, `?`, `:`, `;`, `#` and anything
+  not named stay refused.
 * `..` and `//` anywhere
 * null bytes
-* paths over 512 characters
+* paths over 512 bytes, and any one segment over 200 bytes. A letter outside
+  ASCII is two to four bytes, and a name over 255 bytes breaks the filesystem.
 * paths more than 24 segments deep
+
+The Cloudflare purge (`EdgeCache::PageURLs()`) gets the decoded path and
+percent-encodes every byte outside ASCII again, because Cloudflare keys its
+cache by the address as browsers send it.
 
 That last one is not paranoia. The URL path is a walk through the entry graph,
 so its depth is unbounded *by design*, and a crawler wandering the graph would
