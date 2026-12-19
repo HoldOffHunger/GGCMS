@@ -1323,8 +1323,8 @@
 							[
 								'RAW'=>[
 									'id'=>[
-										'>= ' . $min_id . ' AND id <= ',	# DB Accessor, I'm comin' for you!
-										$max_id,
+										'>= ' . (int)$min_id . ' AND id <= ',	# DB Accessor, I'm comin' for you!  (cast on the building line, J-420)
+										(int)$max_id,
 									],
 								],
 							];
@@ -1609,7 +1609,7 @@
 					$bad_link_entryid_hash[$bad_link['Entryid']] = $bad_link;
 				}
 				
-				$entryidstring = implode(',', $entryids);
+				$entryidstring = implode(',', array_map('intval', $entryids));	# cast: an id list is SQL text here (J-420)
 				
 				$get_record_where = [
 					'type'=>'Entry',
