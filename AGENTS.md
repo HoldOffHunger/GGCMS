@@ -73,6 +73,14 @@ stranded that way for three weeks.
 | [Docs/Testing.md](Docs/Testing.md) | Before changing a tested function, and after changing any |
 | [Docs/Styling.md](Docs/Styling.md) | Before touching a stylesheet, `style.php`, or any markup's classes |
 
+## Resources before guesses
+
+On Ben's PC there are two stores of grounded knowledge for every assistant, kept in the App Hub, to save tokens and to be right (Ben, 29 Nov 2026). Look in them before searching the web or answering from memory:
+
+- **Skills.** `E:\AppHub\AIWorkers\Skills\README.md` lists every skill in the Models app, for every AI, by project. GGCMS's own are under `E:\AppHub\AIWorkers\Skills\GGCMS\`: read the one that fits the task before starting it.
+- **Knowledge banks.** Reference that's been checked: dictionaries, standards, companies, the Map of every book. Look a term up with `python E:\AppHub\Knowledge\harness.py lookup "<term>"`, or use `fuzzy` for near spellings, `search` for ranked hits in the records and the books' own text, and `banks` to list what there is. The knowledge-banks skill (`E:\AppHub\AIWorkers\Skills\Knowledge\KnowledgeBanks\SKILL.md`) says what each bank is for.
+- Say where an answer came from. If neither has it, say so, then search.
+
 ## Checking on production
 
 When asked how production is doing, or before starting work that touches it,
