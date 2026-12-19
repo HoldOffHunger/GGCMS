@@ -14,7 +14,9 @@
 
 		One word or phrase a line in the list below, lower case, as the
 		source has them. Taken from the list's master branch on 19 December
-		2026, 403 entries.
+		2026, 403 entries, less five struck on purpose (Ben, 19 December
+		2026): sex, sexuality, rape, pornography and nude. They are subjects
+		RevoltLib's readers look for, so they may be suggested.
 	*/
 
 	class BadWords_en {
@@ -277,7 +279,6 @@ nipple
 nipples
 nsfw
 nsfw images
-nude
 nudity
 nutten
 nympho
@@ -314,7 +315,6 @@ poop chute
 poopchute
 porn
 porno
-pornography
 prince albert piercing
 pthc
 pubes
@@ -324,7 +324,6 @@ queef
 quim
 raghead
 raging boner
-rape
 raping
 rapist
 rectum
@@ -340,13 +339,11 @@ scat
 schlong
 scissoring
 semen
-sex
 sexcam
 sexo
 sexy
 sexual
 sexually
-sexuality
 shaved beaver
 shaved pussy
 shemale

@@ -76,10 +76,14 @@
 			$this->requireEngine(['file'=>'classes/Language/Words/BadWords_en.php']);
 			$bad = (new BadWords_en())->Words();
 
-			$this->assertGreaterThan(400, count($bad));
+			$this->assertSame(398, count($bad));
 			$this->assertFalse($terms->IsSuggestable(['term'=>'two girls one cup', 'badwords'=>$bad]), 'a phrase on the list');
 			$this->assertTrue($terms->IsSuggestable(['term'=>'mutual aid', 'badwords'=>$bad]));
 			$this->assertTrue($terms->IsSuggestable(['term'=>'emma goldman', 'badwords'=>$bad]));
+
+			foreach(['sex', 'sexuality', 'rape', 'pornography', 'nude'] as $subject) {
+				$this->assertTrue($terms->IsSuggestable(['term'=>$subject, 'badwords'=>$bad]), $subject . ' was struck from the list on purpose');
+			}
 		}
 
 		public function testSuggestions() {
