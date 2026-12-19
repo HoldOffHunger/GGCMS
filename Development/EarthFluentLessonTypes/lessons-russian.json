@@ -532,9 +532,9 @@
 				{"english": "Do not say!", "foreign": "Не говори!", "mark": [{"text": "Не", "role": "helper word"}], "from": 1, "base": "говорить", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's say!", "foreign": "Давай скажем!", "mark": [{"text": "Давай", "role": "helper word"}], "base": "говорить", "features": {"command": "yes", "who": "we"}}
 			]},
-		{"job": "command", "part": 5, "verb": "давать", "strategy": ["helper word"], "description": "To a friend: Давай! To anyone else, or to more than one person: Давайте! Telling a friend not to puts не in front: Не давай! Let's puts Давай in front of the partner verb's own form for we: Давай дадим!", "rows": [
-				{"english": "Give!", "foreign": "Давай!", "base": "давать", "features": {"command": "yes", "who": "you"}},
-				{"english": "Give! said politely", "foreign": "Давайте!", "base": "давать", "features": {"command": "yes", "who": "you", "polite": "yes"}},
+		{"job": "command", "part": 5, "verb": "давать", "strategy": ["helper word"], "description": "To a friend: Дай! To anyone else, or to more than one person: Дайте! These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts не in front: Не давай! Let's puts Давай in front of the partner verb's own form for we: Давай дадим!", "rows": [
+				{"english": "Give!", "foreign": "Дай!", "base": "давать", "features": {"command": "yes", "who": "you"}},
+				{"english": "Give! said politely", "foreign": "Дайте!", "base": "давать", "features": {"command": "yes", "who": "you", "polite": "yes"}},
 				{"english": "Do not give!", "foreign": "Не давай!", "mark": [{"text": "Не", "role": "helper word"}], "from": 1, "base": "давать", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's give!", "foreign": "Давай дадим!", "mark": [{"text": "Давай", "role": "helper word"}], "base": "давать", "features": {"command": "yes", "who": "we"}}
 			]},
@@ -604,9 +604,9 @@
 				{"english": "Do not search!", "foreign": "Не ищи!", "mark": [{"text": "Не", "role": "helper word"}], "from": 1, "base": "искать", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's search!", "foreign": "Давай искать!", "mark": [{"text": "Давай", "role": "helper word"}], "base": "искать", "features": {"command": "yes", "who": "we"}}
 			]},
-		{"job": "command", "part": 18, "verb": "находить", "strategy": ["helper word"], "description": "To a friend: Находи! To anyone else, or to more than one person: Находите! Telling a friend not to puts не in front: Не находи! Let's puts Давай in front of the partner verb's own form for we: Давай найдём!", "rows": [
-				{"english": "Find!", "foreign": "Находи!", "base": "находить", "features": {"command": "yes", "who": "you"}},
-				{"english": "Find! said politely", "foreign": "Находите!", "base": "находить", "features": {"command": "yes", "who": "you", "polite": "yes"}},
+		{"job": "command", "part": 18, "verb": "находить", "strategy": ["helper word"], "description": "To a friend: Найди! To anyone else, or to more than one person: Найдите! These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts не in front: Не находи! Let's puts Давай in front of the partner verb's own form for we: Давай найдём!", "rows": [
+				{"english": "Find!", "foreign": "Найди!", "base": "находить", "features": {"command": "yes", "who": "you"}},
+				{"english": "Find! said politely", "foreign": "Найдите!", "base": "находить", "features": {"command": "yes", "who": "you", "polite": "yes"}},
 				{"english": "Do not find!", "foreign": "Не находи!", "mark": [{"text": "Не", "role": "helper word"}], "from": 1, "base": "находить", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's find!", "foreign": "Давай найдём!", "mark": [{"text": "Давай", "role": "helper word"}], "base": "находить", "features": {"command": "yes", "who": "we"}}
 			]},
@@ -646,9 +646,9 @@
 				{"english": "Do not study!", "foreign": "Не изучай!", "mark": [{"text": "Не", "role": "helper word"}], "from": 1, "base": "изучать", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's study!", "foreign": "Давай изучать!", "mark": [{"text": "Давай", "role": "helper word"}], "base": "изучать", "features": {"command": "yes", "who": "we"}}
 			]},
-		{"job": "command", "part": 25, "verb": "забывать", "strategy": ["helper word"], "description": "To a friend: Забывай! To anyone else, or to more than one person: Забывайте! Telling a friend not to puts не in front: Не забывай! Let's puts Давай in front of the partner verb's own form for we: Давай забудем!", "rows": [
-				{"english": "Forget!", "foreign": "Забывай!", "base": "забывать", "features": {"command": "yes", "who": "you"}},
-				{"english": "Forget! said politely", "foreign": "Забывайте!", "base": "забывать", "features": {"command": "yes", "who": "you", "polite": "yes"}},
+		{"job": "command", "part": 25, "verb": "забывать", "strategy": ["helper word"], "description": "To a friend: Забудь! To anyone else, or to more than one person: Забудьте! These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts не in front: Не забывай! Let's puts Давай in front of the partner verb's own form for we: Давай забудем!", "rows": [
+				{"english": "Forget!", "foreign": "Забудь!", "base": "забывать", "features": {"command": "yes", "who": "you"}},
+				{"english": "Forget! said politely", "foreign": "Забудьте!", "base": "забывать", "features": {"command": "yes", "who": "you", "polite": "yes"}},
 				{"english": "Do not forget!", "foreign": "Не забывай!", "mark": [{"text": "Не", "role": "helper word"}], "from": 1, "base": "забывать", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's forget!", "foreign": "Давай забудем!", "mark": [{"text": "Давай", "role": "helper word"}], "base": "забывать", "features": {"command": "yes", "who": "we"}}
 			]},
@@ -688,9 +688,9 @@
 				{"english": "Do not sell!", "foreign": "Не продавай!", "mark": [{"text": "Не", "role": "helper word"}], "from": 1, "base": "продавать", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's sell!", "foreign": "Давай продадим!", "mark": [{"text": "Давай", "role": "helper word"}], "base": "продавать", "features": {"command": "yes", "who": "we"}}
 			]},
-		{"job": "command", "part": 32, "verb": "помогать", "strategy": ["helper word"], "description": "To a friend: Помогай! To anyone else, or to more than one person: Помогайте! Telling a friend not to puts не in front: Не помогай! Let's puts Давай in front of the partner verb's own form for we: Давай поможем!", "rows": [
-				{"english": "Help!", "foreign": "Помогай!", "base": "помогать", "features": {"command": "yes", "who": "you"}},
-				{"english": "Help! said politely", "foreign": "Помогайте!", "base": "помогать", "features": {"command": "yes", "who": "you", "polite": "yes"}},
+		{"job": "command", "part": 32, "verb": "помогать", "strategy": ["helper word"], "description": "To a friend: Помоги! To anyone else, or to more than one person: Помогите! These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts не in front: Не помогай! Let's puts Давай in front of the partner verb's own form for we: Давай поможем!", "rows": [
+				{"english": "Help!", "foreign": "Помоги!", "base": "помогать", "features": {"command": "yes", "who": "you"}},
+				{"english": "Help! said politely", "foreign": "Помогите!", "base": "помогать", "features": {"command": "yes", "who": "you", "polite": "yes"}},
 				{"english": "Do not help!", "foreign": "Не помогай!", "mark": [{"text": "Не", "role": "helper word"}], "from": 1, "base": "помогать", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's help!", "foreign": "Давай поможем!", "mark": [{"text": "Давай", "role": "helper word"}], "base": "помогать", "features": {"command": "yes", "who": "we"}}
 			]},
