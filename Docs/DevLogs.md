@@ -18,8 +18,10 @@ live installation rather than estimated.
 - Converting is slow where a table carries a full-text index: kept, the index
   is updated row by row, and RevoltLib's TextBody ran more than 38 minutes on
   int without finishing. Dropped, converted and added back, it took 8 minutes
-  and 5.5. The whole conversion takes about an hour on int, a third of it
-  RevoltLib's 1.8 GB InternalServerIssueOld.
+  and 5.5.
+- InternalServerIssueOld is dropped on every site instead of converted: the
+  archive ConvertISEandISITables left behind, which nothing reads.
+  RevoltLib's was 1.8 GB and took 21.5 minutes of the conversion on int.
 - The workarounds for utf8mb3 stay until production is converted: DBAccess's
   held collation error, ORM's guard on Entry.Code and LogRedaction's
   replacement character.

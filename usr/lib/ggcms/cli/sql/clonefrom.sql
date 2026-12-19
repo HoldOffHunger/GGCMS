@@ -782,41 +782,6 @@ LOCK TABLES `InternalServerIssueInstance` WRITE;
 /*!40000 ALTER TABLE `InternalServerIssueInstance` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `InternalServerIssueOld`
---
-
-DROP TABLE IF EXISTS `InternalServerIssueOld`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `InternalServerIssueOld` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `IssueType` varchar(512) NOT NULL DEFAULT '',
-  `URL` varchar(1024) NOT NULL DEFAULT '',
-  `Description` varchar(2048) NOT NULL DEFAULT '',
-  `Resolved` tinyint(1) NOT NULL DEFAULT '0',
-  `ServerVariable` text NOT NULL,
-  `PostVariable` text NOT NULL,
-  `GetVariable` text NOT NULL,
-  `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
-  `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
-  PRIMARY KEY (`id`),
-  KEY `IssueType` (`IssueType`),
-  KEY `Resolved` (`Resolved`),
-  KEY `OriginalCreationDate` (`OriginalCreationDate`),
-  KEY `LastModificationDate` (`LastModificationDate`),
-  KEY `URL_index` (`URL`(768))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `InternalServerIssueOld`
---
-
-LOCK TABLES `InternalServerIssueOld` WRITE;
-/*!40000 ALTER TABLE `InternalServerIssueOld` DISABLE KEYS */;
-/*!40000 ALTER TABLE `InternalServerIssueOld` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `LikeDislike`
