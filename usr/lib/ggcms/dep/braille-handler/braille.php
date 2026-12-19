@@ -15,6 +15,10 @@
 */
 
 class BrailleHandler {
+	public $mode;				// ascii, dotted or binary
+	public $errors = [];		// the characters with no cell, for BRF.php to log
+	public $skip_next_error = 0;
+
 	/**
 	* Het braille alfabet
 	* De verdeling van de punten ten opzichte van de 0/1 notatie is bij bijvoorbeeld
@@ -187,6 +191,23 @@ class BrailleHandler {
 		'—' =>		'⠤',
 		'/' =>          '⠸⠌',
 		'\\' =>         '⠸⠡',
+			// UEB (Rules of Unified English Braille, 2013, section 3): the ascii table's cells for the same symbols, as dots
+		'#' =>		'⠸⠹',
+		'$' =>		'⠈⠎',
+		'%' =>		'⠨⠴',
+		'&' =>		'⠈⠯',
+		'+' =>		'⠐⠲',
+		'<' =>		'⠈⠣',
+		'=' =>		'⠐⠶',
+		'>' =>		'⠈⠜',
+		'@' =>		'⠈⠁',
+		'^' =>		'⠈⠢',
+		'_' =>		'⠨⠤',
+		'`' =>		'⠘⠡',
+		'{' =>		'⠸⠣',
+		'|' =>		'⠸⠳',
+		'}' =>		'⠸⠜',
+		'~' =>		'⠈⠔',
 	];
 	
 	public $brailleAsciiSpecialCharacters = [
@@ -225,6 +246,7 @@ class BrailleHandler {
 		'{' =>		'_<',
 		'}' =>		'_>',
 		'~' =>		'@9',
+		'|' =>		'_\\',		// UEB vertical line, dots 456 1256
 	];
 	
 	public $brailleBinarySpecialCharacters = [
@@ -247,6 +269,23 @@ class BrailleHandler {
 		'-' =>          '000011',
 		'/' =>          '010101010010',
 		'\\' =>         '010101100001',
+			// UEB (Rules of Unified English Braille, 2013, section 3): the ascii table's cells for the same symbols, as dots
+		'#' =>		'010101110101',
+		'$' =>		'010000011010',
+		'%' =>		'010001000111',
+		'&' =>		'010000111011',
+		'+' =>		'000100001101',
+		'<' =>		'010000101001',
+		'=' =>		'000100001111',
+		'>' =>		'010000010110',
+		'@' =>		'010000100000',
+		'^' =>		'010000001001',
+		'_' =>		'010001000011',
+		'`' =>		'010100100001',
+		'{' =>		'010101101001',
+		'|' =>		'010101101101',
+		'}' =>		'010101010110',
+		'~' =>		'010000000110',
 	];
 	
 	/**
@@ -433,7 +472,9 @@ class BrailleHandler {
 		}
 
 		if($this->mode === 'ascii') {
-			$braille = str_ireplace(array_keys($this->getAsciiReplacements()), array_values($this->getAsciiReplacements()), $braille);
+			// Case-sensitive: letters come out in capitals, and the lower-case cells are digits (1 is a) and the symbols
+			// $ and @ (@s, @a), which must never join a contraction -- c@r is not C, @ and the ar sign
+			$braille = str_replace(array_keys($this->getAsciiReplacements()), array_values($this->getAsciiReplacements()), $braille);
 		}
 		
 		// Geef de uitkomst terug
@@ -498,7 +539,7 @@ class BrailleHandler {
 	* @access array
 	* @author WIM
 	*/
-	public function convertCharacter($character, $indicatorAdded = false, $word, $next_letter, $third_letter) {
+	public function convertCharacter($character, $indicatorAdded, $word, $next_letter, $third_letter) {
 		// De geformateerde braille string
 		$braille = '';
 		
