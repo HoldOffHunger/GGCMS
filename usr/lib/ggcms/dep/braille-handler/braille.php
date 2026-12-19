@@ -478,6 +478,17 @@ class BrailleHandler {
 		*/
 		$numeric = false;
 		
+		/*
+			J-715: a number also sets grade 1 mode, which only a space, hyphen or
+			dash ends (UEB 6.5.1), and no contraction may follow a number in it
+			(6.5.3): 4th is #dTH, not #d and the th sign.  So ascii mode
+			contracts the cells before a number, and those after the hyphen or
+			dash that ends grade 1 mode (6.5.4), and leaves the rest as spelt:
+			$finished holds what is settled, $braille what is still to contract.
+		*/
+		$grade_1 = false;
+		$finished = '';
+		
 		// Zet het woord per karakter om
 		for ($i = 0; $i < strlen($word); ++ $i) {
 			if(($i + 1) < strlen($word)) {
@@ -493,6 +504,11 @@ class BrailleHandler {
 			}
 			
 			if(ctype_digit($word[$i])) {
+				if(!$grade_1) {
+					$finished .= $this->contracted($braille);
+					$braille = '';
+					$grade_1 = true;
+				}
 				if(!$numeric) {
 					$braille .= $this->specialCell('integer');
 					$numeric = true;
@@ -517,18 +533,25 @@ class BrailleHandler {
 				if(substr_compare($word, $placeholder, $i, strlen($placeholder)) === 0) {
 					$braille .= $this->specialCell($key);
 					$i += strlen($placeholder) - 1;
+					if($grade_1) {	// a dash ends grade 1 mode
+						$finished .= $braille;
+						$braille = '';
+						$grade_1 = false;
+					}
 					continue 2;
 				}
 			}
 			
 			$braille .= $this->convertCharacter($word[$i], false, $word, $next_letter, $third_letter);
+			
+			if($grade_1 && $word[$i] === '-') {	// so does a hyphen
+				$finished .= $braille;
+				$braille = '';
+				$grade_1 = false;
+			}
 		}
 
-		if($this->mode === 'ascii') {
-			// Case-sensitive: letters come out in capitals, and the lower-case cells are digits (1 is a) and the symbols
-			// $ and @ (@s, @a), which must never join a contraction -- c@r is not C, @ and the ar sign
-			$braille = str_replace(array_keys($this->getAsciiReplacements()), array_values($this->getAsciiReplacements()), $braille);
-		}
+		$braille = $finished . ($grade_1 ? $braille : $this->contracted($braille));
 		
 		// Geef de uitkomst terug
 		return [
@@ -569,6 +592,17 @@ class BrailleHandler {
 		}
 		
 		return 'opening double quote inside a word';
+	}
+	
+	// Ascii mode's contractions, over cells already converted.
+	public function contracted($braille) {
+		if($this->mode !== 'ascii') {
+			return $braille;
+		}
+		
+		// Case-sensitive: letters come out in capitals, and the lower-case cells are digits (1 is a) and the symbols
+		// $ and @ (@s, @a), which must never join a contraction -- c@r is not C, @ and the ar sign
+		return str_replace(array_keys($this->getAsciiReplacements()), array_values($this->getAsciiReplacements()), $braille);
 	}
 	
 	public function specialCell($key) {

@@ -209,6 +209,23 @@
 			$this->assertSame('⠠⠙⠐⠠⠤⠦⠭⠴', $this->pageInBraille(['mode'=>'dotted', 'html'=>'D⸺"x"']), 'after the long dash');
 		}
 
+			// J-715: no contraction follows a number until a space, hyphen or dash ends grade 1 mode (UEB 6.5.1, 6.5.3, 6.5.4)
+		public function testNoContractionFollowsANumber() {
+			$cases = [
+				'4th' =>		'#dTH',
+				'1st,' =>		'#aST1',
+				'houses4lease' =>	'H\\SES#dLEASE',	// contracted before the number, not after
+				'20th-century' =>	'#bjTH-C5TURY',		// the hyphen ends it
+				'the 4th' =>		'! #dTH',
+				'4TH' =>		'#d,T,H',
+			];
+			foreach($cases as $html=>$ascii) {
+				$this->assertSame($ascii, $this->pageInBraille(['mode'=>'ascii', 'html'=>$html]), $html);
+			}
+			$this->assertSame(':5,-#dTH,-:5', $this->pageInBraille(['mode'=>'ascii', 'html'=>'when—4th—when']), 'a dash ends it too');
+			$this->assertSame('⠼⠙⠞⠓', $this->pageInBraille(['mode'=>'dotted', 'html'=>'4th']), 'dotted never contracts');
+		}
+
 		public function testTheSymbolsNeverJoinAContraction() {
 			$this->assertSame('C@aR', trim($this->converted(['mode'=>'ascii', 'text'=>'c@r'])['output']));
 			$this->assertSame('#eN', trim($this->converted(['mode'=>'ascii', 'text'=>'5n'])['output']));
