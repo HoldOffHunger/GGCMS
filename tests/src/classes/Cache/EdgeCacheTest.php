@@ -58,6 +58,16 @@
 				$edge_cache->PageURLs(['domain'=>'www.revoltlib.com', 'path'=>'/people/'])
 			);
 
+			$this->assertSame(
+				['https://revoltlib.com/people/mariel-cristina-st%C3%B8en/', 'https://www.revoltlib.com/people/mariel-cristina-st%C3%B8en/'],
+				$edge_cache->PageURLs(['domain'=>'revoltlib.com', 'path'=>'/people/mariel-cristina-st' . "\xc3\xb8" . 'en/']),
+				'a decoded letter outside ASCII is purged as browsers send it'
+			);
+			$this->assertSame(
+				"https://earthfluent.com/i-don't-like-it/",
+				$edge_cache->PageURLs(['domain'=>'earthfluent.com', 'path'=>"/i-don't-like-it/"])[0]
+			);
+
 			$this->assertFalse($edge_cache->PageURLs(['domain'=>'revoltlib.com', 'path'=>FALSE]));
 			$this->assertFalse($edge_cache->PageURLs(['domain'=>'revoltlib.com', 'path'=>'people/']));
 			$this->assertFalse($edge_cache->PageURLs(['domain'=>'nope', 'path'=>'/people/']));

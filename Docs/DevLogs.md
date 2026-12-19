@@ -21,6 +21,16 @@ live installation rather than estimated.
 
 ## 2026, December 18
 
+- Pages whose address holds an apostrophe, an exclamation mark or a letter
+  outside A–Z can be cached. `SafePath()` refused any `%` and any such
+  character, so EarthFluent's phrase pages (`i-don't-like-it`, `terrific!`)
+  and names such as `støen`, 3,519 pages on the two busiest sites, rendered
+  against the database on every visit. The path is now decoded once and then
+  checked, because nginx's `$uri` is decoded and the file has to carry its
+  name; `%2e%2e%2f` is refused as the `../` it becomes. Letters in any script,
+  `'` and `!` are allowed, a segment is capped at 200 bytes, and Cloudflare's
+  purge re-encodes the letters the way browsers send them (J-553).
+
 - Stylesheet builds are no longer deleted. The builder removed a build a
   month after it stopped being current, which is too soon for a page that
   stays cached for months. And a warm lays pages rendered on int, naming
