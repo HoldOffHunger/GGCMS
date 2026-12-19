@@ -9,6 +9,18 @@ live installation rather than estimated.
 
 ## 2026, December 18
 
+- The warm now catches slow queries and queries that read a whole
+  table, before production runs them. While it renders, every query is
+  timed, and each SELECT shape is explained once per page. One over 200 ms
+  is a SlowQuery issue, a full read of a table over 1,000 rows an
+  UnindexedQuery, one ticket per shape with literals as ?, and the warm
+  ends by listing them worst first. Off outside the warm, where it costs
+  one boolean check a query. A first 2,000-page RevoltLib warm found
+  four unindexed shapes, the worst a tag query reading all 85,318 rows
+  of Tag. Most slow hits were queries that take 0.15 ms alone but about
+  200 ms with sixteen renders competing, so the slow list measures the
+  warm's own contention as much as the query (J-492).
+
 - Stylesheet builds are no longer deleted. The builder removed a build a
   month after it stopped being current, which is too soon for a page that
   stays cached for months. And a warm lays pages rendered on int, naming
