@@ -54,6 +54,8 @@
 			foreach([
 				['Κομμουνιστική Νεολαία', 'kommounistike-neolaia'],
 				['Владимир Ленин', 'vladimir-lenin'],
+				['Политическая партия', 'politicheskaya-partiya'],
+				['T³ Software', 't3-software'],
 				['כל שקרים', 'kl-sqrym'],
 				['덤불 같은', 'deombul-gat-eun'],		# ICU's hyphen keeps the syllables apart
 			] as [$title, $expected]) {

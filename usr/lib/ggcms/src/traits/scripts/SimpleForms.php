@@ -632,12 +632,13 @@
 		
 			// Every code is plain ASCII (J-554): a ? in a code starts the query string, so Ōsugi Sakae's page, coded with ??, was
 			// never reachable, and nginx finds a cached page only by a path spelled the way the request spells it.
-			// Any-Latin reads Greek, Cyrillic, Hebrew, Hangul and Devanagari; Latin-ASCII then folds ø, ß, ł and the accents
+			// NFKC makes T³ T3; Russian-Latin/BGN reads Cyrillic the familiar way (ya, ch, not ISO's â, č); Any-Latin reads Greek, Hebrew, Hangul,
+			// Arabic and Devanagari; Latin-ASCII then folds ø, ß, ł and the accents
 		public function GenerateURLCodeFromValue_Latinize($args) {
 			$value = $args['value'];
 			
 			if(class_exists('Transliterator')) {
-				$latinized = transliterator_transliterate('Any-Latin; Latin-ASCII; Lower()', $value);
+				$latinized = transliterator_transliterate('NFKC; Russian-Latin/BGN; Any-Latin; Latin-ASCII; Lower()', $value);
 				
 				if($latinized !== FALSE) {
 					return $latinized;
