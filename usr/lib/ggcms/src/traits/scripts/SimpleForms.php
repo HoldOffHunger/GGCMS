@@ -426,6 +426,7 @@
 					'current_length'=>$current_length,
 					'pieces'=>$pieces,
 					'mode'=>$mode,
+					'latin_already'=>count($pieces) > 0,
 				]);
 				
 				$current_length = $generate_value_code['current_length'];
@@ -452,6 +453,7 @@
 						'current_length'=>$current_length,
 						'pieces'=>$pieces,
 						'max_length'=>70,
+						'latin_already'=>count($pieces) > 0,
 					]);
 					
 					$current_length = $generate_value_code['current_length'];
@@ -536,7 +538,10 @@
 			} else {
 				$max_length = $this->GenerateURLCodeFromValues_MaxLength();
 			}
-			$new_value = $this->GenerateURLCodeFromValue_FormatValue(['value'=>$new_value]);
+				# A value in Han or kana beside a Latin form of the same thing adds nothing but a wrong reading: ICU reads every Han
+				# character as Mandarin, so Ōsugi Sakae's 大杉 栄 would come out da-shan-rong (J-554)
+			$drop_cjk = ($args['latin_already'] ?? FALSE) || preg_match('/\p{Latin}/u', $new_value);
+			$new_value = $this->GenerateURLCodeFromValue_FormatValue(['value'=>$new_value, 'drop_cjk'=>$drop_cjk]);
 			
 			$new_value_pieces = preg_split('/[\s]+/', $new_value);
 			
@@ -565,7 +570,7 @@
 				}
 				
 				if($current_length < $max_length) {
-					if($new_value_piece !== '-') {
+					if($new_value_piece !== '-' && $new_value_piece !== '') {
 						$formatted_piece = preg_replace('/[\x{0300}-\x{036f}]/u','',normalizer_normalize($new_value_piece, Normalizer::FORM_D));
 						if($mode !== 'strip-leading-and-trailing-articles' || ($additions_made || !$this->isWordCommon(['word'=>$formatted_piece]))) {
 							if((strlen($formatted_piece) + $current_length + 1) <= $max_length) {
@@ -613,10 +618,33 @@
 			$string_replacements = $this->GenerateURLCodeFromValue_FormatValue_stringReplacements();
 			$new_value = str_replace(array_keys($string_replacements), array_values($string_replacements), $new_value);
 			
+			if($args['drop_cjk'] ?? FALSE) {
+				$new_value = preg_replace('/\S*[\p{Han}\p{Hiragana}\p{Katakana}]\S*/u', ' ', $new_value);
+			}
+			
+			$new_value = $this->GenerateURLCodeFromValue_Latinize(['value'=>$new_value]);
+			
 			$regex_replacements = $this->GenerateURLCodeFromValue_FormatValue_regexReplacements();
 			$new_value = preg_replace(array_keys($regex_replacements), array_values($regex_replacements), $new_value);
 			
 			return $new_value;
+		}
+		
+			// Every code is plain ASCII (J-554): a ? in a code starts the query string, so Ōsugi Sakae's page, coded with ??, was
+			// never reachable, and nginx finds a cached page only by a path spelled the way the request spells it.
+			// Any-Latin reads Greek, Cyrillic, Hebrew, Hangul and Devanagari; Latin-ASCII then folds ø, ß, ł and the accents
+		public function GenerateURLCodeFromValue_Latinize($args) {
+			$value = $args['value'];
+			
+			if(class_exists('Transliterator')) {
+				$latinized = transliterator_transliterate('Any-Latin; Latin-ASCII; Lower()', $value);
+				
+				if($latinized !== FALSE) {
+					return $latinized;
+				}
+			}
+			
+			return preg_replace('/[\x{0300}-\x{036f}]/u', '', normalizer_normalize($value, Normalizer::FORM_D));
 		}
 		
 		public function GenerateURLCodeFromValue_FormatValue_stringReplacements() {
@@ -630,7 +658,7 @@
 		
 		public function GenerateURLCodeFromValue_FormatValue_regexReplacements() {
 			return [
-				'/[^-\p{L}\p{N}\s]/u'=>'',
+				'/[^-a-z0-9\s]/'=>'',
 				'/^[-]+/'=>'',
 				'/[-]+$/'=>'',
 				'/[-]+/'=>'-',
