@@ -7,6 +7,16 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 19
+
+- Three read-only source checks (J-295). `check_drift.php` compares a host
+  with git: what differs, what's missing, what's extra, and uncommitted
+  changes in the checkouts deploy.sh pulls. `find_test_files.php` names test
+  and scratch files left among the code, and found one in the engine,
+  `dbstatus/Working Copy of GetMySQLDatabases.php`. `list_credits.php`
+  lists the open-source code shipped, with versions and licences. It shows
+  jQuery 2.1.4 from 2015 and the unused Guzzle 3.9.3 still shipping.
+
 ## 2026, December 18
 
 - Stylesheet builds are no longer deleted. The builder removed a build a

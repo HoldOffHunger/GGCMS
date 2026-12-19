@@ -610,9 +610,68 @@ requests reaching PHP, the row cache speeds up the ones that do.
 | Script | Does |
 |---|---|
 | `backup_code.php` | Tars the codebase — all, basics, dependencies, or root |
+| `check_drift.php` | What on the host differs from git: changed, missing and extra files, and uncommitted changes in the checkouts |
+| `find_test_files.php` | Test, experiment and scratch files left among the code |
+| `list_credits.php` | The open-source code GGCMS ships, with versions and licences |
 
-Note this is a tarball, not a git operation. Nothing on the production host
-talks to git; see [Deployment.md](Deployment.md).
+Note `backup_code.php` is a tarball, not a git operation. The host's code
+comes from git checkouts at `/opt/ggcms` and `/opt/ggcms-config`; see
+[Deployment.md](Deployment.md).
+
+All three new tools are read only: they report and never change or delete a
+file.
+
+**Drift**
+
+~~~bash
+check_drift.php                          # the host, every group
+check_drift.php --group=changed,extra
+check_drift.php --limit=0                # every path, not the first 50 a group
+check_drift.php --json
+~~~
+
+The files the host should hold under `/usr/lib/ggcms`, `/etc/ggcms` and
+`/var/www/html` are the two checkouts' tracked files, the configuration
+repository's laid over the engine's, as `bin/deploy.sh` copies them. Each
+deployed file is compared by git's blob hash, so nothing in the checkouts is
+read. The groups are:
+
+* **changed:** in git, but different on the host.
+* **missing:** in git, not on the host.
+* **extra:** on the host and in neither repository. The page cache, the
+  stylesheet builds, the data-volume link and secrets don't count
+  (`SourceDrift::extraAllowed()`).
+* **local:** uncommitted changes inside a checkout, which `git pull
+  --ff-only` would refuse to go past.
+
+`--root=`, `--checkout=` and `--config-checkout=` point it elsewhere: on int,
+`--checkout=/mnt/e/GGCMS --config-checkout=/mnt/e/GreenGluonCMS_Unhireable`.
+It exits 1 when anything differs.
+
+**Leftover files**
+
+`find_test_files.php` reads the deployed trees on a host, or both repositories
+from a checkout (`--root=a,b` for others). It names a code file whose name
+holds a word such as test, experiment, beta, scratch, old, tmp or draft, or
+says "working copy" or "copy of". It also names a `.bak`, `.orig` or `~`
+copy, and a file whose first lines say experimental, scratch, throwaway or
+"do not deploy". Words are whole words, so `holdoffhunger` isn't "old".
+`tests/`, `vendor/` and generated trees aren't read, and
+`LeftoverFiles::knownFiles()` lists real files that only sound like
+leftovers. It exits 1 when it names any.
+
+**Credits**
+
+`list_credits.php` lists what ships, from four sources:
+
+* every `composer.lock`;
+* the banner comments of each `dep/` library composer doesn't manage;
+* JavaScript under the document root whose opening comment names a
+  copyright, licence or version;
+* the `OFL-*.txt` files beside the web fonts.
+
+`--all` adds the test tooling. A version or licence the code doesn't state is
+shown as `-`, not guessed.
 
 ### Entries — `scripts/internal/entries/`
 
