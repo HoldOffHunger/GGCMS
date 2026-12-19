@@ -140,7 +140,7 @@
 			$sql = 'SELECT Comment.* FROM Comment JOIN Entry ON Entry.id = Comment.Entryid AND Entry.Publish = 1 WHERE Userid = ? AND Approved = 1 AND Rejected = 0 ';
 			
 			if(isset($args['limit'])) {
-				$sql .= 'LIMIT ' . $args['limit'];
+				$sql .= 'LIMIT ' . (int)$args['limit'];	# cast: LIMIT won't take a bound string (J-420)
 			}
 			
 			$comments = $this->handler->db_access->RunQuery([
@@ -165,7 +165,7 @@
 			$sql = 'SELECT LikeDislike.* FROM LikeDislike JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE Userid = ? ';
 			
 			if(isset($args['limit'])) {
-				$sql .= 'LIMIT ' . $args['limit'];
+				$sql .= 'LIMIT ' . (int)$args['limit'];	# cast: LIMIT won't take a bound string (J-420)
 			}
 			
 			$likedislikes = $this->handler->db_access->RunQuery([

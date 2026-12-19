@@ -399,7 +399,10 @@
 				];
 				$cleansed_limit_results = $this->handler->cleanser->CleanseInput_Integer($cleanse_limit_args);
 				$cleansed_limit = $cleansed_limit_results['cleansedinput'];
-				return ' LIMIT ' . $cleansed_limit;
+				
+					// Cast rather than bound, as ORMSiteMap does: LIMIT will not take a
+					// bound string, and an int cast cannot carry anything but a number (J-420).
+				return ' LIMIT ' . (int)$cleansed_limit;
 			}
 			
 			return '';
@@ -1076,7 +1079,23 @@
 			$field = $args['field'];
 			$fieldtype = $args['fieldtype'];
 			$notin = $args['notin'];
-			$extrawhere = $args['extrawhere'];
+			
+				/*
+					The extra condition was a WHERE fragment its caller wrote
+					("LookupListid = 5"), glued into the SQL as it came.  It is now
+					a field, a value and a type, and the value is bound (J-420).
+					The only caller was dbstatus.php's lookup-list editor.
+				*/
+			
+		#	$extrawhere = $args['extrawhere'];
+			$extra_field = $args['extrafield'] ?? NULL;
+			$extra_value = $args['extravalue'] ?? NULL;
+			$extra_bind = (($args['extrafieldtype'] ?? 's') === 'i' || ($args['extrafieldtype'] ?? 's') === 'int') ? 'i' : 's';
+			$extrawhere = $extra_field ? $extra_field . ' = ?' : '';
+			
+			if(array_key_exists('extrawhere', $args)) {
+				throw new InvalidArgumentException('DeleteOtherRecords() no longer takes extrawhere: pass extrafield, extravalue and extrafieldtype.');
+			}
 			
 			$sql = 'DELETE FROM ' . $type;
 			$sql_bind_string = '';
@@ -1101,10 +1120,17 @@
 				$sql .= ' WHERE ' . $extrawhere;
 			}
 			
+			$record_values = array_values($notin);
+			
+			if($extrawhere) {
+				$sql_bind_string .= $extra_bind;
+				$record_values[] = $extra_value;
+			}
+			
 			$fill_arrays_from_db_args = [
 				'query'=>$sql,
 				'sqlbindstring'=>$sql_bind_string,
-				'recordvalues'=>$notin,
+				'recordvalues'=>$record_values,
 			];
 			return $this->FillArraysFromDB($fill_arrays_from_db_args);
 		}

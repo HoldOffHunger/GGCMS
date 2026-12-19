@@ -199,7 +199,7 @@
 				
 				$sql .= ' ORDER BY RAND() ';
 				
-				$sql .= ' LIMIT ' . $random_word_count;
+				$sql .= ' LIMIT ' . (int)$random_word_count;	# cast: LIMIT won't take a bound string (J-420)
 				
 				$fill_arrays_from_db_args = [
 					'query'=>$sql,

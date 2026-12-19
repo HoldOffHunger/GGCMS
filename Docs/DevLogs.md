@@ -7,6 +7,18 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 19
+
+- Every value now reaches its query bound, or cast to an integer on the line
+  that builds the SQL where MySQL or the builder can't take a placeholder:
+  the LIMITs in `GetRecords()`, the paged ORM queries, search, news, the
+  users pages, the war room and the dictionary; the entry ids in joins and
+  `RAW` lists across the random-records functions, search, transfer and
+  `dbstatus.php`; and `GetRecordsChildren()`'s row range, now bound.
+  `DeleteOtherRecords()` binds its extra condition instead of taking a WHERE
+  fragment, and `dbstatus.php`'s Entry misspelling search binds its pattern.
+  Pages read as before (J-420).
+
 ## 2026, December 18
 
 - Stylesheet builds are no longer deleted. The builder removed a build a

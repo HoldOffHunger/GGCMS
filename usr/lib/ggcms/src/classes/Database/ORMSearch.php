@@ -47,7 +47,7 @@
 			$sql = $this->RankedEntriesSQL(['mode'=>$mode]);
 
 			if($start_index > 0 && $limit > 0) {
-				$sql .= 'LIMIT ' . ($start_index - 1) . ', ' . $limit . ' ';
+				$sql .= 'LIMIT ' . ((int)$start_index - 1) . ', ' . (int)$limit . ' ';	# cast: LIMIT won't take a bound string (J-420)
 			}
 
 			return $this->Fill(['sql'=>$sql . ';', 'term'=>$term]);

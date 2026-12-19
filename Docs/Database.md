@@ -183,6 +183,18 @@ The existing tables broadly follow this, with the two date columns as a
 deliberate tail. `Comment` is the clearest exception — its `text` body sits
 mid-table.
 
+## Every value is bound
+
+Every value is bound; where MySQL won't bind, it's cast to int on the building
+line. LIMIT won't take a bound string, and the `joins` of `GetRecords()` and a
+`RAW` condition are SQL text with nowhere to carry a binding, so an id or a
+count that goes into one of those is cast with `(int)` (or `array_map('intval', …)`
+for a list) on the line that builds the SQL, with a comment saying why. Table
+and column names come from the record description, never from a reader, and stay
+as they are. `DeleteOtherRecords()` takes its extra condition as `extrafield`,
+`extravalue` and `extrafieldtype`, and binds the value; the old `extrawhere`
+fragment is refused (J-420).
+
 ## Joining
 
 **Choose by cardinality, not by taste.**
