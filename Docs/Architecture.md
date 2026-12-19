@@ -407,6 +407,18 @@ Note the two naming schemes in `/etc/ggcms/`: reverse-DNS (`com.revoltlib`) and
 plain (`holdoffhunger.com`). The `ReverseDNSNotation` trait converts between
 them.
 
+### Chosen passwords are screened against breach data
+
+`classes/Security/BreachedPasswords.php` checks a password a user has chosen
+against Have I Been Pwned before it is hashed. The site's
+`CompromisedPasswordPolicy()` (`clonefrom.php`, overridable per site) says what
+happens: `off` (no check and no network call), `warn` (accepted, with a notice)
+or `prevent` (refused; the default). Only the first five hex characters of the
+password's SHA-1 leave the server. If HIBP is down or answers oddly, the password
+is allowed and the failure logged. Any page that sets or changes a password calls
+`Screen(['password'=>…])` first; on 19 December 2026 no page does yet (J-294 will
+add them).
+
 ## Things to know before changing anything
 
 * **`index.php` sets `error_reporting(0)`.** Nothing is displayed and little is

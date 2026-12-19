@@ -7,6 +7,15 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 19
+
+- Chosen passwords can now be screened against Have I Been Pwned's breach data
+  (`BreachedPasswords`), sending only the first five characters of the
+  password's SHA-1. A new per-site global, `CompromisedPasswordPolicy()`, says
+  `off`, `warn` or `prevent`, and is `prevent` everywhere. An outage lets the
+  password through and logs it. Nothing calls it yet: GGCMS has no page where a
+  user sets or changes a password, so the pages J-294 adds will (J-689).
+
 ## 2026, December 18
 
 - Stylesheet builds are no longer deleted. The builder removed a build a
