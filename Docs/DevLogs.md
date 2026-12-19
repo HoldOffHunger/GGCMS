@@ -7,6 +7,23 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 19
+
+- Every table moves to utf8mb4 (J-444). The tables were still utf8mb3, and a
+  few old ones latin1, so an emoji or a rare CJK character typed into a site
+  was quietly saved as something else: on int, every site turned an emoji in
+  an entry's title into a different character, without an error. The schema
+  file and the two tools that create tables now make utf8mb4 tables, and the
+  board's patch converts the live databases table by table.
+- Converting is slow where a table carries a full-text index: kept, the index
+  is updated row by row, and RevoltLib's TextBody ran more than 38 minutes on
+  int without finishing. Dropped, converted and added back, it took 8 minutes
+  and 5.5. The whole conversion takes about an hour on int, a third of it
+  RevoltLib's 1.8 GB InternalServerIssueOld.
+- The workarounds for utf8mb3 stay until production is converted: DBAccess's
+  held collation error, ORM's guard on Entry.Code and LogRedaction's
+  replacement character.
+
 ## 2026, December 18
 
 - Stylesheet builds are no longer deleted. The builder removed a build a

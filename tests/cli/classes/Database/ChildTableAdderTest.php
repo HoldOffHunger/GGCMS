@@ -112,7 +112,7 @@
 				'  PRIMARY KEY (`id`),',
 				'  KEY `Entryid` (`Entryid`),',
 				'  KEY `BuiltFromEntryid` (`BuiltFromEntryid`)',
-				') ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;',
+				') ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;',
 			]), $sql);
 		}
 
