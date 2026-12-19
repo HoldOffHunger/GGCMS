@@ -7,6 +7,18 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 19
+
+- Accounts without a username work properly. Google sign-in gives none,
+  and that's 87 of RevoltLib's 95 accounts. The user panel's "public
+  profile" link put the email address in the URL and found no one; it and
+  the other links to a user's page now go by id when there's no name. Such
+  a user can pick a username on the preferences page, not only in the box
+  on a first comment. Usernames may no longer hold quotes or brackets. A
+  password starting or ending with a space can now sign in, since it's no
+  longer trimmed. The login page says when JavaScript is off, since the
+  Google button needs it (J-294).
+
 ## 2026, December 18
 
 - Stylesheet builds are no longer deleted. The builder removed a build a

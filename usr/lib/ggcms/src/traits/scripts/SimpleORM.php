@@ -31,6 +31,7 @@
 		public $errors;
 		public $master_record;
 		public $username_record_conflict;
+		public $username_problem = '';		# a Usernames::Problem() code for a refused new username (J-294)
 		public $comment_results;
 		public $comments;
 		public $younger_siblings;
@@ -2777,6 +2778,12 @@
 							$comment_definition['IPAddress'] = $_SERVER['REMOTE_ADDR'];
 							
 							if(!$this->authentication_object->user_session['User.Username']) {
+									// Checked before strip_tags(), so '<b>' is refused rather than quietly emptied (J-294)
+								$this->username_problem = Usernames::Problem($this->Param('Username'));
+								if($this->username_problem !== '') {
+									return TRUE;		# nothing saved; the form shows why and keeps the comment
+								}
+								
 								$new_username = strip_tags($this->Param('Username'));
 								
 								if($new_username) {

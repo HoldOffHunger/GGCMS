@@ -88,6 +88,7 @@
 			'Security/Authentication',
 			'Security/HandleInput',
 			'Security/PhishingCharacters',
+			'Security/Usernames',
 		
 		];
 		

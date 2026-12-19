@@ -407,6 +407,27 @@ Note the two naming schemes in `/etc/ggcms/`: reverse-DNS (`com.revoltlib`) and
 plain (`holdoffhunger.com`). The `ReverseDNSNotation` trait converts between
 them.
 
+## Accounts and usernames
+
+Most accounts come from Google sign-in and have an email address but no
+username: 87 of RevoltLib's 95 in December 2026. So:
+
+* **Link a user's page with `gguserurl($user)`, and show their name with
+  `ggusername($user)`** (both in `GlobalFunctions.php`). A user with a
+  username is linked by name; one without is linked by id
+  (`users.php?action=viewuser&userid=7`) and shown as `User #7`, as
+  `users.php` names them. Never put the email address in a link: the user
+  panel did, so the page found no one and the address went into the logs.
+* **A username is chosen once,** in the box on a first comment or on the
+  preferences page, and not changed after: links and comments carry it.
+  `Usernames::Problem()` (`classes/Security/Usernames.php`) is the rule:
+  no quotes, brackets or control characters, at most 60 characters, and
+  not starting with `User #`. It returns a code that each page turns into
+  its own words.
+* **Passwords are read untrimmed.** `Param()` trims every value, so
+  `login.php` reads the password with `query_object->Parameter()`: a
+  password starting or ending with a space could otherwise never sign in.
+
 ## Things to know before changing anything
 
 * **`index.php` sets `error_reporting(0)`.** Nothing is displayed and little is

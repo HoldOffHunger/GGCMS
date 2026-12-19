@@ -29,5 +29,18 @@
 			'invalid_ad'=>'Choose a valid house ad.',
 			'account_restore_failed'=>'The house ad could not be restored. Try again.',
 			'restored'=>'House ad restored.',
+			'username_heading'=>'Username',
+			'username_current'=>'Your username is %s. It\'s shown with your comments.',
+			'username_choose'=>'You don\'t have a username yet. Choose one to show with your comments; your email address never is. It can\'t be changed afterwards.',
+			'username_label'=>'Username',
+			'save_username'=>'Save username',
+			'username_saved'=>'Username saved.',
+			'username_empty'=>'Choose a username.',
+			'username_too_long'=>'Usernames can be at most 60 characters.',
+			'username_characters'=>'Usernames can\'t contain quotes or brackets: " \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'Usernames can\'t start with "User #".',
+			'username_taken'=>'That username is already taken.',
+			'username_already_set'=>'Your username is already set.',
+			'username_failed'=>'The username could not be saved. Try again.',
 		];
 	}
