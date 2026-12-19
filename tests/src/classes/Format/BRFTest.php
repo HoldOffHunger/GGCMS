@@ -43,17 +43,27 @@
 
 			// North American Braille ASCII, the notation the ascii table is written in: each cell's dots
 		private const BRAILLE_ASCII_DOTS = [
-			'"'=>'5', '#'=>'3456', '$'=>'1246', '&'=>'12346', '*'=>'16', '-'=>'36', '.'=>'46', '/'=>'34', '0'=>'356',
-			'4'=>'256', '5'=>'26', '7'=>'2356', '9'=>'35', '<'=>'126', '>'=>'345', '?'=>'1456', '@'=>'4', '\\'=>'1256',
-			'^'=>'45', '_'=>'456', 'a'=>'1', 's'=>'234',
+			'!'=>'2346', '"'=>'5', '#'=>'3456', '$'=>'1246', '%'=>'146', '&'=>'12346', '\''=>'3', '('=>'12356',
+			')'=>'23456', '*'=>'16', '+'=>'346', ','=>'6', '-'=>'36', '.'=>'46', '/'=>'34', '0'=>'356', '1'=>'2',
+			'2'=>'23', '3'=>'25', '4'=>'256', '5'=>'26', '6'=>'235', '7'=>'2356', '8'=>'236', '9'=>'35', ':'=>'156',
+			';'=>'56', '<'=>'126', '='=>'123456', '>'=>'345', '?'=>'1456', '@'=>'4', '['=>'246', '\\'=>'1256',
+			']'=>'12456', '^'=>'45', '_'=>'456', 'a'=>'1', 's'=>'234',
 		];
 
+			// J-704: every key the tables carry, J-695's sixteen symbols and the older punctuation alike
 		public function testTheDottedAndBinaryCellsAreTheAsciiCellsRead() {
 			$handler = new BrailleHandler(['mode'=>'ascii']);
-			foreach(str_split('#$%&+<=>@^_`{|}~') as $symbol) {
+			$keys = array_keys($handler->brailleAsciiSpecialCharacters);
+			sort($keys);
+			foreach(['dotted'=>$handler->brailleSpecialCharacters, 'binary'=>$handler->brailleBinarySpecialCharacters] as $name=>$table) {
+				$table_keys = array_keys($table);
+				sort($table_keys);
+				$this->assertSame($keys, $table_keys, 'the ' . $name . ' table has the ascii table\'s keys');
+			}
+			foreach($handler->brailleAsciiSpecialCharacters as $symbol=>$ascii) {
 				$dotted = '';
 				$binary = '';
-				foreach(str_split($handler->brailleAsciiSpecialCharacters[$symbol]) as $cell) {
+				foreach(str_split($ascii) as $cell) {
 					$dots = self::BRAILLE_ASCII_DOTS[$cell];
 					$bits = 0;
 					foreach(str_split($dots) as $dot) {
@@ -70,6 +80,49 @@
 			$this->assertSame('⠸⠹', $handler->brailleSpecialCharacters['#']);
 			$this->assertSame('⠸⠳', $handler->brailleSpecialCharacters['|']);
 			$this->assertSame('_\\', $handler->brailleAsciiSpecialCharacters['|']);
+		}
+
+			/*
+				J-704: the cells that existed but were wrong, against the Rules of
+				Unified English Braille (third edition, 2024).
+			*/
+
+		public function testThePunctuationIsUEB() {
+			$handler = new BrailleHandler(['mode'=>'dotted']);
+			$ueb = [
+				'(' =>'⠐⠣', ')'=>'⠐⠜',		// 7.1
+				'[' =>'⠨⠣', ']'=>'⠨⠜',		// 7.1
+				'*' =>'⠐⠔',				// 3.3
+				'+' =>'⠐⠖', '='=>'⠐⠶',		// 3.17
+				'\''=>'⠄', '’'=>'⠄',		// 7.6.6
+				'-' =>'⠤', '—'=>'⠠⠤',		// 7.2, 7.2.4
+				'"' =>'⠴', 'opening double quote'=>'⠦',		// 7.6.1
+			];
+			foreach($ueb as $symbol=>$cell) {
+				$this->assertSame($cell, $handler->brailleSpecialCharacters[$symbol], $symbol);
+			}
+			foreach($handler->brailleSpecialCharacters as $symbol=>$cell) {
+				$this->assertSame(1, preg_match('/\A[\x{2800}-\x{283F}]+\z/u', $cell), $symbol . ' is six-dot braille');
+			}
+			$this->assertSame('"<SIC">', trim($this->converted(['mode'=>'ascii', 'text'=>'(sic)'])['output']), 'the parentheses differ in ascii');
+		}
+
+		public function testEachDoubleQuoteIsOpeningOrClosingByItsPlace() {
+			$cases = [
+				'"Why?" he asked.' =>		'⠦⠠⠺⠓⠽⠦⠴ ⠓⠑ ⠁⠎⠅⠑⠙⠲',
+				'("To be")' =>			'⠐⠣⠦⠠⠞⠕ ⠃⠑⠴⠐⠜',
+				'--"Yes," she said' =>		'⠤⠤⠦⠠⠽⠑⠎⠂⠴ ⠎⠓⠑ ⠎⠁⠊⠙',
+				'theory."[2]' =>		'⠞⠓⠑⠕⠗⠽⠲⠴⠨⠣⠼⠃⠨⠜',
+				'an"irreducible minimum"' =>	'⠁⠝⠘⠦⠊⠗⠗⠑⠙⠥⠉⠊⠃⠇⠑ ⠍⠊⠝⠊⠍⠥⠍⠴',
+				'forget the " at the end' =>	'⠋⠕⠗⠛⠑⠞ ⠞⠓⠑ ⠘⠴ ⠁⠞ ⠞⠓⠑ ⠑⠝⠙',
+			];
+			foreach($cases as $text=>$dotted) {
+				$this->assertSame($dotted, trim($this->converted(['mode'=>'dotted', 'text'=>$text])['output']), $text);
+			}
+			foreach(['ascii', 'binary'] as $mode) {
+				$this->assertSame([], $this->converted(['mode'=>$mode, 'text'=>implode(' ', array_keys($cases))])['errors'], $mode);
+			}
+			$this->assertSame('8,HI0', trim($this->converted(['mode'=>'ascii', 'text'=>'"Hi"'])['output']));
 		}
 
 		public function testTheSymbolsNeverJoinAContraction() {
