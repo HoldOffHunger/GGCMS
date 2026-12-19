@@ -19,6 +19,10 @@
 
 		The words are bound parameters. The mode is only ever one of the two
 		names SearchMode() returns, never the request itself.
+
+		A language (J-267) keeps only text bodies in that language, and
+		titles of entries that have one. It is bound too, and only ever a
+		code SearchLanguage() accepted.
 	*/
 
 	class ORMSearch {
@@ -44,13 +48,15 @@
 			$start_index = isset($args['startindex']) ? (int)$args['startindex'] : 0;
 			$limit = isset($args['endindex']) ? (int)$args['endindex'] : 0;
 
-			$sql = $this->RankedEntriesSQL(['mode'=>$mode]);
+			$language = $this->SearchLanguage(['language'=>isset($args['language']) ? $args['language'] : '']);
+
+			$sql = $this->RankedEntriesSQL(['mode'=>$mode, 'language'=>$language]);
 
 			if($start_index > 0 && $limit > 0) {
 				$sql .= 'LIMIT ' . ($start_index - 1) . ', ' . $limit . ' ';
 			}
 
-			return $this->Fill(['sql'=>$sql . ';', 'term'=>$term]);
+			return $this->Fill(['sql'=>$sql . ';', 'term'=>$term, 'values'=>$this->RankedEntriesValues(['term'=>$term, 'language'=>$language])]);
 		}
 
 			// SearchResultsCount()
@@ -62,8 +68,9 @@
 
 		public function SearchResultsCount($args) {
 			$mode = $this->SearchMode(['mode'=>isset($args['mode']) ? $args['mode'] : '']);
-			$sql = 'SELECT COUNT(*) AS count FROM (' . $this->RankedEntriesSQL(['mode'=>$mode]) . ') AS found;';
-			$results = $this->Fill(['sql'=>$sql, 'term'=>$args['searchterm']]);
+			$language = $this->SearchLanguage(['language'=>isset($args['language']) ? $args['language'] : '']);
+			$sql = 'SELECT COUNT(*) AS count FROM (' . $this->RankedEntriesSQL(['mode'=>$mode, 'language'=>$language]) . ') AS found;';
+			$results = $this->Fill(['sql'=>$sql, 'term'=>$args['searchterm'], 'values'=>$this->RankedEntriesValues(['term'=>$args['searchterm'], 'language'=>$language])]);
 
 			if(!$results || !isset($results[0]['count'])) {
 				return 0;
@@ -82,6 +89,44 @@
 			}
 
 			return 'NATURAL LANGUAGE';
+		}
+
+			// SearchLanguage()
+			// Tests: ORMSearchTest::testSearchLanguage()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
+			/*
+				A language code as TextBody.Language holds them (en, pt-BR,
+				zh-Hans), or '' for every language.
+			*/
+
+		public function SearchLanguage($args) {
+			$language = isset($args['language']) ? trim((string)$args['language']) : '';
+
+			if(!preg_match('/\A[a-z]{2,3}(-[A-Za-z0-9]{2,8})?\z/', $language)) {
+				return '';
+			}
+
+			return $language;
+		}
+
+			// RankedEntriesValues()
+			// Tests: ORMSearchTest::testSearchInOneLanguage()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
+			/*
+				The bound values, in the order RankedEntriesSQL() asks for
+				them: the term for every word placeholder, the language after
+				each half's MATCH.
+			*/
+
+		public function RankedEntriesValues($args) {
+			$term = (string)$args['term'];
+			$language = isset($args['language']) ? (string)$args['language'] : '';
+
+			if($language === '') {
+				return array_fill(0, 7, $term);
+			}
+
+			return [$term, $term, $term, $term, $term, $language, $term, $term, $language];
 		}
 
 			// BooleanSearchTerm()
@@ -248,6 +293,7 @@
 
 		public function RankedEntriesSQL($args) {
 			$mode = $this->SearchMode(['mode'=>$args['mode']]);
+			$language = $this->SearchLanguage(['language'=>isset($args['language']) ? $args['language'] : '']);
 			$weight = (int)$this->title_weight;
 			$exact = (int)$this->exact_title_bonus;
 
@@ -271,6 +317,11 @@
 			$sql .= 'LEFT JOIN Assignment place ON place.Childid = Entry.id ';
 			$sql .= 'LEFT JOIN (' . $directory . ') AS directory ON directory.parent_id = place.Parentid ';
 			$sql .= 'WHERE Entry.Publish = 1 AND MATCH(Entry.Title, Entry.Subtitle) AGAINST (? IN ' . $mode . ' MODE) ';
+
+			if($language !== '') {
+				$sql .= 'AND EXISTS (SELECT 1 FROM TextBody spoken WHERE spoken.Entryid = Entry.id AND spoken.Language = ?) ';
+			}
+
 			$sql .= 'UNION ALL ';
 			$sql .= 'SELECT Entry.id AS id, ';
 			$sql .= '0 AS exact_score, ';
@@ -280,6 +331,11 @@
 			$sql .= 'FROM TextBody ';
 			$sql .= 'JOIN Entry ON Entry.id = TextBody.Entryid AND Entry.Publish = 1 ';
 			$sql .= 'WHERE MATCH(TextBody.Text) AGAINST (? IN ' . $mode . ' MODE)';
+
+			if($language !== '') {
+				$sql .= ' AND TextBody.Language = ?';
+			}
+
 			$sql .= ') AS parts ';
 			$sql .= 'GROUP BY parts.id ';
 			$sql .= 'HAVING score > 0 ';

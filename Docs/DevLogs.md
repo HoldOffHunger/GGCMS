@@ -7,6 +7,22 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 19
+
+- Search remembers what readers look for, without remembering readers. Each
+  search that finds something adds one to its term in a new `SearchTerm`
+  table, by the day only; a reload or the next page carries `counted=1` and
+  is not counted twice. A nightly script turns the popular terms into a
+  static file the search boxes fetch once, on first focus, so suggestions
+  cost PHP nothing. Results show how well each matched, as a percentage of
+  the best result. A reader's own recent searches stay in their browser and
+  can be forgotten with one click. The empty search page offers the site's
+  sections as starting searches. On int, fifty recordings took 178 ms
+  together, under 4 ms each.
+- A language filter is built but shown nowhere yet. RevoltLib's texts are
+  15,078 English, two Turkish and one Polish, so no site is multilingual
+  enough to need it.
+
 ## 2026, December 18
 
 - Stylesheet builds are no longer deleted. The builder removed a build a

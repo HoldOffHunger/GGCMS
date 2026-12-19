@@ -59,6 +59,34 @@
 			$this->assertSame(['mutual aid', 'mutual aid', 'mutual aid', 'mutual aid', 'mutual aid', 'mutual aid', 'mutual aid'], $database->calls[0]['recordvalues']);
 		}
 
+		public function testSearchLanguage() {
+			[$search] = $this->orm();
+
+			$this->assertSame('en', $search->SearchLanguage(['language'=>'en']));
+			$this->assertSame('pt-BR', $search->SearchLanguage(['language'=>'pt-BR']));
+			$this->assertSame('zh-Hans', $search->SearchLanguage(['language'=>'zh-Hans']));
+			$this->assertSame('', $search->SearchLanguage(['language'=>"en' OR 1=1"]));
+			$this->assertSame('', $search->SearchLanguage(['language'=>'']));
+		}
+
+		public function testSearchInOneLanguage() {
+			[$search, $database] = $this->orm();
+
+			$search->Search(['searchterms'=>['bakunin'], 'startindex'=>1, 'endindex'=>10, 'language'=>'tr']);
+			$sql = $database->calls[0]['query'];
+
+			$this->assertStringContainsString('AND EXISTS (SELECT 1 FROM TextBody spoken WHERE spoken.Entryid = Entry.id AND spoken.Language = ?)', $sql);
+			$this->assertStringContainsString('AND TextBody.Language = ?', $sql);
+			$this->assertSame(substr_count($sql, '?'), count($database->calls[0]['recordvalues']));
+			$this->assertSame(['bakunin', 'bakunin', 'bakunin', 'bakunin', 'bakunin', 'tr', 'bakunin', 'bakunin', 'tr'], $database->calls[0]['recordvalues']);
+
+			$search->SearchResultsCount(['searchterm'=>'bakunin', 'language'=>'tr']);
+			$this->assertSame(substr_count($database->calls[1]['query'], '?'), count($database->calls[1]['recordvalues']));
+
+			$search->Search(['searchterms'=>['bakunin'], 'language'=>"x' OR 1=1"]);
+			$this->assertStringNotContainsString('Language = ?', $database->calls[2]['query'], 'an unusable code is no filter at all');
+		}
+
 		public function testSearchMode() {
 			[$search, $database] = $this->orm();
 

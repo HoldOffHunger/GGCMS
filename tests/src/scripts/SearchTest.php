@@ -105,6 +105,56 @@
 			$this->assertTrue($search->TitleHasSearchWord(['title'=>'The Kroptkin papers', 'words'=>['Kroptkin']]));
 		}
 
+		public function testMatchPercent() {
+			$search = $this->search();
+
+			$this->assertSame(100, $search->MatchPercent(['score'=>420.5, 'top'=>420.5]));
+			$this->assertSame(50, $search->MatchPercent(['score'=>210.25, 'top'=>420.5]));
+			$this->assertSame(1, $search->MatchPercent(['score'=>0.001, 'top'=>420.5]), 'a match is never 0%');
+			$this->assertSame(0, $search->MatchPercent(['score'=>5, 'top'=>0]));
+			$this->assertSame(100, $search->MatchPercent(['score'=>500, 'top'=>420.5]), 'never over 100%');
+		}
+
+		public function testSearchPageHref() {
+			$search = $this->search();
+			$search->search_term = 'mutual aid';
+			$search->perpage = 20;
+			$search->search_language = '';
+
+			$this->assertSame('search.php?search=mutual+aid&page=2&perpage=20&counted=1', $search->SearchPageHref(['page'=>2]));
+
+			$search->search_language = 'tr';
+			$this->assertSame('search.php?search=mutual+aid&page=2&perpage=20&textlanguage=tr&counted=1', $search->SearchPageHref(['page'=>2]));
+		}
+
+		public function testStartingSearchHref() {
+			$search = $this->search();
+
+			$this->assertSame('search.php?search=Anarchism&counted=1', $search->StartingSearchHref(['term'=>'Anarchism']));
+		}
+
+		public function testSetSearchLanguage() {
+			$search = $this->search();
+			$search->search_languages = ['en', 'tr'];
+			$search->query_object = new class {
+				public $values = [];
+
+				public function Parameter($args) {
+					return isset($this->values[$args['parameter']]) ? $this->values[$args['parameter']] : '';
+				}
+			};
+
+			$search->query_object->values['textlanguage'] = 'tr';
+			$this->assertSame('tr', $search->SetSearchLanguage());
+
+			$search->query_object->values['textlanguage'] = 'xx';
+			$this->assertSame('', $search->SetSearchLanguage(), 'only one of the site\'s own languages');
+
+			$search->search_languages = [];
+			$search->query_object->values['textlanguage'] = 'tr';
+			$this->assertSame('', $search->SetSearchLanguage(), 'no languages, no filter');
+		}
+
 		public function testGetHTMLFormatData_Robots() {
 			$search = $this->search();
 
