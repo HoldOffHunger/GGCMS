@@ -1981,7 +1981,7 @@
 				$definition['RAW'] = [
 						'Entryid'=>[
 							'NOT IN',
-							'(' . implode(',', $this->where['value']) . ')',
+							'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					];
 			}
@@ -1990,7 +1990,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = LikeDislike.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = LikeDislike.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = LikeDislike.Entryid AND Entry.Publish = 1',
 					],
 				],
@@ -2038,7 +2038,7 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
@@ -2048,7 +2048,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = EventDate.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = EventDate.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = EventDate.Entryid AND Publish = 1',
 					],
 				],
@@ -2066,14 +2066,14 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
 			
 			$joins = [
 				'JOIN'=>[
-					'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = TextBody.Entryid',
+					'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = TextBody.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 					'Entry'=>'Entry.id = TextBody.Entryid AND Entry.Publish = 1',
 				],
 			];
@@ -2119,7 +2119,7 @@
 					'RAW'=>[
 						'TextBody.id'=>[
 							'IN',
-							'(' . implode(',', $textbody_ids) . ')',
+							'(' . implode(',', array_map('intval', $textbody_ids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],
@@ -2141,7 +2141,7 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
@@ -2151,7 +2151,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = Description.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = Description.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = Description.Entryid AND Entry.Publish = 1',
 					],
 				],
@@ -2170,7 +2170,7 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
@@ -2180,7 +2180,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = Quote.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = Quote.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = Quote.Entryid AND Entry.Publish = 1',
 					],
 				],
@@ -2199,7 +2199,7 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
@@ -2209,7 +2209,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = Image.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = Image.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = Image.Entryid AND Entry.Publish = 1',
 					],
 				],
@@ -2228,14 +2228,14 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
 			
 			$joins = [
 				'JOIN'=>[
-					'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = Tag.Entryid',
+					'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = Tag.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 					'Entry'=>'Entry.id = Tag.Entryid AND Entry.Publish = 1',
 				],
 			];
@@ -2295,7 +2295,7 @@
 					'RAW'=>[
 						'Tag.id'=>[
 							'IN',
-							'(' . implode(',', $tag_ids) . ')',
+							'(' . implode(',', array_map('intval', $tag_ids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],
@@ -3012,7 +3012,7 @@
 					'RAW'=>[
 						'id'=>[
 							'IN',
-							'(' . implode(',', $userids) . ')',
+							'(' . implode(',', array_map('intval', $userids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],
@@ -3062,7 +3062,7 @@
 					'RAW'=>[
 						'id'=>[
 							'IN',
-							'(' . implode(',', $entryids) . ')',
+							'(' . implode(',', array_map('intval', $entryids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],
@@ -3114,7 +3114,7 @@
 					'RAW'=>[
 						'id'=>[
 							'IN',
-							'(' . implode(',', $entryids) . ')',
+							'(' . implode(',', array_map('intval', $entryids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],

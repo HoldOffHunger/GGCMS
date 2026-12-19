@@ -190,7 +190,7 @@
 				$sql .= 'WHERE Entry.Publish = 1 ';
 				$sql .= 'GROUP BY Entry.id, ChildAssignment.id, GrandChildAssignment.id ';
 				$sql .= 'ORDER BY Entry.OriginalCreationDate DESC ';
-				$sql .= 'LIMIT ' . $this->maxRecordsToReturn();
+				$sql .= 'LIMIT ' . (int)$this->maxRecordsToReturn();	# cast: LIMIT won't take a bound string (J-420)
 			} else {
 				$sql .= 'SELECT Entry.*, COUNT(ChildAssignment.id) as Count, Assignment.id as PermaLinkid ';
 				
@@ -202,7 +202,7 @@
 				$sql .= 'WHERE Entry.Publish = 1 ';
 				$sql .= 'GROUP BY Entry.id, Assignment.id ';
 				$sql .= 'ORDER BY Entry.OriginalCreationDate DESC ';
-				$sql .= 'LIMIT ' . $this->maxRecordsToReturn();
+				$sql .= 'LIMIT ' . (int)$this->maxRecordsToReturn();	# cast: LIMIT won't take a bound string (J-420)
 				
 				$sql_args[] = $this->entry['id'];
 			}

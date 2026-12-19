@@ -132,7 +132,7 @@
 					'RAW'=>[
 						'id'=>[
 							'IN',
-							'(' . implode(',', $entry_ids) . ')',
+							'(' . implode(',', array_map('intval', $entry_ids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],
