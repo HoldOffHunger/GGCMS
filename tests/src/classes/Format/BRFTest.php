@@ -163,6 +163,52 @@
 			$this->assertSame(',D",-', $this->pageInBraille(['mode'=>'ascii', 'html'=>'D⸺']), 'the long dash in ascii');
 		}
 
+			/*
+				J-714: numeric mode as UEB 6 has it.  Every digit of a word that
+				was not digits alone took a number sign of its own, so 1789,
+				read as four one-digit numbers; and every zero went missing,
+				because empty() takes "0" for nothing.
+			*/
+
+		public function testEachNumberTakesOneNumberSign() {
+			$cases = [
+				'1789,' =>	'⠼⠁⠛⠓⠊⠂',		// 6.2.1: a comma or full stop keeps numeric mode
+				'3,500' =>	'⠼⠉⠂⠑⠚⠚',
+				'8.93' =>	'⠼⠓⠲⠊⠉',
+				'62' =>		'⠼⠋⠃',
+				'9-10' =>	'⠼⠊⠤⠼⠁⠚',		// 6.3.1: anything else ends it
+				'1914–18' =>	'⠼⠁⠊⠁⠙⠠⠤⠼⠁⠓',
+				'7:30' =>	'⠼⠛⠒⠼⠉⠚',
+				'7(2)' =>	'⠼⠛⠐⠣⠼⠃⠐⠜',
+				'[1]' =>	'⠨⠣⠼⠁⠨⠜',
+				'1960s' =>	'⠼⠁⠊⠋⠚⠎',
+				'3b' =>		'⠼⠉⠰⠃',		// 6.5.2: a to j after a digit takes the grade 1 indicator
+				'4.b' =>	'⠼⠙⠲⠰⠃',
+				'3m' =>		'⠼⠉⠍',
+				'3B' =>		'⠼⠉⠠⠃',
+				'fn43a' =>	'⠋⠝⠼⠙⠉⠰⠁',
+				'100' =>	'⠼⠁⠚⠚',		// the zeros
+				'0' =>		'⠼⠚',
+				'x0y' =>	'⠭⠼⠚⠽',
+			];
+			foreach($cases as $html=>$dotted) {
+				$this->assertSame($dotted, $this->pageInBraille(['mode'=>'dotted', 'html'=>$html]), $html);
+			}
+			$this->assertSame('#c;B #aghi1 #j', $this->pageInBraille(['mode'=>'ascii', 'html'=>'3b 1789, 0']), 'ascii');
+			$this->assertSame('010111110000000101101000(space)', $this->pageInBraille(['mode'=>'binary', 'html'=>'3b']), 'binary');
+			$brf = $this->newWithoutConstructor(['class'=>'BRF']);
+			$text = $brf->BrailleText(['html'=>implode(' ', array_keys($cases))]);
+			foreach(['ascii', 'dotted', 'binary'] as $mode) {
+				$this->assertSame([], $this->converted(['mode'=>$mode, 'text'=>$text])['errors'], $mode);
+			}
+		}
+
+		public function testAQuoteAfterAHyphenOpensAWord() {	// 2.6.1, as after a dash or a space
+			$this->assertSame('⠎⠕⠤⠦⠉⠁⠇⠇⠑⠙⠴', $this->pageInBraille(['mode'=>'dotted', 'html'=>'so-"called"']));
+			$this->assertSame('⠓⠊⠍⠎⠑⠇⠋⠤⠤⠦⠓⠁⠧⠑', $this->pageInBraille(['mode'=>'dotted', 'html'=>'himself--"have']));
+			$this->assertSame('⠠⠙⠐⠠⠤⠦⠭⠴', $this->pageInBraille(['mode'=>'dotted', 'html'=>'D⸺"x"']), 'after the long dash');
+		}
+
 		public function testTheSymbolsNeverJoinAContraction() {
 			$this->assertSame('C@aR', trim($this->converted(['mode'=>'ascii', 'text'=>'c@r'])['output']));
 			$this->assertSame('#eN', trim($this->converted(['mode'=>'ascii', 'text'=>'5n'])['output']));
