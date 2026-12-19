@@ -115,6 +115,13 @@
 				'theory."[2]' =>		'⠞⠓⠑⠕⠗⠽⠲⠴⠨⠣⠼⠃⠨⠜',
 				'an"irreducible minimum"' =>	'⠁⠝⠘⠦⠊⠗⠗⠑⠙⠥⠉⠊⠃⠇⠑ ⠍⠊⠝⠊⠍⠥⠍⠴',
 				'forget the " at the end' =>	'⠋⠕⠗⠛⠑⠞ ⠞⠓⠑ ⠘⠴ ⠁⠞ ⠞⠓⠑ ⠑⠝⠙',
+					// a quote starting a word opens, whatever follows it (entry-14048, entry-1616)
+				'anything: "--so speaks' =>	'⠁⠝⠽⠞⠓⠊⠝⠛⠒ ⠦⠤⠤⠎⠕ ⠎⠏⠑⠁⠅⠎',
+				'"...and' =>			'⠦⠲⠲⠲⠁⠝⠙',
+				'"(sic)"' =>			'⠦⠐⠣⠎⠊⠉⠐⠜⠴',
+				'"!Kung' =>			'⠦⠖⠠⠅⠥⠝⠛',
+				'lamented, ". . . has' =>	'⠇⠁⠍⠑⠝⠞⠑⠙⠂ ⠘⠦⠲ ⠲ ⠲ ⠓⠁⠎',
+				'state " --that is' =>		'⠎⠞⠁⠞⠑ ⠘⠴ ⠤⠤⠞⠓⠁⠞ ⠊⠎',
 			];
 			foreach($cases as $text=>$dotted) {
 				$this->assertSame($dotted, trim($this->converted(['mode'=>'dotted', 'text'=>$text])['output']), $text);
