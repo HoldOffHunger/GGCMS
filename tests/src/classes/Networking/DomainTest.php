@@ -31,6 +31,15 @@
 				[['HTTP_HOST'=>'localhost', 'SERVER_NAME'=>'localhost'], ['domain'=>'earthfluent.com'], 'earthfluent.com', 'earthfluent'],
 				[['HTTP_HOST'=>'localhost', 'SERVER_NAME'=>'localhost'], ['domain'=>'php.x/../../etc/passwd'], 'localhost', 'localhost'],
 				[['HTTP_HOST'=>'revoltlib.com', 'SERVER_NAME'=>'revoltlib.com'], ['domain'=>'earthfluent.com'], 'revoltlib.com', 'revoltlib'],
+					# J-705: int's per-site address is the site, settings and database alike
+				[['HTTP_HOST'=>'earthfluent.com.localhost', 'SERVER_NAME'=>'earthfluent.com.localhost'], [], 'earthfluent.com', 'earthfluent'],
+				[['HTTP_HOST'=>'www.revoltlib.com.localhost', 'SERVER_NAME'=>'www.revoltlib.com.localhost'], [], 'revoltlib.com', 'revoltlib'],
+				[['HTTP_HOST'=>'EarthFluent.com.LocalHost.', 'SERVER_NAME'=>'EarthFluent.com.LocalHost.'], [], 'EarthFluent.com', 'EarthFluent'],
+					# Not a site under .localhost: left as they are
+				[['HTTP_HOST'=>'earthfluent.localhost', 'SERVER_NAME'=>'earthfluent.localhost'], [], 'earthfluent.localhost', 'earthfluent'],
+				[['HTTP_HOST'=>'localhost.example.com', 'SERVER_NAME'=>'localhost.example.com'], [], 'localhost.example.com', 'localhost'],
+				[['HTTP_HOST'=>'earthfluent.com.localhost.example.com', 'SERVER_NAME'=>'earthfluent.com.localhost.example.com'], [], 'earthfluent.com.localhost.example.com', 'earthfluent'],
+				[['HTTP_HOST'=>'earthfluent.com.localhost', 'SERVER_NAME'=>'earthfluent.com.localhost'], ['domain'=>'revoltlib.com'], 'earthfluent.com', 'earthfluent'],
 			];
 
 			foreach($cases as [$server, $get, $expected_domain, $expected_host]) {
@@ -42,6 +51,34 @@
 
 				$this->assertSame($expected_domain, $domain->primary_domain, json_encode([$server, $get]));
 				$this->assertSame($expected_host, $domain->host, 'the database label follows the domain');
+			}
+		}
+
+			/*
+				J-705: on int's per-site address the site is the real one, but
+				an address built for the visitor keeps .localhost and its port,
+				so a redirect on int never lands on production.
+			*/
+
+		public function testAddressesKeepTheLocalhostSuffix() {
+			$cases = [
+				[['HTTP_HOST'=>'revoltlib.com.localhost:8000', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>''], '.localhost:8000', 'http://revoltlib.com.localhost:8000'],
+				[['HTTP_HOST'=>'revoltlib.com.localhost', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>''], '.localhost', 'http://revoltlib.com.localhost'],
+				[['HTTP_HOST'=>'revoltlib.com.localhost:x', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>''], '.localhost', 'http://revoltlib.com.localhost'],
+				[['HTTP_HOST'=>'revoltlib.com', 'SERVER_NAME'=>'revoltlib.com', 'HTTPS'=>'on'], '', 'https://revoltlib.com'],
+			];
+
+			foreach($cases as [$server, $suffix, $address]) {
+				$_SERVER = $server;
+				$_GET = [];
+
+				$domain = $this->newDomain();
+				$domain->address_suffix = '';
+				$domain->SetPrimaryDomain();
+
+				$this->assertSame('revoltlib.com', $domain->primary_domain_lowercased, 'the site is the real one');
+				$this->assertSame($suffix, $domain->address_suffix, json_encode($server));
+				$this->assertSame($address, $domain->GetPrimaryDomain(['lowercased'=>1, 'secure'=>0, 'www'=>0, 'domain'=>'']), json_encode($server));
 			}
 		}
 

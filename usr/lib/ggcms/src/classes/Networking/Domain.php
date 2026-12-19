@@ -6,6 +6,7 @@
 		public $host;
 		public $primary_domain;
 		public $primary_domain_lowercased;
+		public $address_suffix = '';		# '.localhost:8000' on int's per-site address, else empty (J-705)
 		
 		public function __construct($args) {
 			$this->handler = $args['handler'];
@@ -40,6 +41,29 @@
 				$server_name = $_GET['domain'];
 			} else {
 				$server_name = $_SERVER['SERVER_NAME'];
+			}
+			
+				/*
+					A name under .localhost is the site of the same name
+					without it.  The suffix means only this machine (RFC
+					6761), so no visitor arrives on one; int answers
+					earthfluent.com.localhost:8000 for earthfluent.com, and
+					until 18 Dec 2026 the database followed the first piece
+					while the settings were looked for under
+					localhost.com.earthfluent and never found.  Only the
+					suffix goes, and only from a name with a dot left before
+					it, so it reaches no site its own name wouldn't (J-705).
+					
+					The suffix, with the port the visitor used, is kept in
+					address_suffix: addresses built for the visitor put it
+					back, so a redirect on int stays on int instead of
+					sending them to production.
+				*/
+			
+			if(preg_match('#\A([^.]+\.[^:]+?)\.localhost\.?\z#i', (string)$server_name, $matches)) {
+				$server_name = $matches[1];
+				$port = explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''), 2)[1] ?? '';
+				$this->address_suffix = '.localhost' . (ctype_digit($port) ? ':' . $port : '');
 			}
 			
 			$server_name_pieces = explode('.', $server_name);
@@ -95,9 +119,9 @@
 			if($args['domain']) {
 				$primary_domain .= $args['domain'];
 			} elseif($args['lowercased'] || $args['lowercase']) {
-				$primary_domain .= $this->primary_domain_lowercased;
+				$primary_domain .= $this->primary_domain_lowercased . $this->address_suffix;
 			} else {
-				$primary_domain .= $this->primary_domain;
+				$primary_domain .= $this->primary_domain . $this->address_suffix;
 			}
 			
 			return $primary_domain;

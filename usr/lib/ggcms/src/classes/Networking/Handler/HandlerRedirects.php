@@ -167,7 +167,7 @@
 					$redirect_url = 'http://';
 				}
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				$redirect_url .= $this->RequestPath();
 				
@@ -186,7 +186,7 @@
 					$redirect_url = 'http://';
 				}
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				$redirect_url .= $this->RequestPath();
 				
@@ -453,7 +453,7 @@
 					$redirect_url .= 'http://';
 				}
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				if(isset($this->handler->script->script->redirect_base)) {
 					$redirect_url .= $this->handler->script->script->redirect_base;
@@ -511,7 +511,7 @@
 				$redirect_url .= 'http://';
 			}
 			
-			$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+			$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 			
 			$new_dir = $this->RequestPath();
 			$new_dir = preg_replace("/[\/]+/", '/', $new_dir);
@@ -587,7 +587,7 @@
 				$redirect_url .= 'http://';
 			}
 
-			$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+			$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 			$redirect_url .= $canonical_path;
 
 			if(strlen($request_query)) {
@@ -702,7 +702,7 @@
 					$redirect_url .= 'http://';
 				}
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				$redirect_url .= $new_url . $trailing_slash;
 				
@@ -1392,7 +1392,7 @@
 			} else {
 				$redirect_url .= 'http://';
 			}
-			$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+			$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 			
 			$entry_record_count = count($entry_records['parents']);
 			for($i = 0; $i < $entry_record_count; $i++) {
