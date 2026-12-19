@@ -1,5 +1,5 @@
 {
-	"about": "How Polish verb forms are read out of the Wiktionary dump and turned into lessons. make_forms.py uses `slots`; make_form_lessons.py uses the rest. Everything Polish about the conjugation system lives in this one file. Written by Claude with Ben on 16 November 2026, alongside the Russian one. Polish works as Russian does: no subject word is needed, the before matches who did it (czytałem for a man, czytałam for a woman, so the table's before is a man's except in the row for she), and verbs come in pairs for doing and done. Two things are the dictionary's. Its Polish tables do not say I or you: the first form under a tag is I and the second is you, so a slot can ask for the nth. And it lists some lines that are not forms to teach (-(e)m czytał, niech czytam), which are skipped by how they begin. It names a partner for fewer verbs than the Russian one does, so fewer tables have the 'finished' columns.",
+	"about": "How Polish verb forms are read out of the Wiktionary dump and turned into lessons. make_forms.py uses `slots`; make_form_lessons.py uses the rest. Everything Polish about the conjugation system lives in this one file. Written by Claude with Ben on 16 November 2026, alongside the Russian one. Polish works as Russian does: no subject word is needed, the before matches who did it (czytałem for a man, czytałam for a woman, so the table's before is a man's except in the row for she), and verbs come in pairs for doing and done. Two things are the dictionary's. Its Polish tables do not say I or you: the first form under a tag is I and the second is you, so a slot can ask for the nth. And it lists some lines that are not forms to teach (-(e)m czytał, niech czytam), which are skipped by how they begin. It names a partner for fewer verbs than the Russian one does, so fewer tables have the 'finished' columns. A verb flagged `partner-command` (J-702) takes its positive commands from its partner as well, through two internal slots that verb pages do not show: Znajdź!, Znajdźcie!.",
 	"language": "polish",
 	"translation_language": "pl",
 	"dump": "kaikki.org-dictionary-Polish.jsonl",
@@ -56,7 +56,9 @@
 		{"features": {"command": "yes", "who": "you-all"}, "tags": ["imperative", "plural"], "without": ["third-person"], "nth": 1},
 		{"features": {"command": "yes", "who": "you", "not": "yes"}, "tags": ["imperative", "singular"], "without": ["third-person"], "shown": "nie {}"},
 		{"features": {"command": "yes", "who": "we"}, "tags": ["imperative", "plural"], "without": ["third-person"]},
-		{"features": {"command": "yes", "who": "we", "done": "yes", "internal": "yes"}, "partner": {"command": "yes", "who": "we"}}
+		{"features": {"command": "yes", "who": "we", "done": "yes", "internal": "yes"}, "partner": {"command": "yes", "who": "we"}},
+		{"features": {"command": "yes", "who": "you", "done": "yes", "internal": "yes"}, "partner": {"command": "yes", "who": "you"}},
+		{"features": {"command": "yes", "who": "you-all", "done": "yes", "internal": "yes"}, "partner": {"command": "yes", "who": "you-all"}}
 	],
 
 	"endings": {
@@ -120,20 +122,28 @@
 					{"english": "{Base}! said to more than one person", "features": {"command": "yes", "who": "you-all"}, "wrap": "{}!", "capital": true},
 					{"english": "Do not {base}!", "features": {"command": "yes", "who": "you", "not": "yes"}, "wrap": "Nie {}!", "words": ["Nie"], "from": 1},
 					{"english": "Let's {base}!", "features": {"command": "yes", "who": "we", "done": "yes", "internal": "yes"}, "wrap": "{}!", "capital": true, "says": {"command": "yes", "who": "we"}}
+				 ]},
+				{"if_flag": "partner-command",
+				 "description": "To a friend: {1} To more than one person: {2} These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts nie in front: {3} Let's comes from the partner too: {4}",
+				 "rows": [
+					{"english": "{Base}!", "features": {"command": "yes", "who": "you", "done": "yes", "internal": "yes"}, "wrap": "{}!", "capital": true, "says": {"command": "yes", "who": "you"}},
+					{"english": "{Base}! said to more than one person", "features": {"command": "yes", "who": "you-all", "done": "yes", "internal": "yes"}, "wrap": "{}!", "capital": true, "says": {"command": "yes", "who": "you-all"}},
+					{"english": "Do not {base}!", "features": {"command": "yes", "who": "you", "not": "yes"}, "wrap": "Nie {}!", "words": ["Nie"], "from": 1},
+					{"english": "Let's {base}!", "features": {"command": "yes", "who": "we", "done": "yes", "internal": "yes"}, "wrap": "{}!", "capital": true, "says": {"command": "yes", "who": "we"}}
 				 ]}
 			]
 		}
 	},
 
 	"verbs": {
-		"about": "The verbs lessons are made for, most used first, each with the English the learner reads: base, she-form, before, and the ing form. Part 1 of every job is the grid's own lesson, so the first verb here is Part 2. Every one is the doing verb of its pair. `stative` verbs sound wrong in English as a bare command ('Know!'), and are left out of that job; `no-command` leaves out the commands that are right and that nobody says. Left out on purpose: być, which needs a lesson of its own; móc and musieć, which are the want-can-must job; czytać, whose English is the same now and before; and the verbs said with się (uczyć się), which wait for their own recipe. `finished` (17 Nov 2026): the verb's partner says its before, its later and its let's (znalazłem, znajdę, Znajdźmy!), because the doing verb's own (znajdowałem, będę znajdować, Znajdujmy!) say 'used to find', 'will be finding' and a let's nobody says. Only verbs whose partner is the plain English: jeść, pić, myśleć, śpiewać and grać keep their own, whose partners say 'ate it up' and the like, and tracić, whose partner utracić is too formal for 'lose'. The let's is the partner's command, borrowed as an internal form so verb pages do not show it. `own-lets` keeps a finished verb's own let's: iść's partner gives Pójdźmy, which is bookish.",
+		"about": "The verbs lessons are made for, most used first, each with the English the learner reads: base, she-form, before, and the ing form. Part 1 of every job is the grid's own lesson, so the first verb here is Part 2. Every one is the doing verb of its pair. `stative` verbs sound wrong in English as a bare command ('Know!'), and are left out of that job; `no-command` leaves out the commands that are right and that nobody says. Left out on purpose: być, which needs a lesson of its own; móc and musieć, which are the want-can-must job; czytać, whose English is the same now and before; and the verbs said with się (uczyć się), which wait for their own recipe. `finished` (17 Nov 2026): the verb's partner says its before, its later and its let's (znalazłem, znajdę, Znajdźmy!), because the doing verb's own (znajdowałem, będę znajdować, Znajdujmy!) say 'used to find', 'will be finding' and a let's nobody says. Only verbs whose partner is the plain English: jeść, pić, myśleć, śpiewać and grać keep their own, whose partners say 'ate it up' and the like, and tracić, whose partner utracić is too formal for 'lose'. The let's is the partner's command, borrowed as an internal form so verb pages do not show it. `own-lets` keeps a finished verb's own let's: iść's partner gives Pójdźmy, which is bookish. `partner-command` (18 Dec 2026, J-702): the positive commands come from the partner too (Znajdź!, Znajdźcie!), because the doing verb's own (Znajduj!) says keep doing it. Chosen verb by verb: dawać (Dawaj! is come on), znajdować, zapominać, pomagać (Pomagaj! is keep helping). The other finished verbs keep their own command, which invites someone to go ahead (Bierz!, Kupuj!, Otwieraj!, Płać!). The negative stays the doing verb's: Nie zapominaj! is Don't forget!.",
 		"list": [
 			["mieć", "have", "has", "had", "having", "stative"],
 			["robić", "make", "makes", "made", "making", "finished"],
 			["iść", "go", "goes", "went", "going", "finished", "own-lets"],
 			["mówić", "say", "says", "said", "saying"],
 			["widzieć", "see", "sees", "saw", "seeing", "stative", "finished"],
-			["dawać", "give", "gives", "gave", "giving", "finished"],
+			["dawać", "give", "gives", "gave", "giving", "finished", "partner-command"],
 			["wiedzieć", "know", "knows", "knew", "knowing", "stative"],
 			["chcieć", "want", "wants", "wanted", "wanting", "stative"],
 			["jeść", "eat", "eats", "ate", "eating"],
@@ -148,7 +158,7 @@
 			["patrzeć", "look", "looks", "looked", "looking"],
 			["czekać", "wait", "waits", "waited", "waiting"],
 			["szukać", "search", "searches", "searched", "searching"],
-			["znajdować", "find", "finds", "found", "finding", "finished"],
+			["znajdować", "find", "finds", "found", "finding", "finished", "partner-command"],
 			["wołać", "call", "calls", "called", "calling", "finished"],
 			["zaczynać", "begin", "begins", "began", "beginning", "finished"],
 			["kończyć", "finish", "finishes", "finished", "finishing", "finished"],
@@ -156,14 +166,14 @@
 			["zamykać", "close", "closes", "closed", "closing", "finished"],
 			["studiować", "study", "studies", "studied", "studying"],
 			["rozumieć", "understand", "understands", "understood", "understanding", "stative"],
-			["zapominać", "forget", "forgets", "forgot", "forgetting", "finished"],
+			["zapominać", "forget", "forgets", "forgot", "forgetting", "finished", "partner-command"],
 			["biegać", "run", "runs", "ran", "running"],
 			["spacerować", "walk", "walks", "walked", "walking"],
 			["śpiewać", "sing", "sings", "sang", "singing"],
 			["grać", "play", "plays", "played", "playing"],
 			["płacić", "pay", "pays", "paid", "paying", "finished"],
 			["sprzedawać", "sell", "sells", "sold", "selling", "finished"],
-			["pomagać", "help", "helps", "helped", "helping", "finished"],
+			["pomagać", "help", "helps", "helped", "helping", "finished", "partner-command"],
 			["gotować", "cook", "cooks", "cooked", "cooking", "finished"],
 			["podróżować", "travel", "travels", "travelled", "travelling"],
 			["pytać", "ask", "asks", "asked", "asking"],

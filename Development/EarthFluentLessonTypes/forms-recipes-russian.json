@@ -1,5 +1,5 @@
 {
-	"about": "How Russian verb forms are read out of the Wiktionary dump and turned into lessons. make_forms.py uses `slots`; make_form_lessons.py uses the rest. Everything Russian about the conjugation system lives in this one file. Written by Claude with Ben on 16 November 2026. What Russian needed: its dictionary marks the stress with a combining accent (чита́ю), which nobody writes, so that mark comes off. Its before has no helper and matches who did it, not who is speaking: читал for a man, читала for a woman, so the table's before is a man's except in the row for she. And its verbs come in pairs, one for doing a thing and one for having done it (читать, прочитать): the dictionary names a verb's partner, and where it has the partner's table too, the verb's own table borrows the partner's before and later as 'finished' columns. The lessons do not yet teach the pair verb by verb: what the done verb means in English differs from verb to verb, and the grid's own lesson on it stands alone for now.",
+	"about": "How Russian verb forms are read out of the Wiktionary dump and turned into lessons. make_forms.py uses `slots`; make_form_lessons.py uses the rest. Everything Russian about the conjugation system lives in this one file. Written by Claude with Ben on 16 November 2026. What Russian needed: its dictionary marks the stress with a combining accent (чита́ю), which nobody writes, so that mark comes off. Its before has no helper and matches who did it, not who is speaking: читал for a man, читала for a woman, so the table's before is a man's except in the row for she. And its verbs come in pairs, one for doing a thing and one for having done it (читать, прочитать): the dictionary names a verb's partner, and where it has the partner's table too, the verb's own table borrows the partner's before and later as 'finished' columns. The lessons do not yet teach the pair verb by verb: what the done verb means in English differs from verb to verb, and the grid's own lesson on it stands alone for now. A verb flagged `partner-command` (J-702) takes its positive commands from its partner as well, through two internal slots that verb pages do not show: Найди!, Найдите!.",
 	"language": "russian",
 	"translation_language": "ru",
 	"dump": "kaikki.org-dictionary-Russian.jsonl",
@@ -49,7 +49,9 @@
 		{"features": {"command": "yes", "who": "you"}, "tags": ["imperative", "second-person", "singular"]},
 		{"features": {"command": "yes", "who": "you", "polite": "yes"}, "tags": ["imperative", "plural", "second-person"]},
 		{"features": {"command": "yes", "who": "you", "not": "yes"}, "tags": ["imperative", "second-person", "singular"], "shown": "не {}"},
-		{"features": {"command": "yes", "who": "we"}, "tags": ["infinitive"], "shown": "давай {}"}
+		{"features": {"command": "yes", "who": "we"}, "tags": ["infinitive"], "shown": "давай {}"},
+		{"features": {"command": "yes", "who": "you", "done": "yes", "internal": "yes"}, "partner": {"command": "yes", "who": "you"}},
+		{"features": {"command": "yes", "who": "you", "polite": "yes", "done": "yes", "internal": "yes"}, "partner": {"command": "yes", "who": "you", "polite": "yes"}}
 	],
 
 	"endings": {
@@ -113,19 +115,27 @@
 					{"english": "{Base}! said politely", "features": {"command": "yes", "who": "you", "polite": "yes"}, "wrap": "{}!", "capital": true},
 					{"english": "Do not {base}!", "features": {"command": "yes", "who": "you", "not": "yes"}, "wrap": "Не {}!", "words": ["Не"], "from": 1},
 					{"english": "Let's {base}!", "features": {"who": "we", "when": "later", "done": "yes"}, "wrap": "Давай {}!", "words": ["Давай"], "says": {"command": "yes", "who": "we"}}
+				 ]},
+				{"if_flag": "partner-command",
+				 "description": "To a friend: {1} To anyone else, or to more than one person: {2} These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts не in front: {3} Let's puts Давай in front of the partner verb's own form for we: {4}",
+				 "rows": [
+					{"english": "{Base}!", "features": {"command": "yes", "who": "you", "done": "yes", "internal": "yes"}, "wrap": "{}!", "capital": true, "says": {"command": "yes", "who": "you"}},
+					{"english": "{Base}! said politely", "features": {"command": "yes", "who": "you", "polite": "yes", "done": "yes", "internal": "yes"}, "wrap": "{}!", "capital": true, "says": {"command": "yes", "who": "you", "polite": "yes"}},
+					{"english": "Do not {base}!", "features": {"command": "yes", "who": "you", "not": "yes"}, "wrap": "Не {}!", "words": ["Не"], "from": 1},
+					{"english": "Let's {base}!", "features": {"who": "we", "when": "later", "done": "yes"}, "wrap": "Давай {}!", "words": ["Давай"], "says": {"command": "yes", "who": "we"}}
 				 ]}
 			]
 		}
 	},
 
 	"verbs": {
-		"about": "The verbs lessons are made for, most used first, each with the English the learner reads: base, she-form, before, and the ing form. Part 1 of every job is the grid's own lesson, so the first verb here is Part 2. Every one is the doing verb of its pair. `stative` verbs sound wrong in English as a bare command ('Know!'), and are left out of that job; `no-command` leaves out the commands that are right and that nobody says. Left out on purpose: быть, which needs a lesson of its own; мочь, which is the want-can-must job; читать, whose English is the same now and before; and to have, which Russian says another way (у меня есть). `finished` (17 Nov 2026): the verb's partner says its before, its later and its let's (нашёл, найду, Давай найдём), because the doing verb's own (находил, буду находить, Давай находить) say 'used to find', 'will be finding' and nothing natural. Only verbs whose partner is the plain English: the partners of есть, жить, работать, думать and the like say 'ate it up', 'lived through', 'worked a while', so those keep their own. петь is left out because the dump gives its partner no later.",
+		"about": "The verbs lessons are made for, most used first, each with the English the learner reads: base, she-form, before, and the ing form. Part 1 of every job is the grid's own lesson, so the first verb here is Part 2. Every one is the doing verb of its pair. `stative` verbs sound wrong in English as a bare command ('Know!'), and are left out of that job; `no-command` leaves out the commands that are right and that nobody says. Left out on purpose: быть, which needs a lesson of its own; мочь, which is the want-can-must job; читать, whose English is the same now and before; and to have, which Russian says another way (у меня есть). `finished` (17 Nov 2026): the verb's partner says its before, its later and its let's (нашёл, найду, Давай найдём), because the doing verb's own (находил, буду находить, Давай находить) say 'used to find', 'will be finding' and nothing natural. Only verbs whose partner is the plain English: the partners of есть, жить, работать, думать and the like say 'ate it up', 'lived through', 'worked a while', so those keep their own. петь is left out because the dump gives its partner no later. `partner-command` (18 Dec 2026, J-702): the positive commands come from the partner too (Найди!, Найдите!), because the doing verb's own (Находи!) says keep doing it. Chosen verb by verb: давать (Давай! is also come on and let's), находить, забывать, помогать (Помогай! is keep helping). The other finished verbs keep their own command, which invites someone to go ahead (Бери!, Пиши!, Открывай!, Покупай!, Плати!). The negative stays the doing verb's: Не находи! is Don't find!.",
 		"list": [
 			["делать", "make", "makes", "made", "making", "finished"],
 			["идти", "go", "goes", "went", "going", "no-command", "finished"],
 			["говорить", "say", "says", "said", "saying", "finished"],
 			["видеть", "see", "sees", "saw", "seeing", "stative"],
-			["давать", "give", "gives", "gave", "giving", "finished"],
+			["давать", "give", "gives", "gave", "giving", "finished", "partner-command"],
 			["знать", "know", "knows", "knew", "knowing", "stative"],
 			["хотеть", "want", "wants", "wanted", "wanting", "stative"],
 			["есть", "eat", "eats", "ate", "eating"],
@@ -140,7 +150,7 @@
 			["смотреть", "look", "looks", "looked", "looking", "finished"],
 			["ждать", "wait", "waits", "waited", "waiting", "finished"],
 			["искать", "search", "searches", "searched", "searching"],
-			["находить", "find", "finds", "found", "finding", "finished"],
+			["находить", "find", "finds", "found", "finding", "finished", "partner-command"],
 			["звать", "call", "calls", "called", "calling", "finished"],
 			["начинать", "begin", "begins", "began", "beginning", "finished"],
 			["заканчивать", "finish", "finishes", "finished", "finishing", "finished"],
@@ -148,14 +158,14 @@
 			["закрывать", "close", "closes", "closed", "closing", "finished"],
 			["изучать", "study", "studies", "studied", "studying"],
 			["понимать", "understand", "understands", "understood", "understanding", "stative"],
-			["забывать", "forget", "forgets", "forgot", "forgetting", "finished"],
+			["забывать", "forget", "forgets", "forgot", "forgetting", "finished", "partner-command"],
 			["бегать", "run", "runs", "ran", "running"],
 			["гулять", "walk", "walks", "walked", "walking"],
 			["петь", "sing", "sings", "sang", "singing"],
 			["играть", "play", "plays", "played", "playing"],
 			["платить", "pay", "pays", "paid", "paying", "finished"],
 			["продавать", "sell", "sells", "sold", "selling", "finished"],
-			["помогать", "help", "helps", "helped", "helping", "finished"],
+			["помогать", "help", "helps", "helped", "helping", "finished", "partner-command"],
 			["готовить", "cook", "cooks", "cooked", "cooking", "finished"],
 			["путешествовать", "travel", "travels", "travelled", "travelling"],
 			["спрашивать", "ask", "asks", "asked", "asking", "finished"],
