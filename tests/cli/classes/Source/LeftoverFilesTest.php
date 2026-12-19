@@ -52,6 +52,7 @@
 				'src/SysGetTempDir.php'=>"<?php\n",
 				'src/Dates.php'=>"<?php\n\t// Tests: DatesTest\n\t// Test file: tests/src/DatesTest.php\n",
 				'image/testing-the-technology.jpg'=>"jpeg",
+				'Development/loaddump.sh'=>"#!/bin/bash\n# Loads a mysqldump into a scratch database\n",
 				'tests/SearchTest.php'=>"<?php\n",
 				'vendor/thing/test.php'=>"<?php\n",
 			]);

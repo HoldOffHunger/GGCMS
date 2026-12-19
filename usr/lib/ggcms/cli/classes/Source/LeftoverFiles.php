@@ -122,7 +122,7 @@
 			}
 			fclose($handle);
 
-			if(preg_match('/\b(experimental|experiment|scratch( file| pad)?|throwaway|test (file|page|script)(?!s?:)|do not deploy|delete me|temporary (file|page|script))\b/i', $head, $match)) {
+			if(preg_match('/\b(experimental|experiment|scratch (file|pad|script|copy)|throwaway|test (file|page|script)(?!s?:)|do not deploy|delete me|temporary (file|page|script))\b/i', $head, $match)) {
 				return strtolower($match[1]);
 			}
 
