@@ -48,6 +48,15 @@ if [ -d "$CONFIG/var/www/html/houseads" ]; then
 	rsync -a --delete "$CONFIG/var/www/html/houseads/" /var/www/html/houseads/
 fi
 
+echo "==> environment"
+		#  This machine is int (J-419, Docs/Environments.md).  Beside /etc/ggcms,
+		#  not in it: /etc/ggcms is laid out from the repositories above, and
+		#  nothing from there must ever say "int" on production.  Production
+		#  has no such file, and Environment::Name() reads its absence as
+		#  production.
+echo int > /etc/ggcms-environment
+chmod 644 /etc/ggcms-environment
+
 echo "==> apache"
 		#  Production's top-level files, confs and module settings.  Not its
 		#  sites: every one names a Let's Encrypt certificate this box has not
@@ -67,9 +76,17 @@ cat > /etc/apache2/sites-available/fumiko-local.conf <<'EOF'
 	SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key
 	ErrorLog  ${APACHE_LOG_DIR}/error.log
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
+	#  J-419: the INT strip, on a page Apache answers to a visit straight to
+	#  8443.  An output filter, so it runs after PHP has written the page
+	#  cache: no cached file carries it.  nginx sends X-Forwarded-Proto and
+	#  adds the strip itself, so not on what it asks for.
+	<If "-z req('X-Forwarded-Proto')">
+		AddOutputFilterByType SUBSTITUTE text/html
+		Substitute "s|</body>|<div id='ggcms-int-banner' style='position:fixed;top:0;left:0;right:0;z-index:2147483647;height:16px;background:#b3261e;color:#fff;font:bold 11px/16px system-ui,sans-serif;text-align:center;letter-spacing:.08em;pointer-events:none;opacity:.92'>INT &middot; Fumiko</div></body>|i"
+	</If>
 </VirtualHost>
 EOF
-a2enmod -q rewrite ssl headers php8.1 >/dev/null
+a2enmod -q rewrite ssl headers substitute php8.1 >/dev/null
 a2ensite -q fumiko-local >/dev/null
 a2dissite -q 000-default default-ssl >/dev/null 2>&1 || true
 
@@ -106,6 +123,21 @@ sed -i \
 	-e '/ssl_certificate/d' \
 	-e "s/$site/localhost/g" \
 	/tmp/ggcms-local.conf
+		#  J-419: the INT strip, on every HTML page nginx sends, cached or
+		#  rendered.  nginx adds it on the way out, so the cache files on disk
+		#  never hold it.  sub_filter can't read compressed text, so the .gz
+		#  copies of cached pages are left unused here, and Apache is asked
+		#  for plain text; nginx's own gzip still compresses the result.
+cat > /tmp/ggcms-int-banner.conf <<'EOF'
+	sub_filter '</body>' "<div id='ggcms-int-banner' style='position:fixed;top:0;left:0;right:0;z-index:2147483647;height:16px;background:#b3261e;color:#fff;font:bold 11px/16px system-ui,sans-serif;text-align:center;letter-spacing:.08em;pointer-events:none;opacity:.92'>INT &middot; Fumiko</div></body>";
+	sub_filter_once on;
+EOF
+sed -i \
+	-e 's/^gzip_static on;/gzip_static off;  # local_sync: so the INT strip can be added (J-419)/' \
+	-e '/^\s*server_name localhost;/r /tmp/ggcms-int-banner.conf' \
+	-e '0,/^\s*proxy_set_header Host /s//\tproxy_set_header Accept-Encoding "";\n&/' \
+	/tmp/ggcms-local.conf
+rm -f /tmp/ggcms-int-banner.conf
 mv /tmp/ggcms-local.conf /etc/nginx/sites-available/ggcms-local.conf
 ln -sf /etc/nginx/sites-available/ggcms-local.conf /etc/nginx/sites-enabled/ggcms-local.conf
 rm -f /etc/nginx/sites-enabled/default /etc/nginx/sites-enabled/ggcms.conf

@@ -52,5 +52,30 @@ The how-to (finding the host without printing it, the read-only check, deploying
 | `localhost:8443` or `localhost:8000` | Int |
 | `nproc` says 1, `/opt/ggcms` exists, a managed-MySQL host in PHP's `mysqli.default_host` | Production |
 | A Git Bash prompt (`MINGW64`) on Fumiko | Neither: Windows. Int is through `wsl.exe`, production through `ssh` |
+| A red **INT · Fumiko** strip across the top of a page | Int |
+| `cat /etc/ggcms-environment` says `int` | Int; no such file is production |
 
 When in doubt, run `hostname` and say which you're on before doing anything that writes.
+
+## Asking which one, from code (J-419)
+
+The answer comes from the machine, never from a database or a site's globals: int's databases are production's every morning, so anything kept there would say production on int.
+
+- **`GGCMS_ENVIRONMENT`**, if set, wins: `int` or `production`.
+- Otherwise **`/etc/ggcms-environment`**, which `bin/local_sync.sh` writes on int with the word `int`. Production has no such file. It sits beside `/etc/ggcms`, not in it, because `/etc/ggcms` is laid out from the repositories, and a copy there could reach production.
+- **Anything else is production**: a missing file, an empty one, a word other than `int`. A step that must only run on int then refuses wherever it isn't sure.
+
+From PHP: `ggreq('classes/System/Environment.php');` then `Environment::Name()` (`'int'` or `'production'`), `Environment::IsInt()`, `Environment::IsProduction()`. From a shell:
+
+```bash
+if [ "${GGCMS_ENVIRONMENT:-$(cat /etc/ggcms-environment 2>/dev/null)}" = int ]; then echo int; else echo production; fi
+```
+
+## The INT strip
+
+Every HTML page int serves carries a thin red **INT · Fumiko** strip across the top (`#ggcms-int-banner`), so no screenshot of int passes for the live site. It's drawn by int's web servers on the way out, never by PHP:
+
+- **nginx** (`:8000`) adds it with `sub_filter` to every HTML page it sends, cached or rendered. For that, int's nginx leaves the cached pages' `.gz` copies unused (`gzip_static off`) and asks Apache for plain text; its own gzip still compresses the result.
+- **Apache** (`:8443`) adds it with `mod_substitute` to a page it answers directly, and not when nginx asked (nginx sends `X-Forwarded-Proto`), so a page never gets two.
+
+Both are in the configuration `bin/local_sync.sh` writes on int only. Production's configuration comes from the private repository and has neither. PHP writes the page cache from its own buffer before any output filter runs, and the warm (`warm_page_cache.php`) renders in a PHP process without the web servers, so **no cached page holds the strip**: warmed pages shipped to production are clean. `EnvironmentTest` checks that nothing in the repository but `local_sync.sh` draws the strip or writes the file.
