@@ -12,6 +12,16 @@
 		public $entry_unset = ['id'=>1, 'association'=>[]];
 		public $master_record = ['id'=>1];
 		public $eventdate = [];
+		public $record_list = [];
+		public $japanese = [];		// a stand-in for the reader: a table, FALSE for not installed, NULL for the real one
+
+		public function GenerateURLCodeFromValue_ReadJapanese($args) {
+			if($this->japanese === NULL) {
+				return SimpleFormsCodeTestReader::read($this, $args);
+			}
+
+			return $this->japanese === FALSE ? FALSE : ($this->japanese[trim($args['value'])] ?? FALSE);
+		}
 
 		public function isUserAdmin() {
 			return TRUE;
@@ -19,6 +29,15 @@
 
 		public function isWordCommon($args) {
 			return in_array($args['word'], ['a', 'an', 'and', 'by', 'in', 'is', 'of', 'or', 'the', 'to'], TRUE);
+		}
+	}
+
+		// The trait's own reader, reached past the subject's stand-in
+	class SimpleFormsCodeTestReader {
+		use SimpleForms;
+
+		public static function read($subject, $args) {
+			return (new self())->GenerateURLCodeFromValue_ReadJapanese($args);
 		}
 	}
 
@@ -65,6 +84,40 @@
 
 		public function testAnAllHanTitleStillGetsAPlainCode() {
 			$this->assertPlain($this->code('二千四百四十四'));
+		}
+
+		public function testHanIsReadAsJapaneseOnlyInAJapaneseSection() {
+			$subject = new SimpleFormsCodeTestSubject();
+			$subject->japanese = ['二千四百四十四'=>'nisen yonhyaku yonjuu yon'];
+			$this->assertSame('er-qian-si-bai-si-shi-si', $subject->GenerateURLCodeFromValues(['values'=>['二千四百四十四']]), 'Chinese outside one');
+
+			$subject->record_list = [['Code'=>'earthfluent'], ['Code'=>'japanese'], ['Code'=>'numbers-part-3']];
+			$this->assertSame('nisen-yonhyaku-yonjuu-yon', $subject->GenerateURLCodeFromValues(['values'=>['二千四百四十四']]));
+		}
+
+		public function testKanaMakesItJapaneseAnywhere() {
+			$subject = new SimpleFormsCodeTestSubject();
+			$subject->japanese = ['管野スガ'=>'kanno suga'];
+			$this->assertSame('kanno-suga', $subject->GenerateURLCodeFromValues(['values'=>['管野スガ']]));
+		}
+
+		public function testWithoutTheReaderKanjiAreLeftOutNotMisread() {
+			$subject = new SimpleFormsCodeTestSubject();
+			$subject->japanese = FALSE;
+			$subject->record_list = [['Code'=>'japanese']];
+			$this->assertSame('suga', $subject->GenerateURLCodeFromValues(['values'=>['管野 スガ']]));
+		}
+
+		public function testTheRealReaderWhenItIsInstalled() {
+			if(!getenv('GGCMS_LATINIZE_SITE')) {
+				$this->markTestSkipped('GGCMS_LATINIZE_SITE names no reader');
+			}
+
+			$subject = new SimpleFormsCodeTestSubject();
+			$subject->japanese = NULL;
+			$subject->record_list = [['Code'=>'japanese']];
+			$this->assertSame('osugi-sakae', $subject->GenerateURLCodeFromValues(['values'=>['大杉栄']]), 'the names table first');
+			$this->assertSame('nisen-yonhyaku-yonjuu-yon', $subject->GenerateURLCodeFromValues(['values'=>['二千四百四十四']]));
 		}
 
 		public function testPunctuationLeavesNoTrace() {

@@ -622,6 +622,12 @@
 				$new_value = preg_replace('/\S*[\p{Han}\p{Hiragana}\p{Katakana}]\S*/u', ' ', $new_value);
 			}
 			
+			if(preg_match('/[\p{Han}\p{Hiragana}\p{Katakana}]/u', $new_value) && $this->GenerateURLCodeFromValue_IsJapanese(['value'=>$new_value])) {
+				$read = $this->GenerateURLCodeFromValue_ReadJapanese(['value'=>$new_value]);
+					# without the reader, kanji are left out rather than read as Mandarin; kana ICU reads well
+				$new_value = $read !== FALSE ? $read : preg_replace('/\S*\p{Han}\S*/u', ' ', $new_value);
+			}
+			
 			$new_value = $this->GenerateURLCodeFromValue_Latinize(['value'=>$new_value]);
 			
 			$regex_replacements = $this->GenerateURLCodeFromValue_FormatValue_regexReplacements();
@@ -646,6 +652,50 @@
 			}
 			
 			return preg_replace('/[\x{0300}-\x{036f}]/u', '', normalizer_normalize($value, Normalizer::FORM_D));
+		}
+		
+			// Han is read as Japanese when the text has kana, or the entry is filed under a section coded japanese (EarthFluent's
+			// course); otherwise ICU's pinyin stands, which is right for Chinese
+		public function GenerateURLCodeFromValue_IsJapanese($args) {
+			if(preg_match('/[\p{Hiragana}\p{Katakana}]/u', $args['value'])) {
+				return TRUE;
+			}
+			
+			foreach(($this->record_list ?? []) as $record) {
+				if(($record['Code'] ?? '') === 'japanese') {
+					return TRUE;
+				}
+			}
+			
+			return FALSE;
+		}
+		
+			// cli/scripts/internal/latinize/latinize_ja.py: cutlet, with a table of names ahead of it.  FALSE when it isn't
+			// installed or fails, so a save never waits on it or breaks for it
+		public function GenerateURLCodeFromValue_ReadJapanese($args) {
+			$script = GGCMS_DIR . '../cli/scripts/internal/latinize/latinize_ja.py';
+			
+			if(!is_file($script) || !function_exists('proc_open')) {
+				return FALSE;
+			}
+			
+			$process = proc_open(['python3', $script], [0=>['pipe', 'r'], 1=>['pipe', 'w'], 2=>['pipe', 'w']], $pipes);
+			
+			if(!is_resource($process)) {
+				return FALSE;
+			}
+			
+			fwrite($pipes[0], preg_replace('/\s+/u', ' ', $args['value']) . "\n");
+			fclose($pipes[0]);
+			$read = stream_get_contents($pipes[1]);
+			fclose($pipes[1]);
+			fclose($pipes[2]);
+			
+			if(proc_close($process) !== 0) {
+				return FALSE;
+			}
+			
+			return trim($read);
 		}
 		
 		public function GenerateURLCodeFromValue_FormatValue_stringReplacements() {
