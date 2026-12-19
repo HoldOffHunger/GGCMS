@@ -7611,6 +7611,7 @@
 					'grafitti',
 					'grafffiti',
 					'grafiti',
+					'graffities',
 				],
 				'graffitist'=>[
 					'grafffitist',
@@ -8577,6 +8578,7 @@
 					'greatiy',
 					'greatlv',
 					'graetly',
+					'gready',
 				],
 				'greatness'=>[
 					'greatnes',

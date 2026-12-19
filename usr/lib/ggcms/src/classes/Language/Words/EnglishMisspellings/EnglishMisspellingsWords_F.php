@@ -73,6 +73,9 @@
 					'fabulousnesss',
 					'fabuluosness',
 				],
+				'facade'=>[
+					'fagade',
+				],
 				'face'=>[
 					'face face',
 					'face face face',
@@ -162,6 +165,7 @@
 				],
 				'facilely'=>[
 					'facilly',
+					'faciley',
 				],
 				'facileness'=>[
 					'facilenes',
@@ -3546,6 +3550,9 @@
 				],
 				'fetiparous'=>[
 					'fetiparuos',
+				],
+				'fetishize'=>[
+					'fetishisise',
 				],
 				'fetoprotein'=>[
 					'fetoprotien',
@@ -9702,6 +9709,7 @@
 					'foor',
 					'for for',
 					'for for for',
+					'fpr',
 				],
 				'for life'=>[
 					'forlife',
@@ -10864,6 +10872,7 @@
 					'foeseeing',
 					'foreseieng',
 					'foreseeeing',
+					'forseeing',
 				],
 				'foreseen'=>[
 					'forseen',
@@ -10884,6 +10893,7 @@
 					'foesees',
 					'foreseees',
 					'foreees',
+					'forsees',
 				],
 				'foreshadow'=>[
 					'forshadow',
@@ -14493,6 +14503,8 @@
 					'froiii',
 					'froin',
 					'froni',
+					'ffom',
+					'trom',
 				],
 				'from a'=>[
 					'fom a',

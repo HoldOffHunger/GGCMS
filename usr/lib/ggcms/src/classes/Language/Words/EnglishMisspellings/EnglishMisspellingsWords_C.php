@@ -1919,6 +1919,7 @@
 					'canibal',
 					'cannabal',
 					'cannnibal',
+					'cannible',
 				],
 				'cannibalise'=>[
 					'cannabalise',
@@ -8892,6 +8893,7 @@
 					'chif',
 					'cliief',
 					'ehief',
+					'cheef',
 				],
 				'chiefdom'=>[
 					'cheifdom',
@@ -11375,6 +11377,7 @@
 				],
 				'city'=>[
 					'ctiy',
+					'dty',
 				],
 				'cityscape'=>[
 					'citycape',
@@ -16250,6 +16253,9 @@
 				'coloquintida'=>[
 					'coloqiuntida',
 				],
+				'color'=>[
+					'colur',
+				],
 				'colorable'=>[
 					'colorible',
 				],
@@ -16380,6 +16386,9 @@
 				],
 				'colostomies'=>[
 					'colostomeis',
+				],
+				'colour'=>[
+					'coolour',
 				],
 				'coloured'=>[
 					'colourcd',
@@ -22799,6 +22808,7 @@
 				'constituted'=>[
 					'consitituted',
 					'conftituted',
+					'constitued',
 				],
 				'constituting'=>[
 					'conftituting',
@@ -26897,6 +26907,7 @@
 				'cottage'=>[
 					'cotage',
 					'cotttage',
+					'coltage',
 				],
 				'cottager'=>[
 					'cotager',
@@ -29106,6 +29117,9 @@
 					'craftines',
 					'craftinesss',
 				],
+				'craftsmanship'=>[
+					'craftmanship',
+				],
 				'craftspeople'=>[
 					'craftpeople',
 					'craftseople',
@@ -31148,6 +31162,7 @@
 					'crucifiction',
 					'crucifixoin',
 					'crucifixon',
+					'crucification',
 				],
 				'crucifixions'=>[
 					'crucifictions',
@@ -33047,6 +33062,9 @@
 				'cynically'=>[
 					'cynicallly',
 					'cynicaly',
+				],
+				'cynics'=>[
+					'cycnics',
 				],
 				'cyperaceous'=>[
 					'cyperaceuos',

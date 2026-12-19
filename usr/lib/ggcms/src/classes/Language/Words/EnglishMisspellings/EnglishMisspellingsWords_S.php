@@ -15726,6 +15726,7 @@
 				'simplification'=>[
 					'simplificatoin',
 					'simplificaton',
+					'simplication',
 				],
 				'simplifications'=>[
 					'simplificatoins',
@@ -17200,6 +17201,7 @@
 				],
 				'slain'=>[
 					'slian',
+					'slained',
 				],
 				'slammed'=>[
 					'slamned',
@@ -24556,9 +24558,13 @@
 					'spolaition',
 					'spoliatoin',
 					'spoliaton',
+					'spoilation',
 				],
 				'spoliator'=>[
 					'spolaitor',
+				],
+				'spoliators'=>[
+					'spoilators',
 				],
 				'spondaic'=>[
 					'spondiac',
@@ -27134,6 +27140,9 @@
 				'statesman but not wylie stateman'=>[
 					'stateman',
 				],
+				'statesmanship'=>[
+					'statemanship',
+				],
 				'stateswoman'=>[
 					'statesoman',
 					'statewoman',
@@ -27612,6 +27621,7 @@
 					'steel steel',
 					'steel steel steel',
 					'steeel',
+					'steei',
 				],
 				'steele'=>[
 					'steeele',
@@ -30204,6 +30214,7 @@
 				],
 				'stricken'=>[
 					'striken',
+					'strickened',
 				],
 				'strict'=>[
 					'striet',
@@ -30995,12 +31006,17 @@
 				],
 				'stupefied'=>[
 					'stupefeid',
+					'stupified',
 				],
 				'stupefier'=>[
 					'stupefeir',
 				],
 				'stupefies'=>[
 					'stupefeis',
+					'stupifies',
+				],
+				'stupefy'=>[
+					'stupify',
 				],
 				'stupendous'=>[
 					'stupenduos',
@@ -37744,6 +37760,7 @@
 				],
 				'suspense'=>[
 					'suspensce',
+					'suspence',
 				],
 				'suspension'=>[
 					'suspenion',

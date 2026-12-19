@@ -2764,6 +2764,7 @@
 					'maiiy',
 					'niany',
 					'rnany',
+					'manv',
 				],
 				'many-sided'=>[
 					'manysided',
@@ -4314,6 +4315,7 @@
 					'mattres',
 					'mattresss',
 					'matttress',
+					'mattrass',
 				],
 				'mattresses'=>[
 					'mattreses',
@@ -6551,6 +6553,7 @@
 				],
 				'mercantile'=>[
 					'mercentile',
+					'merchantile',
 				],
 				'mercantilism'=>[
 					'mercentilism',
@@ -8774,6 +8777,7 @@
 					'niiglit',
 					'rnight',
 					'rniglit',
+					'migt',
 				],
 				'might be'=>[
 					'mightbe',
@@ -12752,6 +12756,9 @@
 					'momentousnesss',
 					'momentuosness',
 				],
+				'moments'=>[
+					'momens',
+				],
 				'momentum'=>[
 					'momantum',
 				],
@@ -13573,6 +13580,7 @@
 					'monsterous',
 					'monftrous',
 					'monstruos',
+					'monstruous',
 				],
 				'monstrously'=>[
 					'monsterously',
@@ -17530,6 +17538,7 @@
 				'mutual'=>[
 					'mutaul',
 					'mntual',
+					'mutal',
 				],
 				'mutualism'=>[
 					'mutaulism',
@@ -17635,6 +17644,7 @@
 					'my my',
 					'my my my',
 					'iiiy',
+					'rny',
 				],
 				'myalgia'=>[
 					'myalgai',
@@ -17944,6 +17954,7 @@
 				],
 				'mythopoeic'=>[
 					'mythopoiec',
+					'mythopaeic',
 				],
 				'myxococcal'=>[
 					'myxoccocal',

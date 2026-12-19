@@ -3815,6 +3815,9 @@
 					'activenes',
 					'activenesss',
 				],
+				'activism'=>[
+					'activitism',
+				],
 				'activist'=>[
 					'actvist',
 				],
@@ -6465,6 +6468,7 @@
 					'afcer',
 					'afler',
 					'aftcr',
+					'afte',
 				],
 				'after which'=>[
 					'afterwhich',
@@ -10793,6 +10797,9 @@
 				],
 				'amicably'=>[
 					'amicibly',
+				],
+				'amidst'=>[
+					'admist',
 				],
 				'amie'=>[
 					'amei',
@@ -19776,6 +19783,7 @@
 					'aceticism',
 					'acseticism',
 					'aseticism',
+					'ascetism',
 				],
 				'ascetics'=>[
 					'asetics',
@@ -24512,10 +24520,12 @@
 				'awkward'=>[
 					'ackward',
 					'akward',
+					'aukward',
 				],
 				'awkwardness'=>[
 					'awkwardnes',
 					'awkwardnesss',
+					'aukwardness',
 				],
 				'awoke'=>[
 					'awaked',

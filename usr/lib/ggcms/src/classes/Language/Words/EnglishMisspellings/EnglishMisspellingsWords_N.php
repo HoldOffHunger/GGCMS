@@ -1357,6 +1357,7 @@
 				'neckerchief'=>[
 					'neckercheif',
 					'neckerchif',
+					'neckkerchief',
 				],
 				'neckerchiefs'=>[
 					'neckercheifs',
@@ -1831,6 +1832,7 @@
 				],
 				'neighbour'=>[
 					'nieghbour',
+					'neighhour',
 				],
 				'neighbourhood'=>[
 					'neighboorhood',
@@ -7968,6 +7970,7 @@
 					'iiow',
 					'noiv',
 					'novv',
+					'noew',
 				],
 				'now he'=>[
 					'nowh e',

@@ -1202,6 +1202,7 @@
 				],
 				'ecstatic'=>[
 					'estatic',
+					'extatic',
 				],
 				'ecstatically'=>[
 					'ecstaticallly',
@@ -3397,6 +3398,9 @@
 					'else else',
 					'else else else',
 					'esle',
+				],
+				'else\'s'=>[
+					'elses',
 				],
 				'elsewhere'=>[
 					'elscwliere',
@@ -11333,6 +11337,9 @@
 					'everyhody',
 					'everyody',
 				],
+				'everyday'=>[
+					'everday',
+				],
 				'everyone'=>[
 					'every one',
 					'every-one',
@@ -11359,6 +11366,7 @@
 					'everywliere',
 					'everyhere',
 					'verywhere',
+					'everwhere',
 				],
 				'evictee'=>[
 					'evicte',
@@ -12353,6 +12361,7 @@
 				],
 				'exercised'=>[
 					'exercifed',
+					'exercized',
 				],
 				'exercises'=>[
 					'exercifes',

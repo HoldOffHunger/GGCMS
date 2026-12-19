@@ -640,6 +640,7 @@
 				],
 				'unadvisable'=>[
 					'unadvisible',
+					'unadviseable',
 				],
 				'unaesthetic'=>[
 					'uneasthetic',
@@ -4099,6 +4100,7 @@
 					'unequivocallly',
 					'unequivocaly',
 					'uneqiuvocally',
+					'unequivocably',
 				],
 				'unequivocalness'=>[
 					'unequivocalnes',
@@ -4480,6 +4482,7 @@
 				],
 				'unforgivable'=>[
 					'unforgivible',
+					'unforgiveable',
 				],
 				'unforgivably'=>[
 					'unforgivibly',
@@ -9399,6 +9402,7 @@
 					'opon',
 					'iipon',
 					'upoii',
+					'upun',
 				],
 				'upon, apron'=>[
 					'apon',

@@ -3822,6 +3822,9 @@
 				'visitor'=>[
 					'vistor',
 				],
+				'visitors'=>[
+					'visiters',
+				],
 				'visits'=>[
 					'vists',
 				],
@@ -4789,6 +4792,9 @@
 				],
 				'vulvovaginitis'=>[
 					'vulvovaginatis',
+				],
+				'vying'=>[
+					'vieing',
 				],
 				'véronique'=>[
 					'veronique',
