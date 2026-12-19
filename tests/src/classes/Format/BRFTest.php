@@ -144,7 +144,7 @@
 		}
 
 		public function testDashesAreTheUEBDash() {
-			foreach(['—', '–'] as $dash) {
+			foreach(['—', '–', '&#151;', '&#150;'] as $dash) {	// and the Windows-1252 references to them, as revoltlib has
 				$this->assertSame('⠁⠠⠤⠃', $this->pageInBraille(['mode'=>'dotted', 'html'=>'a' . $dash . 'b']), 'dotted ' . $dash);
 				$this->assertSame('A,-B', $this->pageInBraille(['mode'=>'ascii', 'html'=>'a' . $dash . 'b']), 'ascii ' . $dash);
 				$this->assertSame('100000000001000011101000(space)', $this->pageInBraille(['mode'=>'binary', 'html'=>'a' . $dash . 'b']), 'binary ' . $dash);
@@ -158,6 +158,7 @@
 				'We want — more' =>	'⠠⠺⠑ ⠺⠁⠝⠞ ⠠⠤ ⠍⠕⠗⠑',
 				'Mr D⸺ visits P⸻' =>	'⠠⠍⠗ ⠠⠙⠐⠠⠤ ⠧⠊⠎⠊⠞⠎ ⠠⠏⠐⠠⠤',	// the long dash, 7.2.4
 				'when—"Yes," she said' =>	'⠺⠓⠑⠝⠠⠤⠦⠠⠽⠑⠎⠂⠴ ⠎⠓⠑ ⠎⠁⠊⠙',	// a dash ends a word, 2.6.1
+				'changed."&#151;2 Shep.' =>	'⠉⠓⠁⠝⠛⠑⠙⠲⠴⠠⠤⠼⠃ ⠠⠎⠓⠑⠏⠲',	// entry-1613
 			];
 			foreach($cases as $html=>$dotted) {
 				$this->assertSame($dotted, $this->pageInBraille(['mode'=>'dotted', 'html'=>$html]), $html);
