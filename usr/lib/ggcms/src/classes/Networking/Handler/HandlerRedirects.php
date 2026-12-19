@@ -832,8 +832,24 @@
 				Chinese one, and served it.  The path is the entry's own.
 			*/
 
+			// A reservation holds the code as it was saved, so /people/mariel-cristina-støen is stored with its ø, while the request
+			// arrives as st%C3%B8en, and an apostrophe may arrive as %27.  The decoded path is asked for first, then the path as sent
+			// (J-554: the codes latinized that day were found only when their old letters came unencoded)
 		public function ReservedCodeCandidates($args) {
-			$url_pieces = explode('/', explode('?', $args['request_uri'], 2)[0]);
+			$path = explode('?', $args['request_uri'], 2)[0];
+			$decoded_path = rawurldecode($path);
+
+			$candidates = $this->ReservedCodeCandidates_ForPath(['path'=>$decoded_path]);
+
+			if($decoded_path !== $path) {
+				$candidates = array_merge($candidates, $this->ReservedCodeCandidates_ForPath(['path'=>$path]));
+			}
+
+			return array_values(array_unique($candidates));
+		}
+
+		public function ReservedCodeCandidates_ForPath($args) {
+			$url_pieces = explode('/', $args['path']);
 			unset($url_pieces[0]);
 			$full_code = implode('/', $url_pieces);
 
