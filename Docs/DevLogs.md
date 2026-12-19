@@ -40,6 +40,14 @@ live installation rather than estimated.
   `.partial` is removed, and the ship scripts carry the builds a warm's
   pages name (J-692).
 
+- A script page's OPDS feed no longer sends e-book apps to addresses
+  that don't exist. `/privacy.opds` linked `/privacy.opdsview.pdf` and
+  fifteen like it, because a script page's address was treated like an
+  entry's folder: SortWords logged 248 of those 404s this month. A script
+  page's feed now links only the page itself. Its PDF, RTF and EPUB
+  renders don't work, so a download link would only have traded the 404
+  for a broken file. Entry feeds are unchanged (J-698).
+
 ## 2026, December 14
 
 - A person's own page leads a search for their surname. The search word

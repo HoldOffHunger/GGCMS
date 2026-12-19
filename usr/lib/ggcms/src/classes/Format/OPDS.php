@@ -52,6 +52,56 @@
 			return print($opds_output);
 		}
 		
+			// The feed's self link and its download links (J-698)
+			// -----------------------------------------------
+		
+		public function LinkElements($args) {
+			$links = '';
+			
+			/*
+				An entry's address is a folder, /books/x/view.opds, and its
+				formats sit beside the feed as view.pdf, view.epub and so on.  A
+				script page's address is the script itself, /privacy.opds, so
+				gluing view.pdf onto it gave /privacy.opdsview.pdf, a 404 (J-698).
+				A script page links only its own page: its PDF, RTF and EPUB
+				renders don't work today, so a download link would only trade
+				the 404 for a broken file.
+			*/
+			
+			$request_path = $args['requestpath'];
+			$is_entry = (bool)preg_match('/view\.opds$/i', $request_path);
+			
+			$base_url = $args['domain'];
+			
+			if($is_entry) {
+				$base_url .= preg_replace('/view\.opds$/i', '', $request_path);
+				$self_url = $base_url . 'view.php';
+			} else {
+				$self_url = $base_url . preg_replace('/\.opds$/i', '', $request_path) . '.php';
+			}
+			
+			$links .= '    <link rel="self"' . "\n";
+			$links .= '          href="' . $this->XMLEscape($self_url) . '"' . "\n";
+			$links .= '          type="text/html; charset=utf-8">' . "\n";
+			$links .= '    </link>' . "\n";
+			
+			$extension_mimetypes = $args['mimetypes'];
+			$supported_formats = $is_entry ? $args['formats'] : [];
+			
+			foreach($supported_formats as $supported_format_name => $supported_format_extension) {
+				if($supported_format_name !== 'HTML') {
+					$actual_extension_pieces = explode('?', $supported_format_extension);
+					$actual_extension = $actual_extension_pieces[0];
+					$links .= '    <link rel="http://opds-spec.org/acquisition"' . "\n";
+					$links .= '          href="' . $this->XMLEscape($base_url) . 'view.' . $this->XMLEscape($supported_format_extension) . '"' . "\n";
+					$links .= '          type="' . ggattr($extension_mimetypes[$actual_extension]) . '">' . "\n";
+					$links .= '    </link>' . "\n";
+				}
+			}
+			
+			return $links;
+		}
+		
 		public function ConvertHTMLToFormat() {
 			$opds_header = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 			
@@ -102,28 +152,14 @@
 				}
 			}
 			
-			$base_url = $this->domain_object->GetPrimaryDomain(['insecure'=>1, 'lowercase'=>0, 'www'=>1]);
-			$url_end_piece = preg_replace('/view\.opds$/i', '', $_SERVER['REDIRECT_URL']);
-			$base_url .= $url_end_piece;
-			
-			$opds_body .= '    <link rel="self"' . "\n";
-			$opds_body .= '          href="' . $this->XMLEscape($base_url) . 'view.php"' . "\n";
-			$opds_body .= '          type="text/html; charset=utf-8">' . "\n";
-			$opds_body .= '    </link>' . "\n";
-			
 			$extension_mimetypes = $this->mimetype->GetMIMETypeCodes();
-			$supported_formats = $this->format_object->GetListOfSupportedFormatExtensions();
 			
-			foreach($supported_formats as $supported_format_name => $supported_format_extension) {
-				if($supported_format_name !== 'HTML') {
-					$actual_extension_pieces = explode('?', $supported_format_extension);
-					$actual_extension = $actual_extension_pieces[0];
-					$opds_body .= '    <link rel="http://opds-spec.org/acquisition"' . "\n";
-					$opds_body .= '          href="' . $this->XMLEscape($base_url) . 'view.' . $this->XMLEscape($supported_format_extension) . '"' . "\n";
-					$opds_body .= '          type="' . ggattr($extension_mimetypes[$actual_extension]) . '">' . "\n";
-					$opds_body .= '    </link>' . "\n";
-				}
-			}
+			$opds_body .= $this->LinkElements([
+				'requestpath'=>$_SERVER['REDIRECT_URL'],
+				'domain'=>$this->domain_object->GetPrimaryDomain(['insecure'=>1, 'lowercase'=>0, 'www'=>1]),
+				'formats'=>$this->format_object->GetListOfSupportedFormatExtensions(),
+				'mimetypes'=>$extension_mimetypes,
+			]);
 			
 			/*
 				An entry with no image child records has a NULL here, not an
