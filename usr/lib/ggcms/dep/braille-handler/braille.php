@@ -15,6 +15,17 @@
 */
 
 class BrailleHandler {
+	/*
+		J-711: print dashes, carried through BRF.php's ASCII transliteration,
+		which would make two hyphens of an em dash and one of an en dash.
+		BRF::BrailleText() puts these in their place first, and convertWord
+		gives each its cell.  They are printable ASCII, so nothing after
+		the transliteration strips them, and nothing reads BrailleText()'s
+		output but this converter.
+	*/
+	const DASH = '{=dash=}';			// — and –: UEB 7.2's dash
+	const LONG_DASH = '{=long-dash=}';	// ⸺ and ⸻: the long dash, 7.2.4
+
 	public $mode;				// ascii, dotted or binary
 	public $errors = [];		// the characters with no cell, for BRF.php to log
 	public $skip_next_error = 0;
@@ -193,7 +204,8 @@ class BrailleHandler {
 		'\'' =>         '⠄', // Single quote: the apostrophe, 7.6.6
 		'’' =>		'⠄',
 		'-' =>          '⠤',		// hyphen, 7.2
-		'—' =>		'⠠⠤',		// dash; the long dash only where print has both, 7.2.4
+		'—' =>		'⠠⠤',		// dash, 7.2
+		'long dash' =>	'⠐⠠⠤',		// 7.2.4: print's two- and three-em dashes
 		'/' =>          '⠸⠌',
 		'\\' =>         '⠸⠡',
 			// UEB (Rules of Unified English Braille, 2013, section 3): the ascii table's cells for the same symbols, as dots
@@ -235,6 +247,7 @@ class BrailleHandler {
 		'’' =>		'\'',
 		'-' =>          '-',
 		'—' =>		',-',
+		'long dash' =>	'",-',
 		'/' =>          '_/',
 		'\\' =>         '_*',
 		'#' =>		'_?',
@@ -279,6 +292,7 @@ class BrailleHandler {
 		'’' =>         '000010', // Single quote
 		'-' =>          '000011',
 		'—' =>		'000001000011',
+		'long dash' =>	'000100000001000011',
 		'/' =>          '010101010010',
 		'\\' =>         '010101100001',
 			// UEB (Rules of Unified English Braille, 2013, section 3): the ascii table's cells for the same symbols, as dots
@@ -485,6 +499,14 @@ class BrailleHandler {
 				continue;
 			}
 			
+			foreach([self::DASH=>'—', self::LONG_DASH=>'long dash'] as $placeholder=>$key) {
+				if(substr_compare($word, $placeholder, $i, strlen($placeholder)) === 0) {
+					$braille .= $this->specialCell($key);
+					$i += strlen($placeholder) - 1;
+					continue 2;
+				}
+			}
+			
 			$braille .= $this->convertCharacter($word[$i], $indicatorAdded, $word, $next_letter, $third_letter);
 		}
 
@@ -525,7 +547,10 @@ class BrailleHandler {
 			return '"';
 		}
 		
-		if(preg_match('/\A[-(\[{"\']*\z/', substr($word, 0, $position))) {
+			// UEB 2.6.1: a dash ends a word as a space does (when—"Yes," opens a quote)
+		$before = preg_replace('/\A.*(' . preg_quote(self::DASH, '/') . '|' . preg_quote(self::LONG_DASH, '/') . ')/s', '', substr($word, 0, $position));
+		
+		if(preg_match('/\A[-(\[{"\']*\z/', $before)) {
 			return 'opening double quote';
 		}
 		

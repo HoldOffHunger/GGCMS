@@ -125,6 +125,44 @@
 			$this->assertSame('8,HI0', trim($this->converted(['mode'=>'ascii', 'text'=>'"Hi"'])['output']));
 		}
 
+			/*
+				J-711: print's dashes reach the converter as dashes.  The ASCII
+				transliteration in BrailleText() made two hyphens of an em dash
+				and one of an en dash, so a page's dashes came out as hyphens.
+			*/
+
+		private function pageInBraille($args) {
+			$brf = $this->newWithoutConstructor(['class'=>'BRF']);
+			return trim($this->converted(['mode'=>$args['mode'], 'text'=>$brf->BrailleText(['html'=>$args['html']])])['output']);
+		}
+
+		public function testDashesAreTheUEBDash() {
+			foreach(['—', '–'] as $dash) {
+				$this->assertSame('⠁⠠⠤⠃', $this->pageInBraille(['mode'=>'dotted', 'html'=>'a' . $dash . 'b']), 'dotted ' . $dash);
+				$this->assertSame('A,-B', $this->pageInBraille(['mode'=>'ascii', 'html'=>'a' . $dash . 'b']), 'ascii ' . $dash);
+				$this->assertSame('100000000001000011101000(space)', $this->pageInBraille(['mode'=>'binary', 'html'=>'a' . $dash . 'b']), 'binary ' . $dash);
+			}
+			$this->assertSame('⠞⠽⠏⠑⠙ ⠤⠤ ⠎⠞⠁⠽⠎', $this->pageInBraille(['mode'=>'dotted', 'html'=>'typed -- stays']), 'a typed -- stays two hyphens, 7.2.5');
+			$this->assertSame('⠁⠤⠃', $this->pageInBraille(['mode'=>'dotted', 'html'=>'a-b']), 'a hyphen stays a hyphen');
+
+			$cases = [	// 7.2.1: the dash is spaced or unspaced as print has it
+				'He will go when—' =>	'⠠⠓⠑ ⠺⠊⠇⠇ ⠛⠕ ⠺⠓⠑⠝⠠⠤',
+				'wh—' =>		'⠺⠓⠠⠤',
+				'We want — more' =>	'⠠⠺⠑ ⠺⠁⠝⠞ ⠠⠤ ⠍⠕⠗⠑',
+				'Mr D⸺ visits P⸻' =>	'⠠⠍⠗ ⠠⠙⠐⠠⠤ ⠧⠊⠎⠊⠞⠎ ⠠⠏⠐⠠⠤',	// the long dash, 7.2.4
+				'when—"Yes," she said' =>	'⠺⠓⠑⠝⠠⠤⠦⠠⠽⠑⠎⠂⠴ ⠎⠓⠑ ⠎⠁⠊⠙',	// a dash ends a word, 2.6.1
+			];
+			foreach($cases as $html=>$dotted) {
+				$this->assertSame($dotted, $this->pageInBraille(['mode'=>'dotted', 'html'=>$html]), $html);
+			}
+			$brf = $this->newWithoutConstructor(['class'=>'BRF']);
+			$text = $brf->BrailleText(['html'=>implode(' ', array_keys($cases)) . ' 1914–1918']);
+			foreach(['ascii', 'dotted', 'binary'] as $mode) {
+				$this->assertSame([], $this->converted(['mode'=>$mode, 'text'=>$text])['errors'], $mode . ' has a cell for every dash');
+			}
+			$this->assertSame(',D",-', $this->pageInBraille(['mode'=>'ascii', 'html'=>'D⸺']), 'the long dash in ascii');
+		}
+
 		public function testTheSymbolsNeverJoinAContraction() {
 			$this->assertSame('C@aR', trim($this->converted(['mode'=>'ascii', 'text'=>'c@r'])['output']));
 			$this->assertSame('#eN', trim($this->converted(['mode'=>'ascii', 'text'=>'5n'])['output']));
