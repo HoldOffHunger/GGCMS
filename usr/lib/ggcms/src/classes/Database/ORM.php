@@ -1365,7 +1365,7 @@
 			$sql = 'SELECT COUNT(LikeDislike.id) AS LikeDislikeCount ';
 			$sql .= 'FROM ';
 			$sql .= 'LikeDislike ';
-			$sql .= 'WHERE LikeDislike.Userid = ? AND LikeDislike.LikeOrDislike = 1;';
+			$sql .= 'WHERE LikeDislike.Userid = ? AND LikeDislike.LikeOrDislike = 1 AND LikeDislike.Active = 1;';
 			
 			$sql_bind_string = 'i';
 			$sql_bind_values = [$user['id']];
@@ -1387,7 +1387,7 @@
 			$sql = 'SELECT COUNT(LikeDislike.id) AS LikeDislikeCount ';
 			$sql .= 'FROM ';
 			$sql .= 'LikeDislike ';
-			$sql .= 'WHERE LikeDislike.Userid = ? AND LikeDislike.LikeOrDislike = 0;';
+			$sql .= 'WHERE LikeDislike.Userid = ? AND LikeDislike.LikeOrDislike = 0 AND LikeDislike.Active = 1;';
 			
 			$sql_bind_string = 'i';
 			$sql_bind_values = [$user['id']];

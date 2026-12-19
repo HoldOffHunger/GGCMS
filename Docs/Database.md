@@ -201,6 +201,22 @@ database in another region, where round trips are already the dominant cost. See
 The pattern is `SELECT ... WHERE Parentid IN (1,2,3)`, then group the results by
 parent in code.
 
+## A vote is never deleted
+
+`LikeDislike` keeps one row per reader per entry (unique key `UserEntry`).
+Undoing a vote sets `Active` to 0 and voting again sets it back, so the row's
+`OriginalCreationDate` is the first time that reader voted on that entry,
+through every change of mind. Every count and list of votes reads
+`Active = 1` only -- the page's counts, a user's likes, the export of their
+data -- and a withdrawn vote never shows as pressed (J-254).
+
+`User` has a unique key on `NULLIF(EmailAddress, '')`: one account per
+address, ignoring case under the table's collation, while password accounts
+with no address are free to repeat the blank. Google sign-in relies on it to
+stop a double sign-in making two accounts. A site with duplicate addresses
+cannot take the key until they are merged with `check_user_accounts.php`
+(see [CommandLineTools.md](CommandLineTools.md)).
+
 ## Indexes cannot rescue a leading wildcard
 
 `LIKE 'Patrick%'` uses an index. `LIKE '%consec%'` cannot, and adding one will

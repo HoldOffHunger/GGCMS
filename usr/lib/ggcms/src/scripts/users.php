@@ -162,7 +162,7 @@
 		}
 		
 		public function SetUserLikesDislikes($args) {
-			$sql = 'SELECT LikeDislike.* FROM LikeDislike JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE Userid = ? ';
+			$sql = 'SELECT LikeDislike.* FROM LikeDislike JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE Userid = ? AND LikeDislike.Active = 1 ';
 			
 			if(isset($args['limit'])) {
 				$sql .= 'LIMIT ' . $args['limit'];
@@ -263,7 +263,7 @@
 		
 		public function SetLikeParameters() {
 			$this->where = [
-				'sql'=>'JOIN LikeDislike ON LikeDislike.Entryid = Entry1.id AND LikeDislike.LikeOrDislike = 1 AND LikeDislike.Userid = ? ',
+				'sql'=>'JOIN LikeDislike ON LikeDislike.Entryid = Entry1.id AND LikeDislike.LikeOrDislike = 1 AND LikeDislike.Active = 1 AND LikeDislike.Userid = ? ',
 				'bind'=>'i',
 				'value'=>[$this->user['id']],
 				'extraselect'=>'LikeDislike.LastModificationDate AS LikeDislikeModificationDate, LikeDislike.OriginalCreationDate AS LikeDislikeOriginalCreationDate',

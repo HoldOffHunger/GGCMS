@@ -196,6 +196,7 @@
 				'type'=>'LikeDislike',
 				'definition'=>[
 					'LikeOrDislike'=>1,
+					'Active'=>1,
 					'Entryid'=>$this->entry['id'],
 				],
 				'joins'=>[
@@ -1334,10 +1335,11 @@
 					'definition'=>[
 						'Userid'=>$user_id,
 						'Entryid'=>$this->entry['id'],
+						'Active'=>1,
 					],
 				];
 				
-				$this->user_likedislike = $this->handler->db_access->GetRecords($user_where)[0];
+				$this->user_likedislike = $this->handler->db_access->GetRecords($user_where)[0] ?? NULL;
 			}
 			
 			return TRUE;
@@ -1357,6 +1359,12 @@
 				with no Userid, which MySQL refused -- another 500 -- and every
 				action said Success whatever happened.  Success now means the
 				database did it.
+
+				A vote is never deleted.  Undoing one sets Active to 0 and
+				voting again sets it back, so its OriginalCreationDate is the
+				first time this reader voted on this entry, through every change
+				of mind (Ben's note: "always retain like/dislike records to keep
+				origlikedates").  Every count and list reads Active = 1 only.
 			*/
 		
 		public function upvote() {
@@ -1387,8 +1395,8 @@
 		}
 			
 			/*
-				Undoing a vote that is not there is already done: success, and
-				nothing touched.
+				Undoing a vote that is not there, or already withdrawn, is
+				already done: success, and nothing touched.
 			*/
 		
 		public function Unvote() {
@@ -1398,7 +1406,7 @@
 			
 			$likedislike = $this->GetUserLike([]);
 			
-			if(!$likedislike) {
+			if(!$likedislike || (int)$likedislike['Active'] !== 1) {
 				return $this->rpc_results = ['Success'=>1];
 			}
 			
@@ -1453,13 +1461,15 @@
 			$liked = $args['liked'];
 			
 			if($likedislike) {
-				if($likedislike['LikeOrDislike'] != $liked) {
+				if($likedislike['LikeOrDislike'] != $liked || (int)$likedislike['Active'] !== 1) {
 					$likedislike['LikeOrDislike'] = $liked;
+					$likedislike['Active'] = 1;
 					
 					$likedislike_update_args = [
 						'type'=>'LikeDislike',
 						'update'=>[
 							'LikeOrDislike'=>$liked,
+							'Active'=>1,
 						],
 						'where'=>[
 							'id'=>$likedislike['id'],
@@ -1496,16 +1506,19 @@
 		public function RemoveUserVote($args) {
 			$likedislike = $args['likedislike'];
 			
-			$likedislike_delete_args = [
+			$likedislike_withdraw_args = [
 				'type'=>'LikeDislike',
-				'wherevalues'=>[$likedislike['id']],
-				'where'=>'id = ?',
-				'sqlbindstring'=>'i',
+				'update'=>[
+					'Active'=>0,
+				],
+				'where'=>[
+					'id'=>$likedislike['id'],
+				],
 			];
 			
-			$delete_results = $this->handler->db_access->DeleteRecords($likedislike_delete_args);
+			$withdraw_results = $this->handler->db_access->UpdateRecord($likedislike_withdraw_args);
 			
-			return empty($delete_results['line']);
+			return empty($withdraw_results['line']);
 		}
 	}
 

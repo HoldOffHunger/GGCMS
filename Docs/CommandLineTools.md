@@ -320,6 +320,7 @@ the box and a wrong guess is worse than no guess. It names each one instead.
 | `check_schema.php` | Confirms the tables exist, match the spine, and hold nothing the config forbids fetching |
 | `check_database_charsets.php` | Lists every database, table and text column that is not utf8mb4, and prints the ALTER without running it |
 | `show_child_record_coverage.php` | How many entries each child table and column actually covers, and which a worker could fill -- see below |
+| `check_user_accounts.php` | Duplicate and broken user accounts on one site or all, and merges a duplicate pair -- see below |
 | `add_child_table.php` | Names a new child table in every file of both repositories that has to name it -- see below |
 | `clonefrom_push.php` | Creates `clonefrom`'s tables in every site that lacks them -- see below |
 | `syncdown.php` | Copies production databases down to a workstation's MySQL -- see below |
@@ -365,6 +366,41 @@ and `character_set_server` are printed as GGCMS connects, which is without
 `clonefrom` is the reference for the first two checks rather than a list kept
 inside the tool, so adding a table to the schema does not require remembering
 that this file exists.
+
+#### `check_user_accounts.php`
+
+RevoltLib had two pairs of accounts with one email address, each pair made
+in the same second: Google sign-in looked the address up and then inserted,
+so two sign-ins arriving together both found nothing and both inserted
+(J-254). User now has a unique key on `EmailAddress`, and a site's
+duplicates have to be merged before it can be added. This finds them.
+
+```bash
+check_user_accounts.php --site=revoltlib              # one site (or --site=a,b)
+check_user_accounts.php --all                         # every site
+check_user_accounts.php --site=revoltlib --merge=24,25            # what merging 25 into 24 would do
+check_user_accounts.php --site=revoltlib --merge=24,25 --apply    # do it
+```
+
+With neither `--site` nor `--all` it prints its usage. It reports, for each
+site: duplicate email addresses and usernames (ignoring case), accounts with
+neither a username nor an email, accounts that can never sign in (no password,
+and no address Google could sign in with), and votes, comments, sessions and
+the rest whose account is gone. A duplicate pair lists what each account
+owns, says `made together: double sign-in` when the two were made within
+five seconds, and suggests a `--merge`: the account with a session is kept,
+or the older if neither or both have one.
+
+`--merge=KEEP,DROP` moves every row the dropped account owns to the kept one
+and deletes it, in one transaction, and copies across a username or address
+the kept account lacks. Where both hold a row that may exist only once -- a
+vote on the same entry, an admin row, a hidden house ad -- the kept row stays
+(a vote taking the earlier of the two first dates) and the dropped copy
+goes. Nothing is written without `--apply`. No email address is printed, so
+the output can go into a review.
+
+`RecordChange` is not counted: its `Userid` holds the `UserSession` id, not
+the account's, so it reaches an account through its session.
 
 #### `show_child_record_coverage.php`
 
