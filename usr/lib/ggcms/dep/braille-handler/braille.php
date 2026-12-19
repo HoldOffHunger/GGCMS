@@ -533,27 +533,38 @@ class BrailleHandler {
 		mark, and a mark with no letter or digit beside it reads as a word,
 		so those take the two-cell forms (7.6.7, 7.6.8).  The start of a word
 		is what UEB 2.6.2 counts: only hyphens, dashes, opening brackets and
-		quotes before it.
+		quotes before it.  A quote there with a letter or digit anywhere
+		after it opens, whatever comes next: "--so, "...and and "!Kung each
+		start a quotation (7.6.1), and a closing mark never starts a word.
 	*/
 	
 	public function doubleQuote($word, $position) {
-		if(!preg_match('/[A-Za-z0-9]/', $word)) {
+			// the dash placeholders read as the dashes they stand for: their names are not letters in the text
+		$before = str_replace([self::DASH, self::LONG_DASH], '-', substr($word, 0, $position));
+		$after = str_replace([self::DASH, self::LONG_DASH], '-', substr($word, $position + 1));
+		
+			// UEB 2.6.1: a dash ends a word as a space does (when—"Yes," opens a quote)
+		$at_start = preg_match('/\A[-(\[{"\']*\z/', preg_replace('/\A.*(' . preg_quote(self::DASH, '/') . '|' . preg_quote(self::LONG_DASH, '/') . ')/s', '', substr($word, 0, $position)));
+		
+		if(!preg_match('/[A-Za-z0-9]/', $before . $after)) {
+				// a quote opening a spaced ellipsis, as in ". . . has: the two-cell opening form, 7.6.8
+			if($at_start && ($after[0] ?? '') === '.') {
+				return 'opening double quote inside a word';
+			}
+			
 			return 'double quote standing alone';
 		}
 		
-		$next = $word[$position + 1] ?? '';
+		if($at_start && preg_match('/[A-Za-z0-9]/', $after)) {
+			return 'opening double quote';
+		}
+		
+		$next = $after[0] ?? '';
 		
 		if($next === '' || !preg_match('/[A-Za-z0-9\']/', $next)) {
 			return '"';
 		}
-		
-			// UEB 2.6.1: a dash ends a word as a space does (when—"Yes," opens a quote)
-		$before = preg_replace('/\A.*(' . preg_quote(self::DASH, '/') . '|' . preg_quote(self::LONG_DASH, '/') . ')/s', '', substr($word, 0, $position));
-		
-		if(preg_match('/\A[-(\[{"\']*\z/', $before)) {
-			return 'opening double quote';
-		}
-		
+
 		return 'opening double quote inside a word';
 	}
 	
