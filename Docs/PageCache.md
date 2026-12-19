@@ -89,7 +89,7 @@ Conservative by construction. Every condition must pass:
 | Empty query string, or a quiz's | A parameter makes the response specific; quizzes below |
 | No `loggedin` / `AuthenticationToken` cookie | Anonymous visitors only |
 | Not a 404 | The URL space is infinite; caching misses fills the disk |
-| Format is `HTML` | Start narrow |
+| Format is `HTML`, `CSS`, `BRF` or `EPub` | Start narrow; the braille and EPUB renders are the slowest in the engine |
 | HTML script is `view.php` or root `/online-courses.php` | Only public views and the shared directory |
 | `isSecure()` is false | Those pages set no-store and re-authenticate |
 | HTTP 200 | |
@@ -284,8 +284,16 @@ PUT an empty rules list to
 * **`RecordUserStatistics` never runs on a cache hit.** Traffic served from
   cache is invisible to GGCMS's own statistics, and Apache's access log becomes
   the only record. This is a real trade and it is not yet resolved.
-* **Only `view.php` in HTML.** RSS, ATOM and the other formats are equally
-  cacheable in principle and are not cached today.
+* **Only `view.php` in HTML, and three other formats.** Stylesheets, braille
+  (since 4 Sep 2026) and EPUB (J-558, 18 Dec 2026) are cached. A crawl asked
+  RevoltLib for 5,924 EPUBs in 35 minutes on 11 Dec, each built from every
+  chapter, and held the database at 100%. A cached EPUB is `view.epub.epub`.
+  It gets **no `.gz`**: it's already a zip, and gzip_static would send it with
+  `Content-Encoding: gzip` on top (`AlreadyCompressedFormats()`; PDF would
+  join it). nginx gives the cached book `application/epub+zip` and the
+  engine's `Content-Disposition`, from the folder it sits in. It sits under
+  the site's cache directory, so a flush takes it with the pages. RSS, ATOM,
+  PDF and the other formats are cacheable in principle and not cached yet.
 * **No cache warming.** The first request for each URL still pays full price.
   With roughly 60,000 unique URLs and a cache that only clears on a database
   write, warming would mostly matter after a deploy.

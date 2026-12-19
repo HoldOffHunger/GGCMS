@@ -39,7 +39,7 @@
 				$old_rtf_input = file_get_contents($source_file_location);
 			}
 			
-			if($_GET['forceregen'] || !is_file($rtf_file_location) || $old_rtf_input != $rtf_input) {
+			if($this->ForceRegen() || !is_file($rtf_file_location) || $old_rtf_input != $rtf_input) {
 				$rtf_output = $this->ConvertHTMLToFormat();
 				
 				$file_handle_for_source = fopen($rtf_file_location, 'w+');

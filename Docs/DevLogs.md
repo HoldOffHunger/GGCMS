@@ -9,6 +9,14 @@ live installation rather than estimated.
 
 ## 2026, December 18
 
+- A book's EPUB is cached. It is built once, from every chapter, then
+  served by nginx without PHP until the site's cache flushes: on 11 Dec a
+  crawl asked RevoltLib for 5,924 EPUBs in 35 minutes and held the database
+  at 100%. No `.gz` is written for a zip. `?forceregen=1`, the most expensive
+  request the engine has, is ignored unless an administrator asks, in EPUB,
+  PDF, DAISY, RTF and SGML. And `mimetype` is now the EPUB's first entry,
+  stored, as the container format requires; it was last (J-558).
+
 - Stylesheet builds are no longer deleted. The builder removed a build a
   month after it stopped being current, which is too soon for a page that
   stays cached for months. And a warm lays pages rendered on int, naming

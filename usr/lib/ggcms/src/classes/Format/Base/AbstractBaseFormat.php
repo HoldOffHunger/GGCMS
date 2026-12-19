@@ -142,6 +142,27 @@
 			return $this->human_readable = $this->query_object->Parameter(['parameter'=>'humanreadable']);
 		}
 		
+			// ForceRegen()
+			// Tests: AbstractBaseFormatTest::testForceRegen()
+			// Test file: tests/src/classes/Format/Base/AbstractBaseFormatTest.php
+			/*
+				?forceregen=1 rebuilds a book's file from every chapter, the most
+				expensive request the engine has, and anyone could ask for it,
+				crawlers included.  It is an administrator's tool now.  From
+				anyone else it is ignored, not refused: the visitor gets the
+				book as it stands (J-558).
+			*/
+
+		public function ForceRegen() {
+			if(empty($_GET['forceregen'])) {
+				return FALSE;
+			}
+
+			$authentication = $this->handler->authentication ?? NULL;
+
+			return $authentication && $authentication->CheckAuthenticationForCurrentObject_IsAdmin();
+		}
+		
 		public function HandleHTTPHeaders() {
 			$headers = $this->HTTPHeaders();
 			
