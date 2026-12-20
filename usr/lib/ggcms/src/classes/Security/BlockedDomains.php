@@ -65,29 +65,133 @@
 				$value = (string)parse_url($value, PHP_URL_HOST);
 			}
 
-			return rtrim(trim($value, '[]'), '.');
+			return $this->NormaliseHost(trim($value, '[]'));
+		}
+
+			/*
+				A host as a browser reads it: %-escapes decoded (cheap%2Exyz),
+				full-width letters folded (NFKC), the full stops browsers take
+				for dots (． 。 ｡) made dots, and the characters they drop (a
+				soft hyphen, zero-width spaces) dropped.  R-283.1, finding 1.
+			*/
+
+		public const DOTS = ["\u{FF0E}", "\u{3002}", "\u{FF61}"];
+		public const IGNORED = ["\u{00AD}", "\u{034F}", "\u{200B}", "\u{2060}", "\u{FEFF}"];
+
+		public function NormaliseHost($host) {
+			$host = rawurldecode((string)$host);
+
+			if(class_exists('Normalizer', FALSE)) {
+				$normalised = Normalizer::normalize($host, Normalizer::FORM_KC);
+				if(is_string($normalised)) {
+					$host = $normalised;
+				}
+			}
+
+			$host = str_replace(self::IGNORED, '', str_replace(self::DOTS, '.', $host));
+
+			return trim(mb_strtolower($host, 'UTF-8'), '.');
 		}
 
 			// FindBlockedDomains()
 			// Every blocked link, host or email address written in a piece of text,
 			// as it was written.  Bare hosts are caught too ("see spam.xyz"), since
 			// pages and readers turn them into links.
-			// Tests: BlockedDomainsTest::testFindBlockedDomains()
+			// Tests: BlockedDomainsTest::testFindBlockedDomains(),
+			// BlockedDomainsRetestTest
+			/*
+				One pass over the text's host-shaped runs, each read once, so
+				the time grows with the length and no more: the single
+				pattern this replaced backtracked over its optional user@ part
+				from every place a match could start, and 120 KB took 11
+				seconds (R-283.1, finding 2).  Then, for a blocked run, what
+				stands before it says whether a browser opens it as a host:
+				after @, after two or more slashes (//host, https:///host,
+				\\host), after scheme:/, or on its own.  A run after one slash
+				is a path (example.com/page.xyz), and one followed by @ is the
+				name before an address.
+			*/
 		public function FindBlockedDomains($text) {
 			$text = (string)$text;
 			if(!strlen($text) || !count($this->blocked)) {
 				return [];
 			}
 
-			$labels = implode('|', array_map(fn($label) => preg_quote($label, '/'), array_keys($this->blocked)));
-			$pattern = '/(?<![\w.\/@-])(?:[a-z][a-z0-9+.-]*:\/\/)?(?:[^\s@\/<>"\']+@)?(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+(?:' . $labels . ')(?![\p{L}\p{N}-])(?![.][\p{L}\p{N}])(?:[\/:?#][^\s<>"\']*)?/iu';
+			if(!mb_check_encoding($text, 'UTF-8')) {
+				$text = mb_scrub($text, 'UTF-8');
+			}
 
-			if(!preg_match_all($pattern, $text, $matches)) {
+			$host_characters = '\p{L}\p{N}\p{M}_.\-\x{FF0E}\x{3002}\x{FF61}\x{00AD}\x{034F}\x{200B}\x{2060}\x{FEFF}';
+			$pattern = '/(?<![' . $host_characters . '%])(?:[' . $host_characters . ']|%[0-9A-Fa-f]{2})++/u';
+
+			if(!preg_match_all($pattern, $text, $matches, PREG_OFFSET_CAPTURE)) {
 				return [];
 			}
 
-				// A sentence's closing punctuation isn't part of the link
-			$found = array_map(fn($match) => rtrim($match, '.,;:!?)\'"'), $matches[0]);
+			$length = strlen($text);
+			$covered = 0;		# where the last link found ends: nothing inside it is read again
+			$found = [];
+
+			foreach($matches[0] as [$run, $start]) {
+				$end = $start + strlen($run);
+
+				if($start < $covered || ($end < $length && $text[$end] === '@') || !preg_match('/[.%]|[^\x00-\x7F]/', $run)) {
+					continue;
+				}
+
+				$labels = explode('.', $this->NormaliseHost($run));
+				if(count($labels) < 2 || !isset($this->blocked[end($labels)])) {
+					continue;
+				}
+
+					// Back over user@, then the slashes, then the scheme.  Every
+					// character stopped at is ASCII, so bytes are safe here.
+				$left = $start;
+				$is_host = FALSE;
+
+				if($left > 0 && $text[$left - 1] === '@') {
+					$is_host = TRUE;
+					$left--;
+					while($left > $covered && strpos(" \t\r\n\f\v@/\\<>\"'", $text[$left - 1]) === FALSE) {
+						$left--;
+					}
+				}
+
+				$slashes = 0;
+				while($left > $covered && ($text[$left - 1] === '/' || $text[$left - 1] === '\\')) {
+					$left--;
+					$slashes++;
+				}
+
+				if(!$is_host) {
+					$is_host = $slashes === 0 || $slashes >= 2 || ($left > 0 && $text[$left - 1] === ':');
+				}
+
+				if(!$is_host) {
+					continue;
+				}
+
+				if($left > $covered && $text[$left - 1] === ':') {
+					$scheme = $left - 1;
+					while($scheme > $covered && (ctype_alnum($text[$scheme - 1]) || strpos('+.-', $text[$scheme - 1]) !== FALSE)) {
+						$scheme--;
+					}
+					if($scheme < $left - 1 && ctype_alpha($text[$scheme])) {
+						$left = $scheme;
+					}
+				}
+
+					// Forward over the port, path, query and fragment
+				$right = $end;
+				if($right < $length && strpos('/:?#\\', $text[$right]) !== FALSE) {
+					$right += strcspn($text, " \t\r\n\f\v<>\"'", $right);
+				}
+
+				$covered = $right;
+
+					// A sentence's closing punctuation isn't part of the link
+				$found[] = rtrim(substr($text, $left, $right - $left), '.,;:!?)\'"');
+			}
 
 			return array_values(array_unique($found));
 		}
