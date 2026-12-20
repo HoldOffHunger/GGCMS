@@ -24,7 +24,11 @@
 		the pages it came from are its InternalServerIssueInstance rows.
 
 		Nothing here changes what a query returns: the watch looks after the
-		query has run, and anything it fails at is dropped.
+		query has run, and anything it fails at is dropped.  It writes its
+		tickets only once the page is done (Flush(), a shutdown function),
+		never between a caller's query and what the caller reads next: a
+		ticket written straight after a slow INSERT would take the caller's
+		mysqli_insert_id() (J-492's try-to-break pass, 19 Dec 2026).
 	*/
 
 	class QueryWatch {
@@ -35,6 +39,8 @@
 		public static $suspended = FALSE;	# set while the watch runs queries of its own
 		public static $explained = [];		# shapes this process has already explained
 		public static $table_rows = NULL;	# this database's tables => their rows, read once
+		public static $pending = [];		# tickets waiting for the page to finish
+		public static $flush_registered = FALSE;
 
 		public static function Enabled($args) {
 			if(getenv('GGCMS_QUERY_WATCH') === '1') {
@@ -227,13 +233,34 @@
 			// -------------------------------------------------
 
 		/*
-			Through CreateCountedRecord, the way every issue is written, with the
-			watch suspended so its own INSERT isn't watched.  InternalServerIssue
+			Record() queues a ticket; Flush() writes the queue when the page is
+			done.  Write() goes through CreateCountedRecord, the way every issue
+			is written, with the watch suspended so its own INSERT isn't watched.  InternalServerIssue
 			is one of DBAccess's non-content tables, so recording flushes no
 			page cache.
 		*/
 
 		public static function Record($args) {
+			self::$pending[] = $args;
+
+			if(!self::$flush_registered) {
+				self::$flush_registered = TRUE;
+				register_shutdown_function([__CLASS__, 'Flush']);
+			}
+
+			return TRUE;
+		}
+
+		public static function Flush() {
+			$pending = self::$pending;
+			self::$pending = [];
+
+			foreach($pending as $args) {
+				self::Write($args);
+			}
+		}
+
+		public static function Write($args) {
 			$db_access = $args['db_access'];
 			$url = mb_substr((string)($_SERVER['REQUEST_URI'] ?? ''), 0, 1024);
 			$description = mb_substr($args['detail'] . ' on ' . $url . "\n" . mb_substr($args['shape'], 0, self::SHAPE_CHARACTERS), 0, 2048);

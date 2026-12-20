@@ -33,6 +33,7 @@
 			QueryWatch::$suspended = FALSE;
 			QueryWatch::$explained = [];
 			QueryWatch::$table_rows = NULL;
+			QueryWatch::$pending = [];
 
 			parent::tearDown();
 		}
@@ -49,6 +50,11 @@
 			]);
 
 			$this->assertSame([], $db_access->writes, 'the watch wrote before the caller could read its insert id');
+
+			QueryWatch::Flush();
+
+			$this->assertSame(['SlowQuery'], $db_access->writes, 'the page finished and the ticket was never written');
+			$this->assertSame([], QueryWatch::$pending);
 		}
 	}
 
