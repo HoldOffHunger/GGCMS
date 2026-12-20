@@ -12003,10 +12003,6 @@
 				'hygeists'=>[
 					'hygiests',
 				],
-				'hygiea'=>[
-					'hygea',
-					'hygia',
-				],
 				'hygieist'=>[
 					'hygiiest',
 				],

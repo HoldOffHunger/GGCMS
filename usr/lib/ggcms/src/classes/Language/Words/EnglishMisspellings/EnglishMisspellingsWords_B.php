@@ -6665,9 +6665,6 @@
 					'bensonase',
 					'benzoase',
 				],
-				'beowulf'=>[
-					'beowolf',
-				],
 				'bequeath'=>[
 					'beqeuath',
 					'bequaeth',
