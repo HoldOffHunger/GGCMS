@@ -540,6 +540,7 @@
 				],
 				'ideological'=>[
 					'idoelogical',
+					'idealogical',
 				],
 				'ideologically'=>[
 					'ideologicallly',
@@ -566,6 +567,7 @@
 				'ideologues'=>[
 					'ideologeus',
 					'idoelogues',
+					'idealogues',
 				],
 				'ideology'=>[
 					'idealogy',
@@ -646,6 +648,7 @@
 				'idiosyncrasies'=>[
 					'idiosyncraseis',
 					'idoisyncrasies',
+					'idiosyncracies',
 				],
 				'idiosyncrasy'=>[
 					'idiosyncracy',
@@ -1168,6 +1171,7 @@
 					'ilness',
 					'illnesss',
 					'illlness',
+					'illess',
 					'llness',
 				],
 				'illnesses'=>[
@@ -1695,6 +1699,7 @@
 				],
 				'imbued'=>[
 					'imbeud',
+					'embued',
 				],
 				'imbues'=>[
 					'imbeus',
@@ -4157,6 +4162,9 @@
 				'impresarios'=>[
 					'impresarois',
 				],
+				'imprescriptible'=>[
+					'imprescriptable',
+				],
 				'impress'=>[
 					'impres',
 					'impresss',
@@ -5236,6 +5244,9 @@
 					'incantatoins',
 					'incantatons',
 				],
+				'incantatory'=>[
+					'incantory',
+				],
 				'incapability'=>[
 					'incapibility',
 				],
@@ -6152,6 +6163,9 @@
 				],
 				'incontestable'=>[
 					'incontestible',
+				],
+				'incontestably'=>[
+					'incontestibly',
 				],
 				'incontinence'=>[
 					'incontinance',
@@ -7270,6 +7284,7 @@
 					'indicsriminate',
 					'indiscriminite',
 					'indisriminate',
+					'indiscriminant',
 				],
 				'indiscriminately'=>[
 					'indiscriminantly',
@@ -7571,6 +7586,9 @@
 				],
 				'inducements'=>[
 					'inducemants',
+				],
+				'induces'=>[
+					'incuces',
 				],
 				'inducibility'=>[
 					'inductibility',
@@ -9570,6 +9588,7 @@
 				],
 				'inimical'=>[
 					'inamical',
+					'inimicable',
 				],
 				'inimically'=>[
 					'inimicallly',
@@ -10735,6 +10754,7 @@
 					'incidious',
 					'insidiuos',
 					'insidoius',
+					'insiduous',
 				],
 				'insidiously'=>[
 					'insidiousally',
@@ -12603,6 +12623,9 @@
 				'interlocution'=>[
 					'interlocutoin',
 					'interlocuton',
+				],
+				'interlocutors'=>[
+					'interlocuters',
 				],
 				'interlocutress'=>[
 					'interlocutres',

@@ -7005,6 +7005,7 @@
 					'despoliatoin',
 					'despoliaton',
 					'dispoliation',
+					'despoilation',
 				],
 				'despondence'=>[
 					'despondance',
@@ -7951,6 +7952,9 @@
 				],
 				'developpe'=>[
 					'develope',
+				],
+				'develops'=>[
+					'developes',
 				],
 				'deviance'=>[
 					'devience',
@@ -14482,6 +14486,7 @@
 				'dispel'=>[
 					'disspell',
 					'dispei',
+					'dispell',
 				],
 				'dispelled'=>[
 					'disspelled',
@@ -14496,6 +14501,7 @@
 				],
 				'dispels'=>[
 					'disspells',
+					'dispells',
 				],
 				'dispensability'=>[
 					'dispensibility',
@@ -18941,6 +18947,7 @@
 				],
 				'dowries'=>[
 					'dowreis',
+					'dowrys',
 				],
 				'doxie'=>[
 					'doxei',
@@ -19944,6 +19951,7 @@
 				'drizzling'=>[
 					'drizling',
 					'drizzzling',
+					'drisling',
 				],
 				'drizzly'=>[
 					'drizzzly',

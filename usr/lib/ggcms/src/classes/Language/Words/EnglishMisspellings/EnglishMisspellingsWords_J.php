@@ -2607,6 +2607,7 @@
 				'juridically'=>[
 					'juridicallly',
 					'juridicaly',
+					'juridicially',
 				],
 				'juries'=>[
 					'jureis',

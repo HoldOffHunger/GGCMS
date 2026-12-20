@@ -2912,6 +2912,7 @@
 					'hvea',
 					'kave',
 					'liave',
+					'havo',
 				],
 				'have a'=>[
 					'havea',
@@ -5142,6 +5143,9 @@
 				'helluva'=>[
 					'hellluva',
 					'heluva',
+				],
+				'helmeted'=>[
+					'helmetted',
 				],
 				'helminthiasis'=>[
 					'helminthaisis',

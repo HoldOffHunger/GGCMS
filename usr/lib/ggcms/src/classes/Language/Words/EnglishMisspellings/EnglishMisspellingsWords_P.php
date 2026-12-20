@@ -2250,6 +2250,9 @@
 				'paralyse'=>[
 					'peralyse',
 				],
+				'paralysed'=>[
+					'paralised',
+				],
 				'paralysis'=>[
 					'peralysis',
 				],
@@ -3981,6 +3984,9 @@
 					'parridges',
 					'partidges',
 				],
+				'parts'=>[
+					'parls',
+				],
 				'parturient'=>[
 					'partureint',
 					'parturint',
@@ -4779,6 +4785,7 @@
 				],
 				'patriarchal'=>[
 					'patrairchal',
+					'patriarchial',
 				],
 				'patriarchate'=>[
 					'patrairchate',
@@ -10865,6 +10872,7 @@
 				],
 				'pictorial'=>[
 					'pictorail',
+					'pictoral',
 				],
 				'pictorially'=>[
 					'pictoriallly',
@@ -11889,6 +11897,7 @@
 				'pinniped'=>[
 					'piniped',
 					'pinnniped',
+					'pinnaped',
 				],
 				'pinnipeds'=>[
 					'pinipeds',
@@ -13365,6 +13374,9 @@
 					'palyer',
 					'payler',
 				],
+				'players'=>[
+					'playors',
+				],
 				'playfellow'=>[
 					'playfelllow',
 					'playfelow',
@@ -13723,6 +13735,7 @@
 				'plebeians'=>[
 					'plebeains',
 					'plebieans',
+					'plebians',
 				],
 				'plebiscitary'=>[
 					'plebiscitery',
@@ -14750,6 +14763,9 @@
 				'poise'=>[
 					'piose',
 				],
+				'poised'=>[
+					'poized',
+				],
 				'poisha'=>[
 					'piosha',
 				],
@@ -15210,6 +15226,7 @@
 				'polluters'=>[
 					'pollluters',
 					'poluters',
+					'pollutors',
 				],
 				'pollutes'=>[
 					'polllutes',
@@ -16279,6 +16296,7 @@
 				],
 				'portentous'=>[
 					'portentuos',
+					'portentious',
 				],
 				'portentously'=>[
 					'portentousely',
@@ -17202,6 +17220,9 @@
 					'potatoins',
 					'potatons',
 				],
+				'potato'=>[
+					'potatoe',
+				],
 				'potatoes'=>[
 					'potatos',
 					'potateos',
@@ -17816,6 +17837,7 @@
 				],
 				'practicability'=>[
 					'practicibility',
+					'practibility',
 				],
 				'practicable'=>[
 					'practicible',
@@ -20820,6 +20842,7 @@
 				],
 				'prevailed'=>[
 					'previaled',
+					'previled',
 				],
 				'prevailer'=>[
 					'previaler',
@@ -22445,6 +22468,7 @@
 				],
 				'proffering'=>[
 					'profffering',
+					'proferring',
 				],
 				'proffers'=>[
 					'profffers',
@@ -22666,6 +22690,7 @@
 				],
 				'programme'=>[
 					'programne',
+					'progamme',
 				],
 				'programmed'=>[
 					'progammed',
@@ -24512,6 +24537,7 @@
 					'provide provide',
 					'provide provide provide',
 					'provicle',
+					'privide',
 				],
 				'provided'=>[
 					'provded',
@@ -26751,12 +26777,17 @@
 				'putrefaction'=>[
 					'putrefactoin',
 					'putrefacton',
+					'putrification',
 				],
 				'putrefied'=>[
 					'putrefeid',
 				],
 				'putrefies'=>[
 					'putrefeis',
+					'putrifies',
+				],
+				'putrefying'=>[
+					'putrifying',
 				],
 				'putrescence'=>[
 					'putrescance',

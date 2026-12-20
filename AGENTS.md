@@ -60,6 +60,7 @@ stranded that way for three weeks.
 
 | Read this | When |
 |---|---|
+| [Docs/Environments.md](Docs/Environments.md) | Before running anything: int (the development copy) or production, and the rules for each |
 | [Docs/Architecture.md](Docs/Architecture.md) | Before changing request handling, routing or rendering |
 | [Docs/CodeConventions.md](Docs/CodeConventions.md) | Before writing any code at all |
 | [Docs/CommandLineTools.md](Docs/CommandLineTools.md) | Before writing a diagnostic — one may already exist |

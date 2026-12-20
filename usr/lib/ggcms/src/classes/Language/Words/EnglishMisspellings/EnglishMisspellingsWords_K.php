@@ -2359,6 +2359,7 @@
 					'knowledgeible',
 					'kowledgeable',
 					'knowledgaeble',
+					'knowledgable',
 				],
 				'knowledgeableness'=>[
 					'knowledgableness',

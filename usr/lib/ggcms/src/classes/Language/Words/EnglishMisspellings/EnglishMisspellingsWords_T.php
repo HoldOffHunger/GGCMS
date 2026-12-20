@@ -1517,6 +1517,9 @@
 					'tareeds',
 					'taweeds',
 				],
+				'tasers'=>[
+					'tazers',
+				],
 				'taskbar'=>[
 					'taskber',
 				],
@@ -2971,6 +2974,9 @@
 				],
 				'televise'=>[
 					'televize',
+				],
+				'televised'=>[
+					'televized',
 				],
 				'television'=>[
 					'televison',
@@ -4767,6 +4773,7 @@
 					'tyhat',
 					'tliat',
 					'thiat',
+					'diat',
 				],
 				'that all'=>[
 					'thatall',
@@ -4830,6 +4837,9 @@
 					'ttle',
 					'tye',
 					'yhe',
+					'thej',
+					'tlhe',
+					'tne',
 				],
 				'the album closes'=>[
 					'the albums closes',
@@ -4979,6 +4989,7 @@
 					'tbeir',
 					'thcir',
 					'thelr',
+					'dieir',
 				],
 				'their done'=>[
 					'thier',
@@ -5001,6 +5012,7 @@
 				],
 				'theistic'=>[
 					'thiestic',
+					'theisic',
 				],
 				'theistical'=>[
 					'thiestical',
@@ -5316,6 +5328,7 @@
 					'chere',
 					'tbere',
 					'tliere',
+					'diere',
 				],
 				'there were'=>[
 					'there where',
@@ -5593,6 +5606,7 @@
 					'thefe',
 					'thesc',
 					'tliese',
+					'thse',
 				],
 				'theses'=>[
 					'thesises',
@@ -5630,6 +5644,8 @@
 					'they they they',
 					'tliey',
 					'tyhe',
+					'diey',
+					'thev',
 				],
 				'they had'=>[
 					'theyhad',
@@ -7094,6 +7110,9 @@
 				],
 				'ticcing'=>[
 					'ticing',
+				],
+				'ticketed'=>[
+					'ticketted',
 				],
 				'ticklishness'=>[
 					'ticklishnes',
@@ -10818,6 +10837,7 @@
 				'traitorous'=>[
 					'traitoruos',
 					'triatorous',
+					'traiterous',
 				],
 				'traitorously'=>[
 					'traitorousely',

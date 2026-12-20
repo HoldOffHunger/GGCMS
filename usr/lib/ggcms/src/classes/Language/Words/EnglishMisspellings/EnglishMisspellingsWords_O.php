@@ -2469,6 +2469,7 @@
 					'ofteu',
 					'ofetn',
 					'orften',
+					'ofen',
 					'othen',
 				],
 				'oftentimes'=>[
@@ -3101,6 +3102,7 @@
 				],
 				'ones'=>[
 					'oiies',
+					'cnes',
 				],
 				'oneself'=>[
 					'oneelf',
@@ -3147,6 +3149,7 @@
 					'only only only',
 					'onyl',
 					'oiily',
+					'onlv',
 				],
 				'onomasiology'=>[
 					'onomasoilogy',
@@ -5516,6 +5519,7 @@
 					'otherworldlly',
 					'otherorldly',
 					'otheworldly',
+					'otherworldy',
 					'otherwordly',
 				],
 				'otiose'=>[

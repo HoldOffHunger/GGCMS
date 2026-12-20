@@ -5306,6 +5306,7 @@
 					'been been been',
 					'beeii',
 					'beeri',
+					'heen',
 				],
 				'beep'=>[
 					'beeep',
@@ -5478,6 +5479,7 @@
 					'befcre',
 					'beforc',
 					'hefore',
+					'befour',
 				],
 				'before a'=>[
 					'beforea',
@@ -6476,6 +6478,7 @@
 				'beneficent'=>[
 					'benificent',
 					'beneficant',
+					'beneficient',
 				],
 				'beneficently'=>[
 					'beneficantly',
@@ -7824,6 +7827,9 @@
 					'bignonaiceous',
 					'bignoniaceuos',
 					'bignoniacoeus',
+				],
+				'bigoted'=>[
+					'bigotted',
 				],
 				'bigotries'=>[
 					'bigotreis',
@@ -14021,6 +14027,9 @@
 					'buorgeoisie',
 					'bourgeosie',
 				],
+				'bourgeoisie\'s'=>[
+					'bourgeoise\'s',
+				],
 				'bourgeoisification'=>[
 					'bourgeiosification',
 					'bourgeoisificatoin',
@@ -19641,6 +19650,9 @@
 				],
 				'byelaws'=>[
 					'byeaws',
+				],
+				'bygone'=>[
+					'byegone',
 				],
 				'byline'=>[
 					'bylini',

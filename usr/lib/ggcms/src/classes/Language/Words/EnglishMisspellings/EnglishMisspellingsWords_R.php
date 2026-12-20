@@ -3670,6 +3670,7 @@
 					'rcasons',
 					'reafons',
 					'raesons',
+					'resons',
 				],
 				'reassemble'=>[
 					'reasemble',
@@ -9734,6 +9735,7 @@
 				'remuneration'=>[
 					'remuneratoin',
 					'remuneraton',
+					'renumeration',
 				],
 				'remunerations'=>[
 					'remuneratoins',
@@ -11815,6 +11817,7 @@
 					'resileince',
 					'resiliance',
 					'resilince',
+					'resilence',
 				],
 				'resiliency'=>[
 					'resileincy',
@@ -13836,6 +13839,7 @@
 					'revoutionary',
 					'revolutonary',
 					'revoloutionary',
+					'revolucionary',
 				],
 				'revolutionism'=>[
 					'revolutoinism',

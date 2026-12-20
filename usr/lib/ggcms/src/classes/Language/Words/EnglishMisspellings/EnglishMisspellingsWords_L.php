@@ -268,6 +268,9 @@
 				'lacked'=>[
 					'lackecl',
 				],
+				'lackeys'=>[
+					'lackies',
+				],
 				'laconically'=>[
 					'laconicallly',
 				],

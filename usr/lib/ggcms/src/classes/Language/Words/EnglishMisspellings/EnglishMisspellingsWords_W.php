@@ -1097,6 +1097,7 @@
 					'was was was',
 					'wass',
 					'ws',
+					'wwas',
 				],
 				'was a'=>[
 					'wasa',
@@ -1416,6 +1417,7 @@
 					'water water water',
 					'vvater',
 					'watcr',
+					'watek',
 				],
 				'water-repellent'=>[
 					'water-repellant',
@@ -3058,6 +3060,7 @@
 					'wre',
 					'ivere',
 					'vvere',
+					'werc',
 				],
 				'were being'=>[
 					'were been',
@@ -4155,6 +4158,8 @@
 					'whlch',
 					'wliich',
 					'wliicli',
+					'hich',
+					'whch',
 				],
 				'which is'=>[
 					'whichis',
@@ -6101,6 +6106,7 @@
 					'wlil',
 					'willl',
 					'vvill',
+					'wiil',
 				],
 				'willable'=>[
 					'wilable',
@@ -8438,6 +8444,8 @@
 					'worid',
 					'vvorld',
 					'worlcl',
+					'wodd',
+					'woild',
 				],
 				'worldlier'=>[
 					'worldleir',
@@ -8723,6 +8731,8 @@
 					'woulcl',
 					'woutd',
 					'wuold',
+					'woud',
+					'woul',
 				],
 				'would have'=>[
 					'would of',
