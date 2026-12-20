@@ -65,9 +65,11 @@ git -C /opt/ggcms-config fetch && git -C /opt/ggcms-config log origin/main -1
 It will:
 
 1. **Refuse to run on a full disk.** Under 512 MB free, it stops. A
-   half-written sync is worse than no sync, and this host has been there.
+   half-written sync is worse than no sync, and this host has been there. If
+   `df`'s answer can't be read as a number, it stops too.
 2. `git pull --ff-only`. A divergent local state fails loudly instead of
-   producing a merge commit nobody asked for.
+   producing a merge commit nobody asked for. On a detached HEAD, a rollback
+   (see "Rolling back"), it deploys the checked-out commit without pulling.
 3. rsync the engine to `/usr/lib/ggcms/` **with `--delete`**, so a file removed
    from the repository disappears from the host.
 4. rsync `/etc/ggcms/` and `/var/www/html/` **without `--delete`**, because
@@ -173,7 +175,8 @@ git checkout <sha>
 ./bin/deploy.sh
 ```
 
-Then `git checkout main` once the cause is understood, so the host is not left
+`deploy.sh` sees the detached HEAD, says `not pulling`, and deploys that
+commit as it is. Then `git checkout main` once the cause is understood, so the host is not left
 detached and quietly diverging from what everyone believes is deployed.
 
 ## Verifying
