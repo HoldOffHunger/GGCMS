@@ -51,6 +51,22 @@
 			}
 		}
 
+			// A file longer than the marker is malformed, not int: read only
+			// in its first 64 bytes, "int", sixty spaces and "production"
+			// passed for int (Lola's retest of J-419, 20 Dec 2026)
+
+		public function testAMarkerLongerThanItCouldBeIsProduction() {
+			foreach(['int' . str_repeat(' ', 61) . 'production', 'int' . str_repeat("\n", 70), str_repeat(' ', 64) . 'int'] as $written) {
+				file_put_contents($this->file, $written);
+
+				$this->assertSame('production', Environment::Name(['variable'=>FALSE, 'file'=>$this->file]), var_export($written, TRUE));
+			}
+
+			file_put_contents($this->file, 'int' . str_repeat(' ', 61));
+
+			$this->assertSame('int', Environment::Name(['variable'=>FALSE, 'file'=>$this->file]), 'a marker that fits is still read');
+		}
+
 		public function testTheVariableWinsOverTheFile() {
 			file_put_contents($this->file, 'int');
 

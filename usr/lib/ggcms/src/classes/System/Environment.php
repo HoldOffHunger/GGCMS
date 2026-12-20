@@ -14,12 +14,15 @@
 			could carry a stray copy to production.
 
 			Anything but "int" is production: a script that must only run on
-			int then refuses everywhere it isn't sure.
+			int then refuses everywhere it isn't sure.  That includes a file
+			longer than the marker could ever need: read only in part, "int"
+			then sixty spaces and "production" passed for int (J-419's retest).
 		*/
 
 	class Environment {
 		public const FILE = '/etc/ggcms-environment';
 		public const VARIABLE = 'GGCMS_ENVIRONMENT';
+		public const LONGEST = 64;
 
 			// Name(): 'int' or 'production'
 			// Tests: EnvironmentTest
@@ -29,7 +32,11 @@
 			$file = $args['file'] ?? self::FILE;
 
 			if($variable === FALSE || $variable === NULL || trim($variable) === '') {
-				$variable = is_readable($file) ? (string)@file_get_contents($file, FALSE, NULL, 0, 64) : '';
+				$variable = is_readable($file) ? (string)@file_get_contents($file, FALSE, NULL, 0, self::LONGEST + 1) : '';
+
+				if(strlen($variable) > self::LONGEST) {
+					$variable = '';
+				}
 			}
 
 			return strtolower(trim($variable)) === 'int' ? 'int' : 'production';
