@@ -66,15 +66,15 @@
 			// -------------------------------------------------
 
 		/*
-			Strings and numbers become ?, so do lists of them in IN (...), and
-			whitespace collapses.  A number inside a name (Entry2, `t1`.id) is
+			Strings and numbers become ? (a decimal with no leading zero, .25,
+			too), so do lists of them in IN (...), and whitespace collapses.  A number inside a name (Entry2, `t1`.id) is
 			part of the name and stays.
 		*/
 
 		public static function Shape($query) {
 			$shape = preg_replace("/'(?:[^'\\\\]|\\\\.|'')*'/s", '?', (string)$query);
 			$shape = preg_replace('/"(?:[^"\\\\]|\\\\.|"")*"/s', '?', $shape);
-			$shape = preg_replace('/(?<![\w`.$])-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\w`])/', '?', $shape);
+			$shape = preg_replace('/(?<![\w`.$])-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?(?![\w`])/', '?', $shape);
 			$shape = preg_replace('/\bIN\s*\(\s*\?(?:\s*,\s*\?)*\s*\)/i', 'IN (?)', $shape);
 
 			return trim(preg_replace('/\s+/', ' ', $shape));

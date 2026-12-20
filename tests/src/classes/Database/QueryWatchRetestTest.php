@@ -56,6 +56,19 @@
 			$this->assertSame(['SlowQuery'], $db_access->writes, 'the page finished and the ticket was never written');
 			$this->assertSame([], QueryWatch::$pending);
 		}
+
+			// Lola's try-to-break pass (20 Dec 2026): a decimal written without a
+			// leading zero kept its digits, so .25 and .75 made two shapes.
+
+		public function testDecimalsWithoutALeadingZeroAreOneShape() {
+			$this->assertSame(
+				QueryWatch::Shape('SELECT * FROM t WHERE score > .25'),
+				QueryWatch::Shape('SELECT * FROM t WHERE score > .75')
+			);
+			$this->assertSame('SELECT * FROM t WHERE score > ? AND rank < ?', QueryWatch::Shape('SELECT * FROM t WHERE score > .25 AND rank < -.5'));
+			$this->assertSame('SELECT * FROM t WHERE score > ? AND w = ?', QueryWatch::Shape('SELECT * FROM t WHERE score > 1. AND w = .5e3'));
+			$this->assertSame('SELECT t.a, t2.b FROM t, t2 WHERE t.a = ?', QueryWatch::Shape('SELECT t.a, t2.b FROM t, t2 WHERE t.a = 0.25'), 'a name after a dot stays');
+		}
 	}
 
 ?>
