@@ -119,7 +119,8 @@
 				}
 			}
 
-			return 'view.php?' . http_build_query($query, '', '&amp;');
+			// A plain &: ggurl() escapes the link where it is printed, and escaping it here too printed &amp;amp;page=2
+			return 'view.php?' . http_build_query($query, '', '&');
 		}
 	}
 
