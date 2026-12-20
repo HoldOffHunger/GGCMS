@@ -13,6 +13,7 @@ J-379, written 20 Dec 2026. Read only: nothing in GGCMS, GreenGluonCMS_Unhireabl
 - Site identity defaults, `etc/ggcms/clonefrom/site/identity.php`, in both copies.
 - Every site's globals, `E:\GreenGluonCMS_Unhireable\etc\ggcms\com.*.php`, with its `com.*/site/identity.php` and `com.*/scripts/*.php`.
 - Every single script in `usr/lib/ggcms/src/scripts/` that the footer or the sitemap can reach, with its default template in `usr/lib/ggcms/src/templates/default/<script>/display.php`.
+- The per-site template overrides in `E:\GreenGluonCMS_Unhireable\usr\lib\ggcms\src\templates\<site>\`, which the engine prefers over `templates/default` (`ClientSideIncludes.php` looks under the host first). Six sites have their own `about\display.php` (EarthFluent, ListKeywords, PronounceThat, RevoltLib, SortWords, WordWeight); five of them (all but RevoltLib) hand off to `modules\private\about-wordtool.php`. PronounceThat also has its own `contact` and `languages`.
 - `sitemap.php`, `classes/Format/HTML.php`, `modules/html/entry-header.php` and `modules/html/site-bar.php`, where the page chrome comes from.
 - `bin/deploy.sh` and `bin/local_sync.sh`, for which copy of `clonefrom.php` a server ends up with.
 - Jobs J-354, J-269, J-165, J-279 and J-367 for context.
@@ -95,7 +96,7 @@ These are off on all 18 sites, and no site overrides them: News, Feeds, Updates,
 
 ## The single scripts
 
-"Styled" is judged from the code and confirmed on the local install (RevoltLib and RevoltLink pages). The house chrome is:
+"Styled" is judged from the code, including each site's own template overrides, and confirmed on the local install: every site's `about`, `contact`, `privacy` and `languages` pages were checked for the site bar. The house chrome is:
 
 - the site bar and page head from `module_entryindexheader` or `module_entryheader`;
 - the footer from `DisplayBottomNavigation`;
@@ -105,7 +106,7 @@ These are off on all 18 sites, and no site overrides them: News, Feeds, Updates,
 
 | Script | Reached from | Has a switch? | Styled like the site? | 404 when unwanted? | Local install |
 |---|---|---|---|---|---|
-| `about.php` | footer, site bar, sitemap | link only: `MainMenu_Enabled_About()` | yes | no | 200 on all 18 |
+| `about.php` | footer, site bar, sitemap | link only: `MainMenu_Enabled_About()` | **no on 4 sites**: EarthFluent, ListKeywords, SortWords and WordWeight draw the old blue banner with no site bar (fourth finding); yes on the other 14 | no | 200 on all 18; no site bar on those 4 |
 | `contact.php` | footer, sitemap | link only: `MainMenu_Enabled_Contact()` | yes | no | 200 on all 18 |
 | `privacy.php` | footer (not in the sitemap) | link only: `MainMenu_Enabled_PrivacyPolicy()` | yes | no | 200 on all 18 |
 | `terms.php` | nothing links it | link switch exists but is never read: `MainMenu_Enabled_Terms()` | **no**: old blue banner (`module_header`, hard-coded colour `6495ED`) with the `entryindexheader` call commented out, so no site bar; has the footer | no | 200 on all 18, no site bar |
@@ -137,37 +138,40 @@ Most important first. Each ends with a proposed fix you can turn into a job.
 3. **The terms page isn't styled like the rest of the site.** `templates/default/terms/display.php` still draws the old banner (`module_header`, fixed background colour `6495ED`), and its `module_entryindexheader` call is commented out, so it has no site bar. The privacy page, its twin, uses `entryindexheader`. Confirmed locally: no site bar on `terms.php`.
    *Fix:* swap the terms template's header block for the `entryindexheader` block `privacy/display.php` uses.
 
-4. **Search and languages are listed in every sitemap and answer on every site, though the footer has them off on 16 and 17 sites.** In `sitemap.php`, `SetSiteMap_GetEntries` and `SetSiteMap_GetEntryTitles` gate them on `NotReadyForSearch()` and `NotReadyForLanguages()` in site identity, which are off everywhere. Neither is the footer's `MainMenu_Enabled_Search()` or `MainMenu_Enabled_Languages()`, and neither `search.php`'s nor `languages.php`'s `display()` checks any switch. Confirmed: sortwords, removespacing and revoltlink all list `search.php` and `languages.php` in `sitemap.xml`. Search on a site without the FULLTEXT index (RevoltLib's comment says the index is needed) may be slow or poor.
+4. **The About page isn't styled like the rest of the site on four sites.** EarthFluent, ListKeywords, SortWords and WordWeight have their own `templates\<site>\about\display.php` in GreenGluonCMS_Unhireable, which the engine uses instead of `templates/default`. Each hands off to `modules\private\about-wordtool.php` (`module_aboutwordtool`), whose `DisplayHeader()` draws the old blue banner (`module_header`, fixed colour `6495ED`) unless the template passes `'entryindexheader'=>TRUE`. Only PronounceThat's does. So these four About pages have no site bar, the same defect as the terms page. Confirmed locally: `about.php` on sortwords, earthfluent, listkeywords and wordweight has no `site-bar` and one `background-color-6495ED`; on pronouncethat and revoltlib it has the site bar and no `6495ED`. Every other site's `about`, `contact`, `privacy` and `languages` page has the site bar.
+   *Fix:* in `templates\earthfluent\about\display.php`, and the same file for `listkeywords`, `sortwords` and `wordweight`, pass `'entryindexheader'=>TRUE` to `module_aboutwordtool`, as `templates\pronouncethat\about\display.php` does.
+
+5. **Search and languages are listed in every sitemap and answer on every site, though the footer has them off on 16 and 17 sites.** In `sitemap.php`, `SetSiteMap_GetEntries` and `SetSiteMap_GetEntryTitles` gate them on `NotReadyForSearch()` and `NotReadyForLanguages()` in site identity, which are off everywhere. Neither is the footer's `MainMenu_Enabled_Search()` or `MainMenu_Enabled_Languages()`, and neither `search.php`'s nor `languages.php`'s `display()` checks any switch. Confirmed: sortwords, removespacing and revoltlink all list `search.php` and `languages.php` in `sitemap.xml`. Search on a site without the FULLTEXT index (RevoltLib's comment says the index is needed) may be slow or poor.
    *Fix:* make the sitemap and both scripts read `MainMenu_Enabled_Search()` and `MainMenu_Enabled_Languages()`, answering 404 when off as the return policy does, and retire `NotReadyFor*`, or have them return the MainMenu value.
 
-5. **Only one single script has a real on/off switch.** `return-policy.php` is the only one that 404s when unwanted. `terms`, `codeofconduct`, `search`, `languages`, `user-preferences`, `online-courses`, `news`, `humans` and `hackers` answer 200 on all 18 sites whatever the switches say. Code of Conduct is off everywhere yet answers everywhere.
+6. **Only one single script has a real on/off switch.** `return-policy.php` is the only one that 404s when unwanted. `terms`, `codeofconduct`, `search`, `languages`, `user-preferences`, `online-courses`, `news`, `humans` and `hackers` answer 200 on all 18 sites whatever the switches say. Code of Conduct is off everywhere yet answers everywhere.
    *Fix:* this is J-269's per-script switch (`ScriptSettings($script)` in `clonefrom.php`, read by `basicscript`). Take the `ReturnPolicyEnabled()` pattern as its model, and default each script to today's behaviour.
 
-6. **Three switch styles, and two links missing from `MainMenu()`.** News and Feeds call `MainMenu_Enabled_News()` and `MainMenu_Enabled_Feeds()` directly and have no `MainMenu()` entry. Online courses is switched by `FooterLinksToOnlineCourses()` in site identity, looked up with `is_callable`. Everything else reads `mainmenu[...]['enabled']`.
+7. **Three switch styles, and two links missing from `MainMenu()`.** News and Feeds call `MainMenu_Enabled_News()` and `MainMenu_Enabled_Feeds()` directly and have no `MainMenu()` entry. Online courses is switched by `FooterLinksToOnlineCourses()` in site identity, looked up with `is_callable`. Everything else reads `mainmenu[...]['enabled']`.
    *Fix:* add `news`, `feeds` and `onlinecourses` keys to `MainMenu()`, with text and url, and have `DisplayBottomNavigation_Links` read only the array. This is the "every footer link switched in abstract globals" half of J-354.
 
-7. **The footer ignores most of the `MainMenu_URL_*` functions.** `DisplayBottomNavigation_Links` hard-codes `/`, `/about.php`, `/search.php`, `/contact.php`, `/languages.php` and `/privacy.php`. Only Updates, Return Policy and Preferences read their `url` key. A site overriding `MainMenu_URL_About()` would change nothing.
+8. **The footer ignores most of the `MainMenu_URL_*` functions.** `DisplayBottomNavigation_Links` hard-codes `/`, `/about.php`, `/search.php`, `/contact.php`, `/languages.php` and `/privacy.php`. Only Updates, Return Policy and Preferences read their `url` key. A site overriding `MainMenu_URL_About()` would change nothing.
    *Fix:* read `mainmenu[key]['url']` for every link.
 
-8. **The online-courses link and page don't follow the house pattern.** In `DisplayBottomNavigation_Links` the link uses a relative `/online-courses.php` rather than `$primary_url`, and skips `$url_divider` (harmless today, since the divider is empty). `templates/default/online-courses/display.php` has no site bar, page head or footer. The script answers on all 18 sites, and needs `clonefrom/online-courses.json`, which only GreenGluonCMS_Unhireable has.
+9. **The online-courses link and page don't follow the house pattern.** In `DisplayBottomNavigation_Links` the link uses a relative `/online-courses.php` rather than `$primary_url`, and skips `$url_divider` (harmless today, since the divider is empty). `templates/default/online-courses/display.php` has no site bar, page head or footer. The script answers on all 18 sites, and needs `clonefrom/online-courses.json`, which only GreenGluonCMS_Unhireable has.
    *Fix:* build the URL from `$primary_url`, give the template the `entryindexheader` and `DisplayBottomNavigation` calls, and 404 the page where `FooterLinksToOnlineCourses()` is off.
 
-9. **The preferences page has no site bar.** `templates/default/user-preferences/display.php` opens its own `<main>` and draws the footer, but never the page head. Confirmed locally.
+10. **The preferences page has no site bar.** `templates/default/user-preferences/display.php` opens its own `<main>` and draws the footer, but never the page head. Confirmed locally.
    *Fix:* add the `entryindexheader` block at the top of the template.
 
-10. **`humans.php` and `hackers.php` render a bare paragraph as HTML on every site.** Both templates print a single `<p>` with no site bar, head or footer, and `humans.php` carries a hard-coded contact address. Neither is linked from the footer or the sitemap, so they look like they're meant as plain-text files.
+11. **`humans.php` and `hackers.php` render a bare paragraph as HTML on every site.** Both templates print a single `<p>` with no site bar, head or footer, and `humans.php` carries a hard-coded contact address. Neither is linked from the footer or the sitemap, so they look like they're meant as plain-text files.
     *Fix:* either serve them only as `.txt` (404 for HTML) or give the HTML view the house header and footer. Ben's call which.
 
-11. **Privacy and terms aren't in the sitemap.** `SetSiteMap_GetEntries` in `sitemap.php` lists home, about, contact, languages and search only.
+12. **Privacy and terms aren't in the sitemap.** `SetSiteMap_GetEntries` in `sitemap.php` lists home, about, contact, languages and search only.
     *Fix:* add `privacy.php` and `terms.php`, at a low priority, gated by their `MainMenu` switches.
 
-12. **`SiteLinks_ExtraURL()` is read but never drawn.** In `DisplayBottomNavigation_Links` the two lines that would add it are commented out, and no site sets it.
+13. **`SiteLinks_ExtraURL()` is read but never drawn.** In `DisplayBottomNavigation_Links` the two lines that would add it are commented out, and no site sets it.
     *Fix:* delete the call and `SiteLinks_ExtraURL()`, or restore the lines if Ben still wants an extra link.
 
-13. **Login sits in `MainMenu()` but the footer never uses it.** `MainMenu_Enabled_Login()` is off, and sign-in links come from `modules/html/auth.php`.
+14. **Login sits in `MainMenu()` but the footer never uses it.** `MainMenu_Enabled_Login()` is off, and sign-in links come from `modules/html/auth.php`.
     *Fix:* remove `login` from `MainMenu()`, or leave a comment saying the footer deliberately doesn't draw it.
 
-14. **Two stray folders in the site configuration.** `com.abstractcon/` is empty except for an empty `scripts` directory. `holdoffhunger.com/` isn't named in reverse, so it's never loaded; it holds an older `about.php`.
+15. **Two stray folders in the site configuration.** `com.abstractcon/` is empty except for an empty `scripts` directory. `holdoffhunger.com/` isn't named in reverse, so it's never loaded; it holds an older `about.php`.
     *Fix:* remove both from GreenGluonCMS_Unhireable once Ben confirms they're leftovers.
 
 ---
