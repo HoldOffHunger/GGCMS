@@ -1,5 +1,8 @@
 <?php
 
+	use PHPUnit\Framework\Attributes\PreserveGlobalState;
+	use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+
 	class CareersTest extends GGCMSTestCase {
 			/*
 				J-459: careers.php is a page only for a site that switches it on;
@@ -28,6 +31,8 @@
 			return Closure::bind($render, $careers, $careers)();
 		}
 
+		#[RunInSeparateProcess]
+		#[PreserveGlobalState(FALSE)]
 		public function testOffIsA404() {
 			foreach([NULL, new class {}, new class { public function FooterLinksToCareers() { return FALSE; } }] as $site) {
 				$careers = $this->careers(['site'=>$site]);
@@ -36,6 +41,8 @@
 			}
 		}
 
+		#[RunInSeparateProcess]
+		#[PreserveGlobalState(FALSE)]
 		public function testOnShowsTheHonestDefault() {
 			$careers = $this->careers(['site'=>new class { public function FooterLinksToCareers() { return TRUE; } }]);
 			$this->assertTrue($careers->CareersSwitchedOn());
@@ -49,6 +56,8 @@
 			$this->assertDoesNotMatchRegularExpression('/hiring|apply now|join our team/i', $page);
 		}
 
+		#[RunInSeparateProcess]
+		#[PreserveGlobalState(FALSE)]
 		public function testASiteMayGiveItsOwnWordsAndLinkToItsCompanyPage() {
 			$site = new class {
 				public function FooterLinksToCareers() { return TRUE; }
