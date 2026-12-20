@@ -72,6 +72,7 @@
 			$page = $this->render($company);
 			$this->assertStringContainsString('<h1>Company</h1>', $page);
 			$this->assertStringContainsString('<p>These sites are run by Autonomous Holdings.</p>', $page);
+			$this->assertStringContainsString('<p>These sites are run by Autonomous Holdings.</p><p>The sites are academic and educational: they offer language courses, a library of books, and software.</p><p>The terms of service', $page, 'Ben, 20 Dec 2026: what the sites are, between who runs them and the terms');
 			$this->assertStringContainsString('<p>The terms of service are governed by the law of Pawtucket, RI.</p>', $page, 'the place the terms name, from the abstract globals');
 			$this->assertStringNotContainsString('one-person', $page, 'Ben, 20 Dec 2026: the terms and privacy pages don\'t say it, so neither does this');
 			$this->assertStringNotContainsString('San Francisco', $page);
