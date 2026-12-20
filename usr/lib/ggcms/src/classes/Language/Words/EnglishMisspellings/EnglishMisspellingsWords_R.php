@@ -7530,6 +7530,7 @@
 				],
 				'regiment'=>[
 					'regimant',
+					'reigment',
 				],
 				'regimentation'=>[
 					'regimentatoin',

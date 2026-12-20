@@ -110,6 +110,11 @@
 				'yankees'=>[
 					'yankeees',
 				],
+				'yankovic'=>[
+					'yanckovic',
+					'yancovic',
+					'yankovick',
+				],
 				'yanqui'=>[
 					'yanqiu',
 				],

@@ -10083,6 +10083,9 @@
 				'uteroplacental'=>[
 					'uroplacental',
 				],
+				'utes'=>[
+					'utess',
+				],
 				'utilisation'=>[
 					'ultilisation',
 				],

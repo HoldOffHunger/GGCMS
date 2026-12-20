@@ -48,6 +48,12 @@
 				'qabalahs'=>[
 					'qabalas',
 				],
+				'qatar'=>[
+					'quatar',
+				],
+				'qatari'=>[
+					'quatari',
+				],
 				'qindar'=>[
 					'qinder',
 				],
