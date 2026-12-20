@@ -82,6 +82,32 @@
 			$this->assertNull($view->user_likedislike, 'a withdrawn vote does not show as pressed');
 		}
 
+			/*
+				Two votes from one reader on one entry, racing (R-254.1, finding
+				1): both look and find nothing, the other request's insert lands
+				first, and this one's is refused by LikeDislike's UserEntry key.
+				mysqli throws the refusal; the vote takes the row that won and
+				sets it to this vote.
+			*/
+
+		public function testAVoteThatLosesARaceTakesTheWinnersRow() {
+			$db = new ViewVotesFixtureDB;
+			$db->racer = ['Userid'=>7, 'Entryid'=>31, 'LikeOrDislike'=>0];
+
+			$this->assertSame(['Success'=>1], $this->View(['userid'=>7, 'db'=>$db])->upvote());
+			$this->assertCount(1, $db->rows);
+			$this->assertSame(1, $db->rows[1]['LikeOrDislike']);
+			$this->assertSame(1, $db->rows[1]['Active']);
+		}
+
+		public function testAnInsertRefusedForAnotherReasonStillThrows() {
+			$db = new ViewVotesFixtureDB;
+			$db->refuse_with = 1205;
+
+			$this->expectException(mysqli_sql_exception::class);
+			$this->View(['userid'=>7, 'db'=>$db])->upvote();
+		}
+
 		public function testSignedOutCannotVote() {
 			$db = new ViewVotesFixtureDB;
 
@@ -94,6 +120,8 @@
 		public $rows = [];
 		public $updates = 0;
 		public $now = '2026-12-01 00:00:00';
+		public $racer = NULL;		# a row another request inserts just before this one's
+		public $refuse_with = 0;
 
 		public function GetRecords($args) {
 			$found = array_values(array_filter($this->rows, function($row) use ($args) {
@@ -114,6 +142,23 @@
 		}
 
 		public function CreateRecord($args) {
+			if($this->refuse_with) {
+				throw new mysqli_sql_exception('Lock wait timeout exceeded', $this->refuse_with);
+			}
+
+			if($this->racer) {
+				$racer = $this->racer;
+				$this->racer = NULL;
+				$this->CreateRecord(['definition'=>$racer]);
+			}
+
+				// UserEntry: one row per reader and entry, refused as mysqli refuses it
+			foreach($this->rows as $row) {
+				if($row['Userid'] == $args['definition']['Userid'] && $row['Entryid'] == $args['definition']['Entryid']) {
+					throw new mysqli_sql_exception("Duplicate entry for key 'LikeDislike.UserEntry'", 1062);
+				}
+			}
+
 			$id = count($this->rows) + 1;
 
 			$this->rows[$id] = ['id'=>$id] + $args['definition'] + ['Active'=>1, 'OriginalCreationDate'=>$this->now, 'LastModificationDate'=>$this->now];

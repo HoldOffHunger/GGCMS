@@ -171,15 +171,16 @@
 		public function CreateRecord($args) {
 			$address = strtolower($args['definition']['EmailAddress']);
 
+				// mysqli throws on a refused insert (PHP 8.1+), and DBAccess passes it on
 			if($this->refuse_with) {
-				return ['line'=>1, 'errornumber'=>$this->refuse_with];
+				throw new mysqli_sql_exception('Lock wait timeout exceeded', $this->refuse_with);
 			}
 
 			foreach($this->accounts as $account) {
 				if(strtolower($account['EmailAddress']) === $address) {
 					$this->refused = TRUE;
 
-					return ['line'=>1, 'errornumber'=>1062, 'error'=>'Duplicate entry'];
+					throw new mysqli_sql_exception("Duplicate entry '" . $address . "' for key 'User.EmailAddress'", 1062);
 				}
 			}
 

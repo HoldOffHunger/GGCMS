@@ -1492,8 +1492,29 @@
 					],
 				];
 				
-					// CreateRecord() returns the row itself; [0] of it was nothing
-				$likedislike = $this->handler->db_access->CreateRecord($likedislike_update_args);
+					/*
+						CreateRecord() returns the row itself; [0] of it was
+						nothing.  Two votes from one reader on one entry can
+						race: both find no row, and LikeDislike's UserEntry key
+						refuses the second insert, which mysqli throws.  The
+						loser takes the row that won and sets it to its own vote.
+					*/
+				
+				try {
+					$likedislike = $this->handler->db_access->CreateRecord($likedislike_update_args);
+				} catch(mysqli_sql_exception $exception) {
+					if($exception->getCode() !== 1062) {
+						throw $exception;
+					}
+					
+					$winner = $this->GetUserLike([]);
+					
+					if(!$winner) {
+						return FALSE;
+					}
+					
+					return $this->SetUserLike(['likedislike'=>$winner, 'liked'=>$liked]);
+				}
 				
 				if(!empty($likedislike['line']) || empty($likedislike['id'])) {
 					return FALSE;

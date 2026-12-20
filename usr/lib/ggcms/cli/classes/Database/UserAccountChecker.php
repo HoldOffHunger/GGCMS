@@ -197,6 +197,15 @@
 			return (int)$rows[0]['TableCount'] > 0;
 		}
 
+		public function hasColumn($args) {
+			$rows = $this->runQuery([
+				'query'=>'SELECT COUNT(*) AS ColumnCount FROM information_schema.columns WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ? AND COLUMN_NAME = ?',
+				'values'=>[$args['database'], $args['table'], $args['column']],
+			]);
+
+			return (int)$rows[0]['ColumnCount'] > 0;
+		}
+
 			/*
 				Every table that names an account, and the column that does.
 				A row with 0 there belongs to nobody on purpose (an anonymous
@@ -454,7 +463,7 @@
 				entry, an admin row, a hidden house ad -- the kept account's row
 				stays, a vote keeps the earlier of the two first dates, and the
 				dropped account's copy goes.  An address or username the kept
-				account lacks is copied over first.
+				account lacks is copied over once the dropped account is gone.
 			*/
 
 		public function merge($args) {
@@ -488,6 +497,7 @@
 				'keepaccount'=>$by_id[$keep],
 				'dropaccount'=>$by_id[$drop],
 				'tables'=>$this->presentOwnerTables(['database'=>$database]),
+				'likeactive'=>$this->hasColumn(['database'=>$database, 'table'=>'LikeDislike', 'column'=>'Active']),
 			]);
 
 			print($database . ': merge account ' . $drop . ' into account ' . $keep . ($apply ? '' : ' (dry run)') . PHP_EOL);
@@ -545,6 +555,22 @@
 				'UserHiddenHouseAd'=>'AdCode',
 			];
 
+				/*
+					A withdrawn vote kept over the dropped account's live one
+					would take a vote off the page (R-254.1), so the kept vote
+					takes the live one first.  Before J-254's patch there is no
+					Active column, and every vote is live.
+				*/
+
+			if(isset($tables['LikeDislike']) && !empty($args['likeactive'])) {
+				$steps[] = [
+					'label'=>'votes on an entry both voted on where only the dropped vote is live, the kept vote taking it',
+					'count'=>'SELECT COUNT(*) AS RowCount FROM ' . $q . '.LikeDislike k JOIN ' . $q . '.LikeDislike d ON d.Entryid = k.Entryid WHERE k.Userid = ? AND d.Userid = ? AND k.Active = 0 AND d.Active = 1',
+					'sql'=>'UPDATE ' . $q . '.LikeDislike k JOIN ' . $q . '.LikeDislike d ON d.Entryid = k.Entryid SET k.LikeOrDislike = d.LikeOrDislike, k.Active = 1 WHERE k.Userid = ? AND d.Userid = ? AND k.Active = 0 AND d.Active = 1',
+					'values'=>[$keep, $drop],
+				];
+			}
+
 			if(isset($tables['LikeDislike'])) {
 				$steps[] = [
 					'label'=>'votes on an entry both voted on, the kept vote taking the earlier first date',
@@ -579,24 +605,30 @@
 				];
 			}
 
-			foreach(['EmailAddress', 'Username'] as $field) {
-				if(trim((string)$args['keepaccount'][$field]) === '' && trim((string)$args['dropaccount'][$field]) !== '') {
-					$steps[] = [
-						'label'=>$field . ' copied to the kept account',
-						'count'=>'SELECT 1 AS RowCount',
-						'sql'=>'UPDATE ' . $q . '.User k JOIN ' . $q . '.User d ON d.id = ? SET k.' . $field . ' = d.' . $field . ' WHERE k.id = ?',
-						'values'=>[$drop, $keep],
-						'countvalues'=>[],
-					];
-				}
-			}
-
 			$steps[] = [
 				'label'=>'account ' . $drop . ' deleted',
 				'count'=>'SELECT COUNT(*) AS RowCount FROM ' . $q . '.User WHERE id = ?',
 				'sql'=>'DELETE FROM ' . $q . '.User WHERE id = ?',
 				'values'=>[$drop],
 			];
+
+				/*
+					Only once the dropped account is gone: while it still holds
+					its address, User's email key refuses a second copy
+					(R-254.1).  So the value is copied, not joined.
+				*/
+
+			foreach(['EmailAddress', 'Username'] as $field) {
+				if(trim((string)$args['keepaccount'][$field]) === '' && trim((string)$args['dropaccount'][$field]) !== '') {
+					$steps[] = [
+						'label'=>$field . ' copied to the kept account',
+						'count'=>'SELECT 1 AS RowCount',
+						'sql'=>'UPDATE ' . $q . '.User SET ' . $field . ' = ? WHERE id = ?',
+						'values'=>[(string)$args['dropaccount'][$field], $keep],
+						'countvalues'=>[],
+					];
+				}
+			}
 
 			return $steps;
 		}
