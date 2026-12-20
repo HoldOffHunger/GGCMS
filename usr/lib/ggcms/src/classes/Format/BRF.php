@@ -122,6 +122,8 @@
 			
 			$braille_input = $this->RunConversionTable(['output'=>$braille_input]);
 			$braille_input = preg_replace("/\n[\n]+/", "\n\n", $braille_input);
+				// J-711: dashes kept as dashes, which the transliteration would make hyphens of (— to --, – to -)
+			$braille_input = str_replace(['⸺', '⸻', '—', '–'], [BrailleHandler::LONG_DASH, BrailleHandler::LONG_DASH, BrailleHandler::DASH, BrailleHandler::DASH], $braille_input);
 			$braille_input = iconv('UTF-8', 'ASCII//TRANSLIT', $braille_input);
 			$braille_input = preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/', '', $braille_input);	// control characters, DEL among them: no cell, and nothing to read
 			
@@ -248,8 +250,8 @@ return $input;
 				'&#147;'=>'"',
 				'&#148;'=>'"',
 				'&#149;'=>'*',
-				'&#150;'=>'-',
-				'&#151;'=>'--',
+				'&#150;'=>'–',	// the en and em dashes, as Unicode, so BrailleText() keeps them dashes (J-711)
+				'&#151;'=>'—',
 				'&#152;'=>'~',
 				'&#153;'=>'(TM)',
 				'&#155;'=>'>',
