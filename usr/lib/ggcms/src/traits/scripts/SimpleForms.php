@@ -648,7 +648,8 @@
 			$new_value = str_replace(array_keys($string_replacements), array_values($string_replacements), $new_value);
 			
 			if($args['drop_cjk'] ?? FALSE) {
-				$new_value = preg_replace('/\S*[\p{Han}\p{Hiragana}\p{Katakana}]\S*/u', ' ', $new_value);
+					# a bracket ends a word, so 東京(Tokyo) drops 東京 and keeps the Latin form it stands beside
+				$new_value = preg_replace('/\S*[\p{Han}\p{Hiragana}\p{Katakana}]\S*/u', ' ', preg_replace('/[()]/u', ' $0 ', $new_value));
 			} elseif(($args['drop_han_beside_latin'] ?? FALSE) && preg_match('/(?<!\S)[^\s\p{Han}\p{Hiragana}\p{Katakana}]*\p{Latin}[^\s\p{Han}\p{Hiragana}\p{Katakana}]*(?!\S)/u', $new_value)) {
 				$new_value = preg_replace('/(?<!\S)[^\s\p{L}]*\p{Han}[^\s\p{Latin}\p{Hiragana}\p{Katakana}]*(?!\S)/u', ' ', $new_value);
 			}

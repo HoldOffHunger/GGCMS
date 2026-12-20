@@ -43,6 +43,18 @@
 			$this->assertSame('osugi-sakae', $subject->GenerateURLCodeFromValues(['values'=>['Ōsugi Sakae', 'Tシャツを買いたい']]), 'beside an earlier value\'s Latin pieces, every kana or Han word goes, as before');
 		}
 
+			// Lola's try-to-break pass (20 Dec 2026): with no space before the bracket, 東京(Tokyo) was one word to the drop, so the
+			// Latin form went with the Han it stands for, and the code came out empty
+		public function testALatinFormInBracketsWithNoSpaceSurvives() {
+			$subject = new SimpleFormsCodeTestSubject();
+			$subject->japanese = FALSE;
+
+			$this->assertSame('tokyo', $subject->GenerateURLCodeFromValues(['values'=>['東京(Tokyo)']]));
+			$this->assertSame('tokyo', $subject->GenerateURLCodeFromValues(['values'=>['Tokyo(東京)']]));
+			$this->assertSame('tokyo', $subject->GenerateURLCodeFromValues(['values'=>['東京 (Tokyo)']]));
+			$this->assertSame('osugi-sakae', $subject->GenerateURLCodeFromValues(['values'=>['大杉栄(Ōsugi Sakae)']]));
+		}
+
 		public function testWithoutTheReaderTheWordIsNotLostWhole() {
 			$code = $this->japaneseCode(FALSE, 'Tシャツを買いたい');
 
