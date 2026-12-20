@@ -9,8 +9,8 @@
 		old-header.php, scratch_2.js), its extension says it's a copy
 		(.bak, .orig), or its first lines say so ("experimental", "scratch",
 		"do not deploy").  Words are whole words, split at punctuation and
-		at camelCase, so "holdoffhunger" isn't "old" and "latest" isn't
-		"test".  tests/, vendor/ and the generated trees (src/data, css/build,
+		at camelCase and after an acronym (XMLTest), so "holdoffhunger" isn't
+		"old" and "latest" isn't "test".  tests/, vendor/ and the generated trees (src/data, css/build,
 		the page cache) aren't searched;
 		knownFiles() names the real files whose names only sound like it.
 
@@ -33,6 +33,7 @@
 			return [
 				['pattern'=>'#/cli/classes/Source/LeftoverFiles\.php$#', 'reason'=>'this tool, whose comments name the words it looks for'],
 				['pattern'=>'#/etc/nginx/sites-available/ggcms-test\.conf$#', 'reason'=>'the page-cache test server block on port 8090, kept on purpose'],
+				['pattern'=>'#/cli/traits/DBTest\.php$#', 'reason'=>'the MySQL connection check, a trait the database scripts use'],
 			];
 		}
 
@@ -104,7 +105,8 @@
 		}
 
 		public function leftoverWord($args) {
-			$spaced = preg_replace('/([a-z0-9])([A-Z])/', '$1 $2', $args['name']);
+				// camelCase, then an acronym before a word: XMLTest is "XML Test" (Lola's retest)
+			$spaced = preg_replace(['/([a-z0-9])([A-Z])/', '/([A-Z])([A-Z][a-z])/'], '$1 $2', $args['name']);
 			foreach(preg_split('/[^A-Za-z]+/', strtolower($spaced), -1, PREG_SPLIT_NO_EMPTY) as $word) {
 				if(in_array($word, self::WORDS, TRUE)) {
 					return $word;
