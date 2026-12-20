@@ -24,6 +24,7 @@
 					}
 					$lines = file($path);
 					$findings = array_merge($findings, $this->splitFindings(['path'=>$path, 'lines'=>$lines]));
+					$findings = array_merge($findings, $this->doubleEscapeFindings(['path'=>$path, 'lines'=>$lines]));
 					foreach($lines as $number => $line) {
 						if($this->isComment(['line'=>$line]) || !preg_match_all('/([A-Za-z_:][\w:.-]*)\s*=\s*(["\'])([\'"])\s*\.\s*/', $line, $matches, PREG_OFFSET_CAPTURE)) {
 							continue;
@@ -82,6 +83,112 @@
 				}
 			}
 			return $findings;
+		}
+
+			/*
+				A value escaped by hand and then again by ggurl() or ggattr():
+
+					$url .= '/view.php?headless=1&amp;action=browse';
+					print('<iframe src="' . ggurl($url) . '">');
+
+				The page gets &amp;amp;, and the server reads the parameter
+				as "amp;action".  J-333 made those two the one escaper, and
+				from 4 to 17 December two iframe URLs went out like this:
+				every long book on RevoltLib lost its chapter list (J-626).
+				A string literal holding an entity is flagged when it sits
+				inside one of the calls, or is put into a variable that the
+				same function later passes to one.  Same function, same
+				variable: no data flow beyond that.
+			*/
+
+		public function doubleEscapeFindings($args) {
+			$findings = [];
+			$entity = '/&(?:amp|quot|lt|gt|#0?39);/';
+			$literal = '/\'(?:[^\'\\\\]|\\\\.)*\'|"(?:[^"\\\\]|\\\\.)*"/';
+			$calls = '/\b(ggurl|ggattr)\s*\(/';
+			$segments = [];
+			$current = [];
+			foreach($args['lines'] as $number => $line) {
+				if(preg_match('/\bfunction\b[^(]*\(/', $line) && !$this->isComment(['line'=>$line])) {
+					$segments[] = $current;
+					$current = [];
+				}
+				$current[$number] = $line;
+			}
+			$segments[] = $current;
+
+			foreach($segments as $segment) {
+				$escaped = [];
+				$passed = [];
+				foreach($segment as $number => $line) {
+					if($this->isComment(['line'=>$line])) {
+						continue;
+					}
+					if(preg_match_all($calls, $line, $found, PREG_OFFSET_CAPTURE)) {
+						foreach($found[0] as $index => $call) {
+							$inside = $this->callArgument(['line'=>$line, 'start'=>$call[1] + strlen($call[0])]);
+							$name = $found[1][$index][0];
+							if(preg_match_all($literal, $inside, $strings)) {
+								foreach($strings[0] as $string) {
+									if(preg_match($entity, $string)) {
+										$findings[$number] = $args['path'] . ':' . ($number + 1) . ': escaped by hand, then by ' . $name . '()';
+									}
+								}
+							}
+							if(preg_match('/^\s*\$(\w+)\s*$/', $inside, $variable)) {
+								$passed[$variable[1]] = $name;
+							}
+						}
+					}
+					if(preg_match('/^\s*\$(\w+)\s*\.?=(.*)$/', $line, $assign) && preg_match_all($literal, $assign[2], $strings)) {
+						foreach($strings[0] as $string) {
+							if(preg_match($entity, $string)) {
+								$escaped[$assign[1]][] = $number;
+							}
+						}
+					}
+				}
+				foreach($escaped as $variable => $numbers) {
+					if(isset($passed[$variable])) {
+						foreach($numbers as $number) {
+							$findings[$number] = $args['path'] . ':' . ($number + 1) . ': escaped by hand, then by ' . $passed[$variable] . '()';
+						}
+					}
+				}
+			}
+			ksort($findings);
+			return array_values($findings);
+		}
+
+			// The text between a call's opening parenthesis and its matching
+			// close, on the one line; quotes are skipped over.
+
+		public function callArgument($args) {
+			$line = $args['line'];
+			$depth = 1;
+			$quote = '';
+			$text = '';
+			for($i = $args['start'], $length = strlen($line); $i < $length; $i++) {
+				$char = $line[$i];
+				if($quote !== '') {
+					$text .= $char;
+					if($char === '\\' && $i + 1 < $length) {
+						$text .= $line[++$i];
+					} else if($char === $quote) {
+						$quote = '';
+					}
+					continue;
+				}
+				if($char === '"' || $char === "'") {
+					$quote = $char;
+				} else if($char === '(') {
+					$depth++;
+				} else if($char === ')' && --$depth === 0) {
+					break;
+				}
+				$text .= $char;
+			}
+			return $text;
 		}
 
 		public function isComment($args) {
