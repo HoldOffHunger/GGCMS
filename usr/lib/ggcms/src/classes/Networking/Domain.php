@@ -7,6 +7,7 @@
 		public $primary_domain;
 		public $primary_domain_lowercased;
 		public $address_suffix = '';		# '.localhost:8000' on int's per-site address, else empty (J-705)
+		public $address_scheme = '';		# 'http' or 'https', the visitor's own, on that address only; else empty
 		
 		public function __construct($args) {
 			$this->handler = $args['handler'];
@@ -60,10 +61,34 @@
 					sending them to production.
 				*/
 			
+				/*
+					The scheme and port are the visitor's, which on int's :8000
+					aren't the connection's: nginx passes the host without its
+					port to an https Apache.  So nginx says them in
+					X-Forwarded-Proto and X-Forwarded-Port, read here and only
+					here, on a .localhost name no production host answers.  A
+					value that isn't plainly one is ignored, and a default
+					port isn't written (R-705.1's retest).
+				*/
+			
 			if(preg_match('#\A([^.]+\.[^:]+?)\.localhost\.?\z#i', (string)$server_name, $matches)) {
 				$server_name = $matches[1];
+				
+				$scheme = strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
+				if($scheme !== 'http' && $scheme !== 'https') {
+					$scheme = ($_SERVER['HTTPS'] ?? '') === 'on' ? 'https' : 'http';
+				}
+				
 				$port = explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''), 2)[1] ?? '';
-				$this->address_suffix = '.localhost' . (ctype_digit($port) ? ':' . $port : '');
+				if(!ctype_digit($port)) {
+					$port = (string)($_SERVER['HTTP_X_FORWARDED_PORT'] ?? '');
+				}
+				if(!ctype_digit($port) || $port === ($scheme === 'https' ? '443' : '80')) {
+					$port = '';
+				}
+				
+				$this->address_scheme = $scheme;
+				$this->address_suffix = '.localhost' . ($port !== '' ? ':' . $port : '');
 			}
 			
 			$server_name_pieces = explode('.', $server_name);
@@ -106,7 +131,9 @@
 					harmless now and can drop it at leisure.
 				*/
 
-			if($args['secure']) {
+			if($this->address_scheme !== '') {		# int's .localhost address: the visitor's own scheme (J-705)
+				$primary_domain .= $this->address_scheme . '://';
+			} elseif($args['secure']) {
 				$primary_domain .= 'https://';
 			} else {
 				$primary_domain .= $this->HTTPProtocol();

@@ -82,6 +82,56 @@
 			}
 		}
 
+			/*
+				R-705.1's retest: int's port 8000 server passes the host
+				without its port to an https Apache, so PHP sees HTTPS on and
+				no port, and every address came out https://<site>.localhost/,
+				where nothing listens.  On a .localhost name the visitor's
+				scheme and port come from nginx's X-Forwarded-Proto and
+				X-Forwarded-Port; nowhere else are those read.
+			*/
+
+		public function testAddressesOnIntsPort8000() {
+			$cases = [
+					// int's nginx on :8000, as local_sync.sh writes it
+				[['HTTP_HOST'=>'revoltlib.com.localhost', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>'on', 'HTTP_X_FORWARDED_PROTO'=>'http', 'HTTP_X_FORWARDED_PORT'=>'8000'], '.localhost:8000', 'http', 'http://revoltlib.com.localhost:8000'],
+					// straight to Apache on :8443
+				[['HTTP_HOST'=>'revoltlib.com.localhost:8443', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>'on'], '.localhost:8443', 'https', 'https://revoltlib.com.localhost:8443'],
+					// a default port isn't written
+				[['HTTP_HOST'=>'revoltlib.com.localhost', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>'on', 'HTTP_X_FORWARDED_PROTO'=>'http', 'HTTP_X_FORWARDED_PORT'=>'80'], '.localhost', 'http', 'http://revoltlib.com.localhost'],
+					// junk in the headers falls back to the connection
+				[['HTTP_HOST'=>'revoltlib.com.localhost', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>'on', 'HTTP_X_FORWARDED_PROTO'=>'gopher', 'HTTP_X_FORWARDED_PORT'=>'80a'], '.localhost', 'https', 'https://revoltlib.com.localhost'],
+					// a real name never reads them
+				[['HTTP_HOST'=>'revoltlib.com', 'SERVER_NAME'=>'revoltlib.com', 'HTTPS'=>'on', 'HTTP_X_FORWARDED_PROTO'=>'http', 'HTTP_X_FORWARDED_PORT'=>'8000'], '', '', 'https://revoltlib.com'],
+			];
+
+			foreach($cases as [$server, $suffix, $scheme, $address]) {
+				$_SERVER = $server;
+				$_GET = [];
+
+				$domain = $this->newDomain();
+				$domain->address_suffix = '';
+				$domain->address_scheme = '';
+				$domain->SetPrimaryDomain();
+
+				$this->assertSame('revoltlib.com', $domain->primary_domain_lowercased, 'the site is the real one');
+				$this->assertSame($suffix, $domain->address_suffix, json_encode($server));
+				$this->assertSame($scheme, $domain->address_scheme, json_encode($server));
+				$this->assertSame($address, $domain->GetPrimaryDomain(['lowercased'=>1, 'secure'=>0, 'www'=>0, 'domain'=>'']), json_encode($server));
+				$this->assertSame($address, $domain->GetPrimaryDomain(['lowercased'=>1, 'secure'=>1, 'www'=>0, 'domain'=>'']), 'secure: ' . json_encode($server));
+			}
+		}
+
+			// Int's nginx tells Apache the visitor's own scheme and port on :8000
+
+		public function testLocalSyncPassesTheVisitorsSchemeAndPort() {
+			$sync = file_get_contents(realpath(GGCMS_DIR . '../../../..') . '/bin/local_sync.sh');
+
+			$this->assertStringContainsString('proxy_set_header X-Forwarded-Proto $scheme;', $sync);
+			$this->assertStringContainsString('proxy_set_header X-Forwarded-Port  $server_port;', $sync);
+			$this->assertStringContainsString('$scheme:\/\/$http_host', $sync, "nginx's own redirects keep the port");
+		}
+
 		public function testIsHostName() {
 			$domain = $this->newDomain();
 
