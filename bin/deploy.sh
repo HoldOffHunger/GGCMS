@@ -58,7 +58,10 @@ fi
 		#  detached.  Git's fatal errors (a broken or unreadable checkout,
 		#  exit 128) used to land in the same else and deploy whatever was
 		#  on disk as if it were a rollback, so they refuse, and so does a
-		#  detached HEAD that names no commit git can read.
+		#  detached HEAD that names no commit git can read.  HEAD^{commit}
+		#  makes git open the object and check it is a commit: a bare
+		#  --short only shortened the name, and forty 1s deployed as
+		#  "rollback 1111111" (Lola, 20 Dec 2026).
 
 cd "$REPO"
 
@@ -68,7 +71,7 @@ git symbolic-ref -q HEAD >/dev/null || head_status=$?
 if [ "$head_status" -eq 0 ]; then
 	echo "==> pulling"
 	git pull --ff-only
-elif [ "$head_status" -eq 1 ] && rollback=$(git rev-parse -q --verify --short HEAD); then
+elif [ "$head_status" -eq 1 ] && rollback=$(git rev-parse -q --verify --short 'HEAD^{commit}'); then
 	echo "==> detached at $rollback, a rollback: not pulling"
 else
 	echo "deploy: git could not read the checkout in $REPO (symbolic-ref said $head_status).  Refusing." >&2

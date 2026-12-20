@@ -184,6 +184,21 @@
 			$this->assertSame(-1, $this->callIndex(['calls' => $result['calls'], 'prefix' => 'rsync']));
 		}
 
+			// A detached HEAD naming an object the checkout doesn't hold was
+			// taken for a rollback: rev-parse --verify --short shortens forty
+			// 1s without reading the object (Lola's combined pass on J-727,
+			// 20 Dec 2026).
+
+		public function testDeployRefusesARollbackToACommitThatDoesNotExist() {
+			file_put_contents($this->repo . '/.git/HEAD', str_repeat('1', 40) . "\n");
+
+			$result = $this->deploy();
+
+			$this->assertSame(1, $result['status'], $result['output']);
+			$this->assertStringNotContainsString('a rollback', $result['output']);
+			$this->assertSame(-1, $this->callIndex(['calls' => $result['calls'], 'prefix' => 'rsync']));
+		}
+
 		public function testDeployRefusesToRunAsAnyoneButRoot() {
 			$this->stub(['name' => 'id', 'body' => 'echo 1000']);
 
