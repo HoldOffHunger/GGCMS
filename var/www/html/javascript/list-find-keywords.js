@@ -307,7 +307,7 @@ $(document).ready(function(e){
 		}
 		regex = regex.join('|');
 		solution = solution.replace( new RegExp( regex, 'g' ), function(matched){
-			if(map[matched]) {
+			if(map.hasOwnProperty(matched)) {
 				return map[matched];
 			}
 			
