@@ -31,6 +31,10 @@ live installation rather than estimated.
   `'` and `!` are allowed, a segment is capped at 200 bytes, and Cloudflare's
   purge re-encodes the letters the way browsers send them (J-553).
 
+- jQuery UI's icons appear: the close buttons, datepicker arrows, resize
+  handles and checkbox marks. `css/jquery-ui.min.css` asked for six sprites
+  in `css/images/` that were never added, and every request 404ed (J-699).
+
 - Stylesheet builds are no longer deleted. The builder removed a build a
   month after it stopped being current, which is too soon for a page that
   stays cached for months. And a warm lays pages rendered on int, naming
