@@ -92,8 +92,7 @@
 					throw new RuntimeException('Not a git checkout: ' . $repo);
 				}
 
-				$command = 'git -C ' . escapeshellarg($repo) . ' -c safe.directory=* ls-tree -r -z HEAD -- ' . implode(' ', array_map('escapeshellarg', self::TARGETS));
-				$output = shell_exec($command);
+				$output = $this->git(['repo'=>$repo, 'command'=>'ls-tree -r -z HEAD -- ' . implode(' ', array_map('escapeshellarg', self::TARGETS))]);
 
 				foreach(explode("\0", (string)$output) as $entry) {
 					if(!preg_match('/^(\d{6}) blob ([0-9a-f]{40})\t(.+)$/s', $entry, $match)) {
@@ -110,9 +109,33 @@
 		}
 
 		public function localChanges($args) {
-			$output = shell_exec('git -C ' . escapeshellarg($args['repo']) . ' -c safe.directory=* status --porcelain --untracked-files=normal');
+			$output = $this->git(['repo'=>$args['repo'], 'command'=>'status --porcelain --untracked-files=normal']);
 
 			return array_values(array_filter(array_map('rtrim', explode("\n", (string)$output)), 'strlen'));
+		}
+
+			// git()
+			// Runs git in a checkout and returns what it printed.  A git that fails
+			// (a .git it can't read, a checkout with no commit) stops the report,
+			// as a missing .git does: an empty answer would read as "nothing
+			// changed, nothing local" from no data at all (J-295's retest).
+		public function git($args) {
+			$command = 'git -C ' . escapeshellarg($args['repo']) . ' -c safe.directory=* ' . $args['command'];
+			$process = proc_open($command, [1=>['pipe', 'w'], 2=>['pipe', 'w']], $pipes);
+			if(!is_resource($process)) {
+				throw new RuntimeException('Could not run git in ' . $args['repo']);
+			}
+
+			$output = stream_get_contents($pipes[1]);
+			$error = stream_get_contents($pipes[2]);
+			fclose($pipes[1]);
+			fclose($pipes[2]);
+
+			if(proc_close($process) !== 0) {
+				throw new RuntimeException('git could not read ' . $args['repo'] . ': ' . trim($error));
+			}
+
+			return $output;
 		}
 
 			// What the host holds

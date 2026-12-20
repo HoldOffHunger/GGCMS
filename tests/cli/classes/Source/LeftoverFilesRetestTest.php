@@ -20,6 +20,18 @@
 
 			$this->assertContains($root . '/usr/lib/ggcms/src/modules/html/data/test.php', $paths);
 		}
+		public function testTheGeneratedTreesAreStillSkipped() {
+			$this->requireCLI(['file'=>'classes/Source/LeftoverFiles.php']);
+			$root = $this->emptyScratchDirectory();
+			foreach(['usr/lib/ggcms/src/data', 'var/www/html/css/build', 'var/www/html/_cache/revoltlib.com', 'usr/lib/ggcms/src/build'] as $folder) {
+				mkdir($root . '/' . $folder, 0777, TRUE);
+				file_put_contents($root . '/' . $folder . '/test.php', "<?php\n");
+			}
+
+			$paths = array_column((new LeftoverFiles())->findings(['roots'=>[$root]]), 'path');
+
+			$this->assertSame([$root . '/usr/lib/ggcms/src/build/test.php'], $paths, 'only the build folder that is not the stylesheet builds');
+		}
 	}
 
 ?>

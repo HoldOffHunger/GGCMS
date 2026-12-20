@@ -5,7 +5,8 @@
 		What on this host differs from git: files changed, missing or extra
 		under /usr/lib/ggcms, /etc/ggcms and /var/www/html, and uncommitted
 		changes in the checkouts deploy.sh pulls.  See SourceDrift.  Read
-		only.  Exits 0 when everything matches, 1 when anything differs.
+		only.  Exits 0 when everything matches, 1 when anything differs,
+		2 when it can't compare: an unknown argument, or a checkout git can't read.
 
 			check_drift.php                          the host, every group
 			check_drift.php --group=changed,extra    only those groups
@@ -56,7 +57,12 @@
 	$limit = max(0, (int)$options['limit']);
 
 	$drift = new SourceDrift();
-	$report = $drift->report(['root'=>$options['root'], 'checkouts'=>$checkouts]);
+	try {
+		$report = $drift->report(['root'=>$options['root'], 'checkouts'=>$checkouts]);
+	} catch(RuntimeException $exception) {
+		fwrite(STDERR, $exception->getMessage() . PHP_EOL);
+		exit(2);		# not a finding: there's nothing to compare
+	}
 	$report = array_intersect_key($report, array_flip($groups));
 	$found = array_sum(array_map('count', $report));
 

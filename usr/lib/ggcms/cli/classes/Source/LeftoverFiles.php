@@ -10,7 +10,8 @@
 		(.bak, .orig), or its first lines say so ("experimental", "scratch",
 		"do not deploy").  Words are whole words, split at punctuation and
 		at camelCase, so "holdoffhunger" isn't "old" and "latest" isn't
-		"test".  tests/, vendor/ and the generated trees aren't searched;
+		"test".  tests/, vendor/ and the generated trees (src/data, css/build,
+		the page cache) aren't searched;
 		knownFiles() names the real files whose names only sound like it.
 
 		Read only: it names files, and never moves or deletes one.
@@ -21,7 +22,10 @@
 		public const WORDS = ['test', 'tests', 'testing', 'experiment', 'experiments', 'experimental', 'beta', 'scratch', 'old', 'bak', 'tmp', 'draft', 'sandbox', 'junk', 'unused', 'deprecated'];
 		public const CODE_EXTENSIONS = ['php', 'js', 'css', 'html', 'htm', 'sh', 'py', 'conf', 'ini', 'json', 'sql'];
 		public const EXTENSIONS = ['bak', 'old', 'orig', 'tmp', 'temp', 'swp', 'save'];
-		public const SKIP_DIRECTORIES = ['.git', 'tests', 'vendor', 'node_modules', '_cache', 'build', 'data'];
+		public const SKIP_DIRECTORIES = ['.git', 'tests', 'vendor', 'node_modules', '_cache'];
+			// The generated trees, by where they are: a folder named data or build elsewhere
+			// can hold loaded code (src/modules/html/data/ does), so it's searched (J-295's retest)
+		public const SKIP_PATHS = ['/src/data', '/css/build'];
 		public const FIRST_LINES = 6;
 
 			// Real files whose names only sound like leftovers, each with why
@@ -42,7 +46,7 @@
 
 				$directories = new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS);
 				$filter = new RecursiveCallbackFilterIterator($directories, function($file) {
-					return !($file->isDir() && in_array($file->getFilename(), self::SKIP_DIRECTORIES, TRUE));
+					return !($file->isDir() && $this->isSkipped(['path'=>str_replace('\\', '/', $file->getPathname())]));
 				});
 
 				foreach(new RecursiveIteratorIterator($filter) as $file) {
@@ -127,6 +131,20 @@
 			}
 
 			return '';
+		}
+
+		public function isSkipped($args) {
+			if(in_array(basename($args['path']), self::SKIP_DIRECTORIES, TRUE)) {
+				return TRUE;
+			}
+
+			foreach(self::SKIP_PATHS as $skipped) {
+				if(str_ends_with($args['path'], $skipped)) {
+					return TRUE;
+				}
+			}
+
+			return FALSE;
 		}
 
 		public function isKnown($args) {
