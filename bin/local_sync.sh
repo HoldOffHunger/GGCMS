@@ -79,8 +79,13 @@ cat > /etc/apache2/sites-available/fumiko-local.conf <<'EOF'
 	#  J-419: the INT strip, on a page Apache answers to a visit straight to
 	#  8443.  An output filter, so it runs after PHP has written the page
 	#  cache: no cached file carries it.  nginx sends X-Forwarded-Proto and
-	#  adds the strip itself, so not on what it asks for.
+	#  adds the strip itself, so not on what it asks for.  filter-errordocs:
+	#  AddOutputFilterByType runs through mod_filter, which skips every
+	#  response but a 200 without it, so a 404 or a 500 had no strip.  By
+	#  type, never SetOutputFilter, which would rewrite a script holding the
+	#  text of a closing body tag.
 	<If "-z req('X-Forwarded-Proto')">
+		SetEnv filter-errordocs 1
 		AddOutputFilterByType SUBSTITUTE text/html
 		Substitute "s|</body>|<div id='ggcms-int-banner' style='position:fixed;top:0;left:0;right:0;z-index:2147483647;height:16px;background:#b3261e;color:#fff;font:bold 11px/16px system-ui,sans-serif;text-align:center;letter-spacing:.08em;pointer-events:none;opacity:.92'>INT &middot; Fumiko</div></body>|i"
 	</If>

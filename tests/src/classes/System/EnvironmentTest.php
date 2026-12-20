@@ -101,6 +101,20 @@
 
 			$this->assertSame(['bin/local_sync.sh'], $found);
 		}
+
+			// Apache's strip on error pages too (R-419.1's retest): AddOutputFilterByType
+			// runs through mod_filter, which skips every response but a 200 unless
+			// filter-errordocs is set, so a 404 or a 500 straight to :8443 had no strip.
+			// By type, never SetOutputFilter, which would rewrite a script holding "</body>"
+
+		public function testApacheDrawsTheStripOnErrorPagesToo() {
+			$sync = file_get_contents(realpath(GGCMS_DIR . '../../../..') . '/bin/local_sync.sh');
+
+			$this->assertSame(1, preg_match('/<If "-z req\(\'X-Forwarded-Proto\'\)">(.*?)<\/If>/s', $sync, $match));
+			$this->assertMatchesRegularExpression('/^\s*SetEnv filter-errordocs 1$/m', $match[1]);
+			$this->assertMatchesRegularExpression('/^\s*AddOutputFilterByType SUBSTITUTE text\/html$/m', $match[1]);
+			$this->assertStringNotContainsString('SetOutputFilter', $match[1]);
+		}
 	}
 
 ?>
