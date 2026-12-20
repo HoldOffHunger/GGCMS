@@ -14,7 +14,10 @@
 			$company = $this->newWithoutConstructor(['class'=>'company']);
 			$company->handler = (object)[
 				'abstractglobals'=>(object)['site'=>$args['site']],
-				'globals'=>$args['globals'] ?? new class { public function CompanyName() { return 'Autonomous Holdings'; } },
+				'globals'=>$args['globals'] ?? new class {
+					public function CompanyName() { return 'Autonomous Holdings'; }
+					public function GoverningLawPlace() { return 'Pawtucket, RI'; }
+				},
 			];
 			$company->script_format_lower = 'html';
 			$company->object_list = [];
@@ -60,7 +63,8 @@
 			$page = $this->render($company);
 			$this->assertStringContainsString('<h1>Company</h1>', $page);
 			$this->assertStringContainsString('<p>These sites are run by Autonomous Holdings.</p>', $page);
-			$this->assertStringContainsString('San Francisco, California, USA', $page, 'the place the terms already name');
+			$this->assertStringContainsString('<p>Its terms of service are governed by the law of Pawtucket, RI.</p>', $page, 'the place the terms name, from the abstract globals');
+			$this->assertStringNotContainsString('San Francisco', $page);
 			$this->assertStringContainsString('To reach Autonomous Holdings, use the <a href="/contact.php">contact page</a>.', $page);
 			$this->assertStringNotContainsString('careers.php', $page, 'no careers link until that page is on');
 		}
@@ -78,13 +82,17 @@
 			$this->assertStringContainsString('<a href="/careers.php">careers page</a>', $page);
 		}
 
-		public function testEverySiteInheritsTheOneCompanyName() {
+		public function testEverySiteInheritsTheOneCompanyNameAndGoverningLawPlace() {
 			$file = getenv('GGCMS_CONFIG_REPO') . '/etc/ggcms/clonefrom.php';
 			$this->assertFileExists($file);
-			$this->assertMatchesRegularExpression("/function CompanyName\\(\\) \\{\\s*return 'Autonomous Holdings';/", file_get_contents($file));
+			$defaults = file_get_contents($file);
+			$this->assertMatchesRegularExpression("/function CompanyName\\(\\) \\{\\s*return 'Autonomous Holdings';/", $defaults);
+			$this->assertMatchesRegularExpression("/function GoverningLawPlace\\(\\) \\{\\s*return 'Pawtucket, RI';/", $defaults);
 			foreach(glob(getenv('GGCMS_CONFIG_REPO') . '/etc/ggcms/*.php') as $site_file) {
 				if(basename($site_file) !== 'clonefrom.php') {
-					$this->assertStringNotContainsString('function CompanyName', file_get_contents($site_file), basename($site_file) . ' must not override it');
+					foreach(['CompanyName', 'GoverningLawPlace'] as $field) {
+						$this->assertStringNotContainsString('function ' . $field, file_get_contents($site_file), basename($site_file) . ' must not override ' . $field . '()');
+					}
 				}
 			}
 		}

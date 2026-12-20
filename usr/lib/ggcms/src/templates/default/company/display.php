@@ -1,9 +1,9 @@
 <?php
 
-		// J-460: the company page.  Every fact here is either the business's
-		// name, CompanyName() in the abstract globals, or already stated by the
-		// terms (the place whose law governs them).  A site may give its own words
-		// through CompanyIntro().
+		// J-460: the company page.  Its facts come from the abstract globals:
+		// the business's name, CompanyName(), and the place whose law governs
+		// the terms, GoverningLawPlace(), which the terms page shows too.  A
+		// site may give its own words through CompanyIntro().
 
 	$escape = static function($text) {
 		return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
@@ -16,7 +16,7 @@
 		'paragraphs'=>[
 			'These sites are run by ' . $company_name . '.',
 			'They are a one-person project: language courses, a library of books, and software.',
-			'Its terms of service are governed by the law of San Francisco, California, USA.',
+			'Its terms of service are governed by the law of ' . $this->GoverningLawPlace() . '.',
 		],
 	];
 

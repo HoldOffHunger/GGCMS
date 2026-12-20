@@ -33,6 +33,11 @@
 			return is_callable([$globals, 'CompanyName']) ? (string)$globals->CompanyName() : '';
 		}
 
+		public function GoverningLawPlace() {
+			$globals = $this->handler->globals ?? NULL;
+			return is_callable([$globals, 'GoverningLawPlace']) ? (string)$globals->GoverningLawPlace() : '';
+		}
+
 		public function display() {
 			if($this->object_list || $this->script_format_lower !== 'html' || !$this->CompanySwitchedOn() || $this->CompanyName() === '') {
 				return FALSE;	# 404
