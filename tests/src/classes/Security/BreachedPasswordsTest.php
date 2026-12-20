@@ -34,6 +34,7 @@
 		public $sent = [];
 
 		protected function setUp(): void {
+			parent::setUp();		# saves the request globals that GGCMSTestCase::tearDown() puts back
 			$this->requireEngine(['file'=>'classes/Security/BreachedPasswords.php']);
 			$this->sent = [];
 		}
