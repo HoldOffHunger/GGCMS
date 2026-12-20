@@ -539,9 +539,12 @@
 				$max_length = $this->GenerateURLCodeFromValues_MaxLength();
 			}
 				# A value in Han or kana beside a Latin form of the same thing adds nothing but a wrong reading: ICU reads every Han
-				# character as Mandarin, so Ōsugi Sakae's 大杉 栄 would come out da-shan-rong (J-554)
-			$drop_cjk = ($args['latin_already'] ?? FALSE) || preg_match('/\p{Latin}/u', $new_value);
-			$new_value = $this->GenerateURLCodeFromValue_FormatValue(['value'=>$new_value, 'drop_cjk'=>$drop_cjk]);
+				# character as Mandarin, so Ōsugi Sakae's 大杉 栄 would come out da-shan-rong (J-554).  Beside an earlier value's Latin
+				# pieces, or of its own Latin form in brackets (アナーキー・イン・ニッポン (Anarchy in Nippon)), every Han or kana word
+				# goes; otherwise, only a word of Han alone beside a word of Latin alone, as in "Ōsugi Sakae 大杉 栄".  A Latin letter
+				# inside Japanese text (Tシャツを買いたい, CDを聞く, OK です) is part of the text, which is read, not dropped
+			$drop_cjk = ($args['latin_already'] ?? FALSE) || $this->GenerateURLCodeFromValue_HasLatinForm(['value'=>$new_value]);
+			$new_value = $this->GenerateURLCodeFromValue_FormatValue(['value'=>$new_value, 'drop_cjk'=>$drop_cjk, 'drop_han_beside_latin'=>!$drop_cjk]);
 			
 			$new_value_pieces = preg_split('/[\s]+/', $new_value);
 			
@@ -610,6 +613,32 @@
 			];
 		}
 		
+			// TRUE when one side of a bracket is Latin and nothing else, and the other side is Han or kana: "大杉 栄 (Ōsugi Sakae)",
+			// "Ōsugi Sakae (大杉 栄)".  The Latin side is the title's Latin form, and a Latin title beats a transliterated one (J-554)
+		public function GenerateURLCodeFromValue_HasLatinForm($args) {
+			$value = $args['value'];
+			$cjk = '/[\p{Han}\p{Hiragana}\p{Katakana}]/u';
+			
+			if(!preg_match_all('/\(([^()]*)\)/u', $value, $groups, PREG_SET_ORDER)) {
+				return FALSE;
+			}
+			
+			foreach($groups as $group) {
+				$inside = $group[1];
+				$outside = str_replace($group[0], ' ', $value);
+				
+				if(preg_match('/\p{Latin}/u', $inside) && !preg_match($cjk, $inside) && preg_match($cjk, $outside)) {
+					return TRUE;
+				}
+				
+				if(preg_match($cjk, $inside) && !preg_match('/\p{Latin}/u', $inside) && preg_match('/\p{Latin}/u', $outside)) {
+					return TRUE;
+				}
+			}
+			
+			return FALSE;
+		}
+		
 		public function GenerateURLCodeFromValue_FormatValue($args) {
 			$new_value = $args['value'];
 			
@@ -620,12 +649,15 @@
 			
 			if($args['drop_cjk'] ?? FALSE) {
 				$new_value = preg_replace('/\S*[\p{Han}\p{Hiragana}\p{Katakana}]\S*/u', ' ', $new_value);
+			} elseif(($args['drop_han_beside_latin'] ?? FALSE) && preg_match('/(?<!\S)[^\s\p{Han}\p{Hiragana}\p{Katakana}]*\p{Latin}[^\s\p{Han}\p{Hiragana}\p{Katakana}]*(?!\S)/u', $new_value)) {
+				$new_value = preg_replace('/(?<!\S)[^\s\p{L}]*\p{Han}[^\s\p{Latin}\p{Hiragana}\p{Katakana}]*(?!\S)/u', ' ', $new_value);
 			}
 			
 			if(preg_match('/[\p{Han}\p{Hiragana}\p{Katakana}]/u', $new_value) && $this->GenerateURLCodeFromValue_IsJapanese(['value'=>$new_value])) {
 				$read = $this->GenerateURLCodeFromValue_ReadJapanese(['value'=>$new_value]);
-					# without the reader, kanji are left out rather than read as Mandarin; kana ICU reads well
-				$new_value = $read !== FALSE ? $read : preg_replace('/\S*\p{Han}\S*/u', ' ', $new_value);
+					# without the reader, kanji are left out rather than read as Mandarin; kana ICU reads well, and the kana and
+					# Latin letters in a word with kanji stay, so the word isn't lost whole
+				$new_value = $read !== FALSE ? $read : preg_replace('/\p{Han}+/u', ' ', $new_value);
 			}
 			
 			$new_value = $this->GenerateURLCodeFromValue_Latinize(['value'=>$new_value]);

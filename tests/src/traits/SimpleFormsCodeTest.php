@@ -20,7 +20,18 @@
 				return SimpleFormsCodeTestReader::read($this, $args);
 			}
 
-			return $this->japanese === FALSE ? FALSE : ($this->japanese[trim($args['value'])] ?? FALSE);
+			if($this->japanese === FALSE) {
+				return FALSE;
+			}
+
+				# the generator lowercases a value before the reader sees it, so the table's keys may be written as titles are
+			foreach($this->japanese as $text=>$reading) {
+				if(mb_strtolower($text, 'UTF-8') === trim($args['value'])) {
+					return $reading;
+				}
+			}
+
+			return FALSE;
 		}
 
 		public function isUserAdmin() {
