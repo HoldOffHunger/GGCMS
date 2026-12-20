@@ -50,7 +50,7 @@
 
 			$language = $this->SearchLanguage(['language'=>isset($args['language']) ? $args['language'] : '']);
 
-			$sql = $this->RankedEntriesSQL(['mode'=>$mode, 'language'=>$language]);
+			$sql = $this->RankedEntriesSQL(['mode'=>$mode, 'language'=>$language, 'relevance'=>!empty($args['relevance'])]);
 
 			if($start_index > 0 && $limit > 0) {
 				$sql .= 'LIMIT ' . ($start_index - 1) . ', ' . $limit . ' ';
@@ -67,16 +67,31 @@
 			*/
 
 		public function SearchResultsCount($args) {
+			return $this->SearchResultsSummary($args)['count'];
+		}
+
+			// SearchResultsSummary()
+			// Tests: ORMSearchTest::testSearchResultsSummary()
+			// Test file: tests/src/classes/Database/ORMSearchTest.php
+			/*
+				The count, and the best relevance any result has (J-267's
+				match percent is measured against it), in the one query.
+			*/
+
+		public function SearchResultsSummary($args) {
 			$mode = $this->SearchMode(['mode'=>isset($args['mode']) ? $args['mode'] : '']);
 			$language = $this->SearchLanguage(['language'=>isset($args['language']) ? $args['language'] : '']);
-			$sql = 'SELECT COUNT(*) AS count FROM (' . $this->RankedEntriesSQL(['mode'=>$mode, 'language'=>$language]) . ') AS found;';
+			$sql = 'SELECT COUNT(*) AS count, MAX(found.relevance) AS top_relevance FROM (' . $this->RankedEntriesSQL(['mode'=>$mode, 'language'=>$language, 'relevance'=>TRUE]) . ') AS found;';
 			$results = $this->Fill(['sql'=>$sql, 'term'=>$args['searchterm'], 'values'=>$this->RankedEntriesValues(['term'=>$args['searchterm'], 'language'=>$language])]);
 
 			if(!$results || !isset($results[0]['count'])) {
-				return 0;
+				return ['count'=>0, 'top_relevance'=>0.0];
 			}
 
-			return (int)$results[0]['count'];
+			return [
+				'count'=>(int)$results[0]['count'],
+				'top_relevance'=>isset($results[0]['top_relevance']) ? (float)$results[0]['top_relevance'] : 0.0,
+			];
 		}
 
 			// SearchMode()
@@ -305,6 +320,14 @@
 
 			$sql = 'SELECT parts.id AS TextBody_Entryid, ';
 			$sql .= '(MAX(parts.exact_score) + MAX(parts.name_score) + MAX(parts.title_score) * ' . $weight . ' + MAX(parts.text_score)) AS score ';
+
+			if(!empty($args['relevance'])) {
+					// The score without the exact-title and named-page bonuses, which lift a result
+					// to the top but say nothing about how well the rest matched (J-267)
+				$sql .= ', (MAX(parts.exact_score) + MAX(parts.name_score) > 0) AS bonus';
+				$sql .= ', (MAX(parts.title_score) * ' . $weight . ' + MAX(parts.text_score)) AS relevance ';
+			}
+
 			$sql .= 'FROM (';
 			$sql .= 'SELECT Entry.id AS id, ';
 			$sql .= '(LOWER(Entry.Title) = LOWER(?)) * ' . $exact . ' AS exact_score, ';

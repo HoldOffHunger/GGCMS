@@ -68,6 +68,9 @@
 			$this->assertFalse($terms->IsSuggestable(['term'=>'https://example.org', 'badwords'=>$bad]));
 			$this->assertFalse($terms->IsSuggestable(['term'=>'buy cheap pills.com', 'badwords'=>$bad]));
 			$this->assertFalse($terms->IsSuggestable(['term'=>'me@example.org', 'badwords'=>$bad]));
+			$this->assertTrue($terms->IsSuggestable(['term'=>'st. petersburg', 'badwords'=>$bad]), 'a full stop and a space is not an address');
+			$this->assertTrue($terms->IsSuggestable(['term'=>"kropotkin's mutual aid", 'badwords'=>$bad]));
+			$this->assertFalse($terms->IsSuggestable(['term'=>"damn's", 'badwords'=>$bad]), 'a possessive of a listed word');
 			$this->assertFalse($terms->IsSuggestable(['term'=>'', 'badwords'=>$bad]));
 		}
 

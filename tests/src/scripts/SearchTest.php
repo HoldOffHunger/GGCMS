@@ -115,6 +115,28 @@
 			$this->assertSame(100, $search->MatchPercent(['score'=>500, 'top'=>420.5]), 'never over 100%');
 		}
 
+		public function testMatchPercentLeavesOutTheTitleBonuses() {
+				// J-267's try-to-break pass: "bakunin" on int read 100%, 50%, 50%, then 1% for every
+				// later result, because the top score carried the 100,000 exact-title bonus
+			$search = $this->search();
+			$search->search_results = [
+				['TextBody_Entryid'=>1, 'score'=>200480, 'relevance'=>480, 'bonus'=>1],
+				['TextBody_Entryid'=>2, 'score'=>100300, 'relevance'=>300, 'bonus'=>1],
+				['TextBody_Entryid'=>3, 'score'=>600, 'relevance'=>600, 'bonus'=>0],
+				['TextBody_Entryid'=>4, 'score'=>150, 'relevance'=>150, 'bonus'=>0],
+			];
+			$search->entries = [['id'=>1], ['id'=>2], ['id'=>3], ['id'=>4]];
+			$search->search_top_relevance = 600;
+
+			$search->SetEntryScoreList();
+			$search->SetSearchTopScore();
+			$search->SetSearchEntryScores();
+
+			$this->assertSame([100, 100, 100, 25], array_column($search->entries, 'matchpercent'));
+			$this->assertSame(200480, $search->entries[0]['score'], 'the score itself is kept');
+			$this->assertSame(100, $search->MatchPercent(['score'=>10, 'top'=>600, 'bonus'=>TRUE]), 'an exact title is a full match');
+		}
+
 		public function testSearchPageHref() {
 			$search = $this->search();
 			$search->search_term = 'mutual aid';

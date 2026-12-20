@@ -113,12 +113,12 @@
 				return FALSE;	# digits only
 			}
 
-			if(preg_match('/(https?:|www\.|:\/\/|\.(com|org|net|info|io|ru|cn|de|uk|xyz|top)\b|\S@\S)/iu', $term)) {
-				return FALSE;	# an address or an email
+			if(preg_match('/(https?:|www\.|:\/\/|[\p{L}\p{N}-]\.\p{L}{2,}(\/|\b)|\S@\S)/iu', $term)) {
+				return FALSE;	# an address or an email: any name.ending, with or without a path
 			}
 
 			foreach(preg_split('/[^\p{L}\p{N}\']+/u', $term, -1, PREG_SPLIT_NO_EMPTY) as $word) {
-				if(isset($bad_words[$word])) {
+				if(isset($bad_words[$word]) || isset($bad_words[preg_replace('/\'s?\z/u', '', $word)])) {
 					return FALSE;
 				}
 			}

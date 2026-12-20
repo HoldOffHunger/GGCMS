@@ -121,7 +121,7 @@
 
 	function matches(typed) {
 		var needle = normalise(typed).toLowerCase();
-		var seen = {};
+		var seen = Object.create(null);	// a plain {} already "has" constructor and toString
 		var found = [];
 		var pools = [load().recent, popular || defaults];
 

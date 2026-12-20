@@ -57,6 +57,7 @@
 		public $search_language;
 		public $search_languages;
 		public $search_top_score;
+		public $search_top_relevance;
 		public $search_default_terms;
 		public $search_terms;
 
@@ -104,6 +105,7 @@
 			$this->entries = [];
 			$this->search_results_count = 0;
 			$this->search_top_score = 0;
+			$this->search_top_relevance = 0;
 
 			$this->SetSearchTerm();
 			$this->SetSearchLanguages();
@@ -173,11 +175,14 @@
 			$mode = isset($args['mode']) ? $args['mode'] : '';
 			$term = isset($args['searchterm']) ? $args['searchterm'] : $this->search_term;
 
-			return $this->search_results_count = $this->orm_search->SearchResultsCount([
+			$summary = $this->orm_search->SearchResultsSummary([
 				'searchterm'=>$term,
 				'mode'=>$mode,
 				'language'=>$this->search_language,
 			]);
+			$this->search_top_relevance = $summary['top_relevance'];
+
+			return $this->search_results_count = $summary['count'];
 		}
 
 		public function SetRelaxedSearch() {
@@ -206,30 +211,21 @@
 				'endindex'=>$this->perpage,
 				'mode'=>$mode,
 				'language'=>$this->search_language,
+				'relevance'=>TRUE,
 			]);
 		}
 
 			// SetSearchTopScore()
 			/*
-				The score every result's percent is measured against: the
-				search's best, not the page's. Page one already has it; a
-				later page asks for the first result alone.
+				What every result's percent is measured against: the best
+				relevance in the whole search, not the page's, which the count
+				query already found. Relevance leaves out the exact-title and
+				named-page bonuses: measured against a score carrying them,
+				every other result read 1% (J-267's try-to-break pass).
 			*/
 
 		public function SetSearchTopScore() {
-			if($this->search_record_start_index <= 1 && $this->search_results) {
-				return $this->search_top_score = (float)$this->search_results[0]['score'];
-			}
-
-			$top = $this->orm_search->Search([
-				'searchterms'=>[$this->search_relaxed ? $this->search_boolean_term : $this->search_term],
-				'startindex'=>1,
-				'endindex'=>1,
-				'mode'=>$this->search_relaxed ? 'BOOLEAN' : '',
-				'language'=>$this->search_language,
-			]);
-
-			return $this->search_top_score = !empty($top[0]['score']) ? (float)$top[0]['score'] : 0;
+			return $this->search_top_score = (float)$this->search_top_relevance;
 		}
 
 			// MatchPercent()
@@ -237,13 +233,19 @@
 			// Test file: tests/src/scripts/SearchTest.php
 			/*
 				MySQL's score has no fixed top, so the percent is relative to
-				the search's best result: that one reads 100%, the rest lower,
-				and never 0% for something that matched.
+				the search's best relevance: a result with an exact title or
+				its person's own page (a bonus) reads 100%, as does the most
+				relevant, the rest lower, and never 0% for something that
+				matched. 'score' is the relevance, without the bonuses.
 			*/
 
 		public function MatchPercent($args) {
 			$score = (float)$args['score'];
 			$top = (float)$args['top'];
+
+			if(!empty($args['bonus'])) {
+				return 100;
+			}
 
 			if($top <= 0 || $score <= 0) {
 				return 0;
@@ -354,7 +356,7 @@
 			$entry_scores = [];
 
 			foreach($this->search_results as $search_result) {
-				$entry_scores[$search_result['TextBody_Entryid']] = $search_result['score'];
+				$entry_scores[$search_result['TextBody_Entryid']] = $search_result;
 			}
 
 			return $this->entry_scores = $entry_scores;
@@ -364,14 +366,16 @@
 			$entry_scores = $this->entry_scores;
 
 			foreach($this->entries as $entry_key => $entry) {
-				$score = 0;
-
-				if(isset($entry_scores[$entry['id']])) {
-					$score = $entry_scores[$entry['id']];
-				}
+				$found = isset($entry_scores[$entry['id']]) ? $entry_scores[$entry['id']] : [];
+				$score = isset($found['score']) ? $found['score'] : 0;
+				$relevance = isset($found['relevance']) ? $found['relevance'] : $score;
 
 				$this->entries[$entry_key]['score'] = $score;
-				$this->entries[$entry_key]['matchpercent'] = $this->MatchPercent(['score'=>$score, 'top'=>$this->search_top_score]);
+				$this->entries[$entry_key]['matchpercent'] = $this->MatchPercent([
+					'score'=>$relevance,
+					'top'=>$this->search_top_score,
+					'bonus'=>!empty($found['bonus']),
+				]);
 			}
 
 			return TRUE;
