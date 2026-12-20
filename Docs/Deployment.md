@@ -87,9 +87,35 @@ It will:
 8. Sync nginx's config from the configuration repository, and reload nginx only
    if `nginx -t` passes.
 
+From the configuration repository, when the host has its checkout at
+`/opt/ggcms-config`, the same run also syncs, all **without `--delete`**:
+
+- `etc/ggcms/` into `/etc/ggcms/`, **before** the engine (new engine code can
+  call configuration methods that must already be there);
+- Apache's `conf-available`, `sites-available` and `mods-available`, and its
+  `apache2.conf` and `ports.conf`, before the restart;
+- the site templates, and with `--delete` scoped to each, the private modules
+  and the house ads;
+- nginx's `sites-available` and, if the repository has one, `nginx.conf`.
+
+It then builds every site's stylesheet, and last, once Apache serves the new
+code, purges Cloudflare's cache.
+
+**The vhosts are the repository's.** certbot wrote each site's TLS vhost on
+the host (`<site>-le-ssl.conf` in `sites-available`), and the configuration
+repository holds a copy of every one. A certificate renewal doesn't touch them, but
+`certbot --apache` for a new site or a changed list of names edits the host's
+copy in place, and the next deploy puts the repository's copy back over it.
+After running certbot that way, copy the changed vhost into the configuration
+repository before the next deploy.
+
 The page cache is **not** flushed. It lives under the document root, which is
-synced without `--delete`, and a deploy leaves it alone. Clear it by hand only
-when a change alters what a page renders.
+synced without `--delete`, and a deploy leaves it alone. Never flush it on
+production ([Environments.md](Environments.md), rule 7). When a change alters
+what pages render, they are warmed on int, which renders every page from a
+fresh copy of production's data, and the rendered pages are laid over
+production's cache: the WarmingPages skill in the App Hub's GGCMS skills has
+the steps.
 
 ## What deployment does not touch
 
@@ -99,7 +125,7 @@ when a change alters what a page renders.
 | `/srv/ggcms/<domain>/` | Site content and uploaded images, gigabytes of it. Backed up separately. |
 | `/etc/hosts` | Pins the managed database's address. Maintained by `bin/refresh_db_host.sh`, not by deployment. See below. |
 | `/var/log/` | Logs. |
-| `/etc/apache2/sites-*` | Vhosts, managed by certbot. Changing these from a deploy would be a good way to take every site down at once. |
+| `/etc/apache2/sites-enabled`, `conf-enabled`, `mods-enabled` | Symlink farms made by `a2ensite`, `a2enconf` and `a2enmod`. Enabling or disabling anything stays a deliberate act on the host. |
 | Let's Encrypt anything | Managed by certbot and its timer. |
 | The database | No migrations run automatically. |
 
