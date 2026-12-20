@@ -101,7 +101,7 @@
 				return FALSE;
 			}
 
-			$username = trim((string)$args['username']);
+			$username = Usernames::Clean($args['username']);
 			$this->username_attempt = $username;
 			$problem = Usernames::Problem($username);
 

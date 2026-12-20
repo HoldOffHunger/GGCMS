@@ -2784,7 +2784,7 @@
 									return TRUE;		# nothing saved; the form shows why and keeps the comment
 								}
 								
-								$new_username = strip_tags($this->Param('Username'));
+								$new_username = Usernames::Clean(strip_tags($this->Param('Username')));
 								
 								if($new_username) {
 									$user_get_args = [

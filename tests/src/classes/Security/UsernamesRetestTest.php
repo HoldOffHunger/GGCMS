@@ -8,6 +8,7 @@
 
 	class UsernamesRetestTest extends GGCMSTestCase {
 		protected function setUp(): void {
+			parent::setUp();		# saves the request globals that GGCMSTestCase::tearDown() puts back
 			$this->requireEngine(['file'=>'classes/Security/Usernames.php']);
 		}
 
@@ -24,6 +25,20 @@
 		public function testUnicodeControlCharactersAreRefused() {
 			$this->assertSame('characters', Usernames::Problem("Ben\u{0085}x"), 'C1 control U+0085');
 			$this->assertSame('characters', Usernames::Problem("abc\u{202E}gnp.exe"), 'right-to-left override U+202E');
+		}
+
+		public function testFullwidthHashAndBrokenTextAreRefused() {
+			$this->assertSame('reserved', Usernames::Problem("User \u{FF03}7"), 'fullwidth # after User');
+			$this->assertSame('characters', Usernames::Problem("Ben\xC3"), 'text that is not UTF-8');
+		}
+
+		public function testSavedNamesAreTrimmedOfUnicodeSpaces() {
+			$this->assertSame('Ben', Usernames::Clean("\u{00A0}Ben\u{200B}\u{3000}"), 'no-break, zero-width and ideographic spaces');
+			$this->assertSame('', Usernames::Problem("Ben\u{00A0}"), 'a trailing no-break space is trimmed, not refused');
+		}
+
+		public function testEmojiJoinedWithAZeroWidthJoinerStillPass() {
+			$this->assertSame('', Usernames::Problem("Reader \u{1F469}\u{200D}\u{1F4BB}"), 'woman technologist emoji');
 		}
 	}
 

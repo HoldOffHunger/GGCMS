@@ -6,6 +6,7 @@
 
 	class UsernamesTest extends GGCMSTestCase {
 		protected function setUp(): void {
+			parent::setUp();		# saves the request globals that GGCMSTestCase::tearDown() puts back
 			$this->requireEngine(['file'=>'classes/Security/Usernames.php']);
 		}
 
