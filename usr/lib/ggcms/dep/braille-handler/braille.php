@@ -184,6 +184,7 @@ class BrailleHandler {
 	public $brailleSpecialCharacters = [
 		'capital' =>    '⠠',
 		'integer' =>    '⠼',
+		'grade 1' =>	'⠰',		// 6.5.2: a to j after a digit
 		',' =>          '⠂',
 		';' =>          '⠆',
 		':' =>          '⠒',
@@ -230,6 +231,7 @@ class BrailleHandler {
 	public $brailleAsciiSpecialCharacters = [
 		'capital' =>    ',',
 		'integer' =>    '#',
+		'grade 1' =>	';',
 		',' =>          '1',
 		';' =>          '2',
 		':' =>          '3',
@@ -273,6 +275,7 @@ class BrailleHandler {
 	public $brailleBinarySpecialCharacters = [
 		'capital' =>    '000001',
 		'integer' =>    '010111',
+		'grade 1' =>	'000101',
 		',' =>          '001000',
 		';' =>          '001010',
 		':' =>          '001100',
@@ -374,7 +377,7 @@ class BrailleHandler {
 		// Loop door de paragrafen heen en zet deze om
 		foreach ($paragraphs as $paragraph) {
 			// Kijk of er sprake is van een break punt
-			if (empty($paragraph)) {
+			if ($paragraph === '') {
 				$output[] = [
 					'braille'=>"\n",
 				];
@@ -434,7 +437,7 @@ class BrailleHandler {
 		// Loop door de woorden heen en zet deze om
 		foreach ($words as $word) {
 			// Kijk of er sprake is van een break punt
-			if (empty($word)) {
+			if ($word === '') {
 				$output[] = [
 					'braille'=>$space,
 				];
@@ -464,21 +467,16 @@ class BrailleHandler {
 		// De geformateerde braille string
 		$braille = '';
 		
-		// Geeft aan of een bepaalde indicator wordt toegevoegd
-		$indicatorAdded = false;
-		$indicator = '';
-		
-		// Kijk of het woord alleen cijfers is
-		if (preg_match('/^[0-9]+$/', $word)) {
-			$indicatorAdded = true;
-			if($this->mode === 'binary') {
-				$indicator = $this->brailleBinarySpecialCharacters['integer'];
-			} elseif($this->mode === 'ascii') {
-				$indicator = $this->brailleAsciiSpecialCharacters['integer'];
-			} else {
-				$indicator = $this->brailleSpecialCharacters['integer'];
-			}
-		}
+		/*
+			J-714: numeric mode, as UEB 6 has it.  A numeric indicator sets it
+			(6.1.1), digits, full stops and commas keep it (6.2.1), and anything
+			else ends it (6.3.1), so the next digit takes the indicator again:
+			1789, is one number, 9-10 is two.  A lower-case a to j in numeric
+			mode would read as a digit, so it takes the grade 1 indicator first
+			(6.5.2): 3b.  Until then every digit of a word that was not digits
+			alone took an indicator of its own.
+		*/
+		$numeric = false;
 		
 		// Zet het woord per karakter om
 		for ($i = 0; $i < strlen($word); ++ $i) {
@@ -494,6 +492,22 @@ class BrailleHandler {
 				$third_letter = '';
 			}
 			
+			if(ctype_digit($word[$i])) {
+				if(!$numeric) {
+					$braille .= $this->specialCell('integer');
+					$numeric = true;
+				}
+				$braille .= $this->convertCharacter($word[$i], true, $word, $next_letter, $third_letter);
+				continue;
+			}
+			
+			if($numeric && $word[$i] !== '.' && $word[$i] !== ',') {
+				if($word[$i] >= 'a' && $word[$i] <= 'j') {
+					$braille .= $this->specialCell('grade 1');
+				}
+				$numeric = false;
+			}
+			
 			if($word[$i] === '"') {
 				$braille .= $this->specialCell($this->doubleQuote($word, $i));
 				continue;
@@ -507,7 +521,7 @@ class BrailleHandler {
 				}
 			}
 			
-			$braille .= $this->convertCharacter($word[$i], $indicatorAdded, $word, $next_letter, $third_letter);
+			$braille .= $this->convertCharacter($word[$i], false, $word, $next_letter, $third_letter);
 		}
 
 		if($this->mode === 'ascii') {
@@ -519,7 +533,7 @@ class BrailleHandler {
 		// Geef de uitkomst terug
 		return [
 			'text' => $word,
-			'braille' => $indicator . $braille,
+			'braille' => $braille,
 		];
 	}
 	
@@ -543,8 +557,8 @@ class BrailleHandler {
 		$before = str_replace([self::DASH, self::LONG_DASH], '-', substr($word, 0, $position));
 		$after = str_replace([self::DASH, self::LONG_DASH], '-', substr($word, $position + 1));
 		
-			// UEB 2.6.1: a dash ends a word as a space does (when—"Yes," opens a quote)
-		$at_start = preg_match('/\A[-(\[{"\']*\z/', preg_replace('/\A.*(' . preg_quote(self::DASH, '/') . '|' . preg_quote(self::LONG_DASH, '/') . ')/s', '', substr($word, 0, $position)));
+			// UEB 2.6.1: a hyphen or dash ends a word as a space does (when—"Yes," and so-"called" open a quote)
+		$at_start = preg_match('/\A[-(\[{"\']*\z/', preg_replace('/\A.*-/s', '', $before));
 		
 		if(!preg_match('/[A-Za-z0-9]/', $before . $after)) {
 				// a quote opening a spaced ellipsis, as in ". . . has: the two-cell opening form, 7.6.8
@@ -564,7 +578,7 @@ class BrailleHandler {
 		if($next === '' || !preg_match('/[A-Za-z0-9\']/', $next)) {
 			return '"';
 		}
-
+		
 		return 'opening double quote inside a word';
 	}
 	
@@ -637,7 +651,7 @@ class BrailleHandler {
 		// De geformateerde braille string
 		$braille = '';
 		
-		if(empty($character)) {
+		if($character === '') {	// not empty(): "0" is empty to PHP, and every zero went missing (J-714)
 			return $braille;
 		}
 		
@@ -760,8 +774,9 @@ class BrailleHandler {
 		So the conversion is unchanged and the accumulation is a string. Peak
 		memory is one word's array plus the output, rather than every word at
 		once, and the bytes returned are identical -- the two loops below
-		mirror convertText and convertSentence exactly, including the quirk
-		that empty($paragraph) treats a paragraph of "0" as blank.
+		mirror convertText and convertSentence exactly.  Each tests for an
+		empty string, not empty(), which until J-714 took a word or paragraph
+		of "0" for a blank one.
 
 		convertText is left alone. It is the documented shape of this
 		dependency and something outside this file may want the structure;
@@ -774,7 +789,7 @@ class BrailleHandler {
 		$paragraphs = explode("\n", $text);
 
 		foreach ($paragraphs as $paragraph) {
-			if (empty($paragraph)) {
+			if ($paragraph === '') {
 				$output .= "\n";
 
 				continue;
@@ -811,7 +826,7 @@ class BrailleHandler {
 		}
 
 		foreach ($words as $word) {
-			if (empty($word)) {
+			if ($word === '') {
 				$output .= $space;
 
 				continue;
