@@ -54,13 +54,25 @@ fi
 		#  Pulled, git refused with "You are not currently on a branch" and
 		#  the rollback stopped before it copied anything (J-727).
 
+		#  Only symbolic-ref's own "not a branch" answer, exit 1, means
+		#  detached.  Git's fatal errors (a broken or unreadable checkout,
+		#  exit 128) used to land in the same else and deploy whatever was
+		#  on disk as if it were a rollback, so they refuse, and so does a
+		#  detached HEAD that names no commit git can read.
+
 cd "$REPO"
 
-if git symbolic-ref -q HEAD >/dev/null; then
+head_status=0
+git symbolic-ref -q HEAD >/dev/null || head_status=$?
+
+if [ "$head_status" -eq 0 ]; then
 	echo "==> pulling"
 	git pull --ff-only
+elif [ "$head_status" -eq 1 ] && rollback=$(git rev-parse -q --verify --short HEAD); then
+	echo "==> detached at $rollback, a rollback: not pulling"
 else
-	echo "==> detached at $(git rev-parse --short HEAD), a rollback: not pulling"
+	echo "deploy: git could not read the checkout in $REPO (symbolic-ref said $head_status).  Refusing." >&2
+	exit 1
 fi
 
 		#  Both repositories are pulled before anything is copied, and the

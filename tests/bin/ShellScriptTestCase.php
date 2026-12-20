@@ -54,6 +54,14 @@
 			$script = "#!/bin/sh\n" . 'echo "' . $name . ' $*" >> ' . $log . "\n" . $body . "\n";
 
 			$path = $this->sandbox . '/stubs/' . $name;
+
+				// A tool linked in from the host is a symlink: writing
+				// through it would overwrite the host's own binary.
+
+			if(is_link($path)) {
+				unlink($path);
+			}
+
 			file_put_contents($path, $script);
 			chmod($path, 0755);
 		}

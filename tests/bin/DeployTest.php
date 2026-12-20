@@ -153,6 +153,37 @@
 			$this->assertSame($first, trim((string)shell_exec('git -C ' . escapeshellarg($this->repo) . ' rev-parse HEAD')), 'the rollback stays where it was put');
 		}
 
+			// Before the fix, any failure of git symbolic-ref read as a
+			// detached HEAD, so a fatal git error in the engine's checkout
+			// (exit 128) deployed what was on disk as a rollback (Lola's
+			// retest of J-727, 20 Dec 2026).  git fails only in the engine's
+			// checkout here; the configuration's pull still works.
+
+		public function brokenGit($args) {
+			$real = trim((string)shell_exec('command -v git'));
+			$this->stub(['name' => 'git', 'body' => 'if [ "$PWD" = ' . escapeshellarg($this->repo) . ' ]; then case "$1" in symbolic-ref) exit ' . (int)$args['symbolic_ref'] . ';; esac; echo "fatal: not a git repository" >&2; exit 128; fi; exec ' . escapeshellarg($real) . ' "$@"']);
+		}
+
+		public function testDeployRefusesWhenGitCannotReadTheCheckout() {
+			$this->brokenGit(['symbolic_ref' => 128]);
+
+			$result = $this->deploy();
+
+			$this->assertSame(1, $result['status'], $result['output']);
+			$this->assertStringNotContainsString('a rollback', $result['output']);
+			$this->assertSame(-1, $this->callIndex(['calls' => $result['calls'], 'prefix' => 'rsync']));
+		}
+
+		public function testDeployRefusesADetachedHeadThatNamesNoCommit() {
+			$this->brokenGit(['symbolic_ref' => 1]);
+
+			$result = $this->deploy();
+
+			$this->assertSame(1, $result['status'], $result['output']);
+			$this->assertStringNotContainsString('a rollback', $result['output']);
+			$this->assertSame(-1, $this->callIndex(['calls' => $result['calls'], 'prefix' => 'rsync']));
+		}
+
 		public function testDeployRefusesToRunAsAnyoneButRoot() {
 			$this->stub(['name' => 'id', 'body' => 'echo 1000']);
 
