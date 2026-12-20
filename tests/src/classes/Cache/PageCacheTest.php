@@ -258,7 +258,9 @@
 		}
 
 		public function testCacheableFormats() {
-			$this->assertSame(['HTML'=>'html', 'CSS'=>'css', 'BRF'=>'brf'], $this->newPageCache([])->CacheableFormats());
+			$this->assertSame(['HTML'=>'html', 'CSS'=>'css', 'BRF'=>'brf', 'EPub'=>'epub'], $this->newPageCache([])->CacheableFormats());
+			$this->assertTrue($this->newPageCache(['format'=>'EPub'])->IsCacheable_Script(), 'a book is cached (J-558)');
+			$this->assertSame('epub', $this->newPageCache(['format'=>'EPub'])->CacheSuffix());
 		}
 
 		public function testBrowserCacheHeader() {
@@ -305,6 +307,11 @@
 
 			$this->assertTrue($this->newPageCache(['format'=>'CSS'])->IsCacheable_Output(['output'=>$css]));
 			$this->assertFalse($this->newPageCache(['format'=>'CSS'])->IsCacheable_Output(['output'=>"\n<br />\n<b>Warning</b>: " . $css]), 'a stylesheet that starts with a PHP error');
+
+			$epub = "PK\x03\x04" . str_repeat("\x00book", 40);
+
+			$this->assertTrue($this->newPageCache(['format'=>'EPub'])->IsCacheable_Output(['output'=>$epub]), 'a zip starts PK, not <');
+			$this->assertFalse($this->newPageCache(['format'=>'EPub'])->IsCacheable_Output(['output'=>'<b>Fatal error</b>: ' . str_repeat('x', 80)]), 'an error page is not a book');
 		}
 
 		public function testWriteCache() {
@@ -371,6 +378,11 @@
 
 			$this->assertTrue($this->newPageCache([])->WriteCompressed(['location'=>$location, 'output'=>'hello']));
 			$this->assertSame('hello', gzdecode(file_get_contents($location . '.gz')));
+
+			$book = $this->scratchDirectory() . '/view.epub.epub';
+
+			$this->assertFalse($this->newPageCache(['format'=>'EPub'])->WriteCompressed(['location'=>$book, 'output'=>'PK']), 'a zip is not gzipped again');
+			$this->assertFileDoesNotExist($book . '.gz');
 		}
 
 		public function testFlushPage() {

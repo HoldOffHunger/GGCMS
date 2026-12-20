@@ -42,7 +42,7 @@
 			if(is_file($source_file_location)) {
 				$old_pdf_input = file_get_contents($source_file_location);
 			}
-			if($_GET['forceregen'] || !is_file($pdf_file_location) || $old_pdf_input !== $pdf_input) {
+			if($this->ForceRegen() || !is_file($pdf_file_location) || $old_pdf_input !== $pdf_input) {
 				$pdf_object = $this->SetPDFObject();
 				
 				$this->ConvertHTMLToFormat();

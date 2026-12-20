@@ -39,7 +39,7 @@
 			
 			#print_r(filesize($daisy_file_location));
 			
-			if($_GET['forceregen'] || !is_file($daisy_file_location) || filesize($daisy_file_location) === 0 || $old_daisy_input !== $daisy_input) {
+			if($this->ForceRegen() || !is_file($daisy_file_location) || filesize($daisy_file_location) === 0 || $old_daisy_input !== $daisy_input) {
 				$daisy_output = $this->ConvertHTMLToFormat();
 				
 				return $daisy_output;

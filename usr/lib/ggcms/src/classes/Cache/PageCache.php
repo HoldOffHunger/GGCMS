@@ -433,6 +433,23 @@
 				'HTML'=>'html',
 				'CSS'=>'css',
 				'BRF'=>'brf',
+				'EPub'=>'epub',		# the handler's own spelling, from Format/EPub.php
+			];
+		}
+
+			// AlreadyCompressedFormats()
+			// Tests: PageCacheTest::testWriteCompressed()
+			// Test file: tests/src/classes/Cache/PageCacheTest.php
+			/*
+				An EPUB is a zip.  Gzipping it again saves nothing, and nginx's
+				gzip_static would serve the .gz with Content-Encoding: gzip on
+				top of a file that is already compressed.  PDF would join it
+				here if it is ever cached (J-558).
+			*/
+
+		public function AlreadyCompressedFormats() {
+			return [
+				'EPub'=>TRUE,
 			];
 		}
 
@@ -768,6 +785,10 @@
 			// Test file: tests/src/classes/Cache/PageCacheTest.php
 		public function WriteCompressed($args) {
 			$location = $this->CompressedLocation(['location'=>$args['location']]);
+
+			if(!empty($this->AlreadyCompressedFormats()[$this->handler->script_format ?? ''])) {
+				return FALSE;
+			}
 
 			if(!function_exists('gzencode')) {
 				return FALSE;
