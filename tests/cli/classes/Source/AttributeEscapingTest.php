@@ -119,6 +119,34 @@
 			$this->assertSame([$directory . '/sample.php:3: escaped by hand, then by ggurl()'], $findings);
 		}
 
+		public function testAQueryReturnedInAVariableIntoGgurlIsFound() {
+			$directory = $this->emptyScratchDirectory();
+			file_put_contents($directory . '/sample.php', "<?php\nclass Pager {\n\tpublic function Display(\$args) {\n\t\tprint('<a href=\"' . ggurl(\$this->PageURL(\$args)) . '\">Next</a>');\n\t}\n\n\tpublic function PageURL(\$args) {\n\t\t\$query = 'view.php?page=' . \$args['page'] . '&amp;sort=title';\n\t\treturn \$query;\n\t}\n}\n");
+
+			$findings = $this->checker()->findings(['roots'=>[$directory]]);
+
+			$this->assertSame([$directory . '/sample.php:8: escaped by hand, then by ggurl()'], $findings);
+		}
+
+		public function testASeparatorKeptInAVariableAndReturnedIntoGgurlIsFound() {
+			$directory = $this->emptyScratchDirectory();
+			file_put_contents($directory . '/sample.php', "<?php\nclass Pager {\n\tpublic function Display() {\n\t\tprint('<a href=\"' . ggurl(\$this->PageURL([])) . '\">');\n\t}\n\n\tpublic function PageURL(\$args) {\n\t\t\$sep = '&amp;';\n\t\treturn 'view.php?' . http_build_query(\$args, '', \$sep);\n\t}\n}\n");
+
+			$findings = $this->checker()->findings(['roots'=>[$directory]]);
+
+			$this->assertSame([$directory . '/sample.php:8: escaped by hand, then by ggurl()'], $findings);
+		}
+
+		public function testAPropertyAssignedAndPassedToGgurlIsFound() {
+			$directory = $this->emptyScratchDirectory();
+				// A property in another function is another value: only the first is named.
+			file_put_contents($directory . '/sample.php', "<?php\nfunction page(\$view) {\n\t\$view->url = 'view.php?headless=1&amp;action=browse';\n\tprint('<iframe src=\"' . ggurl(\$view->url) . '\">');\n}\nfunction other(\$view) {\n\t\$view->title = 'Tom &amp; Jerry';\n\tprint('<a href=\"' . ggurl(\$view->url) . '\">' . \$view->title . '</a>');\n}\n");
+
+			$findings = $this->checker()->findings(['roots'=>[$directory]]);
+
+			$this->assertSame([$directory . '/sample.php:3: escaped by hand, then by ggurl()'], $findings);
+		}
+
 		public function testTheEngineAndThePrivateTemplatesAreClean() {
 			$checker = $this->checker();
 

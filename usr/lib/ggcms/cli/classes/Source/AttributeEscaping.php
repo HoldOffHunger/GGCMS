@@ -97,8 +97,10 @@
 				every long book on RevoltLib lost its chapter list (J-626).
 				A string literal holding an entity is flagged when it sits
 				inside one of the calls, or is put into a variable that the
-				same function later passes to one.  Same function, same
-				variable: no data flow beyond that.
+				same function later passes to one, a property included.  A
+				method that returns such a literal, or a variable holding one,
+				is flagged where the same file calls it inside an escaper.
+				Same function, same variable: no data flow beyond that.
 			*/
 
 		public function doubleEscapeFindings($args) {
@@ -106,6 +108,9 @@
 			$entity = '/&(?:amp|quot|lt|gt|#0?39);/';
 			$literal = '/\'(?:[^\'\\\\]|\\\\.)*\'|"(?:[^"\\\\]|\\\\.)*"/';
 			$calls = '/\b(ggurl|ggattr)\s*\(/';
+				// A variable or a property ($url, $view->url), not an array
+				// element or a method call.
+			$variable = '/\$(\w+(?:->\w+)?)\b(?!\s*(?:\[|->|\())/';
 			$path = $args['path'];
 
 				// One segment per named function; an inline closure stays
@@ -127,6 +132,7 @@
 			foreach($segments as $segment) {
 				$escaped = [];
 				$passed = [];
+				$given = [];
 				foreach($this->statements(['lines'=>$segment['lines']]) as $statement) {
 					$text = $statement['text'];
 					if(preg_match_all($calls, $text, $found, PREG_OFFSET_CAPTURE)) {
@@ -143,15 +149,20 @@
 									}
 								}
 							}
-							if(preg_match_all('/\$(\w+)\b(?!\s*(?:\[|->|\())/', $inside, $variables)) {
-								foreach($variables[1] as $variable) {
-									$passed[$variable] = $name;
+							if(preg_match_all($variable, $inside, $variables)) {
+								foreach($variables[1] as $passedName) {
+									$passed[$passedName] = $name;
 								}
 							}
 						}
 					}
-					$assigned = preg_match('/^\s*\$(\w+)\s*\.?=(?![=>])/', $text, $assign);
+					$assigned = preg_match('/^\s*\$(\w+(?:->\w+)?)\s*\.?=(?![=>])/', $text, $assign);
 					$returns = $segment['name'] !== '' && preg_match('/^\s*return\b/', $text);
+					if($returns && preg_match_all($variable, $text, $variables)) {
+						foreach($variables[1] as $givenName) {
+							$given[$givenName] = TRUE;
+						}
+					}
 					if(($assigned || $returns) && preg_match_all($literal, $text, $strings, PREG_OFFSET_CAPTURE)) {
 						foreach($strings[0] as $string) {
 							if(preg_match($entity, $string[0])) {
@@ -165,10 +176,15 @@
 						}
 					}
 				}
-				foreach($escaped as $variable => $numbers) {
-					if(isset($passed[$variable])) {
+				foreach($escaped as $escapedName => $numbers) {
+					if(isset($passed[$escapedName])) {
 						foreach($numbers as $number) {
-							$findings[$number] = $path . ':' . ($number + 1) . ': escaped by hand, then by ' . $passed[$variable] . '()';
+							$findings[$number] = $path . ':' . ($number + 1) . ': escaped by hand, then by ' . $passed[$escapedName] . '()';
+						}
+					}
+					if(isset($given[$escapedName])) {
+						foreach($numbers as $number) {
+							$returned[$segment['name']][] = $number;
 						}
 					}
 				}
