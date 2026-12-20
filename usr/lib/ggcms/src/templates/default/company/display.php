@@ -15,8 +15,7 @@
 		'heading'=>'Company',
 		'paragraphs'=>[
 			'These sites are run by ' . $company_name . '.',
-			'They are a one-person project: language courses, a library of books, and software.',
-			'Its terms of service are governed by the law of ' . $this->GoverningLawPlace() . '.',
+			'The terms of service are governed by the law of ' . $this->GoverningLawPlace() . '.',
 		],
 	];
 

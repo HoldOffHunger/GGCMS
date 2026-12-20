@@ -1,5 +1,8 @@
 <?php
 
+	use PHPUnit\Framework\Attributes\PreserveGlobalState;
+	use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+
 	class CompanyTest extends GGCMSTestCase {
 			/*
 				J-460: company.php is a page only for a site that switches it on,
@@ -38,6 +41,8 @@
 			return new class { public function FooterLinksToCompany() { return TRUE; } };
 		}
 
+		#[RunInSeparateProcess]
+		#[PreserveGlobalState(FALSE)]
 		public function testOffIsA404() {
 			foreach([NULL, new class {}, new class { public function FooterLinksToCompany() { return FALSE; } }] as $site) {
 				$company = $this->company(['site'=>$site]);
@@ -46,6 +51,8 @@
 			}
 		}
 
+		#[RunInSeparateProcess]
+		#[PreserveGlobalState(FALSE)]
 		public function testNoCompanyNameIsA404() {
 			foreach([new class {}, new class { public function CompanyName() { return ''; } }] as $globals) {
 				$company = $this->company(['site'=>$this->switchedOn(), 'globals'=>$globals]);
@@ -54,6 +61,8 @@
 			}
 		}
 
+		#[RunInSeparateProcess]
+		#[PreserveGlobalState(FALSE)]
 		public function testOnNamesTheBusinessFromTheAbstractGlobals() {
 			$company = $this->company(['site'=>$this->switchedOn()]);
 			$this->assertTrue($company->CompanySwitchedOn());
@@ -63,12 +72,15 @@
 			$page = $this->render($company);
 			$this->assertStringContainsString('<h1>Company</h1>', $page);
 			$this->assertStringContainsString('<p>These sites are run by Autonomous Holdings.</p>', $page);
-			$this->assertStringContainsString('<p>Its terms of service are governed by the law of Pawtucket, RI.</p>', $page, 'the place the terms name, from the abstract globals');
+			$this->assertStringContainsString('<p>The terms of service are governed by the law of Pawtucket, RI.</p>', $page, 'the place the terms name, from the abstract globals');
+			$this->assertStringNotContainsString('one-person', $page, 'Ben, 20 Dec 2026: the terms and privacy pages don\'t say it, so neither does this');
 			$this->assertStringNotContainsString('San Francisco', $page);
 			$this->assertStringContainsString('To reach Autonomous Holdings, use the <a href="/contact.php">contact page</a>.', $page);
 			$this->assertStringNotContainsString('careers.php', $page, 'no careers link until that page is on');
 		}
 
+		#[RunInSeparateProcess]
+		#[PreserveGlobalState(FALSE)]
 		public function testASiteMayGiveItsOwnWordsAndLinkToItsCareersPage() {
 			$site = new class {
 				public function FooterLinksToCompany() { return TRUE; }
