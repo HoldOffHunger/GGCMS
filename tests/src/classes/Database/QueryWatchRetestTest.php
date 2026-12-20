@@ -69,6 +69,19 @@
 			$this->assertSame('SELECT * FROM t WHERE score > ? AND w = ?', QueryWatch::Shape('SELECT * FROM t WHERE score > 1. AND w = .5e3'));
 			$this->assertSame('SELECT t.a, t2.b FROM t, t2 WHERE t.a = ?', QueryWatch::Shape('SELECT t.a, t2.b FROM t, t2 WHERE t.a = 0.25'), 'a name after a dot stays');
 		}
+
+			// Lola's combined pass (20 Dec 2026): a hexadecimal literal kept its
+			// digits, so 0x41 and 0x42 made two shapes and two tickets.
+
+		public function testHexadecimalLiteralsAreOneShape() {
+			$this->assertSame(
+				QueryWatch::Shape('SELECT a.x FROM a WHERE a.y > 0x41'),
+				QueryWatch::Shape('SELECT a.x FROM a WHERE a.y > 0x42')
+			);
+			$this->assertSame('SELECT a.x FROM a WHERE a.y > ?', QueryWatch::Shape('SELECT a.x FROM a WHERE a.y > 0x41'));
+			$this->assertSame('SELECT * FROM t WHERE h = ? OR h = ?', QueryWatch::Shape("SELECT * FROM t WHERE h = X'4A' OR h = 0xFF"));
+			$this->assertSame('SELECT max FROM t0x1 WHERE ix = ?', QueryWatch::Shape("SELECT max FROM t0x1 WHERE ix = 'a'"), 'names stay');
+		}
 	}
 
 ?>

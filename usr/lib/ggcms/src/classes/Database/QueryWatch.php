@@ -67,14 +67,14 @@
 
 		/*
 			Strings and numbers become ? (a decimal with no leading zero, .25,
-			too), so do lists of them in IN (...), and whitespace collapses.  A number inside a name (Entry2, `t1`.id) is
+			too, and hexadecimal, 0x41 or X'41'), so do lists of them in IN (...), and whitespace collapses.  A number inside a name (Entry2, `t1`.id) is
 			part of the name and stays.
 		*/
 
 		public static function Shape($query) {
-			$shape = preg_replace("/'(?:[^'\\\\]|\\\\.|'')*'/s", '?', (string)$query);
+			$shape = preg_replace("/(?:(?<![\\w`$])[xX])?'(?:[^'\\\\]|\\\\.|'')*'/s", '?', (string)$query);
 			$shape = preg_replace('/"(?:[^"\\\\]|\\\\.|"")*"/s', '?', $shape);
-			$shape = preg_replace('/(?<![\w`.$])-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?(?![\w`])/', '?', $shape);
+			$shape = preg_replace('/(?<![\w`.$])(?:0[xX][0-9a-fA-F]+|-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?)(?![\w`])/', '?', $shape);
 			$shape = preg_replace('/\bIN\s*\(\s*\?(?:\s*,\s*\?)*\s*\)/i', 'IN (?)', $shape);
 
 			return trim(preg_replace('/\s+/', ' ', $shape));
