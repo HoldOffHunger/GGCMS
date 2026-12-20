@@ -73,6 +73,52 @@
 			$this->assertSame([], $this->checker()->findings(['roots'=>[$directory]]));
 		}
 
+		public function testAQueryJoinedWithAnEntityAndReturnedIntoGgurlIsFound() {
+			$directory = $this->emptyScratchDirectory();
+				// The list pager before 8ec41a9e: PageURL() joined with '&amp;', and Display() printed it through ggurl().
+			file_put_contents($directory . '/sample.php', "<?php\nclass Pager {\n\tpublic function Display(\$args) {\n\t\tprint('<a href=\"' . ggurl(\$this->PageURL(['page'=>2])) . '\">Next</a>');\n\t}\n\n\tpublic function PageURL(\$args) {\n\t\t\$query = ['page'=>\$args['page']];\n\t\treturn 'view.php?' . http_build_query(\$query, '', '&amp;');\n\t}\n\n\tpublic function FeedURL(\$args) {\n\t\treturn 'feed.php?' . http_build_query(\$args, '', '&amp;');\n\t}\n}\n");
+
+			$findings = $this->checker()->findings(['roots'=>[$directory]]);
+
+			$this->assertSame([$directory . '/sample.php:9: escaped by hand, then by ggurl()'], $findings);
+		}
+
+		public function testAQueryJoinedWithAnEntityInAVariableIsFound() {
+			$directory = $this->emptyScratchDirectory();
+			file_put_contents($directory . '/sample.php', "<?php\nfunction pages(\$query) {\n\t\$tail = http_build_query(\$query, '', '&amp;');\n\tprint('<a href=\"' . ggurl('view.php?' . \$tail) . '\">');\n}\n");
+
+			$findings = $this->checker()->findings(['roots'=>[$directory]]);
+
+			$this->assertSame([$directory . '/sample.php:3: escaped by hand, then by ggurl()'], $findings);
+		}
+
+		public function testAGgurlCallWhoseLiteralIsOnTheNextLineIsFound() {
+			$directory = $this->emptyScratchDirectory();
+			file_put_contents($directory . '/sample.php', "<?php\nprint('<a href=\"' . ggurl(\n\t'view.php?a=1&amp;b=2'\n) . '\">');\n");
+
+			$findings = $this->checker()->findings(['roots'=>[$directory]]);
+
+			$this->assertSame([$directory . '/sample.php:3: escaped by hand, then by ggurl()'], $findings);
+		}
+
+		public function testAnAssignmentContinuedOnTheNextLineIsFound() {
+			$directory = $this->emptyScratchDirectory();
+			file_put_contents($directory . '/sample.php', "<?php\n\$url = 'view.php?a=1'\n\t. '&amp;b=2';\nprint('<a href=\"' . ggurl(\$url) . '\">');\n");
+
+			$findings = $this->checker()->findings(['roots'=>[$directory]]);
+
+			$this->assertSame([$directory . '/sample.php:3: escaped by hand, then by ggurl()'], $findings);
+		}
+
+		public function testALiteralAboveAnInlineClosureIsFound() {
+			$directory = $this->emptyScratchDirectory();
+			file_put_contents($directory . '/sample.php', "<?php\nfunction links(\$rows) {\n\t\$url = 'view.php?a=1&amp;b=2';\n\t\$ids = array_map(function (\$row) { return \$row['id']; }, \$rows);\n\tprint('<a href=\"' . ggurl(\$url) . '\">');\n}\n");
+
+			$findings = $this->checker()->findings(['roots'=>[$directory]]);
+
+			$this->assertSame([$directory . '/sample.php:3: escaped by hand, then by ggurl()'], $findings);
+		}
+
 		public function testTheEngineAndThePrivateTemplatesAreClean() {
 			$checker = $this->checker();
 

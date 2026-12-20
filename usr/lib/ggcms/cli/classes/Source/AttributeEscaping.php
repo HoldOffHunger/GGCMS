@@ -106,44 +106,61 @@
 			$entity = '/&(?:amp|quot|lt|gt|#0?39);/';
 			$literal = '/\'(?:[^\'\\\\]|\\\\.)*\'|"(?:[^"\\\\]|\\\\.)*"/';
 			$calls = '/\b(ggurl|ggattr)\s*\(/';
+			$path = $args['path'];
+
+				// One segment per named function; an inline closure stays
+				// in the function around it.
+
 			$segments = [];
-			$current = [];
+			$current = ['name'=>'', 'lines'=>[]];
 			foreach($args['lines'] as $number => $line) {
-				if(preg_match('/\bfunction\b[^(]*\(/', $line) && !$this->isComment(['line'=>$line])) {
+				if(preg_match('/^\s*(?:(?:public|protected|private|static|final|abstract)\s+)*function\s+&?(\w+)\s*\(/', $line, $named)) {
 					$segments[] = $current;
-					$current = [];
+					$current = ['name'=>$named[1], 'lines'=>[]];
 				}
-				$current[$number] = $line;
+				$current['lines'][$number] = $line;
 			}
 			$segments[] = $current;
 
+			$returned = [];
+			$arguments = [];
 			foreach($segments as $segment) {
 				$escaped = [];
 				$passed = [];
-				foreach($segment as $number => $line) {
-					if($this->isComment(['line'=>$line])) {
-						continue;
-					}
-					if(preg_match_all($calls, $line, $found, PREG_OFFSET_CAPTURE)) {
+				foreach($this->statements(['lines'=>$segment['lines']]) as $statement) {
+					$text = $statement['text'];
+					if(preg_match_all($calls, $text, $found, PREG_OFFSET_CAPTURE)) {
 						foreach($found[0] as $index => $call) {
-							$inside = $this->callArgument(['line'=>$line, 'start'=>$call[1] + strlen($call[0])]);
+							$start = $call[1] + strlen($call[0]);
+							$inside = $this->callArgument(['line'=>$text, 'start'=>$start]);
 							$name = $found[1][$index][0];
-							if(preg_match_all($literal, $inside, $strings)) {
+							$arguments[] = ['text'=>$inside, 'name'=>$name];
+							if(preg_match_all($literal, $inside, $strings, PREG_OFFSET_CAPTURE)) {
 								foreach($strings[0] as $string) {
-									if(preg_match($entity, $string)) {
-										$findings[$number] = $args['path'] . ':' . ($number + 1) . ': escaped by hand, then by ' . $name . '()';
+									if(preg_match($entity, $string[0])) {
+										$number = $this->statementLine(['statement'=>$statement, 'offset'=>$start + $string[1]]);
+										$findings[$number] = $path . ':' . ($number + 1) . ': escaped by hand, then by ' . $name . '()';
 									}
 								}
 							}
-							if(preg_match('/^\s*\$(\w+)\s*$/', $inside, $variable)) {
-								$passed[$variable[1]] = $name;
+							if(preg_match_all('/\$(\w+)\b(?!\s*(?:\[|->|\())/', $inside, $variables)) {
+								foreach($variables[1] as $variable) {
+									$passed[$variable] = $name;
+								}
 							}
 						}
 					}
-					if(preg_match('/^\s*\$(\w+)\s*\.?=(.*)$/', $line, $assign) && preg_match_all($literal, $assign[2], $strings)) {
+					$assigned = preg_match('/^\s*\$(\w+)\s*\.?=(?![=>])/', $text, $assign);
+					$returns = $segment['name'] !== '' && preg_match('/^\s*return\b/', $text);
+					if(($assigned || $returns) && preg_match_all($literal, $text, $strings, PREG_OFFSET_CAPTURE)) {
 						foreach($strings[0] as $string) {
-							if(preg_match($entity, $string)) {
-								$escaped[$assign[1]][] = $number;
+							if(preg_match($entity, $string[0])) {
+								$number = $this->statementLine(['statement'=>$statement, 'offset'=>$string[1]]);
+								if($assigned) {
+									$escaped[$assign[1]][] = $number;
+								} else {
+									$returned[$segment['name']][] = $number;
+								}
 							}
 						}
 					}
@@ -151,13 +168,71 @@
 				foreach($escaped as $variable => $numbers) {
 					if(isset($passed[$variable])) {
 						foreach($numbers as $number) {
-							$findings[$number] = $args['path'] . ':' . ($number + 1) . ': escaped by hand, then by ' . $passed[$variable] . '()';
+							$findings[$number] = $path . ':' . ($number + 1) . ': escaped by hand, then by ' . $passed[$variable] . '()';
 						}
+					}
+				}
+			}
+
+				// A method whose return holds an entity, called inside one of
+				// the escapers in the same file: the list pager's PageURL()
+				// joined its query with '&amp;' and was printed through ggurl().
+
+			foreach($returned as $function => $numbers) {
+				foreach($arguments as $argument) {
+					if(preg_match('/(?:->|::|\b)' . preg_quote($function, '/') . '\s*\(/', $argument['text'])) {
+						foreach($numbers as $number) {
+							$findings[$number] = $path . ':' . ($number + 1) . ': escaped by hand, then by ' . $argument['name'] . '()';
+						}
+						break;
 					}
 				}
 			}
 			ksort($findings);
 			return array_values($findings);
+		}
+
+			// A statement's lines joined, so a call or an assignment that runs
+			// on to the next line is read whole: a line ending in ( . , = [ ?
+			// or a next line starting with . ) ? : continues it.  Comment lines
+			// are left out.
+
+		public function statements($args) {
+			$statements = [];
+			$current = NULL;
+			foreach($args['lines'] as $number => $line) {
+				if($this->isComment(['line'=>$line])) {
+					continue;
+				}
+				$trim = trim($line);
+				if($current !== NULL && (preg_match('/[(.,=\[?]$/', $current['last']) || preg_match('/^[.)?:]/', $trim)) && count($current['starts']) < 20) {
+					$current['starts'][$number] = strlen($current['text']);
+					$current['text'] .= $line;
+				} else {
+					if($current !== NULL) {
+						$statements[] = $current;
+					}
+					$current = ['text'=>$line, 'starts'=>[$number=>0]];
+				}
+				$current['last'] = $trim;
+			}
+			if($current !== NULL) {
+				$statements[] = $current;
+			}
+			return $statements;
+		}
+
+			// The line number of an offset in a joined statement.
+
+		public function statementLine($args) {
+			$found = array_key_first($args['statement']['starts']);
+			foreach($args['statement']['starts'] as $number => $start) {
+				if($start > $args['offset']) {
+					break;
+				}
+				$found = $number;
+			}
+			return $found;
 		}
 
 			// The text between a call's opening parenthesis and its matching
