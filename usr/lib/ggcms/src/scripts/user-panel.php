@@ -77,7 +77,7 @@
 				'Comments'=>'SELECT Comment.id, Comment.Userid, Comment.Entryid, Comment.Comment, Comment.Language, Comment.Approved, Comment.Rejected, Comment.OriginalCreationDate, Comment.LastModificationDate' . $entry_fields .
 					'FROM Comment LEFT JOIN Entry ON Entry.id = Comment.Entryid AND Entry.Publish = 1 WHERE Comment.Userid = ? ORDER BY Comment.id',
 				'Reactions'=>'SELECT LikeDislike.id, LikeDislike.Userid, LikeDislike.Entryid, LikeDislike.LikeOrDislike, LikeDislike.OriginalCreationDate' . $entry_fields .
-					'FROM LikeDislike LEFT JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE LikeDislike.Userid = ? ORDER BY LikeDislike.id',
+					'FROM LikeDislike LEFT JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE LikeDislike.Userid = ? AND LikeDislike.Active = 1 ORDER BY LikeDislike.id',
 				'HiddenHouseAds'=>'SELECT id, Userid, AdCode, OriginalCreationDate, LastModificationDate FROM UserHiddenHouseAd WHERE Userid = ? ORDER BY id',
 			];
 

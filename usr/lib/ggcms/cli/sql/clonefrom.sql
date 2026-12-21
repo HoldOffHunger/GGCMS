@@ -830,9 +830,11 @@ CREATE TABLE `LikeDislike` (
   `LikeOrDislike` tinyint(1) NOT NULL DEFAULT '0',
   `Userid` int NOT NULL DEFAULT '0',
   `Entryid` int NOT NULL DEFAULT '0',
+  `Active` tinyint(1) NOT NULL DEFAULT '1',
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
+  UNIQUE KEY `UserEntry` (`Userid`,`Entryid`),
   KEY `LikeOrDislike` (`LikeOrDislike`),
   KEY `Userid` (`Userid`),
   KEY `Entryid` (`Entryid`)
@@ -1237,6 +1239,7 @@ CREATE TABLE `User` (
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
+  UNIQUE KEY `EmailAddress` ((nullif(`EmailAddress`,_utf8mb3''))),
   KEY `Username` (`Username`)
 ) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;

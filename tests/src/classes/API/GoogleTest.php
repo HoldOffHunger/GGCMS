@@ -27,6 +27,9 @@
 				public function GoogleCertificates() {
 					return $this->certificates;
 				}
+
+				public function handleLoginCookie() {
+				}
 			};
 
 			$google->client_id = 'fixture-client.apps.googleusercontent.com';
@@ -51,6 +54,61 @@
 			openssl_sign($header . '.' . $claims, $signature, $args['key'] ?? self::$key, OPENSSL_ALGO_SHA256);
 
 			return $header . '.' . $claims . '.' . $encode($signature);
+		}
+
+			/*
+				Two sign-ins for one new address, arriving together: both look
+				the address up and find nothing, the first inserts, and the
+				second's insert is refused by User's unique key on EmailAddress.
+				The second signs in as the account the first made, so there is
+				one account, not two.
+			*/
+
+		public function testTwoSignInsTogetherMakeOneAccount() {
+			$db = new GoogleTestFixtureDB;
+			$first = $this->signingInGoogle(['db'=>$db]);
+			$second = $this->signingInGoogle(['db'=>$db]);
+			$token = $this->token([]);
+
+				// Both have looked and found nothing before either inserts
+			$db->hide_accounts = TRUE;
+			$first_results = $first->AuthenticateOrDisauthenticateWithGoogle(['token'=>$token, 'logout'=>NULL]);
+			$second_results = $second->AuthenticateOrDisauthenticateWithGoogle(['token'=>$token, 'logout'=>NULL]);
+
+			$this->assertCount(1, $db->accounts);
+			$this->assertSame(1, $first_results['newuser']);
+			$this->assertSame(0, $second_results['newuser']);
+			$this->assertSame(1, $first->handler->authentication->signed_in_as);
+			$this->assertSame(1, $second->handler->authentication->signed_in_as);
+		}
+
+		public function testAnInsertRefusedForAnotherReasonStillFails() {
+			$db = new GoogleTestFixtureDB;
+			$db->refuse_with = 1205;	# lock wait timeout: not a duplicate
+			$google = $this->signingInGoogle(['db'=>$db]);
+
+			$this->expectException(RuntimeException::class);
+			$google->AuthenticateOrDisauthenticateWithGoogle(['token'=>$this->token([]), 'logout'=>NULL]);
+		}
+
+		public function signingInGoogle($args) {
+			$google = $this->newGoogle();
+			$google->handler = (object)[
+				'db_access'=>$args['db'],
+				'authentication'=>new class {
+					public $user_account;
+					public $signed_in_as;
+
+					public function Login_Successful($args) {
+						$this->signed_in_as = (int)$args['useraccount'][0]['id'];
+					}
+
+					public function CheckCurrentAuthentication() {
+					}
+				},
+			];
+
+			return $google;
 		}
 
 		public function testVerifyIdToken() {
@@ -89,6 +147,47 @@
 
 			$google->certificates = [];
 			$this->assertNull($google->VerifyIdToken(['token'=>$token]), 'certificates unavailable');
+		}
+	}
+
+	class GoogleTestFixtureDB {
+		public $accounts = [];
+		public $hide_accounts = FALSE;
+		public $refuse_with = 0;
+
+			// The first look finds nothing for each racer; a look after a refused insert sees the winner
+		public function GetRecords($args) {
+			if($this->hide_accounts && !$this->refused) {
+				return [];
+			}
+
+			return array_values(array_filter($this->accounts, function($account) use ($args) {
+				return strtolower($account['EmailAddress']) === strtolower($args['definition']['EmailAddress']);
+			}));
+		}
+
+		public $refused = FALSE;
+
+		public function CreateRecord($args) {
+			$address = strtolower($args['definition']['EmailAddress']);
+
+				// mysqli throws on a refused insert (PHP 8.1+), and DBAccess passes it on
+			if($this->refuse_with) {
+				throw new mysqli_sql_exception('Lock wait timeout exceeded', $this->refuse_with);
+			}
+
+			foreach($this->accounts as $account) {
+				if(strtolower($account['EmailAddress']) === $address) {
+					$this->refused = TRUE;
+
+					throw new mysqli_sql_exception("Duplicate entry '" . $address . "' for key 'User.EmailAddress'", 1062);
+				}
+			}
+
+			$id = count($this->accounts) + 1;
+			$this->accounts[$id] = ['id'=>$id, 'EmailAddress'=>$args['definition']['EmailAddress']];
+
+			return $this->accounts[$id];
 		}
 	}
 

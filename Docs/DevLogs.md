@@ -18,6 +18,18 @@ live installation rather than estimated.
   `DeleteOtherRecords()` binds its extra condition instead of taking a WHERE
   fragment, and `dbstatus.php`'s Entry misspelling search binds its pattern.
   Pages read as before (J-420).
+- Undoing a vote no longer deletes it. The row stays with `Active` at 0, and
+  voting again sets it back, so a vote's first date survives every change of
+  mind; every count and list reads active votes only. Voting with a password
+  account was proved on int, which settles Ben's old note that voting was
+  broken for anyone but Google: that was the downvote fault fixed in
+  September (J-254).
+- Google sign-in can no longer make two accounts for one address. RevoltLib
+  had two such pairs, each made in the same second by a double sign-in.
+  `User` now has a unique key on the address, the second insert is refused,
+  and that request signs in as the account the first just made. The new
+  `check_user_accounts.php` finds duplicate and broken accounts on any site
+  and merges a pair (J-254).
 
 ## 2026, December 18
 

@@ -1648,7 +1648,7 @@
 		}
 		
 		public function GetEntryLikesDislikesCount($args) {
-			$entry = $args['entry'];
+			$entry = $args['entry'] ?? NULL;
 			
 			if(!$entry || !$entry['id']) {
 				$entry = $this->entry;
@@ -1659,6 +1659,7 @@
 				'select'=>'Count(id) as count',
 				'definition'=>[
 					'LikeOrDislike'=>1,
+					'Active'=>1,
 					'Entryid'=>$entry['id'],
 				],
 			];
@@ -1670,6 +1671,7 @@
 				'select'=>'Count(id) as count',
 				'definition'=>[
 					'LikeOrDislike'=>0,
+					'Active'=>1,
 					'Entryid'=>$entry['id'],
 				],
 			];
@@ -1975,6 +1977,7 @@
 		public function SetRandomLikeRecords() {
 			$definition = [
 				'LikeOrDislike'=>1,
+				'Active'=>1,
 			];
 			
 			if($this->where['value']) {
