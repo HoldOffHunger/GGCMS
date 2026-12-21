@@ -1847,6 +1847,8 @@
 				'odyssey'=>[
 					'odysey',
 					'odysssey',
+					'odessey',
+					'odeyssy',
 				],
 				'odysseys'=>[
 					'odyseys',

@@ -9279,6 +9279,7 @@
 					'millennnium',
 					'milllennium',
 					'millennuim',
+					'milenium',
 				],
 				'millenniums'=>[
 					'milleniums',

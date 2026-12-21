@@ -21709,6 +21709,9 @@
 					'athleticallly',
 					'athleticaly',
 				],
+				'athletics'=>[
+					'athetics',
+				],
 				'athénée royal'=>[
 					'athénée royale',
 				],

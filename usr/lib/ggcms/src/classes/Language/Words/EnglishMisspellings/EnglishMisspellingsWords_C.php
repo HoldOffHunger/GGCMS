@@ -2632,6 +2632,9 @@
 					'caped',
 					'cappped',
 				],
+				'cappella'=>[
+					'capela',
+				],
 				'cappelletti'=>[
 					'capelletti',
 					'cappeletti',
@@ -11453,6 +11456,7 @@
 				],
 				'civil'=>[
 					'eivil',
+					'civl',
 				],
 				'civilian'=>[
 					'civilain',

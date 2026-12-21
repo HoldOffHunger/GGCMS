@@ -476,6 +476,7 @@
 				],
 				'dalmatians'=>[
 					'dalmatains',
+					'dalmations',
 				],
 				'daltonian'=>[
 					'daltonan',

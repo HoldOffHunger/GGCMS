@@ -7947,6 +7947,7 @@
 					'season season season',
 					'seson',
 					'scason',
+					'seaosn',
 				],
 				'seasonability'=>[
 					'saesonability',
