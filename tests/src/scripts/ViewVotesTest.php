@@ -7,6 +7,9 @@
 		behind the session can be any kind: the actions see only User.id.
 	*/
 
+		# Its own process: view.php loads the scripts' DBFunctions trait with require, as robots.php, search.php and
+		# user-preferences.php do, so a second script in one PHP process dies redeclaring it
+	#[\PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]
 	class ViewVotesTest extends GGCMSTestCase {
 		private function View($args) {
 			$this->requireEngine(['file'=>'scripts/Format/base_format.php']);
