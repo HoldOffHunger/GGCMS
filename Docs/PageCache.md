@@ -315,6 +315,9 @@ PUT an empty rules list to
   engine's `Content-Disposition`, from the folder it sits in. It sits under
   the site's cache directory, so a flush takes it with the pages. RSS, ATOM,
   PDF and the other formats are cacheable in principle and not cached yet.
-* **No cache warming.** The first request for each URL still pays full price.
-  With roughly 60,000 unique URLs and a cache that only clears on a database
-  write, warming would mostly matter after a deploy.
+* **Warming happens on int, not on the host.** A page nobody has asked for
+  since its cache cleared still pays full price on production. Pages are
+  warmed by rendering them on int from a fresh copy of production's data and
+  laying them over production's cache (the WarmingPages skill in the App
+  Hub's GGCMS skills); production's own cache is never flushed to make room
+  ([Environments.md](Environments.md), rule 7).
