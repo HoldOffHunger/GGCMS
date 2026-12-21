@@ -74,6 +74,20 @@ live installation rather than estimated.
 - The workarounds for utf8mb3 stay until production is converted: DBAccess's
   held collation error, ORM's guard on Entry.Code and LogRedaction's
   replacement character.
+- Entry codes are plain ASCII. The code generator sends each piece through
+  ICU (NFKC, Russian-Latin/BGN, Any-Latin, Latin-ASCII) and keeps only
+  `[a-z0-9-]`, so Greek, Cyrillic, Hebrew, Hangul and Devanagari titles get
+  readable codes, and a Han or kana word beside a Latin form of the same name
+  is dropped rather than read as Mandarin.  Ōsugi Sakae's code had become
+  `??`, which starts a query string, so his page was never reachable (J-554).
+- A reserved code is found by its decoded path as well as as sent.  The
+  reservation holds `støen`; the request sends `st%C3%B8en`, so old paths with
+  any letter outside ASCII answered 404 (J-554).
+- A Latin letter inside Japanese text no longer empties its code.
+  `Tシャツを買いたい` and `CDを聞く` lost every word to the rule that drops
+  Han beside a Latin form, and the save died at "NO CODE!"; they now read as
+  `t-shatsu-wo-kaitai` and `cd-wo-kiku`.  A Han word alone beside Latin
+  words, or a Latin form in brackets, still wins (J-554).
 
 ## 2026, December 18
 

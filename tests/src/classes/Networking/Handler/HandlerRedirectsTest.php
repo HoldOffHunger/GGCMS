@@ -143,6 +143,13 @@
 			$this->assertLessThan(array_search('dog', $candidates, TRUE), array_search('dutch/nouns-part-1/dog', $candidates, TRUE));
 
 			$this->assertSame(['old-code'], $redirects->ReservedCodeCandidates(['request_uri'=>'/old-code']));
+
+				// J-554: a reservation holds its letters as saved; the request sends them encoded
+			$candidates = $redirects->ReservedCodeCandidates(['request_uri'=>'/people/mariel-cristina-st%C3%B8en/']);
+			$this->assertSame('people/mariel-cristina-støen/', $candidates[0]);
+			$this->assertContains('mariel-cristina-støen', $candidates);
+			$this->assertContains('people/mariel-cristina-st%C3%B8en', $candidates, 'the path as sent is still asked');
+			$this->assertContains("i-don't-like-it", $redirects->ReservedCodeCandidates(['request_uri'=>'/french/phrases/i-don%27t-like-it/']));
 			$this->assertSame(['old-code'], $redirects->ReservedCodeCandidates(['request_uri'=>'/old-code?v=123']));
 			$this->assertSame(
 				$redirects->ReservedCodeCandidates(['request_uri'=>'/dutch/nouns-part-1/view.php']),
