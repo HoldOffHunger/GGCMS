@@ -58,6 +58,22 @@ live installation rather than estimated.
   `dbstatus/Working Copy of GetMySQLDatabases.php`. `list_credits.php`
   lists the open-source code shipped, with versions and licences. It shows
   jQuery 2.1.4 from 2015 and the unused Guzzle 3.9.3 still shipping.
+- Every table moves to utf8mb4 (J-444). The tables were still utf8mb3, and a
+  few old ones latin1, so an emoji or a rare CJK character typed into a site
+  was quietly saved as something else: on int, every site turned an emoji in
+  an entry's title into a different character, without an error. The schema
+  file and the two tools that create tables now make utf8mb4 tables, and the
+  board's patch converts the live databases table by table.
+- Converting is slow where a table carries a full-text index: kept, the index
+  is updated row by row, and RevoltLib's TextBody ran more than 38 minutes on
+  int without finishing. Dropped, converted and added back, it took 8 minutes
+  and 5.5.
+- InternalServerIssueOld is dropped on every site instead of converted: the
+  archive ConvertISEandISITables left behind, which nothing reads.
+  RevoltLib's was 1.8 GB and took 21.5 minutes of the conversion on int.
+- The workarounds for utf8mb3 stay until production is converted: DBAccess's
+  held collation error, ORM's guard on Entry.Code and LogRedaction's
+  replacement character.
 
 ## 2026, December 18
 
