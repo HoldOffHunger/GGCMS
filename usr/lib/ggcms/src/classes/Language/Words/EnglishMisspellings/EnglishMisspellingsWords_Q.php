@@ -617,6 +617,7 @@
 					'qualifeid',
 					'qualifid',
 					'qualifiyed',
+					'qualifed',
 				],
 				'qualifier'=>[
 					'qaulifier',
@@ -984,6 +985,9 @@
 				],
 				'quarter '=>[
 					'quater',
+				],
+				'quarter-finals'=>[
+					'quartar-finals',
 				],
 				'quarterage'=>[
 					'qaurterage',
@@ -1536,6 +1540,9 @@
 				'quercetin'=>[
 					'qeurcetin',
 				],
+				'querent'=>[
+					'querant',
+				],
 				'queried'=>[
 					'qeuried',
 					'quereid',
@@ -1868,6 +1875,9 @@
 					'qiuescence',
 					'queiscence',
 					'quiecence',
+				],
+				'quiescences'=>[
+					'quiesences',
 				],
 				'quiescent'=>[
 					'queiscent',

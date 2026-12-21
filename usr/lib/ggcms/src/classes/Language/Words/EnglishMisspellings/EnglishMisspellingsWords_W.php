@@ -458,6 +458,9 @@
 				'wakened'=>[
 					'wakend',
 				],
+				'walauwa'=>[
+					'walawa',
+				],
 				'walk'=>[
 					'walk walk',
 					'walk walk walk',
@@ -851,6 +854,9 @@
 					'wareads',
 					'warhaeds',
 				],
+				'warheroes'=>[
+					'warheros',
+				],
 				'warhorse'=>[
 					'wahorse',
 					'warorse',
@@ -1095,6 +1101,9 @@
 				],
 				'was a'=>[
 					'wasa',
+				],
+				'was an'=>[
+					'wasan',
 				],
 				'was being'=>[
 					'was been',
@@ -1410,6 +1419,9 @@
 					'watcr',
 					'watek',
 				],
+				'water-repellent'=>[
+					'water-repellant',
+				],
 				'waterbeds'=>[
 					'watebeds',
 				],
@@ -1717,6 +1729,7 @@
 				'wavelengths'=>[
 					'waveengths',
 					'wavlengths',
+					'wavelenghts',
 				],
 				'wavelets'=>[
 					'waveets',
@@ -1891,6 +1904,7 @@
 				'weaken'=>[
 					'weken',
 					'waeken',
+					'weeken',
 				],
 				'weakened'=>[
 					'weakend',
@@ -1951,6 +1965,7 @@
 					'weaknesss',
 					'weaknefs',
 					'waekness',
+					'weekness',
 				],
 				'weaknesses'=>[
 					'weakneses',
@@ -1996,6 +2011,7 @@
 					'welthy',
 					'wealtliy',
 					'waelthy',
+					'wealhty',
 				],
 				'wean'=>[
 					'wen',
@@ -2003,6 +2019,7 @@
 				'weaned'=>[
 					'waened',
 					'weand',
+					'weened',
 				],
 				'weaner'=>[
 					'waener',
@@ -3023,6 +3040,9 @@
 					'weltchmerz',
 					'weltshmerz',
 				],
+				'welwitschia'=>[
+					'welwitchia',
+				],
 				'wenny'=>[
 					'weny',
 				],
@@ -3044,6 +3064,9 @@
 				],
 				'were being'=>[
 					'were been',
+				],
+				'were the'=>[
+					'werethe',
 				],
 				'weren\'t'=>[
 					'were\'nt',
@@ -5788,6 +5811,9 @@
 					'widenes',
 					'widenesss',
 				],
+				'widescreen'=>[
+					'widesreen',
+				],
 				'widespread'=>[
 					'widesperead',
 					'widespred',
@@ -6535,6 +6561,7 @@
 				],
 				'winery'=>[
 					'winiry',
+					'winary',
 				],
 				'wines'=>[
 					'winis',
@@ -7006,6 +7033,9 @@
 					'vvith',
 					'witli',
 				],
+				'with a'=>[
+					'witha',
+				],
 				'with its'=>[
 					'with it\'s',
 					'with its\'',
@@ -7093,6 +7123,13 @@
 					'witliiii',
 					'witliin',
 					'witliiu',
+					'withtin',
+				],
+				'within a'=>[
+					'withina',
+				],
+				'within the'=>[
+					'withinthe',
 				],
 				'withindoors'=>[
 					'withindooors',
@@ -9052,6 +9089,9 @@
 				'wryness'=>[
 					'wrynes',
 					'wrynesss',
+				],
+				'wunker'=>[
+					'unker',
 				],
 				'wuss'=>[
 					'wus',

@@ -69,6 +69,9 @@
 					'taby',
 					'tabbby',
 				],
+				'tabela'=>[
+					'tabala',
+				],
 				'tabernacle'=>[
 					'tabemacle',
 				],
@@ -2806,6 +2809,9 @@
 				'telangana'=>[
 					'telengana',
 				],
+				'telangiectases'=>[
+					'telengiectases',
+				],
 				'telangiectasia'=>[
 					'telangeictasia',
 					'telangictasia',
@@ -2977,6 +2983,8 @@
 					'televison', 'telivision',
 					'telivision',
 					'televisoin',
+					'televition',
+					'telvision',
 				],
 				'televisions'=>[
 					'televisoins',
@@ -3298,6 +3306,7 @@
 				],
 				'tenancies'=>[
 					'tenanceis',
+					'tenencies',
 				],
 				'tenancy'=>[
 					'tenansy',
@@ -4355,6 +4364,8 @@
 				],
 				'testamentary'=>[
 					'testamentery',
+					'testamantary',
+					'testementary',
 				],
 				'testaments'=>[
 					'testamants',
@@ -4572,6 +4583,9 @@
 				'tetrazzini'=>[
 					'tetrazzina',
 				],
+				'tetrominoes'=>[
+					'tetrominos',
+				],
 				'tetter'=>[
 					'tettter',
 				],
@@ -4629,6 +4643,9 @@
 				'thalassaemia'=>[
 					'thalasaemia',
 				],
+				'thalassaemias'=>[
+					'thalasseamias',
+				],
 				'thalassemia'=>[
 					'thalasemia',
 				],
@@ -4682,6 +4699,9 @@
 					'thna',
 					'thaii',
 					'tlian',
+				],
+				'than an'=>[
+					'thanan',
 				],
 				'thank'=>[
 					'thanbk',
@@ -4763,6 +4783,9 @@
 				],
 				'that it'=>[
 					'thatit',
+				],
+				'that the'=>[
+					'thatthe',
 				],
 				'that\'s'=>[
 					'thast',
@@ -5271,6 +5294,7 @@
 				],
 				'therapeutics'=>[
 					'therapuetics',
+					'therepeutics',
 				],
 				'therapeutist'=>[
 					'therapuetist',
@@ -5546,6 +5570,9 @@
 				],
 				'thermotaxis'=>[
 					'themotaxis',
+				],
+				'thermotolerance'=>[
+					'thermotolerence',
 				],
 				'theroid'=>[
 					'theriod',
@@ -7955,6 +7982,9 @@
 				'tiring'=>[
 					'liring',
 				],
+				'tirthas'=>[
+					'tirhtas',
+				],
 				'tissue'=>[
 					'tisue',
 					'tisssue',
@@ -8874,6 +8904,9 @@
 				],
 				'tonally'=>[
 					'tonallly',
+				],
+				'tondos'=>[
+					'tondoes',
 				],
 				'tone'=>[
 					'tone tone',
@@ -11123,6 +11156,9 @@
 					'trancends',
 					'transends',
 				],
+				'transcoding'=>[
+					'trancoding',
+				],
 				'transcontinental'=>[
 					'trancontinental',
 					'transontinental',
@@ -11202,8 +11238,12 @@
 					'trancriptive',
 					'transriptive',
 				],
+				'transcriptomic'=>[
+					'trancriptomic',
+				],
 				'transcriptomics'=>[
 					'transciptomics',
+					'trancriptomics',
 				],
 				'transcripts'=>[
 					'trancripts',
@@ -11227,6 +11267,9 @@
 				],
 				'transdimensional'=>[
 					'transdimentional',
+				],
+				'transdisciplinary'=>[
+					'transdiciplinary',
 				],
 				'transducible'=>[
 					'transduceable',
@@ -11286,6 +11329,7 @@
 				'transferred'=>[
 					'transfered',
 					'transferrred',
+					'trasnferred',
 				],
 				'transferrer'=>[
 					'transferrrer',
@@ -11412,6 +11456,9 @@
 				],
 				'transhumance'=>[
 					'transhumence',
+				],
+				'transhumant'=>[
+					'transhument',
 				],
 				'transience'=>[
 					'transeince',
@@ -11825,6 +11872,9 @@
 				],
 				'transsarcolemmal'=>[
 					'transarcolemmal',
+				],
+				'transscleral'=>[
+					'transcleral',
 				],
 				'transsexual'=>[
 					'transexual',
@@ -14428,6 +14478,9 @@
 				'tum'=>[
 					'tuiii',
 				],
+				'tumbaos'=>[
+					'tumbaoes',
+				],
 				'tumblebugs'=>[
 					'tumblbugs',
 					'tumbleugs',
@@ -15076,6 +15129,9 @@
 					'tusocky',
 					'tusssocky',
 				],
+				'tutelage'=>[
+					'tutelege',
+				],
 				'tutelar'=>[
 					'tuteler',
 				],
@@ -15460,6 +15516,7 @@
 				],
 				'twitter'=>[
 					'twittter',
+					'twiter',
 				],
 				'twittered'=>[
 					'twitered',

@@ -156,6 +156,12 @@
 				'daemons'=>[
 					'deamons',
 				],
+				'daeva'=>[
+					'deava',
+				],
+				'daevas'=>[
+					'deavas',
+				],
 				'daff'=>[
 					'dafff',
 				],
@@ -1536,6 +1542,9 @@
 					'deafnesss',
 					'daefness',
 				],
+				'deagling'=>[
+					'daegling',
+				],
 				'deal'=>[
 					'dael',
 					'deal deal',
@@ -2362,6 +2371,10 @@
 					'decifion',
 					'decisoin',
 					'decison',
+					'decition',
+				],
+				'decisionmaking'=>[
+					'decisiomaking',
 				],
 				'decisions'=>[
 					'descisions',
@@ -2670,6 +2683,9 @@
 				'decongestion'=>[
 					'decongestoin',
 					'decongeston',
+				],
+				'deconsecrated'=>[
+					'deconsecreted',
 				],
 				'deconstruction'=>[
 					'deconstructoin',
@@ -4421,6 +4437,9 @@
 				'deliria'=>[
 					'delirai',
 				],
+				'deliriant'=>[
+					'delirient',
+				],
 				'delirious'=>[
 					'delirous',
 					'deliriuos',
@@ -4621,6 +4640,9 @@
 				],
 				'demantoids'=>[
 					'demantiods',
+				],
+				'demarcated'=>[
+					'demarceted',
 				],
 				'demarcation'=>[
 					'demarcatoin',
@@ -4933,6 +4955,9 @@
 				'demonstrated'=>[
 					'demonftrated',
 				],
+				'demonstrates'=>[
+					'demostrates',
+				],
 				'demonstration'=>[
 					'demonstartion',
 					'demonftration',
@@ -4983,6 +5008,9 @@
 				],
 				'demoralizingly'=>[
 					'demouralizingly',
+				],
+				'demos'=>[
+					'demoes',
 				],
 				'demoting'=>[
 					'demting',
@@ -6160,6 +6188,9 @@
 				'derivable'=>[
 					'derivible',
 				],
+				'derivated'=>[
+					'deriveted',
+				],
 				'derivation'=>[
 					'derivatoin',
 					'derivaton',
@@ -6174,6 +6205,7 @@
 				],
 				'derivative'=>[
 					'deriviative',
+					'derirative',
 				],
 				'derivatively'=>[
 					'derivativly',
@@ -6294,12 +6326,18 @@
 					'desant',
 					'descaent',
 				],
+				'descanted'=>[
+					'descented',
+				],
 				'descend'=>[
 					'decend',
 					'decsend',
 					'desend',
 					'defcend',
 					'discend',
+				],
+				'descendance'=>[
+					'decendance',
 				],
 				'descendant'=>[
 					'decendant',
@@ -6326,6 +6364,9 @@
 					'defcended',
 					'desended',
 					'discended',
+				],
+				'descendences'=>[
+					'desendences',
 				],
 				'descendent'=>[
 					'decendant',
@@ -6371,6 +6412,12 @@
 					'descant',
 					'desent',
 					'defcent',
+				],
+				'descents'=>[
+					'decents',
+				],
+				'descloizite'=>[
+					'decloizite',
 				],
 				'describable'=>[
 					'decribable',
@@ -6919,6 +6966,7 @@
 					'dispite',
 					'clespite',
 					'defpile',
+					'depite',
 				],
 				'despiteful'=>[
 					'dispiteful',
@@ -7830,6 +7878,9 @@
 					'devestate',
 					'devistate',
 				],
+				'devastated'=>[
+					'devestated',
+				],
 				'devastating'=>[
 					'devastatin',
 				],
@@ -8196,6 +8247,8 @@
 				'dexamethasone'=>[
 					'dexamethosome',
 					'dexamethosone',
+					'dexamathasone',
+					'dexamethesone',
 				],
 				'dexie'=>[
 					'dexei',
@@ -8786,6 +8839,9 @@
 				'diaphysis'=>[
 					'daiphysis',
 				],
+				'diapophyseal'=>[
+					'diapophysael',
+				],
 				'diapophysis'=>[
 					'daipophysis',
 				],
@@ -8864,6 +8920,9 @@
 				],
 				'diastema'=>[
 					'daistema',
+				],
+				'diastemata'=>[
+					'diastamata',
 				],
 				'diaster'=>[
 					'daister',
@@ -9125,6 +9184,9 @@
 				'dicotyledonous'=>[
 					'dicotyledonuos',
 				],
+				'dictamnine'=>[
+					'dictamine',
+				],
 				'dictation'=>[
 					'dictatoin',
 					'dictaton',
@@ -9230,6 +9292,9 @@
 				'diddums'=>[
 					'didddums',
 					'didums',
+				],
+				'didemnin'=>[
+					'didemin',
 				],
 				'dideoxycytidine'=>[
 					'dideoxycitidine',
@@ -10404,6 +10469,7 @@
 				'dinoflagellate'=>[
 					'dinoflagelate',
 					'dinoflagelllate',
+					'dinoflagellete',
 				],
 				'dinoflagellates'=>[
 					'dinoflagelllates',
@@ -11405,6 +11471,7 @@
 					'disasssembled',
 					'diassembled',
 					'disssembled',
+					'dissassembled',
 				],
 				'disassembler'=>[
 					'disasembler',
@@ -11599,6 +11666,10 @@
 					'dics',
 					# dis: an accepted spelling, not a slip (AmericanBritishWords_D: dis)
 				#	'dis',
+				],
+				'discal'=>[
+					'dical',
+					'disal',
 				],
 				'discalced'=>[
 					'dicalced',
@@ -11814,6 +11885,13 @@
 				],
 				'discission'=>[
 					'discision',
+					'dicission',
+				],
+				'discjockey'=>[
+					'disjockey',
+				],
+				'discjockeys'=>[
+					'disjockeys',
 				],
 				'disclaim'=>[
 					'diclaim',
@@ -12817,6 +12895,7 @@
 					'diferetion',
 					'discretoin',
 					'discreton',
+					'discresion',
 				],
 				'discretional'=>[
 					'dicretional',
@@ -14494,6 +14573,7 @@
 				'dispersion'=>[
 					'dispersoin',
 					'disperson',
+					'dispertion',
 				],
 				'dispersions'=>[
 					'dispersoins',
@@ -15618,6 +15698,7 @@
 					'disssolution',
 					'dissolutoin',
 					'dissoluton',
+					'dissolusion',
 				],
 				'dissolvable'=>[
 					'disolvable',
@@ -16602,6 +16683,7 @@
 					'divison',
 					'divsion',
 					'divifion',
+					'divition',
 				],
 				'divisional'=>[
 					'divisoinal',
@@ -17336,6 +17418,7 @@
 					'dolars',
 					'dolllars',
 					'clollars',
+					'doIlars',
 				],
 				'dolled'=>[
 					'dollled',
@@ -17558,6 +17641,9 @@
 				],
 				'dominoes'=>[
 					'domineos',
+				],
+				'domnitor'=>[
+					'domitor',
 				],
 				'don'=>[
 					'don don',
@@ -19518,6 +19604,9 @@
 				'dressage'=>[
 					'dresssage',
 				],
+				'dresscode'=>[
+					'drescode',
+				],
 				'dressed'=>[
 					'dresed',
 					'dresssed',
@@ -20324,6 +20413,9 @@
 				'duals'=>[
 					'dauls',
 				],
+				'duans'=>[
+					'dauns',
+				],
 				'duarchy'=>[
 					'daurchy',
 				],
@@ -20968,6 +21060,9 @@
 				'duopsony'=>[
 					'dopsony',
 				],
+				'duos'=>[
+					'duoes',
+				],
 				'duotone'=>[
 					'dotone',
 					'doutone',
@@ -21068,6 +21163,12 @@
 					'dnring',
 					'duriiig',
 					'duriug',
+				],
+				'during a'=>[
+					'duringa',
+				],
+				'during the'=>[
+					'duringthe',
 				],
 				'durophagous'=>[
 					'durophageous',
@@ -21200,6 +21301,9 @@
 				'duumvirate'=>[
 					'dumvirate',
 					'duuumvirate',
+				],
+				'duwende'=>[
+					'dwende',
 				],
 				'dwarfishness'=>[
 					'dwarfishnes',

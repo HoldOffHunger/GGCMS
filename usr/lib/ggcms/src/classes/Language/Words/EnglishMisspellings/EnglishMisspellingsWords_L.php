@@ -443,6 +443,9 @@
 					'ladloves',
 					'ladyoves',
 				],
+				'laendlers'=>[
+					'leandlers',
+				],
 				'laetrile'=>[
 					'leatrile',
 				],
@@ -506,6 +509,9 @@
 				],
 				'lagoons'=>[
 					'lagooons',
+				],
+				'lagophthalmos'=>[
+					'lagopthalmos',
 				],
 				'lagrangian'=>[
 					'lagrangain',
@@ -682,6 +688,7 @@
 					'lamelae',
 					'lamelllae',
 					'lamellea',
+					'lamallae',
 				],
 				'lamellar'=>[
 					'lameller',
@@ -1099,6 +1106,7 @@
 				'landmarks'=>[
 					'landarks',
 					'lanmarks',
+					'landmars',
 				],
 				'landmass'=>[
 					'landmas',
@@ -1318,6 +1326,9 @@
 					'langors',
 					'langours',
 				],
+				'langur'=>[
+					'languar',
+				],
 				'laniard'=>[
 					'lanaird',
 				],
@@ -1397,6 +1408,7 @@
 					'laperoscopic',
 					'laparocopic',
 					'laparosopic',
+					'laproscopic',
 				],
 				'laparoscopically'=>[
 					'laparoscopicallly',
@@ -1530,6 +1542,7 @@
 					'largelly',
 					'largley',
 					'largly',
+					'laregly',
 				],
 				'largeness'=>[
 					'largenes',
@@ -1800,6 +1813,7 @@
 				'later'=>[
 					'lated',
 					'latcr',
+					'lattar',
 				],
 				'later in'=>[
 					'laterin',
@@ -2063,6 +2077,7 @@
 				'launched'=>[
 					'launchecl',
 					'luanched',
+					'lanuched',
 				],
 				'launcher'=>[
 					'luancher',
@@ -2110,6 +2125,7 @@
 				],
 				'laundering'=>[
 					'luandering',
+					'laudering',
 				],
 				'launders'=>[
 					'luanders',
@@ -2228,6 +2244,9 @@
 				'lavatories'=>[
 					'lavatoreis',
 				],
+				'lavender'=>[
+					'lavendar',
+				],
 				'lavishness'=>[
 					'lavishnes',
 					'lavishnesss',
@@ -2236,6 +2255,9 @@
 					'law law',
 					'law law law',
 					'lavv',
+				],
+				'law-enforcement'=>[
+					'law-enforcemant',
 				],
 				'lawbreaker'=>[
 					'labreaker',
@@ -2316,6 +2338,9 @@
 				],
 				'lawyer'=>[
 					'lawyre',
+				],
+				'lawyers'=>[
+					'lawers',
 				],
 				'laxation'=>[
 					'laxatoin',
@@ -2399,6 +2424,9 @@
 				'lazar'=>[
 					'lazer',
 				],
+				'lazaret'=>[
+					'lazeret',
+				],
 				'lazaretto'=>[
 					'lazareto',
 					'lazarettto',
@@ -2445,6 +2473,9 @@
 				],
 				'leachabilities'=>[
 					'lechabilities',
+				],
+				'leachate'=>[
+					'leechate',
 				],
 				'leached'=>[
 					'laeched',
@@ -2509,6 +2540,8 @@
 				'leadership'=>[
 					'ledership',
 					'laedership',
+					'leaderhip',
+					'leadershop',
 				],
 				'leaderships'=>[
 					'laederships',
@@ -3196,6 +3229,7 @@
 				],
 				'legacy'=>[
 					'legasy',
+					'lagacy',
 				],
 				'legalistically'=>[
 					'legalisticalally',
@@ -3244,6 +3278,8 @@
 					'ledgendary',
 					'legendery',
 					'legendry',
+					'legandary',
+					'legenday',
 				],
 				'legends'=>[
 					'leends',
@@ -3384,6 +3420,7 @@
 					'legimate',
 					'legitamate',
 					'legtimate',
+					'legitmate',
 				],
 				'legitimately'=>[
 					'legitimatly',
@@ -3402,6 +3439,9 @@
 				'legless'=>[
 					'legles',
 					'leglesss',
+				],
+				'legos'=>[
+					'legoes',
 				],
 				'legroom'=>[
 					'legrom',
@@ -3567,6 +3607,7 @@
 				'lemniscus'=>[
 					'lemnicus',
 					'lemnisus',
+					'lemiscus',
 				],
 				'lemongrass'=>[
 					'lemongras',
@@ -3594,6 +3635,7 @@
 				],
 				'lengthened'=>[
 					'lengthend',
+					'lenghtened',
 				],
 				'lengthier'=>[
 					'lengtheir',
@@ -3607,10 +3649,14 @@
 				],
 				'lengths'=>[
 					'lengtlis',
+					'lenghts',
 				],
 				'lengthways'=>[
 					'lengthays',
 					'lengtways',
+				],
+				'lengthwise'=>[
+					'lenghtwise',
 				],
 				'lengthy'=>[
 					'lenghty',
@@ -3953,6 +3999,7 @@
 				'letters'=>[
 					'leters',
 					'lettters',
+					'lettes',
 				],
 				'letting'=>[
 					'lettting',
@@ -4114,6 +4161,7 @@
 					'levle',
 					'levcl',
 					'leyel',
+					'leval',
 				],
 					# levelled: an accepted spelling, not a slip (AmericanBritishWords_L: leveled)
 			#	'leveled'=>[
@@ -4149,6 +4197,9 @@
 				'levelness'=>[
 					'levelnes',
 					'levelnesss',
+				],
+				'levels'=>[
+					'leveles',
 				],
 				'leveraged'=>[
 					'leveaged',
@@ -4257,6 +4308,8 @@
 					'liason',
 					'laiison',
 					'liiason',
+					'laison',
+					'liasion',
 				],
 				'liaisons'=>[
 					'liasons',
@@ -4463,6 +4516,7 @@
 				'librettos'=>[
 					'libretos',
 					'libretttos',
+					'librettoes',
 				],
 				'libya'=>[
 					'lybia',
@@ -4632,6 +4686,13 @@
 					'liutenant',
 					'lietenant',
 					'lieuenant',
+					'lieutanant',
+				],
+				'lieutenant-colonel'=>[
+					'lieutenent-colonel',
+				],
+				'lieutenant-general'=>[
+					'lieutenent-general',
 				],
 				'lieutenants'=>[
 					'leiutenants',
@@ -5348,6 +5409,7 @@
 				'lineup'=>[
 					'liniup',
 					'linuep',
+					'linup',
 				],
 				'lineups'=>[
 					'linueps',
@@ -5466,6 +5528,9 @@
 				'linkboys'=>[
 					'linboys',
 					'linkoys',
+				],
+				'links'=>[
+					'limks',
 				],
 				'linkwork'=>[
 					'linkork',
@@ -6015,6 +6080,7 @@
 					'litterature',
 					'liturature',
 					'literatnre',
+					'literatue',
 				],
 				'lithely'=>[
 					'lithly',
@@ -6072,6 +6138,7 @@
 				'litigation'=>[
 					'litigatoin',
 					'litigaton',
+					'ligitation',
 				],
 				'litigious'=>[
 					'litigous',
@@ -6426,6 +6493,7 @@
 				],
 				'loaned'=>[
 					'loand',
+					'lonaed',
 				],
 				'loaners'=>[
 					'laoners',
@@ -6442,6 +6510,7 @@
 					'laonwords',
 					'loanords',
 					'loawords',
+					'loanwards',
 				],
 				'loath'=>[
 					'laoth',
@@ -6633,6 +6702,10 @@
 				],
 				'located'=>[
 					'loacted',
+					'loctated',
+				],
+				'locates'=>[
+					'locats',
 				],
 				'location'=>[
 					'loction',
@@ -6707,6 +6780,9 @@
 					'locomoter',
 					'locmotor',
 					'locootor',
+				],
+				'locomotory'=>[
+					'locomotary',
 				],
 				'locoweed'=>[
 					'locowed',
@@ -7207,6 +7283,9 @@
 				'longings'=>[
 					'iongings',
 				],
+				'longirostrine'=>[
+					'longirostine',
+				],
 				'longitudinal'=>[
 					'longitudinil',
 					'longtitudinal',
@@ -7645,6 +7724,9 @@
 				],
 				'losses'=>[
 					'lossses',
+				],
+				'lossless'=>[
+					'loseless',
 				],
 				'lossy'=>[
 					'loscy',
@@ -8111,6 +8193,9 @@
 				],
 				'lowness'=>[
 					'lownesss',
+				],
+				'loxoscelism'=>[
+					'loxocelism',
 				],
 				'loyaller'=>[
 					'loyalller',
@@ -8992,6 +9077,12 @@
 				'lyrically'=>[
 					'lyricallly',
 					'lyricaly',
+				],
+				'lyricist'=>[
+					'lyricst',
+				],
+				'lyrics'=>[
+					'lyics',
 				],
 				'lysianassid'=>[
 					'lyssianassid',

@@ -1093,6 +1093,7 @@
 					'occafionally',
 					'occasoinally',
 					'occasonally',
+					'occasioally',
 				],
 				'occasioned'=>[
 					'ocasioned',
@@ -1167,6 +1168,7 @@
 				'occipital'=>[
 					'ocipital',
 					'occcipital',
+					'occiptal',
 				],
 				'occiput'=>[
 					'ociput',
@@ -1290,6 +1292,7 @@
 					'occcupation',
 					'occupatoin',
 					'occupaton',
+					'occuption',
 				],
 				'occupational'=>[
 					'ocupational',
@@ -1322,6 +1325,7 @@
 					'occupiecl',
 					'oecupied',
 					'occupeid',
+					'occuied',
 				],
 				'occupier'=>[
 					'occcupier',
@@ -1345,6 +1349,7 @@
 				'occupying'=>[
 					'occcupying',
 					'ocupying',
+					'occuping',
 				],
 				'occur'=>[
 					'occour',
@@ -1354,6 +1359,7 @@
 					'ocur',
 					'ocurr',
 					'occcur',
+					'occure',
 				],
 				'occurred'=>[
 					'occured',
@@ -2082,6 +2088,7 @@
 				],
 				'offers'=>[
 					'offfers',
+					'offeres',
 				],
 				'offertories'=>[
 					'ofertories',
@@ -2156,6 +2163,7 @@
 					'oficial',
 					'offficial',
 					'officail',
+					'offocial',
 				],
 				'officialdom'=>[
 					'offficialdom',
@@ -2224,6 +2232,7 @@
 					'offficiated',
 					'oficiated',
 					'officaited',
+					'officated',
 				],
 				'officiates'=>[
 					'offficiates',
@@ -2461,6 +2470,7 @@
 					'ofetn',
 					'orften',
 					'ofen',
+					'othen',
 				],
 				'oftentimes'=>[
 					'oftantimes',
@@ -2901,6 +2911,9 @@
 					'omitt',
 					'ommit',
 				],
+				'omittable'=>[
+					'omittible',
+				],
 				'omitted'=>[
 					'omited',
 					'ommited',
@@ -2925,6 +2938,9 @@
 				'ommatophore'=>[
 					'omatophore',
 					'ommmatophore',
+				],
+				'omnibus'=>[
+					'omibus',
 				],
 				'omnibusses'=>[
 					'omnibussses',
@@ -2956,6 +2972,7 @@
 				],
 				'omnipresence'=>[
 					'omnipresance',
+					'onmipresence',
 				],
 				'omnipresent'=>[
 					'omnipresant',
@@ -2965,6 +2982,7 @@
 					'omnicience',
 					'omnisceince',
 					'omnisience',
+					'omiscience',
 				],
 				'omniscient'=>[
 					'omnicient',
@@ -3023,6 +3041,9 @@
 				'onagraceous'=>[
 					'onagraceuos',
 					'onagracoeus',
+				],
+				'onboard'=>[
+					'onbaord',
 				],
 				'once'=>[
 					'once once',
@@ -3473,6 +3494,7 @@
 				],
 				'opens'=>[
 					'operis',
+					'openes',
 				],
 				'openwork'=>[
 					'openork',
@@ -3511,6 +3533,8 @@
 					'opperation',
 					'opration',
 					'operatoin',
+					'opeartion',
+					'operasion',
 				],
 				'operational'=>[
 					'operatoinal',
@@ -3525,6 +3549,7 @@
 				'operations'=>[
 					'operatons',
 					'operatoins',
+					'operationss',
 				],
 				'operatively'=>[
 					'operativly',
@@ -3539,6 +3564,7 @@
 					'operette',
 					'opereta',
 					'operettta',
+					'operatta',
 				],
 				'operettas'=>[
 					'operetas',
@@ -3577,6 +3603,7 @@
 				],
 				'ophthalmic'=>[
 					'opthalmic',
+					'ophtalmic',
 				],
 				'ophthalmologist'=>[
 					'opthalmologist',
@@ -3765,6 +3792,7 @@
 					'oppurtunities',
 					'oppportunities',
 					'opportuniteis',
+					'opportunties',
 				],
 				'opportunity'=>[
 					'opertunity',
@@ -3850,6 +3878,7 @@
 					'oppposition',
 					'oppofition',
 					'oppositoin',
+					'oppostion',
 				],
 				'oppositional'=>[
 					'opositional',
@@ -4114,6 +4143,9 @@
 					'or or',
 					'or or or',
 				],
+				'or the'=>[
+					'orthe',
+				],
 				'oracular'=>[
 					'oraculer',
 				],
@@ -4373,6 +4405,9 @@
 					'organicallly',
 					'organicaly',
 				],
+				'organisation'=>[
+					'oorganisation',
+				],
 				'organisations'=>[
 					'organisatians',
 					'organsiations',
@@ -4396,6 +4431,7 @@
 					'organizaton',
 					'orginization',
 					'organizatoin',
+					'organzation',
 				],
 				'organization\'s'=>[
 					'orginization\'s',
@@ -4415,10 +4451,14 @@
 					'orginizations',
 					'organizatoins',
 					'organizattons',
+					'organziations',
 				],
 				'organize'=>[
 					'orgainize',
 					'orginize',
+				],
+				'organized'=>[
+					'orgnized',
 				],
 				'organochlorine'=>[
 					'organochlorini',
@@ -4604,6 +4644,8 @@
 					'orignally',
 					'orriginally',
 					'onginally',
+					'originalIy',
+					'orinally',
 				],
 				'originate'=>[
 					'orginate',
@@ -4624,6 +4666,9 @@
 				],
 				'originator'=>[
 					'onginator',
+				],
+				'origins'=>[
+					'originis',
 				],
 				'orinasal'=>[
 					'orinisal',
@@ -4756,6 +4801,7 @@
 				],
 				'orthodox'=>[
 					'ortliodox',
+					'othodox',
 				],
 				'orthodoxies'=>[
 					'orthodoxeis',
@@ -4830,6 +4876,9 @@
 				],
 				'orthopyroxene'=>[
 					'orthopyroxine',
+				],
+				'orthoreoviruses'=>[
+					'orhtoreoviruses',
 				],
 				'orthorexic'=>[
 					'orthorectic',
@@ -4908,6 +4957,7 @@
 					'oscilllators',
 					'ocillators',
 					'osillators',
+					'ocsillators',
 				],
 				'oscillatory'=>[
 					'oscillatary',
@@ -5338,6 +5388,9 @@
 					'osteoprotegrin',
 					'osteoprotogerin',
 				],
+				'osteosclerotic'=>[
+					'osteoclerotic',
+				],
 				'osteotendinous'=>[
 					'osteotendineous',
 				],
@@ -5406,6 +5459,7 @@
 					'otber',
 					'othcr',
 					'otlier',
+					'orther',
 				],
 				'other hand'=>[
 					'otherhand',
@@ -5466,6 +5520,7 @@
 					'otherorldly',
 					'otheworldly',
 					'otherworldy',
+					'otherwordly',
 				],
 				'otiose'=>[
 					'otoise',
@@ -6094,6 +6149,7 @@
 					'outfeilder',
 					'outfilder',
 					'uotfielder',
+					'oufielder',
 				],
 				'outfielders'=>[
 					'outfeilders',
@@ -6384,6 +6440,7 @@
 				],
 				'outing'=>[
 					'uoting',
+					'outting',
 				],
 				'outings'=>[
 					'uotings',
@@ -7177,6 +7234,7 @@
 				],
 				'outset'=>[
 					'uotset',
+					'ouset',
 				],
 				'outsets'=>[
 					'ousets',
@@ -7250,6 +7308,7 @@
 					'outsicle',
 					'outsidc',
 					'uotside',
+					'outsid',
 				],
 				'outsider'=>[
 					'uotsider',
@@ -7288,6 +7347,7 @@
 					'ouskirts',
 					'outkirts',
 					'uotskirts',
+					'outskrits',
 				],
 				'outsmart'=>[
 					'ousmart',
@@ -7805,6 +7865,9 @@
 				'over'=>[
 					'over over',
 					'over over over',
+				],
+				'over the'=>[
+					'overthe',
 				],
 				'overabound'=>[
 					'overabuond',
@@ -9395,6 +9458,9 @@
 					'ovelords',
 					'overords',
 				],
+				'overlordship'=>[
+					'overlorship',
+				],
 				'overly'=>[
 					'overally',
 					'overaly',
@@ -9969,6 +10035,9 @@
 				'overruns'=>[
 					'overrruns',
 				],
+				'overs'=>[
+					'overes',
+				],
 				'oversalt'=>[
 					'overalt',
 					'ovesalt',
@@ -10091,6 +10160,7 @@
 				],
 				'overshadowed'=>[
 					'overshaddowed',
+					'over-shadowed',
 				],
 				'overshadowing'=>[
 					'overhadowing',
@@ -10650,6 +10720,7 @@
 					'overtlirown',
 					'overhrown',
 					'ovethrown',
+					'overthown',
 				],
 				'overthrust'=>[
 					'overhrust',
@@ -10805,6 +10876,7 @@
 					'overviw',
 					'overiew',
 					'oveview',
+					'overivew',
 				],
 				'overviews'=>[
 					'overiews',
@@ -11006,6 +11078,9 @@
 				'owed'=>[
 					'ovved',
 				],
+				'owing'=>[
+					'oving',
+				],
 				'own'=>[
 					'own own',
 					'own own own',
@@ -11016,6 +11091,9 @@
 				],
 				'ownable'=>[
 					'ownible',
+				],
+				'owned'=>[
+					'onwed',
 				],
 				'owners'=>[
 					'ovvners',
@@ -11062,6 +11140,9 @@
 				],
 				'oxidatively'=>[
 					'oxidativly',
+				],
+				'oxidisable'=>[
+					'oxidisible',
 				],
 				'oxidizable'=>[
 					'oxidizible',

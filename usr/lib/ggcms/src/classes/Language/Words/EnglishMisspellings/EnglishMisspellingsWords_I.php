@@ -207,6 +207,7 @@
 				],
 				'ichthyosaurs'=>[
 					'ichthyosuars',
+					'ichthtyosaurs',
 				],
 				'ichthyosaurus'=>[
 					'ichthyosuarus',
@@ -1022,6 +1023,7 @@
 				'illegalized'=>[
 					'ilegalized',
 					'illlegalized',
+					'illegelized',
 				],
 				'illegalizes'=>[
 					'ilegalizes',
@@ -1170,6 +1172,7 @@
 					'illnesss',
 					'illlness',
 					'illess',
+					'llness',
 				],
 				'illnesses'=>[
 					'illneses',
@@ -3497,6 +3500,7 @@
 					'empirial',
 					'impenal',
 					'imperail',
+					'mperial',
 				],
 				'imperialism'=>[
 					'emperialism',
@@ -4546,6 +4550,9 @@
 				'in-between'=>[
 					'imbetween',
 				],
+				'in-ear'=>[
+					'in-aer',
+				],
 				'inabilities'=>[
 					'inibilities',
 					'inabiliteis',
@@ -4641,6 +4648,7 @@
 				'inadequacies'=>[
 					'inadeqaucies',
 					'inadequaceis',
+					'inadequecies',
 				],
 				'inadequacy'=>[
 					'inadeqaucy',
@@ -4650,6 +4658,7 @@
 				'inadequate'=>[
 					'inadeqaute',
 					'inidequate',
+					'inadaquate',
 				],
 				'inadequately'=>[
 					'inadeqautely',
@@ -5272,6 +5281,10 @@
 					'incapacitatoin',
 					'incapacitaton',
 				],
+				'incarcerated'=>[
+					'incarcarated',
+					'incarcereted',
+				],
 				'incarceration'=>[
 					'incarceratoin',
 					'incarceraton',
@@ -5642,6 +5655,7 @@
 				'included'=>[
 					'includded',
 					'inlcuded',
+					'ncluded',
 				],
 				'includes'=>[
 					'incldues',
@@ -6787,6 +6801,9 @@
 				'indemnities'=>[
 					'indemniteis',
 				],
+				'indemnity'=>[
+					'indenmity',
+				],
 				'indemonstrable'=>[
 					'indemonstrible',
 				],
@@ -6970,6 +6987,9 @@
 				'indevout'=>[
 					'indevuot',
 				],
+				'indexable'=>[
+					'indexible',
+				],
 				'indexation'=>[
 					'indexatoin',
 					'indexaton',
@@ -6983,6 +7003,7 @@
 				],
 				'indian'=>[
 					'indain',
+					'ndian',
 				],
 				'indian-occupied'=>[
 					'indian occupied',
@@ -8935,6 +8956,10 @@
 					'infloresence',
 					'influorescence',
 				],
+				'inflorescences'=>[
+					'inflorecences',
+					'infloresences',
+				],
 				'inflorescent'=>[
 					'inflorecent',
 					'inflorescant',
@@ -10533,6 +10558,7 @@
 				'inscribed'=>[
 					'incribed',
 					'insribed',
+					'incsribed',
 				],
 				'inscriber'=>[
 					'incriber',
@@ -10918,6 +10944,7 @@
 				],
 				'insomnia'=>[
 					'insomnai',
+					'insomia',
 				],
 				'insomniac'=>[
 					'insomnaic',
@@ -11882,6 +11909,9 @@
 				'intendance'=>[
 					'intendence',
 				],
+				'intendancies'=>[
+					'intendencies',
+				],
 				'intendancy'=>[
 					'intendency',
 				],
@@ -12115,6 +12145,9 @@
 					'intercesory',
 					'intercesssory',
 				],
+				'interchange'=>[
+					'interchenge',
+				],
 				'interchangeability'=>[
 					'interchangaebility',
 					'interchangeibility',
@@ -12154,6 +12187,7 @@
 					'intercolumnaition',
 					'intercolumniatoin',
 					'intercolumniaton',
+					'intercolumiation',
 				],
 				'intercommissural'=>[
 					'intercomissural',
@@ -12422,6 +12456,9 @@
 				'interglacial'=>[
 					'interglacail',
 				],
+				'intergovernmental'=>[
+					'intergovernental',
+				],
 				'intergranular'=>[
 					'intergranuler',
 				],
@@ -12436,6 +12473,9 @@
 				],
 				'interinsurance'=>[
 					'interinsurence',
+				],
+				'interintelligible'=>[
+					'interintelligable',
 				],
 				'interior'=>[
 					'interoir',
@@ -13021,6 +13061,9 @@
 				'interpretable'=>[
 					'interpretible',
 				],
+				'interpretant'=>[
+					'interpretent',
+				],
 				'interpretation'=>[
 					'interpetation',
 					'interpretion',
@@ -13403,6 +13446,7 @@
 				'intervention'=>[
 					'interventoin',
 					'interventon',
+					'intervension',
 				],
 				'interventionism'=>[
 					'intervantionism',
@@ -13783,6 +13827,9 @@
 				'intratonsillar'=>[
 					'intratonsilar',
 				],
+				'intratracheal'=>[
+					'intratrachael',
+				],
 				'intrauterine'=>[
 					'intrauterini',
 					'interuterine',
@@ -13818,6 +13865,9 @@
 				],
 				'intraventricularly'=>[
 					'intraventricularlly',
+				],
+				'intravesicular'=>[
+					'intravasicular',
 				],
 				'intreat'=>[
 					'intraet',
@@ -15946,6 +15996,9 @@
 				],
 				'ischiatic'=>[
 					'ischatic',
+				],
+				'ischiopubic'=>[
+					'ishiopubic',
 				],
 				'ischium'=>[
 					'ichium',

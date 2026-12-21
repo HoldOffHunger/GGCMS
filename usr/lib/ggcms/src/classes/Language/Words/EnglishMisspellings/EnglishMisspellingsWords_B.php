@@ -1698,6 +1698,7 @@
 					'balerina',
 					'ballerini',
 					'balllerina',
+					'ballarina',
 				],
 				'ballerinas'=>[
 					'balerinas',
@@ -3238,6 +3239,9 @@
 					'basball',
 					'baseall',
 				],
+				'baseballers'=>[
+					'basebaIlers',
+				],
 				'baseballs'=>[
 					'baseballls',
 					'basebals',
@@ -3546,6 +3550,7 @@
 				'bathhouse'=>[
 					'bathhhouse',
 					'bathhuose',
+					'baththouse',
 				],
 				'bathhouses'=>[
 					'bathhhouses',
@@ -4015,6 +4020,9 @@
 					'be be',
 					'be be be',
 				],
+				'beable'=>[
+					'baeble',
+				],
 				'beach'=>[
 					'bech',
 					'beacli',
@@ -4313,6 +4321,7 @@
 				],
 				'bearer'=>[
 					'berer',
+					'beerer',
 				],
 				'bearers'=>[
 					'baerers',
@@ -5472,6 +5481,9 @@
 					'hefore',
 					'befour',
 				],
+				'before a'=>[
+					'beforea',
+				],
 				'beforehand'=>[
 					'beforeliand',
 					'beforeand',
@@ -5925,6 +5937,9 @@
 					'belaeguers',
 					'beleageurs',
 				],
+				'belemnites'=>[
+					'belemites',
+				],
 				'belfries'=>[
 					'belfreis',
 				],
@@ -6000,6 +6015,7 @@
 					'beleivedbeleives',
 					'beheved',
 					'helieved',
+					'belived',
 				],
 				'believer'=>[
 					'beliver',
@@ -7168,9 +7184,16 @@
 					'betwcen',
 					'betwecn',
 					'betweeu',
+					'bteween',
+				],
+				'between a'=>[
+					'betweena',
 				],
 				'between its'=>[
 					'between it\'s',
+				],
+				'between the'=>[
+					'betweenthe',
 				],
 				'betweenness'=>[
 					'betweeness',
@@ -7587,6 +7610,7 @@
 					'binnial',
 					'biennnial',
 					'biennail',
+					'biennal',
 				],
 				'biennially'=>[
 					'bienially',
@@ -8252,6 +8276,9 @@
 				'bindery'=>[
 					'bindary',
 				],
+				'binding'=>[
+					'bindng',
+				],
 				'bindweed'=>[
 					'bindwed',
 					'bindweeed',
@@ -8555,6 +8582,9 @@
 				'biology'=>[
 					'boilogy',
 				],
+				'bioluminance'=>[
+					'bioluminence',
+				],
 				'bioluminescence'=>[
 					'bioluminecence',
 					'bioluminecsence',
@@ -8757,6 +8787,9 @@
 				],
 				'biosilicification'=>[
 					'biosilification',
+				],
+				'biosorbent'=>[
+					'biosorbant',
 				],
 				'biospeleologist'=>[
 					'biospeologist',
@@ -10086,6 +10119,7 @@
 				],
 				'bleachers'=>[
 					'blaechers',
+					'bleechers',
 				],
 				'bleaches'=>[
 					'blaeches',
@@ -14407,6 +14441,9 @@
 				'brachypterous'=>[
 					'brachypteruos',
 				],
+				'brackebuschite'=>[
+					'brackebushite',
+				],
 				'brackish'=>[
 					'brakish',
 				],
@@ -15295,6 +15332,7 @@
 					'breakhrough',
 					'breakthruogh',
 					'breathrough',
+					'breakthtrough',
 				],
 				'breakthroughs'=>[
 					'brekthroughs',
@@ -17165,6 +17203,9 @@
 				'bryozoans'=>[
 					'bryozaons',
 				],
+				'buang'=>[
+					'baung',
+				],
 				'bubba'=>[
 					'buba',
 					'bubbba',
@@ -18888,6 +18929,9 @@
 				],
 				'bursary'=>[
 					'bursery',
+				],
+				'bursch'=>[
+					'bursh',
 				],
 				'burseraceous'=>[
 					'burseraceuos',
