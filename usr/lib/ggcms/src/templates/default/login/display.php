@@ -66,6 +66,18 @@
 		
 		// -------------------------------------------------------------
 	
+	if($this->handler->signup_refused) {
+		$divider_padding_start_args = [
+			'class'=>'horizontal-center width-40percent margin-top-5px border-2px background-color-red15',
+		];
+		
+		$divider->displaystart($divider_padding_start_args);
+		
+		print('<b>' . htmlspecialchars($this->handler->signup_refused, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</b>');
+		
+		$divider->displayend([]);
+	}
+	
 	if($this->query_object->Parameter(['parameter'=>'failure'])) {
 		$divider_padding_start_args = [
 			'class'=>'horizontal-center width-40percent margin-top-5px border-2px background-color-red15',

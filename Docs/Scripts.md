@@ -38,6 +38,14 @@ HTML cache indicates membership in the engine allowlist. Request and response ch
 | `transfer.php` | Searches for a target parent and moves an entry to it. | Admin | — | display, search, transferentry |
 | `upload.php` | Redirects the legacy upload route to the add-entry form. | Anyone | — | Display |
 
+### Blocked domains
+
+What users write is checked against the site's `BlockedTopLevelDomains()`
+(`['xyz']` by default, in `clonefrom.php`): comments, suggestions and new
+Google sign-ups naming a link, host or email address on a blocked domain are
+refused with a message. `xyz.com` is a `.com` and is fine. Admins' own edits
+in `modify.php` aren't checked. The check is `classes/Security/BlockedDomains.php`.
+
 ## Accounts
 
 | Script | Purpose | Access | HTML cache | Actions |

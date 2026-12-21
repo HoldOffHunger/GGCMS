@@ -43,6 +43,14 @@ live installation rather than estimated.
 - A language filter is built but shown nowhere yet. RevoltLib's texts are
   15,078 English, two Turkish and one Polish, so no site is multilingual
   enough to need it.
+- Users can no longer submit links or email addresses on `.xyz` domains. A
+  comment, a suggestion (its URL or its explanation) or a new Google sign-up
+  that names one is refused with a message saying why, and the text stays
+  in the box. The list is `BlockedTopLevelDomains()` in each site's globals,
+  `['xyz']` in `clonefrom.php`, and a site whose globals don't say gets
+  `['xyz']` too. Admins' own edits in `modify.php` aren't checked, existing
+  accounts on `.xyz` still sign in, nothing already saved is changed, and
+  links in from `.xyz` sites are fine (J-283).
 
 ## 2026, December 18
 

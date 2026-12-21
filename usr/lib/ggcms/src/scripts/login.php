@@ -50,6 +50,15 @@
 				return FALSE;	# 404
 			}
 			
+			if($this->Param('google_token_id') && $this->handler->signup_refused) {
+					// J-283: a new Google account on a blocked domain wasn't made
+				$this->login_results = [
+					'status'=>'Refused',
+					'message'=>$this->handler->signup_refused,
+				];
+				return TRUE;
+			}
+			
 			if($this->Param('google_token_id')) {
 					// Google Login?  We must already be authenticated, hook it up.
 				$this->login_results = [

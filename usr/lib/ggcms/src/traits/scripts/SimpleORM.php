@@ -32,6 +32,7 @@
 		public $master_record;
 		public $username_record_conflict;
 		public $comment_results;
+		public $comment_refused;
 		public $comments;
 		public $younger_siblings;
 		public $older_siblings;
@@ -2761,6 +2762,15 @@
 					$comments = trim($this->Param('Comments'));
 					
 					if($comments) {
+							// J-283: no links or addresses on blocked domains, .xyz to begin with
+						$blocked_domains = new BlockedDomains(['globals'=>$this->handler->globals]);
+						$blocked_found = $blocked_domains->FindBlockedDomains($comments . "\n" . $this->Param('Username'));
+						
+						if(count($blocked_found)) {
+							$this->comment_refused = $blocked_domains->RefusalMessage($blocked_found);
+							return TRUE;
+						}
+						
 						$comment_definition = [
 							'Entryid'=>$this->entry['id'],
 							'Userid'=>$this->authentication_object->user_session['User.id'],
