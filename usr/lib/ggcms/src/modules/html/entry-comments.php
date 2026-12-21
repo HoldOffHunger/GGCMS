@@ -98,6 +98,12 @@
 				print('</div>');
 			}
 
+			if($this->that->username_problem) {
+				print('<div class="notice notice-error">');
+				print('<p>' . ggattr(Usernames::EnglishMessage($this->that->username_problem)) . ' Your comment wasn\'t posted.</p>');
+				print('</div>');
+			}
+			
 			if($this->that->comment_results) {
 				print('<div class="notice notice-success">');
 				print('<p>Thank you for your comment! It will appear here once it has been reviewed.</p>');
@@ -112,14 +118,15 @@
 			if(!$this->that->handler->authentication->user_session['User.Username']) {
 				print('<p class="field">');
 				print('<label for="Username">Username</label>');
-				print('<input id="Username" class="Username" name="Username" type="text" required>');
+			#	print('<input id="Username" class="Username" name="Username" type="text" required>');
+				print('<input id="Username" class="Username" name="Username" type="text" maxlength="' . (int)Usernames::MAX_LENGTH . '" value="' . ggattr($this->that->username_problem ? $this->that->Param('Username') : '') . '" required>');
 				print('<span class="field-hint">Shown with your comments. Your email address never is.</span>');
 				print('</p>');
 			}
 
 			$comment_value = '';
 
-			if($this->that->username_record_conflict || $this->that->comment_refused) {
+			if($this->that->username_record_conflict || $this->that->comment_refused || $this->that->username_problem) {
 				$comment_value = $this->that->Param('Comments');
 			}
 
@@ -153,7 +160,8 @@
 
 				print('<li class="comment">');
 				print('<p class="comment-meta">');
-				print('<a class="comment-author" href="/users.php?action=viewuser&amp;user=' . urlencode($comment['user']['Username']) . '">' . htmlspecialchars($comment['user']['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>');
+			#	print('<a class="comment-author" href="/users.php?action=viewuser&amp;user=' . urlencode($comment['user']['Username']) . '">' . htmlspecialchars($comment['user']['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>');
+				print('<a class="comment-author" href="' . ggattr(gguserurl($comment['user'])) . '">' . ggattr(ggusername($comment['user'])) . '</a>');
 				print(' <time datetime="' . ggattr(date('c', $date_epoch_time)) . '">' . date("F j, Y", $date_epoch_time) . '</time>');
 				print('</p>');
 

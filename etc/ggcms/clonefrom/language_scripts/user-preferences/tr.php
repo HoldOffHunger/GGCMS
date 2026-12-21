@@ -29,5 +29,18 @@
 			'invalid_ad'=>'Geçerli bir site reklamı seçin.',
 			'account_restore_failed'=>'Site reklamı yeniden gösterilemedi. Tekrar deneyin.',
 			'restored'=>'Site reklamı yeniden gösteriliyor.',
+			'username_heading'=>'Kullanıcı adı',
+			'username_current'=>'Kullanıcı adınız %s. Yorumlarınızla birlikte gösterilir.',
+			'username_choose'=>'Henüz bir kullanıcı adınız yok. Yorumlarınızla birlikte gösterilecek bir ad seçin; e-posta adresiniz asla gösterilmez. Daha sonra değiştirilemez.',
+			'username_label'=>'Kullanıcı adı',
+			'save_username'=>'Kullanıcı adını kaydet',
+			'username_saved'=>'Kullanıcı adı kaydedildi.',
+			'username_empty'=>'Bir kullanıcı adı seçin.',
+			'username_too_long'=>'Kullanıcı adları en fazla 60 karakter olabilir.',
+			'username_characters'=>'Kullanıcı adları tırnak işareti veya parantez içeremez: " \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'Kullanıcı adları "User #" ile başlayamaz.',
+			'username_taken'=>'Bu kullanıcı adı zaten alınmış.',
+			'username_already_set'=>'Kullanıcı adınız zaten belirlenmiş.',
+			'username_failed'=>'Kullanıcı adı kaydedilemedi. Yeniden deneyin.',
 		];
 	}

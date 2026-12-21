@@ -29,5 +29,18 @@
 			'invalid_ad'=>'Choisissez une annonce interne valide.',
 			'account_restore_failed'=>'L’annonce interne n’a pas pu être rétablie. Réessayez.',
 			'restored'=>'Annonce interne rétablie.',
+			'username_heading'=>'Nom d\'utilisateur',
+			'username_current'=>'Votre nom d\'utilisateur est %s. Il s\'affiche avec vos commentaires.',
+			'username_choose'=>'Vous n\'avez pas encore de nom d\'utilisateur. Choisissez-en un à afficher avec vos commentaires ; votre adresse e-mail ne l\'est jamais. Il ne pourra pas être modifié ensuite.',
+			'username_label'=>'Nom d\'utilisateur',
+			'save_username'=>'Enregistrer le nom d\'utilisateur',
+			'username_saved'=>'Nom d\'utilisateur enregistré.',
+			'username_empty'=>'Choisissez un nom d\'utilisateur.',
+			'username_too_long'=>'Les noms d\'utilisateur comptent au plus 60 caractères.',
+			'username_characters'=>'Les noms d\'utilisateur ne peuvent contenir ni guillemets ni crochets ou parenthèses : " \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'Les noms d\'utilisateur ne peuvent pas commencer par « User # ».',
+			'username_taken'=>'Ce nom d\'utilisateur est déjà pris.',
+			'username_already_set'=>'Votre nom d\'utilisateur est déjà défini.',
+			'username_failed'=>'Le nom d\'utilisateur n\'a pas pu être enregistré. Réessayez.',
 		];
 	}

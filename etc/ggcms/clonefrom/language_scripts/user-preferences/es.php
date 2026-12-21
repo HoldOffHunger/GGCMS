@@ -29,5 +29,18 @@
 			'invalid_ad'=>'Elige un anuncio propio válido.',
 			'account_restore_failed'=>'No se pudo restaurar el anuncio propio. Inténtalo de nuevo.',
 			'restored'=>'Anuncio propio restaurado.',
+			'username_heading'=>'Nombre de usuario',
+			'username_current'=>'Tu nombre de usuario es %s. Se muestra con tus comentarios.',
+			'username_choose'=>'Todavía no tienes nombre de usuario. Elige uno para mostrar con tus comentarios; tu correo electrónico nunca se muestra. No se puede cambiar después.',
+			'username_label'=>'Nombre de usuario',
+			'save_username'=>'Guardar nombre de usuario',
+			'username_saved'=>'Nombre de usuario guardado.',
+			'username_empty'=>'Elige un nombre de usuario.',
+			'username_too_long'=>'Los nombres de usuario pueden tener como máximo 60 caracteres.',
+			'username_characters'=>'Los nombres de usuario no pueden contener comillas ni corchetes o paréntesis: " \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'Los nombres de usuario no pueden empezar por «User #».',
+			'username_taken'=>'Ese nombre de usuario ya está en uso.',
+			'username_already_set'=>'Tu nombre de usuario ya está establecido.',
+			'username_failed'=>'No se pudo guardar el nombre de usuario. Inténtalo de nuevo.',
 		];
 	}

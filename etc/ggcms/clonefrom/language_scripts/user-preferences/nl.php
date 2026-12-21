@@ -29,5 +29,18 @@
 			'invalid_ad'=>'Kies een geldige eigen advertentie.',
 			'account_restore_failed'=>'De eigen advertentie kon niet opnieuw worden getoond. Probeer het nog eens.',
 			'restored'=>'De eigen advertentie wordt weer getoond.',
+			'username_heading'=>'Gebruikersnaam',
+			'username_current'=>'Je gebruikersnaam is %s. Die staat bij je reacties.',
+			'username_choose'=>'Je hebt nog geen gebruikersnaam. Kies er een die bij je reacties komt te staan; je e-mailadres wordt nooit getoond. Hij kan daarna niet meer worden gewijzigd.',
+			'username_label'=>'Gebruikersnaam',
+			'save_username'=>'Gebruikersnaam opslaan',
+			'username_saved'=>'Gebruikersnaam opgeslagen.',
+			'username_empty'=>'Kies een gebruikersnaam.',
+			'username_too_long'=>'Gebruikersnamen zijn hoogstens 60 tekens lang.',
+			'username_characters'=>'Gebruikersnamen mogen geen aanhalingstekens of haakjes bevatten: " \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'Gebruikersnamen mogen niet beginnen met ‘User #’.',
+			'username_taken'=>'Die gebruikersnaam is al in gebruik.',
+			'username_already_set'=>'Je gebruikersnaam is al ingesteld.',
+			'username_failed'=>'De gebruikersnaam kon niet worden opgeslagen. Probeer het opnieuw.',
 		];
 	}

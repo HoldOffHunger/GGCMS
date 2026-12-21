@@ -1,7 +1,13 @@
 <?php
 
-	ggreq('traits/scripts/DBFunctions.php');
-	ggreq('traits/scripts/SimpleORM.php');
+		// Guarded as search.php does, so a test can load this script beside others (J-294)
+	if(!trait_exists('DBFunctions', FALSE)) {
+		ggreq('traits/scripts/DBFunctions.php');
+	}
+
+	if(!trait_exists('SimpleORM', FALSE)) {
+		ggreq('traits/scripts/SimpleORM.php');
+	}
 
 	class userpreferences extends basicscript {
 		use DBFunctions;
@@ -11,6 +17,9 @@
 		public $form_token = '';
 		public $restored_house_ad = '';
 		public $preference_message = '';
+		public $username_token = '';
+		public $current_username = '';
+		public $username_attempt = '';
 
 		public function IsSecure() {
 			return TRUE;
@@ -34,13 +43,23 @@
 			require_once(GGCMS_DIR . 'classes/Networking/HouseAds.php');
 			$house_ads = new HouseAds(['handler'=>$this->handler]);
 			$this->form_token = $this->FormToken(['userid'=>$house_ads->UserId()]);
+			$this->username_token = $this->FormToken(['userid'=>$house_ads->UserId(), 'purpose'=>'set-username']);
+			$this->current_username = trim((string)($this->handler->authentication->user_session['User.Username'] ?? ''));
 
 			if(($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-				$this->RestoreHouseAd([
-					'houseads'=>$house_ads,
-					'code'=>$_POST['restore_house_ad'] ?? NULL,
-					'token'=>$_POST['preferences_token'] ?? NULL,
-				]);
+				if(isset($_POST['set_username'])) {
+					$this->SetUsername([
+						'userid'=>$house_ads->UserId(),
+						'username'=>$_POST['username'] ?? '',
+						'token'=>$_POST['username_token'] ?? NULL,
+					]);
+				} else {
+					$this->RestoreHouseAd([
+						'houseads'=>$house_ads,
+						'code'=>$_POST['restore_house_ad'] ?? NULL,
+						'token'=>$_POST['preferences_token'] ?? NULL,
+					]);
+				}
 			}
 
 			$this->hidden_house_ads = $house_ads->HiddenCodes();
@@ -55,7 +74,75 @@
 				return '';
 			}
 
-			return hash_hmac('sha256', 'restore-house-ad:' . $args['userid'], $session_token);
+			return hash_hmac('sha256', ($args['purpose'] ?? 'restore-house-ad') . ':' . $args['userid'], $session_token);
+		}
+
+			/*
+				A user with no username picks one here (J-294).  Google sign-in
+				gives none, and the only other place to pick one was the box on a
+				first comment.  Once set it isn't changed here: links to the
+				user's page and their comments carry it.
+			*/
+
+			// SetUsername()
+			// Tests: UserPreferencesUsernameTest
+		public function SetUsername($args) {
+			$userid = (int)$args['userid'];
+			$token = $args['token'];
+			if(!$userid || $this->username_token === '' || !is_string($token) || !hash_equals($this->username_token, $token)) {
+				http_response_code(403);
+				$this->preference_message = $this->PreferenceText(['key'=>'retry']);
+				return FALSE;
+			}
+
+			if($this->current_username !== '') {
+				http_response_code(400);
+				$this->preference_message = $this->PreferenceText(['key'=>'username_already_set']);
+				return FALSE;
+			}
+
+			$username = Usernames::Clean($args['username']);
+			$this->username_attempt = $username;
+			$problem = Usernames::Problem($username);
+
+			if($problem === '') {
+				$taken = $this->handler->db_access->GetRecords([
+					'type'=>'User',
+					'definition'=>[
+						'Username'=>$username,
+					],
+				]);
+				if(is_array($taken) && !isset($taken['line']) && count($taken)) {
+					$problem = 'taken';
+				}
+			}
+
+			if($problem !== '') {
+				http_response_code(400);
+				$this->preference_message = $this->PreferenceText(['key'=>'username_' . $problem]);
+				return FALSE;
+			}
+
+			$results = $this->handler->db_access->UpdateRecord([
+				'type'=>'User',
+				'update'=>[
+					'Username'=>$username,
+				],
+				'where'=>[
+					'id'=>$userid,
+				],
+			]);
+			if(!$results || !empty($results['line'])) {
+				http_response_code(500);
+				$this->preference_message = $this->PreferenceText(['key'=>'username_failed']);
+				return FALSE;
+			}
+
+			$this->handler->authentication->user_session['User.Username'] = $username;
+			$this->current_username = $username;
+			$this->username_attempt = '';
+			$this->preference_message = $this->PreferenceText(['key'=>'username_saved']);
+			return TRUE;
 		}
 
 		private function RestoreHouseAd($args) {

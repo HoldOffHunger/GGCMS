@@ -94,6 +94,15 @@ live installation rather than estimated.
   `off`, `warn` or `prevent`, and is `prevent` everywhere. An outage lets the
   password through and logs it. Nothing calls it yet: GGCMS has no page where a
   user sets or changes a password, so the pages J-294 adds will (J-689).
+- Accounts without a username work properly. Google sign-in gives none,
+  and that's 87 of RevoltLib's 95 accounts. The user panel's "public
+  profile" link put the email address in the URL and found no one; it and
+  the other links to a user's page now go by id when there's no name. Such
+  a user can pick a username on the preferences page, not only in the box
+  on a first comment. Usernames may no longer hold quotes or brackets. A
+  password starting or ending with a space can now sign in, since it's no
+  longer trimmed. The login page says when JavaScript is off, since the
+  Google button needs it (J-294).
 
 ## 2026, December 18
 

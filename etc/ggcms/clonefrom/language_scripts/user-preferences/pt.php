@@ -29,5 +29,18 @@
 			'invalid_ad'=>'Escolha um anúncio interno válido.',
 			'account_restore_failed'=>'Não foi possível restaurar o anúncio interno. Tente novamente.',
 			'restored'=>'Anúncio interno restaurado.',
+			'username_heading'=>'Nome de utilizador',
+			'username_current'=>'O seu nome de utilizador é %s. É mostrado com os seus comentários.',
+			'username_choose'=>'Ainda não tem nome de utilizador. Escolha um para mostrar com os seus comentários; o seu endereço de e-mail nunca é mostrado. Não poderá ser alterado depois.',
+			'username_label'=>'Nome de utilizador',
+			'save_username'=>'Guardar nome de utilizador',
+			'username_saved'=>'Nome de utilizador guardado.',
+			'username_empty'=>'Escolha um nome de utilizador.',
+			'username_too_long'=>'Os nomes de utilizador têm no máximo 60 caracteres.',
+			'username_characters'=>'Os nomes de utilizador não podem conter aspas nem parênteses: " \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'Os nomes de utilizador não podem começar por «User #».',
+			'username_taken'=>'Esse nome de utilizador já está a ser usado.',
+			'username_already_set'=>'O seu nome de utilizador já está definido.',
+			'username_failed'=>'Não foi possível guardar o nome de utilizador. Tente novamente.',
 		];
 	}

@@ -90,6 +90,7 @@
 			'Security/HandleInput',
 			'Security/PhishingCharacters',
 			'Security/BlockedDomains',
+			'Security/Usernames',
 		
 		];
 		

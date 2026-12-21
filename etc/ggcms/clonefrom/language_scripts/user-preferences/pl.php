@@ -29,5 +29,18 @@
 			'invalid_ad'=>'Wybierz prawidłową reklamę własną.',
 			'account_restore_failed'=>'Nie udało się przywrócić reklamy własnej. Spróbuj ponownie.',
 			'restored'=>'Przywrócono reklamę własną.',
+			'username_heading'=>'Nazwa użytkownika',
+			'username_current'=>'Twoja nazwa użytkownika to %s. Jest wyświetlana przy Twoich komentarzach.',
+			'username_choose'=>'Nie masz jeszcze nazwy użytkownika. Wybierz nazwę wyświetlaną przy komentarzach; Twój adres e-mail nigdy nie jest pokazywany. Później nie będzie można jej zmienić.',
+			'username_label'=>'Nazwa użytkownika',
+			'save_username'=>'Zapisz nazwę użytkownika',
+			'username_saved'=>'Zapisano nazwę użytkownika.',
+			'username_empty'=>'Wybierz nazwę użytkownika.',
+			'username_too_long'=>'Nazwa użytkownika może mieć najwyżej 60 znaków.',
+			'username_characters'=>'Nazwa użytkownika nie może zawierać cudzysłowów ani nawiasów: " \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'Nazwa użytkownika nie może zaczynać się od „User #”.',
+			'username_taken'=>'Ta nazwa użytkownika jest już zajęta.',
+			'username_already_set'=>'Twoja nazwa użytkownika jest już ustawiona.',
+			'username_failed'=>'Nie udało się zapisać nazwy użytkownika. Spróbuj ponownie.',
 		];
 	}

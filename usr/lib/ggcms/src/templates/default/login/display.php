@@ -60,6 +60,11 @@
 		$auth = new module_auth(['that'=>$this]);
 		$auth->Display();
 		
+			// Ben's note: "Tell Me If Javascript is Off Upon Login" (J-294).  The Google button needs it; the form below doesn't.
+		print('<noscript><div class="horizontal-center width-80percent margin-top-5px border-2px"><p class="margin-5px">');
+		print('JavaScript is off in your browser, so the Google sign-in button can\'t load. Turn JavaScript on to sign in with Google, or use a username and password below if you have one.');
+		print('</p></div></noscript>');
+		
 		print('<div class="clear-float"></div>');
 		
 			// Display Login Failure Message
