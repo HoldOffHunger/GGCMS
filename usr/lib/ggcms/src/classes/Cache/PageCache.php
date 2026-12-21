@@ -395,6 +395,20 @@
 			return [
 				'view.php',
 				'online-courses.php',
+				'careers.php',
+			];
+		}
+
+			/*
+				Pages that exist only at the site's root: /some/entry/careers.php is
+				the same script under an entry's path, and must not be cached as a
+				copy of its own (J-459).
+			*/
+
+		public function RootOnlyScripts() {
+			return [
+				'online-courses.php',
+				'careers.php',
 			];
 		}
 
@@ -516,7 +530,7 @@
 					return FALSE;
 				}
 
-				if($handler->script_name === 'online-courses.php' && $this->SafePath() !== '/online-courses.php') {
+				if(in_array($handler->script_name, $this->RootOnlyScripts()) && $this->SafePath() !== '/' . $handler->script_name) {
 					return FALSE;
 				}
 			}

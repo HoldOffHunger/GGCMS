@@ -90,7 +90,7 @@ Conservative by construction. Every condition must pass:
 | No `loggedin` / `AuthenticationToken` cookie | Anonymous visitors only |
 | Not a 404 | The URL space is infinite; caching misses fills the disk |
 | Format is `HTML`, `CSS`, `BRF` or `EPub` | Start narrow; the braille and EPUB renders are the slowest in the engine |
-| HTML script is `view.php` or root `/online-courses.php` | Only public views and the shared directory |
+| HTML script is `view.php`, or root `/online-courses.php` or `/careers.php` (`RootOnlyScripts()`) | Only public views, the shared directory and the careers page (J-459) |
 | `isSecure()` is false | Those pages set no-store and re-authenticate |
 | HTTP 200 | |
 | No `Set-Cookie` or `Location` header | A cookie makes the response personal |
