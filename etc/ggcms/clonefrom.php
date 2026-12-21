@@ -79,6 +79,13 @@
 			];
 		}
 		
+			// J-689: what happens when a user chooses a password seen in data breaches:
+			// 'off' (no check, no network call), 'warn' (accepted, with a notice) or
+			// 'prevent' (refused).  A site may override it in its own globals.
+		public function CompromisedPasswordPolicy() {
+			return 'prevent';
+		}
+		
 		public function NewRandomPasswordSeed() {
 			return 'aoeuia4y';
 		}

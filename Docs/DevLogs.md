@@ -88,6 +88,12 @@ live installation rather than estimated.
   Han beside a Latin form, and the save died at "NO CODE!"; they now read as
   `t-shatsu-wo-kaitai` and `cd-wo-kiku`.  A Han word alone beside Latin
   words, or a Latin form in brackets, still wins (J-554).
+- Chosen passwords can now be screened against Have I Been Pwned's breach data
+  (`BreachedPasswords`), sending only the first five characters of the
+  password's SHA-1. A new per-site global, `CompromisedPasswordPolicy()`, says
+  `off`, `warn` or `prevent`, and is `prevent` everywhere. An outage lets the
+  password through and logs it. Nothing calls it yet: GGCMS has no page where a
+  user sets or changes a password, so the pages J-294 adds will (J-689).
 
 ## 2026, December 18
 

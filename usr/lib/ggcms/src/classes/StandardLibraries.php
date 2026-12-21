@@ -86,6 +86,7 @@
 					// -----------------------------------------------------------------
 		
 			'Security/Authentication',
+			'Security/BreachedPasswords',
 			'Security/HandleInput',
 			'Security/PhishingCharacters',
 			'Security/BlockedDomains',
