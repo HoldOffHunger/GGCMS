@@ -32,7 +32,9 @@
 			$old_epub_input = $this->getLastScriptRun();
 			
 			if($this->ForceRegen() || !is_file($epub_file_location) || $old_epub_input !== $epub_input) {
-				$this->ConvertHTMLToFormat();
+				if(!$this->ConvertHTMLToFormat()) {
+					return FALSE;
+				}
 				
 			#	$file_handle_for_source = fopen($source_file_location, 'w+');
 			#	fwrite($file_handle_for_source, $epub_input);
@@ -66,8 +68,24 @@
 				readers refuse a book that does that (J-558).
 			*/
 
+				/*
+					A book that can't be written is a failure, not a TRUE with
+					nothing on disk: Display() would then readfile() nothing
+					and answer 404 (J-558).
+				*/
+			
+			$location = $this->SetOutputFileLocation();
+			
+			if(!$this->MakeDirectoryFor(['location'=>$location])) {
+				return FALSE;
+			}
+			
 			$zip_file = new ZipArchive;
-			$zip_file->open($this->SetOutputFileLocation(), ZIPARCHIVE::CREATE | ZIPARCHIVE::OVERWRITE);
+			
+			if($zip_file->open($location, ZIPARCHIVE::CREATE | ZIPARCHIVE::OVERWRITE) !== TRUE) {
+				return FALSE;
+			}
+			
 			$zip_file->addFromString('mimetype', $this->MimeType());
 			$zip_file->setCompressionName('mimetype', ZipArchive::CM_STORE);
 			$zip_file->addEmptyDir('EPUB/');
@@ -77,9 +95,8 @@
 			$zip_file->addFromString('EPUB/css/view.css', $this->SetCSSFile());
 			$zip_file->addFromString('EPUB/package.opf', $this->SetPackageOPF());
 			$zip_file->addFromString('EPUB/' . $this->epub_filename . '.xhtml', $epub_document);
-			$zip_file->close();
 			
-			return TRUE;
+			return $zip_file->close();
 		}
 		
 		public function SetContainerXML() {
