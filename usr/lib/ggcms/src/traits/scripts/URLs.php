@@ -9,6 +9,11 @@
 			
 			$redirect_domain = preg_replace('/^www\./', '', $redirect_domain);
 			
+				# The visitor's own address on int (J-705): earthfluent.com.localhost is earthfluent.com
+			if(($this->domain_object->address_suffix ?? '') !== '') {
+				$redirect_domain = preg_replace('/\.localhost\z/i', '', (string)$redirect_domain);
+			}
+			
 			if($redirect_domain === $primary_domain) {
 				return TRUE;
 			}

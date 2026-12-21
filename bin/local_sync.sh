@@ -122,6 +122,16 @@ awk '
 ' "$CONFIG/etc/nginx/sites-available/ggcms.conf" > /tmp/ggcms-local.conf
 
 site=$(grep -m1 -oP '^\s*proxy_ssl_name\s+\K[^;]+' /tmp/ggcms-local.conf)
+		#  J-705: the visitor's own scheme and port, for addresses built on a
+		#  <site>.localhost:8000 page.  Production's block passes the host
+		#  without its port and says https, and Apache here is https, so the
+		#  engine built https://<site>.localhost/, where nothing listens.  The
+		#  engine reads these two only on a .localhost name.  nginx's own
+		#  redirects keep the port the same way.
+sed -i \
+	-e 's/^\(\s*\)proxy_set_header X-Forwarded-Proto https;/\1proxy_set_header X-Forwarded-Proto $scheme;\n\1proxy_set_header X-Forwarded-Port  $server_port;/' \
+	-e 's/\$scheme:\/\/\$host/$scheme:\/\/$http_host/g' \
+	/tmp/ggcms-local.conf
 sed -i \
 	-e '/^\s*listen /d' \
 	-e 's/^\(\s*\)server_name .*;/\1listen 8000 default_server;\n\1server_name localhost;/' \

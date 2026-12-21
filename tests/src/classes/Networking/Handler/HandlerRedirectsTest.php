@@ -293,6 +293,33 @@
 			$this->assertFalse($redirects->handleBadLinkRedirect(), 'never twice');
 		}
 
+			// R-705.1's retest: on int's :8000 a redirect keeps the visitor's own scheme and port
+
+		public function testRedirectsKeepIntsAddress() {
+			$handler = $this->newWithoutConstructor(['class'=>'Handler']);
+			$handler->db_access = new class { public function DBEnd() { return TRUE; } };
+			$handler->domain = (object)['primary_domain_lowercased'=>'example.com', 'address_suffix'=>'.localhost:8000', 'address_scheme'=>'http'];
+			$handler->entry_path_handler = new class { public function EntryPathNamesEntries() { return FALSE; } };
+
+			$redirects = new class(['handler'=>$handler]) extends HandlerRedirects {
+				public function handleRedirect() { return TRUE; }
+			};
+
+			$_SERVER['HTTPS'] = 'on';
+			$_SERVER['REQUEST_URI'] = '/people)/';
+			$_GET = [];
+			$handler->redirect_url = NULL;
+
+			$this->assertTrue($redirects->handleBadLinkRedirect());
+			$this->assertSame('http://example.com.localhost:8000/people/?stopredirect=1', $handler->redirect_url);
+
+			$handler->domain = (object)['primary_domain_lowercased'=>'example.com'];
+			$handler->redirect_url = NULL;
+
+			$this->assertTrue($redirects->handleBadLinkRedirect());
+			$this->assertSame('https://example.com/people/?stopredirect=1', $handler->redirect_url, 'a real name as before');
+		}
+
 			/*
 				926 of revoltlink's entry codes end in a bracket, and stripping
 				it as copy-paste debris turned every one of those pages into a

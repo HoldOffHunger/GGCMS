@@ -155,19 +155,34 @@
 			return $request_uri;
 		}
 
+			// VisitorScheme()
+			// Tests: HandlerRedirectsTest::testRedirectsKeepIntsAddress()
+			/*
+				The scheme a redirect sends the visitor back on: the
+				connection's, except on int's .localhost address, where it's
+				the visitor's own as Domain read it (J-705).  A property, not a
+				Domain method, since tests hand in a plain object.
+			*/
+		
+		public function VisitorScheme() {
+			$scheme = $this->handler->domain->address_scheme ?? '';
+			
+			if($scheme !== '') {
+				return $scheme . '://';
+			}
+			
+			return $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://';
+		}
+		
 		public function handleUndesirableParameters() {
 			if($_GET['stopredirect']) {		# already redirected once; never chain
 				return FALSE;
 			}
 
 			if($_GET['fbclid']) {
-				if($_SERVER['HTTPS'] === 'on') {
-					$redirect_url = 'https://';
-				} else {
-					$redirect_url = 'http://';
-				}
+				$redirect_url = $this->VisitorScheme();
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				$redirect_url .= $this->RequestPath();
 				
@@ -180,13 +195,9 @@
 			}
 			
 			if(preg_match('/\?$/', $_SERVER['REQUEST_URI'])) {
-				if($_SERVER['HTTPS'] === 'on') {
-					$redirect_url = 'https://';
-				} else {
-					$redirect_url = 'http://';
-				}
+				$redirect_url = $this->VisitorScheme();
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				$redirect_url .= $this->RequestPath();
 				
@@ -463,13 +474,9 @@
 		
 		public function handleScriptRedirect() {
 			if($this->handler->script->script->redirect_script) {
-				if($_SERVER['HTTPS'] === 'on') {
-					$redirect_url .= 'https://';
-				} else {
-					$redirect_url .= 'http://';
-				}
+				$redirect_url .= $this->VisitorScheme();
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				if(isset($this->handler->script->script->redirect_base)) {
 					$redirect_url .= $this->handler->script->script->redirect_base;
@@ -521,13 +528,9 @@
 			
 			$redirect_url = '';
 			
-			if($_SERVER['HTTPS'] === 'on') {
-				$redirect_url .= 'https://';
-			} else {
-				$redirect_url .= 'http://';
-			}
+			$redirect_url .= $this->VisitorScheme();
 			
-			$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+			$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 			
 			$new_dir = $this->RequestPath();
 			$new_dir = preg_replace("/[\/]+/", '/', $new_dir);
@@ -597,13 +600,9 @@
 
 			$redirect_url = '';
 
-			if($_SERVER['HTTPS'] === 'on') {
-				$redirect_url .= 'https://';
-			} else {
-				$redirect_url .= 'http://';
-			}
+			$redirect_url .= $this->VisitorScheme();
 
-			$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+			$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 			$redirect_url .= $canonical_path;
 
 			if(strlen($request_query)) {
@@ -712,13 +711,9 @@
 			if($new_url !== $candidate) {
 				$redirect_url = '';
 				
-				if($_SERVER['HTTPS'] === 'on') {
-					$redirect_url .= 'https://';
-				} else {
-					$redirect_url .= 'http://';
-				}
+				$redirect_url .= $this->VisitorScheme();
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				$redirect_url .= $new_url . $trailing_slash;
 				
@@ -1403,12 +1398,8 @@
 			
 			$redirect_url = '';
 			
-			if($_SERVER['HTTPS'] === 'on') {
-				$redirect_url .= 'https://';
-			} else {
-				$redirect_url .= 'http://';
-			}
-			$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+			$redirect_url .= $this->VisitorScheme();
+			$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 			
 			$entry_record_count = count($entry_records['parents']);
 			for($i = 0; $i < $entry_record_count; $i++) {
