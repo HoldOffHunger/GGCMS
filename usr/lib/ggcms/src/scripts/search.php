@@ -54,6 +54,12 @@
 		public $search_boolean_term;
 		public $search_suggestions;
 		public $search_sections;
+		public $search_language;
+		public $search_languages;
+		public $search_top_score;
+		public $search_top_relevance;
+		public $search_default_terms;
+		public $search_terms;
 
 						// Security Data
 						// ---------------------------------------------
@@ -98,8 +104,13 @@
 			$this->search_results = [];
 			$this->entries = [];
 			$this->search_results_count = 0;
+			$this->search_top_score = 0;
+			$this->search_top_relevance = 0;
 
 			$this->SetSearchTerm();
+			$this->SetSearchLanguages();
+			$this->SetSearchLanguage();
+			$this->SetSearchDefaultTerms();
 
 			if($this->search_term) {
 				$this->SetORMSearch();
@@ -114,6 +125,7 @@
 				}
 
 				$this->SetBrowseParameters();
+				$this->RecordSearchTerm();
 
 				if($this->search_results_count) {
 					$this->PerformSearch();
@@ -121,6 +133,7 @@
 					if($this->search_results) {
 						$this->SetSearchEntries();
 						$this->SetEntryScoreList();
+						$this->SetSearchTopScore();
 						$this->SetSearchEntryScores();
 						$this->SetSearchEntryChildRecords();
 						$this->SetEntryParents();
@@ -162,10 +175,14 @@
 			$mode = isset($args['mode']) ? $args['mode'] : '';
 			$term = isset($args['searchterm']) ? $args['searchterm'] : $this->search_term;
 
-			return $this->search_results_count = $this->orm_search->SearchResultsCount([
+			$summary = $this->orm_search->SearchResultsSummary([
 				'searchterm'=>$term,
 				'mode'=>$mode,
+				'language'=>$this->search_language,
 			]);
+			$this->search_top_relevance = $summary['top_relevance'];
+
+			return $this->search_results_count = $summary['count'];
 		}
 
 		public function SetRelaxedSearch() {
@@ -193,14 +210,153 @@
 				'startindex'=>$this->search_record_start_index,
 				'endindex'=>$this->perpage,
 				'mode'=>$mode,
+				'language'=>$this->search_language,
+				'relevance'=>TRUE,
 			]);
+		}
+
+			// SetSearchTopScore()
+			/*
+				What every result's percent is measured against: the best
+				relevance in the whole search, not the page's, which the count
+				query already found. Relevance leaves out the exact-title and
+				named-page bonuses: measured against a score carrying them,
+				every other result read 1% (J-267's try-to-break pass).
+			*/
+
+		public function SetSearchTopScore() {
+			return $this->search_top_score = (float)$this->search_top_relevance;
+		}
+
+			// MatchPercent()
+			// Tests: SearchTest::testMatchPercent()
+			// Test file: tests/src/scripts/SearchTest.php
+			/*
+				MySQL's score has no fixed top, so the percent is relative to
+				the search's best relevance: a result with an exact title or
+				its person's own page (a bonus) reads 100%, as does the most
+				relevant, the rest lower, and never 0% for something that
+				matched. 'score' is the relevance, without the bonuses.
+			*/
+
+		public function MatchPercent($args) {
+			$score = (float)$args['score'];
+			$top = (float)$args['top'];
+
+			if(!empty($args['bonus'])) {
+				return 100;
+			}
+
+			if($top <= 0 || $score <= 0) {
+				return 0;
+			}
+
+			return max(1, min(100, (int)round($score * 100 / $top)));
+		}
+
+			// RecordSearchTerm()
+			/*
+				J-267: count a search that found something, once. Nothing
+				about the reader is kept: the term, a count, and the day.
+			*/
+
+		public function RecordSearchTerm() {
+			$terms = $this->SearchTerms();
+
+			if(!$terms->ShouldRecord([
+				'term'=>$this->search_term,
+				'results'=>$this->search_results_count,
+				'counted'=>(string)$this->Param('counted'),
+			])) {
+				return FALSE;
+			}
+
+			return $terms->Record(['term'=>$this->search_term, 'results'=>$this->search_results_count]);
+		}
+
+		public function SearchTerms() {
+			if($this->search_terms) {
+				return $this->search_terms;
+			}
+
+			ggreq('classes/Database/SearchTerms.php');
+
+			return $this->search_terms = new SearchTerms(['dbaccessobject'=>$this->handler->db_access]);
+		}
+
+			// SetSearchDefaultTerms()
+			/*
+				The site's starting searches, from its globals. Empty unless a
+				site names some.
+			*/
+
+		public function SetSearchDefaultTerms() {
+			$terms = [];
+			$globals = $this->handler && isset($this->handler->globals) ? $this->handler->globals : NULL;
+
+			if($globals && method_exists($globals, 'Search_DefaultTerms')) {
+				$terms = $globals->Search_DefaultTerms();
+			}
+
+			return $this->search_default_terms = is_array($terms) ? array_values(array_filter(array_map('strval', $terms), 'strlen')) : [];
+		}
+
+			// SetSearchLanguages()
+			/*
+				The languages a reader may narrow to, from the nightly
+				suggestions file: none unless the site holds texts in two or
+				more languages in earnest. Reading a small file costs no query.
+			*/
+
+		public function SetSearchLanguages() {
+			ggreq('classes/Cache/PageCache.php');
+			$cache = new PageCache(['handler'=>$this->handler]);
+			$data = $this->SearchTerms()->ReadFile([
+				'root'=>$cache->CacheRootLocation(),
+				'host'=>is_object($this->domain_object) ? (string)$this->domain_object->host : '',
+			]);
+
+			return $this->search_languages = isset($data['languages']) && is_array($data['languages']) ? $data['languages'] : [];
+		}
+
+			// SetSearchLanguage()
+			/*
+				textlanguage=, not language=: ?language= already chooses the
+				site's interface language (language-links.js). Only one of the
+				site's own languages counts.
+			*/
+
+		public function SetSearchLanguage() {
+			$language = (string)$this->Param('textlanguage');
+
+			if(!in_array($language, $this->search_languages, TRUE)) {
+				$language = '';
+			}
+
+			return $this->search_language = $language;
+		}
+
+			// SearchReadingLanguage()
+			/*
+				The language the toggle offers: the page's own, when the site
+				has texts in it.
+			*/
+
+		public function SearchReadingLanguage() {
+			if(count($this->search_languages) < 2 || !is_object($this->language_object)) {
+				return '';
+			}
+
+			$code = (string)$this->language_object->GetLanguageCode();
+
+			return in_array($code, $this->search_languages, TRUE) ? $code : '';
 		}
 
 		public function SetEntryScoreList() {
 			$entry_scores = [];
 
 			foreach($this->search_results as $search_result) {
-				$entry_scores[$search_result['TextBody_Entryid']] = $search_result['score'];
+				$entry_scores[$search_result['TextBody_Entryid']] = $search_result;
 			}
 
 			return $this->entry_scores = $entry_scores;
@@ -210,13 +366,16 @@
 			$entry_scores = $this->entry_scores;
 
 			foreach($this->entries as $entry_key => $entry) {
-				$score = 0;
-
-				if(isset($entry_scores[$entry['id']])) {
-					$score = $entry_scores[$entry['id']];
-				}
+				$found = isset($entry_scores[$entry['id']]) ? $entry_scores[$entry['id']] : [];
+				$score = isset($found['score']) ? $found['score'] : 0;
+				$relevance = isset($found['relevance']) ? $found['relevance'] : $score;
 
 				$this->entries[$entry_key]['score'] = $score;
+				$this->entries[$entry_key]['matchpercent'] = $this->MatchPercent([
+					'score'=>$relevance,
+					'top'=>$this->search_top_score,
+					'bonus'=>!empty($found['bonus']),
+				]);
 			}
 
 			return TRUE;
@@ -546,12 +705,39 @@
 			return htmlspecialchars((string)$args['text'], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
 		}
 
+			// SearchPageHref()
+			// Tests: SearchTest::testSearchPageHref()
+			// Test file: tests/src/scripts/SearchTest.php
+			/*
+				counted=1: the next page is the same search, already counted.
+			*/
+
 		public function SearchPageHref($args) {
-			return 'search.php?' . http_build_query([
+			$query = [
 				'search'=>$this->search_term,
 				'page'=>(int)$args['page'],
 				'perpage'=>(int)$this->perpage,
-			]);
+			];
+
+			if($this->search_language !== '' && $this->search_language !== NULL) {
+				$query['textlanguage'] = $this->search_language;
+			}
+
+			$query['counted'] = 1;
+
+			return 'search.php?' . http_build_query($query);
+		}
+
+			// StartingSearchHref()
+			// Tests: SearchTest::testStartingSearchHref()
+			// Test file: tests/src/scripts/SearchTest.php
+			/*
+				A starting search is the site's suggestion, not a reader's
+				own: counted=1 keeps it from making itself popular.
+			*/
+
+		public function StartingSearchHref($args) {
+			return 'search.php?' . http_build_query(['search'=>(string)$args['term'], 'counted'=>1]);
 		}
 
 		public function SearchEntryURL($args) {

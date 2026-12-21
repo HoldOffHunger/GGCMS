@@ -308,6 +308,35 @@ without showing you the command and taking a yes. It refuses database
 credentials, `AllowOverride`, MPM sizing, swap and DNS, because those depend on
 the box and a wrong guess is worse than no guess. It names each one instead.
 
+### Search — `scripts/public/search/`
+
+| Script | Does |
+|---|---|
+| `build_search_suggestions.php` | Writes each site's search suggestions to its page-cache folder; `--host=<site>`, `--all`, `--dry-run` |
+
+The search page records each search that found something in the site's
+`SearchTerm` table: the term, how often, how many results it found last time,
+and the day. Never who searched, and never the time of day. A reload, Back or
+a click to the next page carries `counted=1` and is not counted again.
+
+Nightly, this script takes the most-searched terms (at least three searches,
+and something found last time), drops numbers, addresses, emails and anything
+on the bad-word list (`classes/Language/Words/BadWords_en.php`), and writes
+`search-suggestions.json` beside the site's cached pages. nginx and Apache
+serve it as a plain file at `/_cache/<site>/search-suggestions.json`, so
+typing in a search box never reaches PHP. A page-cache flush takes the file
+with it until the next night; the boxes fall back to the site's starting
+searches (`Search_DefaultTerms()` in the site's config) meanwhile.
+
+The same file says which languages the site's texts are in. A site counts as
+multilingual when two or more languages each have at least twenty texts and
+five per cent of the whole; only then does the search page offer "Only texts
+in my language". No site qualifies today.
+
+`--all` runs each site in its own process, as the page-cache warmer does.
+Read-only on the database. The CLI's PHP needs the same database settings as
+the web server's.
+
 ### Database — `scripts/public/sql/`
 
 | Script | Does |

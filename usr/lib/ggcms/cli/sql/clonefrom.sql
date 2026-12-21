@@ -1121,6 +1121,34 @@ LOCK TABLES `RecordChange` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `SearchTerm`
+--
+
+DROP TABLE IF EXISTS `SearchTerm`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SearchTerm` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `Term` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '',
+  `Searches` int NOT NULL DEFAULT '0',
+  `LastResults` int NOT NULL DEFAULT '0',
+  `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `Term` (`Term`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `SearchTerm`
+--
+
+LOCK TABLES `SearchTerm` WRITE;
+/*!40000 ALTER TABLE `SearchTerm` DISABLE KEYS */;
+/*!40000 ALTER TABLE `SearchTerm` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `Suggestion`
 --
 

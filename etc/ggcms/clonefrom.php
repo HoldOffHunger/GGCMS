@@ -691,6 +691,25 @@
 		public function Search_MaxPages() {
 			return 1000;
 		}
+
+			/*
+				J-267. The searches an empty search page offers, and the
+				search box offers before the site has popular searches of its
+				own. Empty here; a site names its own.
+			*/
+
+		public function Search_DefaultTerms() {
+			return [];
+		}
+
+			/*
+				How many popular searches the nightly build keeps for the
+				search box's type-ahead.
+			*/
+
+		public function Search_SuggestionCount() {
+			return 500;
+		}
 		
 		public function MainMenu_Enabled_Languages() {
 			return FALSE;

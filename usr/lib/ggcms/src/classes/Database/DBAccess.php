@@ -1202,6 +1202,7 @@
 				'User',
 				'LoginAttempt',		# or every wrong password would flush the site's page cache
 				'UserHiddenHouseAd',	# a reader's own choice; cached pages are anonymous and never show it
+				'SearchTerm',		# J-267: a search's count; a reader searching must never flush the site
 
 					/*
 						Derived statistics, recomputed and rewritten during an

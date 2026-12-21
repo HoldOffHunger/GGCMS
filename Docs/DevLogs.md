@@ -30,6 +30,19 @@ live installation rather than estimated.
   and that request signs in as the account the first just made. The new
   `check_user_accounts.php` finds duplicate and broken accounts on any site
   and merges a pair (J-254).
+- Search remembers what readers look for, without remembering readers. Each
+  search that finds something adds one to its term in a new `SearchTerm`
+  table, by the day only; a reload or the next page carries `counted=1` and
+  is not counted twice. A nightly script turns the popular terms into a
+  static file the search boxes fetch once, on first focus, so suggestions
+  cost PHP nothing. Results show how well each matched, as a percentage of
+  the best result. A reader's own recent searches stay in their browser and
+  can be forgotten with one click. The empty search page offers the site's
+  sections as starting searches. On int, fifty recordings took 178 ms
+  together, under 4 ms each.
+- A language filter is built but shown nowhere yet. RevoltLib's texts are
+  15,078 English, two Turkish and one Polish, so no site is multilingual
+  enough to need it.
 
 ## 2026, December 18
 

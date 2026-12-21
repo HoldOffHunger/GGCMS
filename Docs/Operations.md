@@ -340,6 +340,13 @@ they run. Install as root's crontab:
 15 * * * *  /opt/ggcms/bin/refresh_db_host.sh                  -> dbhost.log
 ```
 
+One more line belongs in that crontab once J-267 ships; until it is added,
+the search boxes simply offer the site's starting searches and nothing else:
+
+```cron
+30 7 * * *  build_search_suggestions.php --all                 -> search-suggestions.log
+```
+
 `issues_404.php` and `show_table_sizes.php` stop to ask for a domain, so they
 cannot run unattended and are not scheduled.  `crontab -l` on the host is the
 authority; the full lines, redirections and mail tests included, are there.
