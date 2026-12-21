@@ -148,6 +148,18 @@
 			return TRUE;
 		}
 		
+			// Slow and unindexed queries as InternalServerIssue rows (J-492).  The
+			// page-cache warm switches this on for its own renders with
+			// GGCMS_QUERY_WATCH=1; nothing else should, and never production.
+		
+		public function QueryWatch_Enabled() {
+			return FALSE;
+		}
+		
+		public function QueryWatch_SlowMilliseconds() {
+			return 200;
+		}
+
 		public function EnableStats() {
 			return TRUE;
 		}
