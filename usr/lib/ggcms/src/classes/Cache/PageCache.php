@@ -396,19 +396,21 @@
 				'view.php',
 				'online-courses.php',
 				'careers.php',
+				'company.php',
 			];
 		}
 
 			/*
-				Pages that exist only at the site's root: /some/entry/careers.php is
+				Pages that exist only at the site's root: /some/entry/careers.php or company.php is
 				the same script under an entry's path, and must not be cached as a
-				copy of its own (J-459).
+				copy of its own (J-459, J-460).
 			*/
 
 		public function RootOnlyScripts() {
 			return [
 				'online-courses.php',
 				'careers.php',
+				'company.php',
 			];
 		}
 

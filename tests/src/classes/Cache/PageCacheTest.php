@@ -261,8 +261,16 @@
 			$this->assertFalse($careers->IsCacheable(['output'=>$this->htmlPage()]));
 		}
 
+		public function testOnlyTheRootCompanyPageMayBeCached() {
+			$company = $this->newPageCache(['script'=>'company.php']);
+			$_SERVER['REQUEST_URI'] = '/company.php';
+			$this->assertTrue($company->IsCacheable(['output'=>$this->htmlPage()]));
+			$_SERVER['REQUEST_URI'] = '/some/entry/company.php';
+			$this->assertFalse($company->IsCacheable(['output'=>$this->htmlPage()]));
+		}
+
 		public function testCacheableScripts() {
-			$this->assertSame(['view.php', 'online-courses.php', 'careers.php'], $this->newPageCache([])->CacheableScripts());
+			$this->assertSame(['view.php', 'online-courses.php', 'careers.php', 'company.php'], $this->newPageCache([])->CacheableScripts());
 		}
 
 		public function testCacheableFormats() {
