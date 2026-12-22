@@ -79,7 +79,7 @@
 				return FALSE;
 			}
 
-			print('<script src="/javascript/entry-sections.js" data-collapsible="' . ($collapsible ? '1' : '0') . '" data-short-lists="' . $short_lists . '" defer></script>');
+			print('<script src="/javascript/entry-sections.js" data-collapsible="' . ggattr($collapsible ? '1' : '0') . '" data-short-lists="' . ggattr((string) $short_lists) . '" defer></script>');
 
 			return TRUE;
 		}
