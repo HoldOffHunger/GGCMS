@@ -1,0 +1,74 @@
+/*
+	An entry page's sections for the reader (J-259): the "Back to top" link,
+	the button that folds a section away, and "Show all" under a shortened
+	list.  entry-sections.js adds the buttons; a site switches each on in
+	its view globals.
+*/
+
+.back-to-top {
+	margin: 2.25rem 0 0;
+	text-align: right;
+}
+
+	/* The fold button is the section's title, so it looks like one. */
+
+.block-fold {
+	display: inline-flex;
+	align-items: baseline;
+	gap: .5em;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.block-fold::after {
+	content: "";
+	flex: none;
+	width: .45em;
+	height: .45em;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: translateY(-.2em) rotate(45deg);
+	opacity: .6;
+	transition: transform .15s ease;
+}
+
+.block-fold[aria-expanded="false"]::after {
+	transform: rotate(-45deg);
+}
+
+.block-fold:hover::after,
+.block-fold:focus-visible::after {
+	opacity: 1;
+}
+
+.block-fold:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+.block.is-folded > :not(.block-title):not(.block-head) {
+	display: none;
+}
+
+.block.is-folded > .block-title,
+.block.is-folded > .block-head {
+	margin-bottom: 0;
+}
+
+.show-all {
+	margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.block-fold::after {
+		transition: none;
+	}
+}

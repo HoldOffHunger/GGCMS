@@ -36,6 +36,58 @@
 		public function EntryPath_required($args) {
 			return TRUE;
 		}
+
+				// The entry page (J-259)
+				// -----------------------------------------------
+
+			/*
+				What the reading page (modules/html/reading-page.php) adds for
+				a reader.  Every default is the page as it was; a site turns one
+				on in its own scripts/view.php, in localAbstractGlobals_view.
+
+				The page is cached once for everyone, so nothing here is
+				decided per reader on the server.  A reader's collapsed
+				sections are kept in their own browser, by entry-sections.js.
+			*/
+
+			/*
+				A "Back to top" link at the end of the text, before the
+				discussion.
+			*/
+
+		public function EntryPage_BackToTop() {
+			return FALSE;
+		}
+
+			/*
+				A button on each section's title that folds the section away.
+				Which sections a reader has folded is remembered in their
+				browser, by the section's kind (the Chronology, the Images), so
+				a section folded on one entry stays folded on the next.
+			*/
+
+		public function EntryPage_CollapsibleSections() {
+			return FALSE;
+		}
+
+			/*
+				How many quotes, dates, links and pictures a section shows
+				before a "Show all" button; 0 shows them all, as before.
+			*/
+
+		public function EntryPage_ShortLists() {
+			return 0;
+		}
+
+			/*
+				The picture a link to the page shows -- og:image -- taken from
+				the entry's parent when the entry has none of its own: a
+				chapter shows its book's cover rather than nothing.
+			*/
+
+		public function EntryPage_ParentImage() {
+			return FALSE;
+		}
 	}
 
 ?>
