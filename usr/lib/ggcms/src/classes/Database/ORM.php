@@ -2335,6 +2335,9 @@
 			return $entries_by_id;
 		}
 
+			// GetSiblings()
+			// Tests: ORMTest::testGetSiblings()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function GetSiblings($args) {
 			$entry = $args['entry'];
 			$parent = $args['parent'];
@@ -2355,8 +2358,18 @@
 				
 				$sql .= 'JOIN Assignment AS Assignment1 ON Assignment1.Childid = Entry1.id AND Assignment1.Parentid = ? ';
 				
-				$sql .= 'WHERE Entry1.Publish = 1 AND Entry1.ListTitle ' . $type_operator . ' ? ';
-				
+					/*
+						Chosen in the same order they are sorted in: by the sort
+						key, then by ListTitle among entries whose keys are the
+						same.  Chosen by ListTitle alone, "Chapter 12" came
+						before "Chapter 5", so a book's chapter 5 named chapter
+						21 as the one before it and listed 12 to 21 above
+						itself (J-259).  An entry with no sort key keeps the
+						old answer, since its siblings' keys are empty too.
+					*/
+
+				$sql .= 'WHERE Entry1.Publish = 1 AND (Entry1.ListTitleSortKey ' . $type_operator . ' ? OR (Entry1.ListTitleSortKey = ? AND Entry1.ListTitle ' . $type_operator . ' ?)) ';
+
 					/*
 						The siblings are chosen by ListTitle, so they are ordered
 						by it too once the sort key has had its say.  Most entries
@@ -2372,9 +2385,11 @@
 				
 				$sql .= 'LIMIT 10;';
 				
-				$sql_bind_string = 'is';
+				$sql_bind_string = 'isss';
 				$sql_bind_values = [
 					$parent['id'],
+					(string) $entry['ListTitleSortKey'],
+					(string) $entry['ListTitleSortKey'],
 					$entry['ListTitle'],
 				];
 				
