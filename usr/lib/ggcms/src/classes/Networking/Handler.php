@@ -44,6 +44,7 @@
 		public $resolved_record_list;
 		public $last_repair_changed;
 		public $collect_redirect;
+		public $redirect_is_move;		# the redirect is to a moved entry's new address: sent as a 301, never repaired in place
 		public $script;
 		public $original_request_uri;
 		public $original_redirect_url;

@@ -399,6 +399,58 @@
 			}
 		}
 
+		/*
+			A moved entry's old code is redirected with a 301, never repaired in
+			place (Ben, 21 Dec 2026, J-554: "Redirect moved pages").  The same
+			target is still repaired when it comes from any other correction.
+		*/
+
+		public function testMovedEntryIsRedirectedNotRepaired() {
+			$handler = $this->newWithoutConstructor(['class'=>'Handler']);
+			$handler->db_access = new class { public function DBEnd() { return TRUE; } };
+			$handler->globals = new stdClass();
+
+			$redirects = new HandlerRedirectsTestRepairs(['handler'=>$handler]);
+
+			$_SERVER['REQUEST_METHOD'] = 'GET';
+			$_SERVER['HTTPS'] = 'on';
+			$_SERVER['HTTP_HOST'] = 'example.com';
+
+			$handler->redirect_is_move = TRUE;
+			$redirects->repaired = NULL;
+			$this->assertFalse($redirects->RepairInsteadOfRedirect(['url'=>'https://example.com/people/mariel-cristina-stoen/']));
+			$this->assertNull($redirects->repaired, 'a moved entry is never rewritten in place');
+
+			$handler->redirect_is_move = FALSE;
+			$this->assertTrue($redirects->RepairInsteadOfRedirect(['url'=>'https://example.com/people/mariel-cristina-stoen/']), 'other corrections still repair');
+		}
+
+		public function testReservationMarksItsRedirectAsAMove() {
+			$handler = $this->newWithoutConstructor(['class'=>'Handler']);
+			$handler->db_access = new class {
+				public function GetRecords($args) {
+					if($args['type'] === 'EntryCodeReservation') {
+						return [['id'=>27262, 'Entryid'=>7205, 'Assignmentid'=>9, 'Code'=>$args['definition']['Code']]];
+					}
+					return [['id'=>9, 'Childid'=>7205]];
+				}
+				public function DBEnd() { return TRUE; }
+			};
+			$redirects = new class(['handler'=>$handler]) extends HandlerRedirects {
+				public $move_when_sent;
+				public function BuildRedirect($args) {
+					return $this->handler->redirect_url = 'https://example.com/people/mariel-cristina-stoen/';
+				}
+				public function handleRedirect() {
+					$this->move_when_sent = $this->handler->redirect_is_move;
+					return TRUE;
+				}
+			};
+
+			$this->assertTrue($redirects->handleEntryCodeReservation(['reserved_code'=>'people/mariel-cristina-støen']));
+			$this->assertTrue($redirects->move_when_sent);
+		}
+
 		public function testPermalinkId() {
 			$redirects = $this->newRedirects();
 
