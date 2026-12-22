@@ -54,3 +54,61 @@ test('the goal is 1 to 7 days, 3 when unset or nonsense', () => {
 	assert.strictEqual(s.streakLine({days: 1, rests: 0}), '1 day in a row');
 	assert.strictEqual(s.streakLine({days: 4, rests: 1}), '4 days in a row, with 1 rest day');
 });
+
+	// The page side, mounted in a bare VM: a badge per language, and a storage that starts with what's given
+function mounted(stored, languages) {
+	const fs = require('node:fs');
+	const path = require('node:path');
+	const vm = require('node:vm');
+	const items = {'earthfluent-practice': stored};
+	const store = {
+		getItem: (key) => (key in items ? items[key] : null),
+		setItem: (key, value) => { items[key] = String(value); },
+		removeItem: (key) => { delete items[key]; }
+	};
+	const badges = languages.map((language) => {
+		const parts = {};
+		['days', 'week', 'goal', 'clear'].forEach((name) => {
+			parts['.learning-streak-' + name] = {textContent: '', value: '', addEventListener: () => {}};
+		});
+		return {hidden: true, parts: parts, getAttribute: () => language, querySelector: (selector) => parts[selector]};
+	});
+	const context = {
+		localStorage: store,
+		confirm: () => false,
+		document: {readyState: 'complete', querySelectorAll: () => badges, addEventListener: () => {}}
+	};
+	vm.createContext(context);
+	vm.runInContext(fs.readFileSync(path.join(__dirname, '../../var/www/html/javascript/learning-streak.js'), 'utf8'), context);
+	return {badges: badges, items: items, practised: () => context.LearningStreak.practised()};
+}
+
+test('a language holding a string or an object instead of dates mounts as no streak yet', () => {
+	['{"German":"bad"}', '{"German":{}}'].forEach((stored) => {
+		const page = mounted(stored, ['German']);
+		assert.strictEqual(page.badges[0].hidden, false);
+		assert.strictEqual(page.badges[0].parts['.learning-streak-days'].textContent, 'No streak yet');
+		page.practised();
+		assert.deepStrictEqual(Object.keys(JSON.parse(page.items['earthfluent-practice'])), ['German']);
+		assert.strictEqual(page.badges[0].parts['.learning-streak-days'].textContent, '1 day in a row');
+	});
+});
+
+test('an array at the root is thrown away, and the next practice day is still recorded', () => {
+	const page = mounted('[]', ['German']);
+	page.practised();
+	const saved = JSON.parse(page.items['earthfluent-practice']);
+	assert.strictEqual(Array.isArray(saved), false);
+	assert.strictEqual(saved.German.length, 1);
+});
+
+test('one corrupt language does not cost another its days, and stray entries among dates are dropped', () => {
+	const page = mounted('{"German":{},"spanish":["2026-12-20",5,"nonsense",null]}', ['German']);
+	page.practised();
+	const saved = JSON.parse(page.items['earthfluent-practice']);
+	assert.deepStrictEqual(saved.spanish, ['2026-12-20']);
+	assert.strictEqual(saved.German.length, 1);
+	assert.deepStrictEqual(s.clean([]), {});
+	assert.deepStrictEqual(s.clean(null), {});
+	assert.deepStrictEqual(s.clean({a: 'bad', b: {}, c: ['2026-12-22', 7]}), {c: ['2026-12-22']});
+});

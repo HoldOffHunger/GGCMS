@@ -81,6 +81,24 @@
 		return kept;
 	}
 
+		// What storage holds, kept only as an object of language to "2026-12-22" dates. An array or anything else at the
+		// root, a language holding something other than a list, and anything in a list that isn't a date are dropped,
+		// so corrupt but valid JSON never throws and the next practice day is still recorded.
+	function clean(all) {
+		var kept = {};
+		if(!all || typeof all !== 'object' || Array.isArray(all)) {
+			return kept;
+		}
+		Object.keys(all).forEach(function(language) {
+			if(Array.isArray(all[language])) {
+				kept[language] = all[language].filter(function(key) {
+					return typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key);
+				});
+			}
+		});
+		return kept;
+	}
+
 	function goalOf(value) {
 		var goal = parseInt(value, 10);
 		return goal >= 1 && goal <= 7 ? goal : DEFAULT_GOAL;
@@ -99,7 +117,7 @@
 	}
 
 	var api = {
-		dayKey: dayKey, addDays: addDays, streak: streak, thisWeek: thisWeek, record: record,
+		dayKey: dayKey, addDays: addDays, streak: streak, thisWeek: thisWeek, record: record, clean: clean,
 		goalOf: goalOf, streakLine: streakLine, weekLine: weekLine
 	};
 
@@ -123,8 +141,7 @@
 
 	function load(store) {
 		try {
-			var all = JSON.parse(store.getItem(STORE) || '{}');
-			return all && typeof all === 'object' ? all : {};
+			return clean(JSON.parse(store.getItem(STORE) || '{}'));
 		} catch(error) {
 			return {};
 		}
