@@ -7,6 +7,16 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 21
+
+- The importer's blank guard now protects a new child record. A row adding a
+  Description with `CurrentBlank_Description_Description` set was added
+  beside a description already there, because a new record's guards were
+  never read; such a row is now skipped when the entry has a record of that
+  kind with the field filled. Found preparing October's 4,853 RevoltLib
+  descriptions for the warm, where a dry run would have given entry 105 a
+  second one (J-829).
+
 ## 2026, December 19
 
 - Every value now reaches its query bound, or cast to an integer on the line

@@ -1100,8 +1100,13 @@ file's own, never stored), then title beneath the same parent, so five rows
 with one identifier are one entry with five tags. A new entry is filed by
 `Entry_ParentPath`, `Assignment_Parentid` or another row's
 `Entry_ParentIdentifier`. `Current_<header>` guards an update with the value
-the field must still have. A header nobody knows refuses the whole file, by
-name.
+the field must still have; `CurrentBlank_<header>` of `Y` guards it as still
+empty. On a row adding a new child record (no `Description_id`), a
+`CurrentBlank_` guard skips the row if the entry already has a record of
+that kind with the field filled, so a description is never added beside one
+already there; a `Current_` guard with a value is an error there, since a
+new record has no current value. A header nobody knows refuses the whole
+file, by name.
 
 **Running it twice is safe.** A new entry whose parent already has one titled
 alike is skipped and its twin named, and the twin then answers for the row's

@@ -866,6 +866,26 @@
 							continue;
 						}
 
+							//  J-829: a new record has no value of its own to guard, so its CurrentBlank_ guard asks that none of the entry's
+							//  records of this kind has the field filled: a description is never added beside one already there. Until
+							//  21 Dec 2026 a new record's guards were never read, and the guard made for filling blanks let a second through.
+
+						foreach($record['guards'] as $parameter => $expected) {
+							$field = $this->ImportFieldName(['variablename'=>$variable_name, 'parameter'=>$parameter]);
+
+							if($expected !== '') {
+								return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Error', 'detail'=>'Current_' . $formal . '_' . $field . ' needs the ' . $formal . '\'s id: a new record has no current value to match. To add one only where none is filled, use CurrentBlank_' . $formal . '_' . $field . '.']);
+							}
+
+							foreach(isset($records[$variable_name]) ? $records[$variable_name] : [] as $existing) {
+								$live = isset($existing[$field]) ? trim((string)$existing[$field]) : '';
+
+								if($live !== '') {
+									return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Skipped', 'detail'=>'Entry ' . $group['entryid'] . ' already has ' . $formal . ' ' . $existing['id'] . ' with ' . $field . ' "' . $live . '", and CurrentBlank_' . $formal . '_' . $field . ' asks that it has none.']);
+								}
+							}
+						}
+
 						if($this->ImportRecordAlreadyThere(['records'=>$records[$variable_name], 'record'=>$record, 'variablename'=>$variable_name])) {
 							$details[] = 'Entry ' . $group['entryid'] . ' already has ' . $this->ImportRecordDescription(['variablename'=>$variable_name, 'record'=>$record]) . '; not added again.';
 							continue;

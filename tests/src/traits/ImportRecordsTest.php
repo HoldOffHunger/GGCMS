@@ -129,6 +129,28 @@
 			$this->assertSame('A Fragment', $empty['post']['Subtitle']);
 		}
 
+			// J-829: a new record's CurrentBlank_ guard asks that the entry has no such record with that field filled, so a
+			// description is never added beside one already there; a new record has no current value for a Current_ guard
+		public function testABlankGuardOnANewRecordSkipsAnEntryThatAlreadyHasOne() {
+			$subject = $this->subject();
+			$rows = $this->rows($subject, 'Entry', ['Entry_id', 'CurrentBlank_Description_Description', 'Description_Description'], [['12', 'Y', 'Tells how it ends.']]);
+			$group = ['entryid'=>'12', 'rows'=>[0], 'entryguards'=>[]];
+			foreach([
+				[[['id'=>'5', 'Description'=>'Written by hand']], 'Skipped'],
+				[[], 'New record'],
+				[[['id'=>'5', 'Description'=>"  \n"]], 'New record'],
+			] as [$descriptions, $outcome]) {
+				$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>$descriptions]];
+				$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+				$this->assertSame($outcome, $result['rows'][0]['outcome']);
+			}
+
+			$rows = $this->rows($subject, 'Entry', ['Entry_id', 'Current_Description_Description', 'Description_Description'], [['12', 'Old', 'New']]);
+			$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>[]]];
+			$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+			$this->assertSame('Error', $result['rows'][0]['outcome']);
+		}
+
 		public function testCurrentGuardsFollowTheFilesWhitespaceRules() {
 			$subject = $this->subject();
 			$headers = ['Entry_id', 'Current_Entry_Title', 'TextBody_id', 'Current_TextBody_Text', 'TextBody_Text'];
