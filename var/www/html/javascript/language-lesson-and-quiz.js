@@ -64,6 +64,9 @@ $(document).ready(function(event){
 				$('.choose-answer').prop('disabled', true);
 				$('#start-quiz').prop('disabled', false);
 				$('.gsc-clear-button').click();
+				if(window.ResumeLesson) {
+					window.ResumeLesson.finished();	// J-274: a finished quiz moves the learner's place on to the next lesson
+				}
 				if(timeout) {
 					clearTimeout(timeout);
 				}

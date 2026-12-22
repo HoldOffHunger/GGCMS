@@ -7,6 +7,14 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 22
+
+- EarthFluent keeps the learner's place in each language on their own
+  device: the last lesson opened, moved on to the next once its quiz is
+  finished. The front page and each language's page offer "Carry on where
+  you left off" with a button to clear it; the cached pages stay the same
+  for everyone (J-274).
+
 ## 2026, December 19
 
 - Every value now reaches its query bound, or cast to an integer on the line
