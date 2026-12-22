@@ -7,6 +7,18 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 21
+
+- `add_code_reservations.php` adds `EntryCodeReservation` rows from a file, so
+  an old address that never passed through the belt leads to its entry (J-249).
+  Of RevoltLib's 3,106 no-referrer 404s in J-249's week, most were old codes
+  that already had reservations but couldn't be found until J-554 looked up the
+  decoded path; those work now. Of the 303 still 404 on int, 53 were placed by
+  walking each old path piece by piece under the entry the pieces before it led
+  to, plus four busy ones matched by title by hand. The rest are scanners,
+  chapters that no longer exist under their book, and paths crawlers glued
+  onto unrelated pages.
+
 ## 2026, December 19
 
 - `show_common_404s.php` lists the 404s people hit, with scanners taken out

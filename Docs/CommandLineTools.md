@@ -771,6 +771,7 @@ shown as `-`, not guessed.
 | `apply_translation_review.php` | Applies reviewed translation corrections to `EntryTranslation` |
 | `apply_spellcheck_fixes.php` | Applies reviewed AI Workers spellcheck fixes to `TextBody` |
 | `modify_entry.php` | Drives `modify.php` from a shell — creates and edits entries |
+| `add_code_reservations.php` | Adds `EntryCodeReservation` rows from a file, so old addresses that never passed through the belt lead to their entries |
 | `import_academic_references.php` | Imports the reference worker's citations into `AcademicReference` |
 | `import_entries.php` | Drives `importer.php` from a shell -- new entries, changes and deletions from a file, with a report of every row |
 | `transfer_entry.php` | Drives `transfer.php` from a shell -- moves one entry, with everything beneath it, and reserves its old paths |
@@ -868,6 +869,38 @@ Each text is written once, with `WordCount` and `CharacterCount` set the way
 `modify.php` sets them. After `--apply` every line attempted is marked `shipped
 <date>` or `skipped: <reason>` in the store, and the page cache is flushed for
 both hostnames, as above.
+
+#### `add_code_reservations.php`
+
+```bash
+add_code_reservations.php revoltlib.com --reservations=reservations-revoltlib.tsv --limit=0
+add_code_reservations.php revoltlib.com --reservations=reservations-revoltlib.tsv --limit=0 --apply --keep-cache
+```
+
+Dry by default, twenty rows by default (`--limit=0` for every row). The belt
+writes a reservation only as a side effect of changing an entry's code: its old
+code, and the old path of it and each child. An old address that never passed
+through the belt (RevoltLib's old URL style, or a chapter whose book was renamed
+before children were reserved too) has nothing to lead it anywhere, so it 404s.
+This writes the row the belt would have written: `Entryid`, `Assignmentid`,
+`Code`, with both dates stamped.
+
+The file is tab-separated with a header naming `Entryid` and `Code`, and
+optionally `Assignmentid` (needed only when the entry has more than one place).
+A code is the old path decoded and without its leading slash,
+`anarchism/notes-[feb-1887]`; a script on the end is dropped. Each row is one of:
+
+| Outcome | Means |
+|---|---|
+| `insert` | written with `--apply` |
+| `same` | already reserved for this entry; a second run is all `same` |
+| `taken` | reserved for another entry; never moved |
+| `live` | a bare code that is some entry's current code, which the matching-code redirect already answers |
+| `repeated`, `bad code`, `no entry`, `no assignment`, `which assignment` | refused, and said |
+
+No page changes, so the page cache is never flushed, and `--keep-cache` is
+accepted but does nothing. Every id written is printed, so a run can be undone row
+for row. J-249 made it for RevoltLib's old addresses.
 
 #### `import_academic_references.php`
 
