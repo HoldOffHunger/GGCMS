@@ -262,6 +262,37 @@
 		public function IndexPullChildRecordStats() {
 			return FALSE;
 		}
+
+			/*
+				A collection's index page (J-256).  Each is off, which is the
+				page as it was; a site turns on the ones it wants.
+
+				IndexSectionCounts()      each random section says how many
+				                          there are in all: "8,118 texts"
+				IndexTagMinimumCount()    the Tagged section leaves out a tag on
+				                          fewer entries than this; 0 shows all
+				IndexRandomNewestFirst()  the entries drawn at random are
+				                          listed newest first, by when added
+				IndexEventDateAuthors()   a work's date names its author:
+				                          "Publication of Anarchy, by Errico
+				                          Malatesta."
+			*/
+
+		public function IndexSectionCounts() {
+			return FALSE;
+		}
+
+		public function IndexTagMinimumCount() {
+			return 0;
+		}
+
+		public function IndexRandomNewestFirst() {
+			return FALSE;
+		}
+
+		public function IndexEventDateAuthors() {
+			return FALSE;
+		}
 		
 			/* MaxParentGrammarControlDepth()
 			
