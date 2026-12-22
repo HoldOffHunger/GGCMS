@@ -66,6 +66,9 @@ $(document).ready(function(event){
 			clearTimeout(timeout);
 		}
 		$('#replay-missed').remove();
+		if(window.LearningStreak && !replaying) {
+			window.LearningStreak.practised();	// J-634: a finished quiz counts today
+		}
 		var replay = window.QuizReplay;
 		if(replay && record) {
 			if(replaying) {
