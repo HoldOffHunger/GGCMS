@@ -43,6 +43,75 @@ $(document).ready(function(event){
 	
 	var timeout;
 	var delay = 5000;	// 5 seconds
+
+		// J-633: which questions were missed on the first try, and the replay of just those (quiz-replay.js)
+	var record = null;
+	var replaying = false;
+	var replaymissed = {};
+
+	function askQuestion(index) {
+		$('#current-question-number').html(index + 1);
+		var searchterm = quizquestions[index];
+		if(quizquestionsextrasearchterms[index]) {
+			searchterm += ' ' + quizquestionsextrasearchterms[index];
+		}
+		showSearch(searchterm);
+	}
+
+	function finishQuiz() {
+		$('.choose-answer').prop('disabled', true);
+		$('#start-quiz').prop('disabled', false);
+		$('.gsc-clear-button').click();
+		if(timeout) {
+			clearTimeout(timeout);
+		}
+		$('#replay-missed').remove();
+		var replay = window.QuizReplay;
+		if(replay && record) {
+			if(replaying) {
+				var fixed = 0;
+				for(var i = 0; i < quizquestions.length; i++) {
+					if(!replaymissed[i]) {
+						fixed++;
+					}
+				}
+				replaying = false;
+				$('#error-message').html(replay.resultsLine(record, fixed));
+				return;
+			}
+			var missed = record.missedIndexes();
+			$('#error-message').html(replay.resultsLine(record) + (missed.length ? '' : ' Nothing to go over.'));
+			if(missed.length) {
+				$('<button id="replay-missed" type="button" class="border-2px font-family-arial font-size-150percent"></button>')
+					.text(replay.replayLabel(missed.length))
+					.insertAfter('#message-container')
+					.click(function() {
+						startReplay();
+					});
+				return;
+			}
+			return;
+		}
+		timeout = setTimeout(function() {
+			$('#answer-results-container').hide();
+		}, delay);
+	}
+
+	function startReplay() {
+		var set = window.QuizReplay.replaySet(record.firstquestions, record.firstextras, record.missedIndexes(), shuffled);
+		$('#replay-missed').remove();
+		replaying = true;
+		replaymissed = {};
+		quizquestions = set.map(function(item) { return item.question; });
+		quizquestionsextrasearchterms = set.map(function(item) { return item.extra; });
+		questionindex = 0;
+		$('#start-quiz').prop('disabled', true);
+		$('.choose-answer').prop('disabled', false);
+		$('#total-question-count').html(quizquestions.length);
+		$('#message-container').removeClass('is-right is-wrong');
+		$('#error-message').html('Going over the ones you missed');
+		askQuestion(0);
+	}
 	
 	$('.choose-answer').click(function(e) {
 		if($(this).prop('disabled')) {
@@ -61,34 +130,20 @@ $(document).ready(function(event){
 			questionindex++;
 			if(quizquestions.length < (questionindex + 1))
 			{
-				$('.choose-answer').prop('disabled', true);
-				$('#start-quiz').prop('disabled', false);
-				$('.gsc-clear-button').click();
-				if(timeout) {
-					clearTimeout(timeout);
-				}
-				timeout = setTimeout(function() {
-					$('#answer-results-container').hide();
-				}, delay);
+				finishQuiz();
 			}
 			else
 			{
-				quizquestion = quizquestions[questionindex];
-				$('#current-question-number').html(questionindex + 1);
-				
-				searchterm = quizquestion;
-				
-				if(quizquestionsextrasearchterms[questionindex])
-				{	
-					quizquestionextra = quizquestionsextrasearchterms[questionindex];
-					searchterm +=  ' ' + quizquestionextra;
-				}
-				
-				showSearch(searchterm);
+				askQuestion(questionindex);
 			}
 		}
 		else
 		{
+			if(replaying) {
+				replaymissed[questionindex] = true;
+			} else if(record) {
+				record.wrong(questionindex);
+			}
 			$('#error-message').html('Incorrect.');
 			$('#message-container').removeClass('is-right').addClass('is-wrong');
 		}
@@ -120,10 +175,14 @@ $(document).ready(function(event){
 			clearTimeout(timeout);
 		}
 		$('#answer-results-container').hide();
+		$('#replay-missed').remove();
+		replaying = false;
 		$(this).prop('disabled', true);
 		$('.choose-answer').prop('disabled', false);
 		
 		questionindex = 0;
+		quizquestions = [];
+		quizquestionsextrasearchterms = [];
 		quizquestionelements = shuffled($('.quiz-question').toArray());
 		
 		for(i = 0; i < quizquestionelements.length; i++)
@@ -144,6 +203,12 @@ $(document).ready(function(event){
 			}
 		}
 		
+		if(window.QuizReplay) {
+			record = new window.QuizReplay.QuizRecord(quizquestions.length);
+			record.firstquestions = quizquestions.slice();
+			record.firstextras = quizquestionsextrasearchterms.slice();
+		}
+
 		$('#total-question-count').html(quizquestions.length);
 		$('#current-question-number').html('1');
 		
