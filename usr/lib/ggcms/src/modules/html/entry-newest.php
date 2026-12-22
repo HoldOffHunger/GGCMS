@@ -100,14 +100,30 @@
 			$entry = $args['entry'];
 
 			$codes = [];
+			$last_parent = NULL;
 
 			foreach(($entry['parents'] ?? NULL) ?: [] as $parent) {
 				if(isset($parent['Code']) && $parent['Code'] !== '') {
 					$codes[] = $parent['Code'];
+					$last_parent = $parent;
 				}
 			}
 
-			if(end($codes) !== $entry['Code']) {
+				/*
+					Whether the parents already end with the entry is a question of
+					identity, not of code: a child may share its parent's code
+					("history/history/"), and when the parents leave the child out,
+					comparing codes alone linked it to its parent.  The code is only
+					the fallback for a record with no id.
+				*/
+
+			if(isset($last_parent['id'], $entry['id'])) {
+				$ends_with_entry = (string)$last_parent['id'] === (string)$entry['id'];
+			} else {
+				$ends_with_entry = $last_parent && $last_parent['Code'] === $entry['Code'];
+			}
+
+			if(!$ends_with_entry) {
 				$codes[] = $entry['Code'];
 			}
 

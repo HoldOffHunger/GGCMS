@@ -48,6 +48,12 @@
 			$this->assertSame('people/william-ralston/', $this->module()->EntryPath(['entry'=>$entry]));
 		}
 
+		public function testAChildSharingItsParentsCodeIsNotTakenForTheParent() {
+			$entry = ['id'=>9, 'Code'=>'history', 'parents'=>[['id'=>5, 'Code'=>'history']]];
+
+			$this->assertSame('history/history/', $this->module()->EntryPath(['entry'=>$entry]));
+		}
+
 		public function testAnEntryWithNoParentsIsItsOwnPath() {
 			$this->assertSame('about/', $this->module()->EntryPath(['entry'=>['id'=>3, 'Code'=>'about', 'parents'=>NULL]]));
 		}
