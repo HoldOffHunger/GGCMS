@@ -140,7 +140,7 @@
 				$this->assertSame([535, 'Chapter 0000000005', 'Chapter 0000000005', 'Chapter 5'], $query['recordvalues']);
 			}
 
-				// With no sort keys -- every EarthFluent lesson -- ListTitle decides, as it did.
+				// With no sort keys -- a course of lessons, say -- ListTitle decides, as it did.
 
 			$rows = [];
 
