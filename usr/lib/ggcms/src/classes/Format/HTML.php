@@ -1091,8 +1091,9 @@
 				$displayed = 1;
 			}
 			
-			if(($this->script->entry['image'] && $this->script->entry['image'][0])) {
-				$image = $this->script->entry['image'][0];
+			$image = $this->StartHTML_Head_FaviconInformation_OpenGraphImage();
+
+			if($image) {
 				print("\t" . '<meta property="og:image" content="');
 				print($primary_domain);
 				print('/image/');
@@ -1112,6 +1113,38 @@
 			}
 		}
 		
+			/*
+				The picture a link to the page shows: the entry's first, or,
+				where the site's view globals ask for it (EntryPage_ParentImage,
+				J-259), its parent's first when it has none -- a chapter shows
+				its book's cover rather than nothing.
+			*/
+
+			// StartHTML_Head_FaviconInformation_OpenGraphImage()
+			// Tests: HTMLTest::testStartHTML_Head_FaviconInformation_OpenGraphImage()
+			// Test file: tests/src/classes/Format/HTMLTest.php
+		public function StartHTML_Head_FaviconInformation_OpenGraphImage() {
+			$entry = $this->script->entry ?? NULL;
+
+			if($entry && !empty($entry['image']) && !empty($entry['image'][0])) {
+				return $entry['image'][0];
+			}
+
+			$script_globals = $this->handler->abstractglobals->script ?? NULL;
+
+			if(!is_object($script_globals) || !method_exists($script_globals, 'EntryPage_ParentImage') || !$script_globals->EntryPage_ParentImage()) {
+				return NULL;
+			}
+
+			$parent = $this->script->parent ?? NULL;
+
+			if($entry && $parent && !empty($parent['image']) && !empty($parent['image'][0]) && !empty($parent['image'][0]['id'])) {
+				return $parent['image'][0];
+			}
+
+			return NULL;
+		}
+
 		public function StartHTML_Head_CSSandJavascript() {
 			$this->StartHTML_Head_CSS();
 			$this->script->HTMLHeadDisplayExtra_CSS();
