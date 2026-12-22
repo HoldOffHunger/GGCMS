@@ -7,6 +7,18 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 22
+
+- A plain address inside a link is no longer linked a second time.
+  `HyperlinkizeText()` knew when it was inside a tag, but not when it was
+  between `<a href>` and `</a>`, so a link whose words were an address got
+  another link nested in it, and the reader followed the inner one. On
+  CopyleftLicense that was 95 links on 55 pages, several of them dead
+  addresses J-549 had pointed at archive.org copies to no effect. An address
+  in a bare `<a>`, with no href, is still linked. The same loop also skipped
+  the character that ended an address, so a tag straight after one wasn't
+  seen as a tag, and an address in its attributes could be linked (J-854).
+
 ## 2026, December 19
 
 - Every value now reaches its query bound, or cast to an integer on the line

@@ -252,6 +252,11 @@
 								
 							$hyperlinkized_text_length = strlen($hyperlinkized_text);
 						}
+						
+							// Read the Ending Character Again: a "<" Here Opens a Tag
+							// -----------------------------------------------------
+						
+						$i_parse_text--;
 					} else {
 							// Increment URL Size
 							// -----------------------------------------------------
@@ -264,6 +269,16 @@
 						
 						if($current_testing_characters_1 === '<') {
 							$inside_html = 1;
+							
+								// Step Over What Is Already Inside a Link
+								// -----------------------------------------------------
+							
+							$link_contents_end = $this->HyperlinkizeText_LinkContentsEnd(['text'=>$hyperlinkized_text, 'position'=>$i_parse_text]);
+							
+							if($link_contents_end !== FALSE) {
+								$i_parse_text = $link_contents_end;
+								$inside_html = 0;
+							}
 						}
 					} else {
 						$current_testing_characters_1 = strtolower(substr($hyperlinkized_text, $i_parse_text, 1));
@@ -305,6 +320,38 @@
 			}
 			
 			return $hyperlinkized_text;
+		}
+		
+			/*
+				Where the contents of the link opening at this position end: at
+				its </a>, or at the next <a>, which closes it in a browser.  An
+				address in there must not be linked again; the reader would
+				follow the inner link, not the one the text gives.  FALSE for
+				anything but an <a> with an href, so an address in a bare <a>
+				is still linked, and for a link that is never closed.
+			*/
+		
+		private function HyperlinkizeText_LinkContentsEnd($args) {
+			$opening_tag = <<<'REGEX'
+~\G<a(?=\s)(?:[^"'>]++|"[^"]*+"|'[^']*+')*+>~i
+REGEX;
+			
+			if(!preg_match($opening_tag, $args['text'], $tag, 0, $args['position'])) {
+				return FALSE;
+			}
+			
+				// Quoted values out first, so only an attribute's own name counts
+			$attribute_names = preg_replace('~"[^"]*"|\'[^\']*\'~', '""', $tag[0]);
+			
+			if(!preg_match('~\shref\s*=~i', $attribute_names)) {
+				return FALSE;
+			}
+			
+			if(!preg_match('~</?a(?=[\s>])~i', $args['text'], $end, PREG_OFFSET_CAPTURE, $args['position'] + strlen($tag[0]))) {
+				return FALSE;
+			}
+			
+			return $end[0][1] - 1;
 		}
 		
 			// Head Data
