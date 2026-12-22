@@ -45,6 +45,12 @@
 			return $this->chosen;
 		}
 
+		public $entryids = [50, 1317, 1359];
+
+		public function GetExistingEntryids($args) {
+			return array_values(array_intersect($this->entryids, $args['ids']));
+		}
+
 		public function DeleteRecords($args) {
 			$this->deleted[] = $args;
 
@@ -323,6 +329,81 @@
 			$this->assertSame('40320', $written[1]['Recordid']);
 			$this->assertSame('rhyme', $written[1]['OldValue']);
 			$this->assertSame(7, $written[1]['Userid']);
+		}
+
+			/*
+				entry_unset has the associations just posted by the time Backup
+				runs, for the author's name in a new code, so until December
+				2026 neither a changed association nor a deleted one was filed.
+			*/
+		public function testAssociationsAreFiledFromWhatTheyWere() {
+			$subject = $this->backup();
+			$subject->orm = new class extends ChangeRecordsTestDatabase {
+				public function GetStandardEntryRecordTypes() {
+					return ['Association'=>'association'];
+				}
+			};
+			$subject->db_access_object = $subject->orm;
+
+			$posted = [
+				['id'=>'8', 'ChosenEntryid'=>'13', 'Type'=>'Role', 'SubType'=>'Author'],
+				['id'=>'9', 'ChosenEntryid'=>'', 'Type'=>'', 'SubType'=>''],
+			];
+
+			$subject->entry = ['id'=>'50', 'Title'=>'Poetry', 'Code'=>'poetry'];
+			$subject->entry_unset = ['id'=>'50', 'Title'=>'Poetry', 'Code'=>'poetry', 'association'=>$posted];
+			$subject->association_unset = [
+				['id'=>'8', 'ChosenEntryid'=>'12', 'Type'=>'Role', 'SubType'=>'Author'],
+				['id'=>'9', 'ChosenEntryid'=>'1317', 'Type'=>'Recommendation', 'SubType'=>'1'],
+			];
+			$subject->association = $posted;
+
+			$this->assertTrue($subject->BackupOldRecord());
+
+			$written = $subject->db_access_object->written;
+			$this->assertCount(2, $written);
+			$this->assertSame(['Association', 'ChosenEntryid', '12'], [$written[0]['RecordType'], $written[0]['RecordField'], $written[0]['OldValue']]);
+			$this->assertSame(['Association', '*'], [$written[1]['RecordType'], $written[1]['RecordField']]);
+			$this->assertSame('Recommendation', json_decode($written[1]['OldValue'], TRUE)['Type'], 'enough to put it back');
+		}
+
+			// The Validate stage: what an entry recommends
+			// -----------------------------------------------
+
+		public function recommending($chosen_ids, $args = []) {
+			$subject = $this->backup();
+			$subject->handler = (object)['desired_action'=>$args['action'] ?? 'Update'];
+			$subject->entry_unset = ['id'=>'50'];
+			$subject->import_unmade_recommendations = $args['unmade'] ?? 0;
+			$subject->association = [['ChosenEntryid'=>'999', 'Type'=>'Role', 'SubType'=>'Author']];
+
+			foreach($chosen_ids as $chosen_id) {
+				$subject->association[] = ['ChosenEntryid'=>$chosen_id, 'Type'=>$args['type'] ?? 'Recommendation', 'SubType'=>''];
+			}
+
+			return [$subject->ValidateRecordForSaving_Association_Recommendations(), array_column($subject->errors, 0)];
+		}
+
+		public function testARecommendationNamesAnotherEntryOfTheSite() {
+			$this->load('importer');
+
+			$this->assertSame([TRUE, []], $this->recommending([]));
+			$this->assertSame([TRUE, []], $this->recommending(['1317', 1359]));
+			$this->assertSame([TRUE, []], $this->recommending(['']), 'a row emptied to remove it');
+
+			$this->assertSame([FALSE, ['An entry may not recommend itself (Entry 50).']], $this->recommending(['50']));
+			$this->assertSame([FALSE, ['An entry may not recommend itself (Entry 50).']], $this->recommending(['1317', '050']), 'the second of two');
+			$this->assertSame([TRUE, []], $this->recommending(['50'], ['action'=>'Save']), 'a new entry may recommend the one it is filed under');
+
+			$this->assertSame([FALSE, ['There is no Entry 7777 on this site to recommend.']], $this->recommending(['1317', '7777']));
+			$this->assertSame([FALSE, ['An entry may not recommend itself (Entry 50).']], $this->recommending(['50'], ['type'=>'recommendation']), 'in any case');
+			$this->assertFalse($this->recommending(['/anarchism/sabotage/'])[0]);
+			$this->assertFalse($this->recommending(['-5'])[0]);
+
+				// The belt says how many 0s stand for entries a preview has yet to make; no other passes
+			$this->assertFalse($this->recommending(['0'])[0]);
+			$this->assertTrue($this->recommending(['0'], ['unmade'=>1])[0]);
+			$this->assertFalse($this->recommending(['0', '0'], ['unmade'=>1])[0]);
 		}
 
 			// A removed record usually comes back as a blank row wearing its id, which Remove then deletes: still a deletion

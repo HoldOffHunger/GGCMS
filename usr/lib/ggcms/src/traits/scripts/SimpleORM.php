@@ -711,6 +711,47 @@
 			return $entries;
 		}
 		
+			// GetRecommendedEntries()
+			// Tests: ReadNextTest::testGetRecommendedEntries()
+			// Test file: tests/src/modules/html/ReadNextTest.php
+			/*
+				The entries an entry recommends, in its order: published ones
+				that can be reached, each once, never the entry itself nor the
+				one the reader is on ('except').  Each comes with its author, its
+				pictures and its 'parents', as a list's entries do.
+			*/
+
+		public function GetRecommendedEntries($args) {
+			$entry = $args['entry'];
+			$max = $args['max'];
+
+			$ids = array_map('intval', array_column($entry['recommendation'] ?? [], 'ChosenEntryid'));
+			$ids = array_values(array_diff(array_unique($ids), [0, (int)$entry['id'], (int)($args['except'] ?? 0)]));
+
+			if(!count($ids)) {
+				return [];
+			}
+
+			$found = $this->GetRecordsAndChildren(['ids'=>$ids]);
+			$entries = [];
+
+			foreach($ids as $id) {
+				if(isset($found[$id])) {
+					$entries[] = $found[$id];
+				}
+			}
+
+			if(!count($entries)) {
+				return [];
+			}
+
+			$entries = array_filter($this->GetEntriesParents(['entries'=>$entries]), function($recommended) {
+				return !empty($recommended['id']) && !empty($recommended['parents']);
+			});
+
+			return $this->SetAssociationRecordsForEntries(['entries'=>array_slice(array_values($entries), 0, $max)]);
+		}
+
 		public function SetAssociationRecords() {
 			$associations = $this->entry['association'];
 			if($associations && is_array($associations)) {
@@ -1006,7 +1047,7 @@
 				return FALSE;
 			}
 			
-			$sql = 'SELECT * FROM Association WHERE Entryid IN(' . implode(',', array_fill(0, $entry_ids_count, '?')) . ')';
+			$sql = 'SELECT * FROM Association WHERE Entryid IN(' . implode(',', array_fill(0, $entry_ids_count, '?')) . ') AND ' . AssociationTypes::CreditsSQL(['table'=>'Association']);
 			$associations = $this->handler->db_access->RunQuery([
 				'sql'=>$sql,
 				'args'=>$entry_ids,
@@ -3357,6 +3398,20 @@
 				if(!$this->$child_record_type || !count($this->$child_record_type)) {
 					$this->$child_record_type = [];
 				}
+			}
+
+				/*
+					The one reader that wants both: what is edited, imported,
+					backed up and saved is every association the entry has, in
+					the order the table gives them.  Left out here, a save would
+					delete the recommendations as records the form no longer
+					carries (J-46).
+				*/
+
+			if(!empty($child_records[0]['recommendation'])) {
+				$this->association = array_merge($this->association, $child_records[0]['recommendation']);
+
+				usort($this->association, function($a, $b) { return (int)$a['id'] <=> (int)$b['id']; });
 			}
 		}
 		

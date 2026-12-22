@@ -49,6 +49,7 @@
 			'Database/Time',
 			'Database/TimeMySQL',
 			'Database/RecordSelect',
+			'Database/AssociationTypes',
 			'Database/ORM',
 			
 					// Development

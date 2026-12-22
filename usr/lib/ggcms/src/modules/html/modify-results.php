@@ -56,7 +56,7 @@
 			$titles = is_string($titles_param) ? json_decode($titles_param, TRUE) : [];
 			$rows = [];
 
-			foreach((array)$this->that->association as $association) {
+			foreach(AssociationTypes::Credits(['associations'=>(array)$this->that->association]) as $association) {		# an author is worth using again on the next entry; what this one recommends is not
 				$chosen_id = (int)($association['ChosenEntryid'] ?? 0);
 				if($chosen_id <= 0) {
 					continue;

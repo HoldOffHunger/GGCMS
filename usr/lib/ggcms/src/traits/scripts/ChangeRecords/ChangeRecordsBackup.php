@@ -55,6 +55,18 @@
 				if($child_record_type === 'entry') {
 					$records = [$this->entry_unset];
 				}
+
+					/*
+						entry_unset holds the associations just posted, for the
+						author's name in a new code, so comparing with it found
+						nothing: no association changed or deleted by an update
+						was ever filed (J-46).  What was there before the post
+						is association_unset.
+					*/
+
+				if($child_record_type === 'association') {
+					$records = $this->association_unset;
+				}
 				$fields = $primary_record_fields[$formal_type];
 
 				$changed_records = $this->DetectChangedRecords([

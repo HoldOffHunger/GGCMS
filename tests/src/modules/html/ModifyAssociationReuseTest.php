@@ -46,6 +46,64 @@
 				['ChosenEntryid'=>'37', 'Title'=>'Translator Name', 'Type'=>'Role', 'SubType'=>'Translator'],
 			], json_decode(substr($output, strpos($output, '>') + 1, -strlen('</script>')), TRUE));
 		}
+
+			// What was recommended for the last entry is not offered again for the next
+		public function testSavedAssociationsLeaveOutRecommendations() {
+			$module = $this->newWithoutConstructor(['class'=>'module_modifyresults']);
+			$module->that = new class {
+				public $association = [
+					['ChosenEntryid'=>51, 'Type'=>'Recommendation', 'SubType'=>'1'],
+					['ChosenEntryid'=>12, 'entry'=>['Title'=>'Author'], 'Type'=>'Role', 'SubType'=>'Author'],
+				];
+
+				public function Param($parameter) {
+					return '{}';
+				}
+			};
+
+			ob_start();
+			$module->DisplaySavedAssociations();
+			$output = ob_get_clean();
+
+			$this->assertStringContainsString('"12"', $output);
+			$this->assertStringNotContainsString('Recommendation', $output);
+		}
+
+			// A choice of people has no text in it, so a recommendation's row holds its id instead, and a save keeps it
+		public function testARecommendationsRowKeepsItsEntry() {
+			$module = $this->newWithoutConstructor(['class'=>'module_modifyassociation']);
+			$module->that = new class {
+				public $chosen = [];
+
+				public function showAssociationRawIds() {
+					return FALSE;
+				}
+
+				public function displayAssociations($args) {
+					$this->chosen[] = $args['selected'] ?? NULL;
+				}
+			};
+			$module->form = new class {
+				public $fields = [];
+
+				public function DisplayFormField($args) {
+					$this->fields[] = $args;
+				}
+			};
+
+			ob_start();
+			$module->DisplayChosenEntry(['mode'=>'row', 'record'=>['ChosenEntryid'=>'1317', 'Type'=>'Recommendation', 'SubType'=>'1']]);
+			$this->assertSame('', ob_get_clean());
+			$this->assertSame('1317', $module->form->fields[0]['value']);
+			$this->assertSame([], $module->that->chosen);
+
+			ob_start();
+			$module->DisplayChosenEntry(['mode'=>'row', 'record'=>['ChosenEntryid'=>'12', 'Type'=>'Role', 'SubType'=>'Author']]);
+			$module->DisplayChosenEntry(['mode'=>'blank', 'record'=>NULL]);
+			$this->assertStringContainsString('<select', ob_get_clean());
+			$this->assertSame(['12', NULL], $module->that->chosen);
+			$this->assertCount(1, $module->form->fields);
+		}
 	}
 
 ?>

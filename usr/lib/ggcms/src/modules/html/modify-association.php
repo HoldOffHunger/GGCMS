@@ -56,6 +56,20 @@
 			return TRUE;
 		}
 
+			// IsRecommendation()
+			// Tests: ModifyAssociationReuseTest::testARecommendationsRowKeepsItsEntry()
+			// Test file: tests/src/modules/html/ModifyAssociationReuseTest.php
+			/*
+				What an entry recommends may be any entry, and the list of
+				choices is the people's or the artists'.  Shown as a choice it
+				was not among them, so "(none)" was selected and a save lost it.
+				Its row takes the id instead.
+			*/
+
+		public function IsRecommendation($args) {
+			return $args['mode'] === 'row' && AssociationTypes::IsRecommendation(['association'=>$args['record']]);
+		}
+
 			// Add's blank choice is marked for the Replicate button to fill.
 
 		public function DisplayChosenEntry($args) {
@@ -63,7 +77,7 @@
 			$name = $this->Name(['name'=>'ChosenEntryid', 'mode'=>$mode]);
 			$class = $this->adding && $mode === 'blank' ? 'ChosenEntryid' : NULL;
 
-			if($this->that->showAssociationRawIds()) {
+			if($this->that->showAssociationRawIds() || $this->IsRecommendation($args)) {
 				$id_args = ['type'=>'text', 'name'=>$name, 'size'=>40, 'maxlength'=>255, 'class'=>$class];
 
 				if($mode === 'row') {

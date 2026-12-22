@@ -1,5 +1,7 @@
 <?php
 
+	require_once(GGCMS_DIR . 'classes/Database/AssociationTypes.php');
+
 	class ORMDictionary {
 		public $dbaccessobject;
 		
@@ -31,7 +33,7 @@
 			
 			$sql .= 'LEFT JOIN Assignment AS Assignment1 ON Assignment1.Parentid = Entry1.id ';
 			$sql .= 'JOIN Entry AS Entry2 ON Assignment1.Childid = Entry2.id ';
-			$sql .= 'LEFT JOIN Association AS Association2 ON Association2.Entryid = Entry2.id ';
+			$sql .= 'LEFT JOIN Association AS Association2 ON Association2.Entryid = Entry2.id AND ' . AssociationTypes::CreditsSQL(['table'=>'Association2']) . ' ';
 			$sql .= 'LEFT JOIN Entry AS AssociatedEntry2 ON AssociatedEntry2.id = Association2.ChosenEntryid ';
 			$sql .= 'LEFT JOIN EventDate EventDate2 ON EventDate2.Entryid = Entry2.id ';
 			$sql .= 'JOIN Definition AS Definition2 ON Definition2.Entryid = Entry2.id ';

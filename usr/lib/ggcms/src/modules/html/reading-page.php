@@ -213,6 +213,11 @@
 
 			print('<div class="asterism" aria-hidden="true">&#x2042;</div>');
 
+			require_once(GGCMS_DIR . 'modules/html/read-next.php');
+
+			$read_next = new module_readnext(['that'=>$that, 'chapter'=>!$this->chapters]);
+			$read_next->Display();
+
 			$this->DisplayInvitation();
 
 			if($that->counts['younger_sibling'] || $that->counts['older_sibling']) {

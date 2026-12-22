@@ -507,6 +507,60 @@
 			$this->assertSame('identifier:lesson-1', $subject->ImportResolvedValue(['parameter'=>'wordform_BaseWord', 'value'=>'identifier:lesson-1']));
 		}
 
+			// Recommendations of entries this file makes: 0 in a preview, and counted so that no other 0 passes for one
+		public function testImportUnmadeRecommendations() {
+			$subject = $this->subject();
+			$subject->import_registry = ['made'=>['id'=>76006, 'path'=>['anarchism', 'made']], 'unmade'=>['id'=>0, 'path'=>NULL]];
+			$recommends = function($chosen, $type = 'Recommendation') {
+				return ['fields'=>['ChosenEntryid'=>$chosen, 'association_Type'=>$type]];
+			};
+
+			$this->assertSame(2, $subject->ImportUnmadeRecommendations(['records'=>['association'=>[
+				$recommends('identifier:unmade'), $recommends('identifier:made'), $recommends('identifier:typo'), $recommends('0'),
+				$recommends('1317'), $recommends('identifier:unmade', 'Role'), $recommends('identifier:unmade'),
+			]]]));
+			$this->assertSame(0, $subject->ImportUnmadeRecommendations(['records'=>['tag'=>[['fields'=>['Tag'=>'verse']]]]]));
+			$this->assertSame(0, $subject->ImportUnmadeRecommendations(['records'=>[]]));
+		}
+
+			// A recommendation's rows: written, guarded and deleted by the columns every child table has
+		public function testRecommendationsArePlannedAsOtherRowsAre() {
+			$plan = $this->plan('Entry', ['Entry_id', 'Association_ChosenEntryid', 'Association_Type', 'Association_SubType'], [
+				['1201', '1317', 'Recommendation', '1'],
+				['1201', '1359', 'Recommendation', '2'],
+			]);
+
+			$this->assertCount(1, $plan['groups'], 'two recommendations of one entry are one save');
+			$this->assertSame([0, 1], reset($plan['groups'])['rows']);
+
+			$header = $this->subject()->ParseImportHeaders(['table'=>'Association', 'headers'=>['Association_id', 'Current_Association_Type', 'CurrentBlank_Association_SubType', 'Delete']]);
+			$this->assertSame([], $header['unknown']);
+		}
+
+			// The strays an import would leave behind are looked for among the associations there were, not the ones posted
+		public function testAnAssociationLostByAnImportIsAStray() {
+			$rider = new class {
+				public $association_unset = [['id'=>8, 'ChosenEntryid'=>1317]];
+				public $entry_unset = ['association'=>[]];
+
+				public function GetRecordsPrimaryFields() {
+					return ['Association'=>['ChosenEntryid']];
+				}
+				public function GetRecordTypes() {
+					return ['Association'=>'association'];
+				}
+				public function ImportKeepsChildType($args) {
+					return FALSE;
+				}
+				public function DetectChangedRecords($args) {
+					return $args['records'];
+				}
+			};
+
+			$this->assertSame(['Association 8 would be deleted.'], $this->subject()->ImportStrayChanges(['rider'=>$rider, 'touched'=>['Tag'=>TRUE]]));
+			$this->assertSame([], $this->subject()->ImportStrayChanges(['rider'=>$rider, 'touched'=>['Association'=>TRUE]]));
+		}
+
 		public function testTheLessonBoardsTablesAreImported() {
 			$subject = $this->subject();
 
