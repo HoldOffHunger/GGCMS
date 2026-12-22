@@ -7,6 +7,15 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 22
+
+- The home page's "Recently catalogued" list linked every entry as
+  `feminism/a-dolls-house/act-3//act-3/`: the entry's code twice, and
+  relative. An entry's parents already end with the entry, and the loop
+  collecting their codes ran one past the end. It now links the entry's own
+  address, absolute. Found by J-165's crawl of int, whose findings on the
+  sitemaps and styling are in `SitemapAndStyleAudit.md`.
+
 ## 2026, December 19
 
 - Every value now reaches its query bound, or cast to an integer on the line
