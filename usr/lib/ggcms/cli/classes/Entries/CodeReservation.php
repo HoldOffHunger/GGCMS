@@ -86,6 +86,7 @@
 				  live      -- a bare code that is some entry's current code,
 				               which the matching-code redirect already answers
 				  repeated  -- the same code earlier in this file
+				  bad id    -- Entryid, or a given Assignmentid, isn't a whole positive number
 				  bad code  -- Normalise() refused it
 				  no entry  -- no entry with that id
 				  no assignment, which assignment -- the entry has no place,
@@ -99,9 +100,21 @@
 				  seen           codes already taken by earlier rows of the file
 			*/
 
+			// An id as the file gives it, or NULL unless it is a whole positive number: "104oops" must never be read
+			// as entry 104 and send readers to it (R-249.2, Lola)
+		public static function Id($value) {
+			$value = trim((string)$value);
+			return preg_match('/^[1-9][0-9]{0,9}$/', $value) ? (int)$value : NULL;
+		}
+
 		public function Decide($args) {
 			$row = $args['row'];
 			$code = $this->Normalise(['code'=>$row['Code'] ?? '']);
+
+			if((self::Id($row['Entryid'] ?? '') === NULL) ||
+					((trim((string)($row['Assignmentid'] ?? '')) !== '') && (self::Id($row['Assignmentid']) === NULL))) {
+				return ['outcome'=>'bad id', 'code'=>(string)($row['Code'] ?? '')];
+			}
 
 			if($code === NULL) {
 				return ['outcome'=>'bad code', 'code'=>(string)($row['Code'] ?? '')];
@@ -116,7 +129,7 @@
 			}
 
 			$assignments = array_map('intval', $args['assignments'] ?? []);
-			$wanted = (int)($row['Assignmentid'] ?? 0);
+			$wanted = (int)self::Id($row['Assignmentid'] ?? '');
 
 			if(!count($assignments)) {
 				return ['outcome'=>'no assignment', 'code'=>$code];
@@ -134,7 +147,7 @@
 			}
 
 			foreach($args['reservations'] ?? [] as $reservation) {
-				if((int)$reservation['Entryid'] === (int)$row['Entryid']) {
+				if((int)$reservation['Entryid'] === self::Id($row['Entryid'])) {
 					return ['outcome'=>'same', 'code'=>$code, 'assignmentid'=>$assignmentid];
 				}
 			}

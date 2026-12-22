@@ -166,7 +166,7 @@
 			$this->written = [];
 
 			foreach($this->rows as $row) {
-				$entryid = (int)$row['Entryid'];
+				$entryid = (int)CodeReservation::Id($row['Entryid'] ?? '');	// 0 for a malformed id: Decide refuses it
 				$code = $decider->Normalise(['code'=>$row['Code']]);
 
 				$decision = $decider->Decide([

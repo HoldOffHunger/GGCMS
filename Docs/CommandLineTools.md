@@ -896,7 +896,7 @@ A code is the old path decoded and without its leading slash,
 | `same` | already reserved for this entry; a second run is all `same` |
 | `taken` | reserved for another entry; never moved |
 | `live` | a bare code that is some entry's current code, which the matching-code redirect already answers |
-| `repeated`, `bad code`, `no entry`, `no assignment`, `which assignment` | refused, and said |
+| `repeated`, `bad id`, `bad code`, `no entry`, `no assignment`, `which assignment` | refused, and said |
 
 No page changes, so the page cache is never flushed, and `--keep-cache` is
 accepted but does nothing. Every id written is printed, so a run can be undone row

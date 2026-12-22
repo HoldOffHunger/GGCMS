@@ -81,6 +81,17 @@
 			$this->assertSame('repeated', $this->decide(['Entryid'=>'2', 'Code'=>'/a/b/'], ['seen'=>['a/b']])['outcome']);
 		}
 
+		public function testAnIdThatIsNotAWholeNumberIsRefused() {
+			// "104oops" must never be read as entry 104 (R-249.2, Lola)
+			foreach(['104oops', '0', '-104', '1e3', '0x68', ' ', '', '104.0', '0104'] as $entryid) {
+				$this->assertSame('bad id', $this->decide(['Entryid'=>$entryid, 'Code'=>'conclusion'])['outcome'], var_export($entryid, TRUE));
+			}
+
+			$this->assertSame('bad id', $this->decide(['Entryid'=>'3061', 'Assignmentid'=>'3065oops', 'Code'=>'conclusion'])['outcome']);
+			$this->assertSame('insert', $this->decide(['Entryid'=>'3061', 'Assignmentid'=>'3065', 'Code'=>'conclusion'])['outcome']);
+			$this->assertSame('insert', $this->decide(['Entryid'=>'3061', 'Assignmentid'=>'', 'Code'=>'conclusion'])['outcome']);
+		}
+
 		public function testABadCodeSaysWhatItWas() {
 			$this->assertSame(['outcome'=>'bad code', 'code'=>'notes-??'], $this->decide(['Entryid'=>'3061', 'Code'=>'notes-??']));
 		}
