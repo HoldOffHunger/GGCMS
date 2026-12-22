@@ -301,6 +301,21 @@ October 2026 because they cite and link what they read.
 answers *is this host ready*; `install_ggcms.php` runs it before and after and
 it answers *did that work*.
 
+Besides the host, it looks at every configured site's own folders (J-270): its
+content and images under `/srv/ggcms/<site>/`, its logs under
+`/var/log/ggcms/<site>/`, and whichever document-cache folders it has. Each
+must exist and belong to the web server, with a mode its owner can use. A
+document-cache folder that doesn't exist yet is no fault, because the engine
+makes it for the first book asked for. Every site gets one line; ask for one
+site to see each folder and the commands that would fix them:
+
+```bash
+check_install.php                           # the host, and every site
+check_install.php --site=revoltlib.com      # that site's folders only
+```
+
+For a new site, `install_domain.php` makes the same folders.
+
 The installer draws a hard line. It will create directories, set owners, build
 the generated-document cache, enable `rewrite`, install missing PHP extensions
 and purge `javascript-common` — everything idempotent, and nothing invasive
@@ -354,22 +369,43 @@ the web server's.
 | `clonefrom_push.php` | Creates `clonefrom`'s tables in every site that lacks them -- see below |
 | `syncdown.php` | Copies production databases down to a workstation's MySQL -- see below |
 
-`check_schema.php` runs three checks and prints only what is wrong:
+`check_schema.php` runs five checks and prints only what is wrong:
 
 ```bash
 check_schema.php                        # every database, every check
 check_schema.php --database=revoltlib   # one site
 check_schema.php --check=enabled        # one check, every site
+check_schema.php --sites                # only databases with a site configuration
 check_schema.php --all                  # print what passed as well
 ```
 
 | Check | Compares |
 |---|---|
 | `tables` | every table in `clonefrom` exists here, and nothing unrecognised does |
+| `columns` | every column `clonefrom` has exists here, in every table both have, and nothing unrecognised does |
+| `indexes` | every index `clonefrom` has is here, in every table both have, and none is there twice |
 | `spine` | `id` is an auto-incrementing primary key and the two date columns are last — see [Database.md](Database.md) |
 | `enabled` | row counts against `child_types/enabled.php` |
 
-The third is the one worth scheduling. A child table can hold thousands of
+`--sites` leaves out job copies, snapshots and the shared dictionaries, which
+on int outnumber the sites. A check or a database that doesn't exist is
+refused by name.
+
+`indexes` compares what an index does before what it's called, so the same
+index under another name is not missing. It reports four things:
+
+| Finding | Means |
+|---|---|
+| `missing` | `clonefrom` has it and this table doesn't, so whatever it was for reads the whole table |
+| `differs` | the name is here with other columns, or it is switched off |
+| `duplicate` | the same columns as another index here; every write keeps both and no read needs the second |
+| `unknown` | `clonefrom` hasn't got it; it may be a site's own |
+
+It only reports. An index is added or dropped through a job's patch file, not
+by this tool. On 22 December 2026 every site had search's index, the FULLTEXT
+one on `TextBody.Text`.
+
+`enabled` is the one worth scheduling. A child table can hold thousands of
 rows the ORM is never asked to fetch, because that type is switched off in
 config, and nothing anywhere reported the disagreement — it took reading an
 error log sideways to discover thirteen sites in exactly that state.
@@ -636,6 +672,7 @@ command meant for the remote shell.
 | `clear_server_errors.php` | Clears the error log |
 | `clear_server_error_by_url.php` | Clears errors for one URL |
 | `scrub_server_errors.php` | Clears request data from ISE and ISI rows created before a date; dry unless `--apply` |
+| `simulate_error.php` | Breaks a page on purpose, eleven ways, and says whether the engine answered it properly -- see below |
 | `convert_ise_and_isi_tables.php` | One-off: rolls the ISE and ISI tables up into counted tickets |
 
 Because `index.php` sets `error_reporting(0)`, these logs are frequently the
@@ -654,6 +691,48 @@ the old table aside, builds the new one beside it and imports the roll-up, so
 nothing is destroyed and the conversion is reversible by a rename until you
 drop the old table yourself -- it prints the command. Takes one domain, or
 `all`; do one small site and read the numbers before `all`.
+
+#### `simulate_error.php`
+
+Raises a real error on a site and checks the answer: the status, the page a
+reader gets, and the ticket in the queue. It is for testing the error pages
+and the two tables without waiting for something to break.
+
+```bash
+simulate_error.php --domain=revoltlib.com --type=all              # every type, nothing written
+simulate_error.php --domain=revoltlib.com --type=database --show  # and print the page
+simulate_error.php --domain=revoltlib.com --type=404 --record     # write the ticket
+```
+
+| Type | Should be | Queue |
+|---|---|---|
+| `exception`, `error`, `parse` | 500 | `InternalServerError` |
+| `compile`, `memory`, `timeout` (fatals no `catch` sees) | 500 | `InternalServerError` |
+| `database` (a query on a table that isn't there) | 500 | `InternalServerError` |
+| `connection` (the database link is lost) | 500 | none can be written, and PHP's own log says so |
+| `404` | 404 | `InternalServerIssue` |
+| `user-error`, `warning` | the page carries on | none |
+
+**Nothing is written without `--record`.** With it, the tickets go into the
+site's real queue under the script name `simulate_error`, their numbers are
+printed, and they are left there. An error that comes back wrong is marked
+`WRONG`, and the exit code is 1.
+
+**It refuses on production** unless the site is named a second time,
+`--on-production=revoltlib.com`. It is a shell script outside the document
+root, so no reader can run it.
+
+Each type runs in its own process, since a fatal ends the one it is in. Two
+can't be tested everywhere, and say `not tested`: WSL 1 never enforces PHP's
+time limit, and int's PHP 8.1 ends outright when memory runs out. On int, use
+the PHP the hosts run, naming it again for the processes it starts:
+
+```bash
+GGCMS_PHP=/opt/php85/bin/php /opt/php85/bin/php simulate_error.php --domain=revoltlib.com --type=all
+```
+
+`tests/cli/integration/error_simulator.php --local-fixture` runs all of it on
+a throwaway site with its own database.
 
 ### Database file cache — `scripts/internal/db_cache/`
 
@@ -1677,6 +1756,31 @@ animations and the upscaler keeps only the first frame.
 Restoring an upscaled image from backup puts the files back but not the
 dimensions. The original's old size is in the ledger's `from` column, and its
 standard was the same size, since both were under 1000.
+
+## Ben's database-health notes, answered
+
+Each of the author's old notes on this, and where it stands (J-270, 22 December
+2026):
+
+| Note | Answer |
+|---|---|
+| "do any databases miss any table or field from the clonefrom database?" | Done: `check_schema.php --check=tables` and `--check=columns` |
+| "add index to textbody, text for other hosts" | Done: every site has it. `check_schema.php --check=indexes` now watches every index |
+| "critical dir checker" | Done: `check_install.php`, for the host and every site |
+| "make data dirs a client setup" | Done: `install_domain.php` makes a new site's folders, and `check_install.php --site=` prints the commands for an old one |
+| "move dbadmin to cli tools?" | Mostly here already, and proposed below |
+| "simulate error script, with types" | Done: `simulate_error.php` |
+
+**dbadmin** is `classes/Database/DBAdmin.php`, behind the administrator's
+`dbstatus.php`, `warroom.php`, `userstatus.php` and `ping.php`. Its parts, and
+the proposal for each:
+
+| Part | Proposal |
+|---|---|
+| Listing sites, for the War Room and the status pages | Keep: web pages use it |
+| The `SHOW` and `INFORMATION_SCHEMA` views | Keep: a browser is a good place to read them |
+| Comparing a site's tables with `clonefrom`'s | Already `check_schema.php` |
+| Making a new site: its database, administrator, files and folders | Already `install_domain.php`. Retire the web copy, `dbstatus.php?action=ClonePrimaryHostDatabase`, in a job of its own: creating databases and folders is not a web page's work |
 
 ## Notes for anyone adding a tool
 

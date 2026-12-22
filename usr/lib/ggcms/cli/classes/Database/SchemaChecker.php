@@ -8,6 +8,7 @@
 	clireq('traits/CLIAccess.php');
 	clireq('traits/GlobalsTrait.php');
 	clireq('traits/ChildTypeSwitches.php');
+	clireq('traits/IndexDrift.php');
 
 	class SchemaChecker {
 		use DBAccess;
@@ -15,8 +16,11 @@
 		use GlobalsTrait;
 		use ReverseDNSNotation;
 		use ChildTypeSwitches;
+		use IndexDrift;
 		
 		public $arguments;
+		public $reference_indexes;
+		public $reference_tables;
 
 			// Entry Point
 			// -----------------------------------------------
@@ -28,6 +32,17 @@
 
 			if($this->arguments['help']) {
 				return $this->printUsage();
+			}
+
+				/*
+					A misspelt check ran nothing and said "nothing to report",
+					which reads exactly like good news.
+				*/
+
+			if(!in_array($this->arguments['check'], array_merge(['all'], $this->checkNames()), TRUE)) {
+				print('No check is called ' . $this->arguments['check'] . '.  There are: ' . implode(', ', $this->checkNames()) . '.' . PHP_EOL);
+
+				return FALSE;
 			}
 
 			$databases = $this->getDatabases();
@@ -47,6 +62,10 @@
 
 				if($this->wantsCheck(['check'=>'columns'])) {
 					$findings = array_merge($findings, $this->checkColumns(['database'=>$database]));
+				}
+
+				if($this->wantsCheck(['check'=>'indexes'])) {
+					$findings = array_merge($findings, $this->checkIndexes(['database'=>$database]));
 				}
 
 				if($this->wantsCheck(['check'=>'spine'])) {
@@ -75,6 +94,7 @@
 			$arguments = [
 				'database'=>'',
 				'check'=>'all',
+				'sites'=>FALSE,
 				'all'=>FALSE,
 				'help'=>FALSE,
 			];
@@ -82,6 +102,8 @@
 			foreach($this->argv as $argument) {
 				if($argument === '--all') {
 					$arguments['all'] = TRUE;
+				} else if($argument === '--sites') {
+					$arguments['sites'] = TRUE;
 				} else if($argument === '--help' || $argument === '-h') {
 					$arguments['help'] = TRUE;
 				} else if(substr($argument, 0, 11) === '--database=') {
@@ -92,6 +114,10 @@
 			}
 
 			return $this->arguments = $arguments;
+		}
+
+		public function checkNames() {
+			return ['tables', 'columns', 'indexes', 'spine', 'enabled'];
 		}
 
 		public function wantsCheck($args) {
@@ -107,12 +133,14 @@
 		public function printUsage() {
 			print(PHP_EOL);
 			print('GGCMS - Schema Checker' . PHP_EOL . PHP_EOL);
-			print('  check_schema.php [--database=NAME] [--check=tables|columns|spine|enabled] [--all]' . PHP_EOL . PHP_EOL);
+			print('  check_schema.php [--database=NAME | --sites] [--check=' . implode('|', $this->checkNames()) . '] [--all]' . PHP_EOL . PHP_EOL);
 			print('  tables   every table in the reference database exists here, and no others' . PHP_EOL);
 			print('  columns  every column the reference has, in every table both share' . "
 ");
+			print('  indexes  every index the reference has, and none twice, in every table both share' . PHP_EOL);
 			print('  spine    id primary key, and the two date columns last, per Docs/Database.md' . PHP_EOL);
 			print('  enabled  child tables holding rows that child_types/enabled.php switches off' . PHP_EOL . PHP_EOL);
+			print('  --sites leaves out databases with no site configuration, such as a job\'s own copy.' . PHP_EOL);
 			print('  Prints only problems.  --all prints every table it looked at.' . PHP_EOL . PHP_EOL);
 
 			return TRUE;
@@ -122,11 +150,23 @@
 			// -----------------------------------------------
 
 		public function getDatabases() {
-			if($this->arguments['database']) {
-				return [$this->arguments['database']];
-			}
-
 			$rows = $this->runQuery(['query'=>'SHOW DATABASES']);
+
+				/*
+					A name no database has is refused here.  Taken on trust, it
+					was a site missing every table, or one with nothing to
+					report, depending on the check.
+				*/
+
+			if($this->arguments['database']) {
+				foreach($rows as $row) {
+					if(array_values($row)[0] === $this->arguments['database']) {
+						return [$this->arguments['database']];
+					}
+				}
+
+				return [];
+			}
 
 			$skip = $this->skipDatabases();
 			$databases = [];
@@ -134,12 +174,22 @@
 			foreach($rows as $row) {
 				$database = array_values($row)[0];
 
+				if($this->arguments['sites'] && !$this->isSiteDatabase(['database'=>$database])) {
+					continue;
+				}
+
 				if(!isset($skip[$database])) {
 					$databases[] = $database;
 				}
 			}
 
 			return $databases;
+		}
+
+			// The rule clonefrom_push.php uses: a site is a database with a com.<database>.php
+
+		public function isSiteDatabase($args) {
+			return conf_isfile($this->ReverseDomainName(['domain'=>$args['database'] . '.com']) . '.php');
 		}
 
 		public function skipDatabases() {
@@ -309,6 +359,89 @@
 			}
 
 			return $columns;
+		}
+
+			// Indexes
+			// -----------------------------------------------
+
+			/*
+				A missing index breaks nothing and slows everything: search
+				reads every text on the site for want of the FULLTEXT one on
+				TextBody.Text.  Nothing compared them until 22 December 2026.
+
+				A duplicate is worth a line of its own, because every write
+				keeps it up to date and no read ever needs it.  IndexDrift does
+				the comparing; adding or dropping one is a person's to decide.
+			*/
+
+		public function checkIndexes($args) {
+			$database = $args['database'];
+
+			$is_reference = $database === $this->referenceDatabase();
+
+				// The reference is read once, however many sites are held against it
+
+			if($this->reference_indexes === NULL) {
+				$this->reference_indexes = $this->getIndexes(['database'=>$this->referenceDatabase()]);
+				$this->reference_tables = $this->getTableNames(['database'=>$this->referenceDatabase()]);
+			}
+
+			$reference = $is_reference ? [] : $this->reference_indexes;
+			$present = $this->getIndexes(['database'=>$database]);
+
+			$findings = [];
+			$tables_compared = 0;
+
+				// From the table list, not the index list: a table that has lost every index has no row in the latter
+
+			foreach($this->getTableNames(['database'=>$database]) as $table => $ignored_present) {
+				if(!isset($this->reference_tables[$table])) {
+					continue;
+				}
+
+				$tables_compared = $tables_compared + 1;
+
+				$problems = $this->indexProblems([
+					'present'=>$present[$table] ?? [],
+					'reference'=>$reference[$table] ?? [],
+					'reference_name'=>$this->referenceDatabase(),
+				]);
+
+				foreach($problems as $index => $problem) {
+					$findings[] = [
+						'Database'=>$database,
+						'Check'=>'indexes',
+						'Subject'=>$table . '.' . $index,
+						'Finding'=>$problem,
+					];
+				}
+			}
+
+			if(!$findings && $this->arguments['all']) {
+				$findings[] = [
+					'Database'=>$database,
+					'Check'=>'indexes',
+					'Subject'=>$tables_compared . ' tables',
+					'Finding'=>'match',
+				];
+			}
+
+			return $findings;
+		}
+
+			/*
+				The columns are named so that CARDINALITY isn't among them.
+				Asking for that one makes MySQL open every table and store
+				fresh statistics for it: six minutes on int without reaching the
+				end, and a write, from a tool that only reads.
+			*/
+
+		public function getIndexes($args) {
+			return $this->indexesByTable([
+				'rows'=>$this->runQuery([
+					'query'=>'SELECT TABLE_NAME, INDEX_NAME, NON_UNIQUE, SEQ_IN_INDEX, COLUMN_NAME, COLLATION, SUB_PART, INDEX_TYPE, IS_VISIBLE, EXPRESSION FROM information_schema.statistics WHERE TABLE_SCHEMA = "' . $this->escape(['value'=>$args['database']]) . '" ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX',
+				]),
+			]);
 		}
 
 			// Spine

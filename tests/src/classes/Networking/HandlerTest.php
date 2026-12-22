@@ -17,6 +17,37 @@
 			return $handler;
 		}
 
+			// The live host has no site that says isProductionSite(), and showed readers PHP's own fatals (J-270)
+		public function testConstruct_ProductionSite() {
+			$this->requireEngine(['file'=>'classes/System/Environment.php']);
+			$handler = $this->newHandler();
+			$saved = [ini_get('display_errors'), ini_get('display_startup_errors'), getenv(Environment::VARIABLE)];
+
+			$displayed = function($environment, $production_site) use ($handler) {
+				putenv(Environment::VARIABLE . '=' . $environment);
+				ini_set('display_errors', 0);
+				$handler->globals = new class($production_site) {
+					public $answer;
+					public function __construct($answer) { $this->answer = $answer; }
+					public function isProductionSite() { return $this->answer; }
+				};
+				$handler->Construct_ProductionSite();
+
+				return (bool)ini_get('display_errors');
+			};
+
+			try {
+				$this->assertFalse($displayed('production', FALSE));
+				$this->assertFalse($displayed('production', TRUE));
+				$this->assertTrue($displayed('int', FALSE));
+				$this->assertFalse($displayed('int', TRUE));
+			} finally {
+				ini_set('display_errors', $saved[0]);
+				ini_set('display_startup_errors', $saved[1]);
+				putenv($saved[2] === FALSE ? Environment::VARIABLE : Environment::VARIABLE . '=' . $saved[2]);
+			}
+		}
+
 		public function testQueryStringNeedsRepair() {
 			$handler = $this->newHandler();
 
