@@ -75,6 +75,37 @@
 			return ob_get_clean();
 		}
 
+		public function testCountNote() {
+			$this->requireModules();
+
+			$counted = new module_indexsections(['that'=>$this->page(['counts'=>TRUE], ['textbodies'=>8118, 'likes'=>1, 'images'=>0])]);
+			$this->assertSame('8,118 texts', $counted->CountNote(['key'=>'textbodies']));
+			$this->assertSame('1 upvote', $counted->CountNote(['key'=>'likes']));
+			$this->assertSame('0 pictures', $counted->CountNote(['key'=>'images']));
+			$this->assertSame('', $counted->CountNote(['key'=>'quotes']), 'not counted');
+			$this->assertSame('', $counted->CountNote(['key'=>'']), 'a section with no count');
+
+			$uncounted = new module_indexsections(['that'=>$this->page()]);
+			$this->assertSame('', $uncounted->CountNote(['key'=>'textbodies']));
+		}
+
+		public function testCountNoteHeadsTheSectionOnlyWhenCounted() {
+			$this->requireModules();
+
+			$before = new module_indexsections(['that'=>$this->page()]);
+			$this->assertSame(
+				'<section class="block index-section tags"><h2 class="block-title">Tagged</h2>',
+				$this->rendered(fn() => $before->Open(['class'=>'tags', 'header'=>'Tagged', 'count'=>'tags'])),
+				'off, the heading is as it was'
+			);
+
+			$after = new module_indexsections(['that'=>$this->page(['counts'=>TRUE], ['tags'=>19192])]);
+			$this->assertSame(
+				'<section class="block index-section tags"><div class="block-head"><h2 class="block-title">Tagged</h2><p class="block-note">19,192 tags</p></div>',
+				$this->rendered(fn() => $after->Open(['class'=>'tags', 'header'=>'Tagged', 'count'=>'tags']))
+			);
+		}
+
 		public function testSetting() {
 			$this->requireModules();
 

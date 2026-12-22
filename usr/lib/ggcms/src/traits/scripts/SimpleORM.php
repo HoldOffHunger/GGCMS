@@ -48,6 +48,7 @@
 		public $new_reservation_record;
 		public $primary_children;
 		public $common_words_hash;
+		public $index_section_counts;		# SetIndexSectionCounts(), when the site's globals ask for them (J-256)
 		
 		public function SetOrmBasics() {
 			$this->SetORM();
@@ -1977,6 +1978,13 @@
 			
 			$this->SetRandomLikeRecords();
 			
+				// How Many of Each There Are
+				// ------------------------------------------------------------
+			
+			if($this->IndexSetting(['name'=>'IndexSectionCounts', 'default'=>FALSE])) {
+				$this->SetIndexSectionCounts();
+			}
+			
 			return TRUE;
 		}
 		
@@ -2016,6 +2024,51 @@
 			});
 			
 			return $entries;
+		}
+		
+			/*
+				How many pictures, tags, quotes, descriptions, texts, dates and
+				upvotes there are under this entry in all, for the headings of
+				an index page's random sections.  The same joins the random
+				draws use, so a count is of what could have been drawn.  On
+				revoltlib.com/anarchism/ on int (22 Dec 2026) each took under a
+				tenth of a second but the distinct tags, 0.45.
+			*/
+		
+		public function SetIndexSectionCounts() {
+			$entry_id = (int)$this->entry['id'];
+			
+			$counted = [
+				'images'=>['type'=>'Image', 'select'=>'COUNT(*) AS Total'],
+				'tags'=>['type'=>'Tag', 'select'=>'COUNT(DISTINCT Tag.Tag) AS Total'],
+				'quotes'=>['type'=>'Quote', 'select'=>'COUNT(*) AS Total'],
+				'descriptions'=>['type'=>'Description', 'select'=>'COUNT(*) AS Total'],
+				'textbodies'=>['type'=>'TextBody', 'select'=>'COUNT(*) AS Total'],
+				'eventdates'=>['type'=>'EventDate', 'select'=>'COUNT(*) AS Total'],
+				'likes'=>['type'=>'LikeDislike', 'select'=>'COUNT(*) AS Total', 'definition'=>['LikeOrDislike'=>1, 'Active'=>1]],
+			];
+			
+			$counts = [];
+			
+			foreach($counted as $key => $count) {
+				$type = $count['type'];
+				
+				$rows = $this->handler->db_access->GetRecords([
+					'type'=>$type,
+					'select'=>$count['select'],
+					'definition'=>$count['definition'] ?? [],
+					'joins'=>[
+						'JOIN'=>[
+							'Assignment'=>'Assignment.Parentid = ' . $entry_id . ' AND Assignment.Childid = ' . $type . '.Entryid',	# cast above: a join's ON is SQL text and can't carry a binding (J-420)
+							'Entry'=>'Entry.id = ' . $type . '.Entryid AND Entry.Publish = 1',
+						],
+					],
+				]);
+				
+				$counts[$key] = (is_array($rows) && is_array($rows[0] ?? NULL)) ? (int)$rows[0]['Total'] : 0;
+			}
+			
+			return $this->index_section_counts = $counts;
 		}
 		
 		public function SetRandomLikeRecords() {
