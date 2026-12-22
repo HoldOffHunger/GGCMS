@@ -1938,6 +1938,10 @@
 			
 			#bt sort here
 			
+			if($this->IndexSetting(['name'=>'IndexRandomNewestFirst', 'default'=>FALSE])) {
+				$this->children_random = $this->SortNewestFirst(['entries'=>$this->children_random]);
+			}
+			
 				// Set Image Records
 				// ------------------------------------------------------------
 			
@@ -1974,6 +1978,44 @@
 			$this->SetRandomLikeRecords();
 			
 			return TRUE;
+		}
+		
+			// IndexSetting()
+			// Tests: SimpleORMIndexTest::testIndexSetting()
+			// Test file: tests/src/traits/SimpleORMIndexTest.php
+			/*
+				An index page's switch from the site's abstract globals (J-256),
+				or its default when the site's globals were written before the
+				switch was: the defaults are the page as it was.
+			*/
+		
+		public function IndexSetting($args) {
+			$globals = $this->handler->globals ?? NULL;
+			
+			if(!is_object($globals) || !method_exists($globals, $args['name'])) {
+				return $args['default'];
+			}
+			
+			return $globals->{$args['name']}();
+		}
+		
+			// SortNewestFirst()
+			// Tests: SimpleORMIndexTest::testSortNewestFirst()
+			// Test file: tests/src/traits/SimpleORMIndexTest.php
+			/*
+				Entries by when they were added, newest first: Ben's note 104,
+				so a few drawn at random show the newest of them at the top.
+				PHP's sort is stable, so equal dates keep their order.
+			*/
+		
+		public function SortNewestFirst($args) {
+			$entries = is_array($args['entries']) ? array_values($args['entries']) : [];
+			
+			usort($entries, function($a, $b) {
+				return strcmp((string)($b['OriginalCreationDate'] ?? ''), (string)($a['OriginalCreationDate'] ?? ''));
+			});
+			
+			return $entries;
 		}
 		
 		public function SetRandomLikeRecords() {
