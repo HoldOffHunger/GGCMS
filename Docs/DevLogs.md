@@ -7,6 +7,23 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 22
+
+- The user page (`users.php`) no longer answers 500 for a user who liked an
+  entry with no tags: the tag counts called `count()` on the missing list.
+  One site's user #59 hit it. A named user reached by id is shown by name
+  rather than "User #7", and the three user pages have titles of their own
+  ("<name> : User Page", "Comments by ...", "Likes by ...") instead of
+  the site's. The page lists likes only, since dislikes aren't public and the
+  list labelled every row "Liked On". Empty browse pages say so kindly rather
+  than "Browsing : 1 to 0 of 0"; the entries' pictures carry alt text and a
+  mouseover; liked entries get a small upvote mark; and a liked book with no
+  text of its own shows an excerpt from a chapter that has text, and names it.
+  Two per-site switches, both off by default, in
+  `etc/ggcms/clonefrom/scripts/users.php`: an Activity panel (first and last
+  dates, comments and likes counted by section) and hiding empty panels behind
+  a "No comments yet - view anyway" line (J-255).
+
 ## 2026, December 19
 
 - Every value now reaches its query bound, or cast to an integer on the line

@@ -148,6 +148,33 @@
 	
 	$divider->displayend($clear_float_divider_end_args);
 	
+				// Nothing to Browse (J-255): a kind message, not "Browsing : 1 to 0 of 0"
+		
+		// -------------------------------------------------------------
+	
+	if(!$this->likes_count) {
+		if($this->Param('userid')) {
+			$empty_user_parameter = 'userid=' . $this->user['id'];
+		} else {
+			$empty_user_parameter = 'user=' . urlencode($this->user['Username']);
+		}
+		
+		print('<center>');
+		print('<div class="border-2px background-color-gray13 margin-5px horizontal-center width-90percent font-family-tahoma">');
+		print('<div class="horizontal-left margin-5px">');
+		print('<p class="margin-5px">');
+		print(htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' hasn\'t liked anything yet.');
+		print(' <a href="users.php?action=viewuser&' . $empty_user_parameter . '">Back to their page</a>.');
+		print('</p>');
+		print('</div>');
+		print('</div>');
+		print('</center>');
+		
+		$navigation->DisplayBottomNavigation(['thispage'=>'']);
+		
+		return;
+	}
+	
 			// View Browsing Numbers
 		
 		// -------------------------------------------------------------
@@ -344,7 +371,7 @@
 				print(implode('/', str_split($display_image['FileDirectory'])));
 				print('/');
 				print($display_image['IconFileName']);
-				print('">');
+				print('" alt="' . ggattr($this->UserPageImageText(['entry'=>$entry, 'alt'=>TRUE])) . '" title="' . ggattr($this->UserPageImageText(['entry'=>$entry])) . '">');
 				print('</a>');
 				print('</div>');
 				print('</div>');
@@ -406,6 +433,7 @@
 			
 			print('<div class="border-2px background-color-gray15 margin-5px float-right">');
 			print('<p class="horizontal-right margin-5px font-family-arial">');
+			print($this->UserPageLikeIcon());
 			print('Liked On : ');
 			$date_epoch_time = strtotime($entry['LikeDislikeOriginalCreationDate']);
 			$full_date = date("F d, Y; H:i:s", $date_epoch_time);
@@ -601,21 +629,21 @@
 						{
 							$grand_child_display = $entrysort->Sort(['entries'=>$grand_children]);
 							
-							$grand_child = NULL;
-							foreach($grand_child_display as $single_grand_child)
-							{
-								if(!$grand_child)
-								{
-									$grand_child = $single_grand_child['textbody'][0];
-								}
-							}
+								// The first child with text, named, so the excerpt isn't taken for the work's opening (J-255)
+							$grand_child_entry = $this->UserPageChildWithText(['entries'=>$grand_child_display]);
+							$grand_child = $grand_child_entry ? $grand_child_entry['textbody'][0] : NULL;
 							
-							$text_display = $grand_child['FirstThousandCharacters'];
-							if(!$text_display)
+							$text_display = $grand_child ? $grand_child['FirstThousandCharacters'] : '';
+							if(!$text_display && $grand_child)
 							{
-								$text_display = $grand_child[0]['Text'];
+								$text_display = $grand_child['Text'];
 							}
-							$text_display = strip_tags($text_display);
+							$text_display = strip_tags((string)$text_display);
+							
+							if($text_display && ($grand_child_entry['Title'] ?? ''))
+							{
+								print('<br>From <em>' . ggattr($grand_child_entry['Title']) . '</em> : ');
+							}
 							
 							if(strlen($text_display) > 750)
 							{

@@ -147,6 +147,33 @@
 	
 	$divider->displayend($clear_float_divider_end_args);
 	
+				// Nothing to Browse (J-255): a kind message, not "Browsing : 1 to 0 of 0"
+		
+		// -------------------------------------------------------------
+	
+	if(!$this->comments_count) {
+		if($this->Param('userid')) {
+			$empty_user_parameter = 'userid=' . $this->user['id'];
+		} else {
+			$empty_user_parameter = 'user=' . urlencode($this->user['Username']);
+		}
+		
+		print('<center>');
+		print('<div class="border-2px background-color-gray13 margin-5px horizontal-center width-90percent font-family-tahoma">');
+		print('<div class="horizontal-left margin-5px">');
+		print('<p class="margin-5px">');
+		print(htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' hasn\'t posted any comments yet.');
+		print(' <a href="users.php?action=viewuser&' . $empty_user_parameter . '">Back to their page</a>.');
+		print('</p>');
+		print('</div>');
+		print('</div>');
+		print('</center>');
+		
+		$navigation->DisplayBottomNavigation(['thispage'=>'']);
+		
+		return;
+	}
+	
 			// View Browsing Numbers
 		
 		// -------------------------------------------------------------
@@ -336,7 +363,7 @@
 			print(implode('/', str_split($display_image['FileDirectory'])));
 			print('/');
 			print($display_image['IconFileName']);
-			print('">');
+			print('" alt="' . ggattr($this->UserPageImageText(['entry'=>$child, 'alt'=>TRUE])) . '" title="' . ggattr($this->UserPageImageText(['entry'=>$child])) . '">');
 			print('</a>');
 			print('</div>');
 			print('</div>');
