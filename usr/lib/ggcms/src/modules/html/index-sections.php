@@ -23,6 +23,10 @@
 			              Anarchist Writer." from the person's subtitle
 			  children    the module_entrychild switches for the random
 			              entries, as the template passed them before
+
+			The site's abstract globals switch more, each off by default
+			(J-256): IndexTagMinimumCount() leaves rarer tags out of
+			the cloud.
 		*/
 
 	class module_indexsections extends module_spacing {
@@ -41,6 +45,24 @@
 			print('<h2 class="block-title">' . $args['header'] . '</h2>');
 
 			return TRUE;
+		}
+
+			// Setting()
+			// Tests: IndexSectionsTest::testSetting()
+			// Test file: tests/src/modules/html/IndexSectionsTest.php
+			/*
+				A switch from the site's abstract globals, or its default --
+				the page as it was -- for a site whose globals predate it.
+			*/
+
+		public function Setting($args) {
+			$globals = $this->that->handler->globals ?? NULL;
+
+			if(!is_object($globals) || !method_exists($globals, $args['name'])) {
+				return $args['default'];
+			}
+
+			return $globals->{$args['name']}();
 		}
 
 		public function Close() {
@@ -110,14 +132,16 @@
 			// -------------------------------------------------------------
 
 		public function DisplayTags($args) {
-			if(!$this->that->tags_random || !count($this->that->tags_random)) {
+			$tags = $this->TagsToShow();
+
+			if(!count($tags)) {
 				return FALSE;
 			}
 
 			$this->Open(['class'=>'tags', 'header'=>$args['header']]);
 			print('<ul class="chips">');
 
-			foreach($this->that->tags_random as $tag) {
+			foreach($tags as $tag) {
 				$count = (int) $this->that->tag_counts[$tag['Tag']];
 
 				print('<li><a href="/view.php?action=browseByTag&amp;tag=' . urlencode($tag['Tag']) . '">' . $tag['Tag']);
@@ -133,6 +157,34 @@
 			$this->Close();
 
 			return TRUE;
+		}
+
+			// TagsToShow()
+			// Tests: IndexSectionsTest::testTagsToShow()
+			// Test file: tests/src/modules/html/IndexSectionsTest.php
+			/*
+				The random tags, less any on fewer entries than the site's
+				IndexTagMinimumCount() (Ben's notes: "index tags, count 5+
+				only", and 2+ in another).  0, the default, keeps them all.
+			*/
+
+		public function TagsToShow() {
+			$tags = is_array($this->that->tags_random) ? $this->that->tags_random : [];
+			$minimum = (int)$this->Setting(['name'=>'IndexTagMinimumCount', 'default'=>0]);
+
+			if($minimum < 1) {
+				return $tags;
+			}
+
+			$shown = [];
+
+			foreach($tags as $tag) {
+				if((int)($this->that->tag_counts[$tag['Tag']] ?? 0) >= $minimum) {
+					$shown[] = $tag;
+				}
+			}
+
+			return $shown;
 		}
 
 			// Quotes, descriptions and texts: a passage, linked to its entry
