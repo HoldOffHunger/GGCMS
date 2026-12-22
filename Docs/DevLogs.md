@@ -7,6 +7,13 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 22
+
+- EarthFluent's lesson quiz now offers the questions missed on the first try
+  once more at its end, and says how many were right first time and how many
+  the replay fixed; nothing is saved (J-633). Its logic is the first of
+  GGCMS's JavaScript with tests, run by `node --test`.
+
 ## 2026, December 19
 
 - Every value now reaches its query bound, or cast to an integer on the line
