@@ -7,6 +7,16 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 22
+
+- A new site's founding admin is asked for by name. `install_domain.php` used
+  to import whatever account `clonefrom.sql` held, so every site began with
+  the same admin. The template now carries no account, and regenerating it
+  leaves the accounts out. The installer offers the default in
+  `/etc/ggcms/install_defaults.php`, which isn't in this repository, holds the
+  name to the username rules, and takes the password unseen or from the
+  environment (J-369).
+
 ## 2026, December 19
 
 - Every value now reaches its query bound, or cast to an integer on the line

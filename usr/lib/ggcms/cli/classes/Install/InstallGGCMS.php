@@ -228,6 +228,7 @@
 				['Swap', 'The reference host had none and paid for it.  Installation.md, "Swap".'],
 				['The database itself', 'CREATE DATABASE with utf8mb4, and put it in the same region as the host.  Installation.md, "Database credentials".'],
 				['DNS', 'Installation.md, "DNS".'],
+				['The default founding admin', 'The name install_domain.php offers for each new site\'s first admin goes in install_defaults.php in the configuration directory.  Installation.md, "The founding admin".'],
 				['Your first domain', 'cli/scripts/internal/domain/install_domain.php example.com'],
 			];
 		}
