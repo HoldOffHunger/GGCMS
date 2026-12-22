@@ -129,6 +129,36 @@
 			$this->assertSame([], $many->TagsToShow());
 			$this->assertSame('', $this->rendered(fn() => $many->DisplayTags(['header'=>'Tagged'])), 'no tags left, no section');
 		}
+
+		public function testDisplayEventText() {
+			$this->requireModules();
+
+			$page = $this->page();
+			$eventdate = $page->eventdates_random[0];
+
+			$before = new module_indexsections(['that'=>$page]);
+			$this->assertSame(
+				'<a class="timeline-text" href="anarchy/view.php">Publication of Anarchy.</a>',
+				$this->rendered(fn() => $before->DisplayEventText(['eventdate'=>$eventdate, 'url'=>'anarchy/view.php'])),
+				'off, the date reads as it did'
+			);
+
+			$after = new module_indexsections(['that'=>$this->page(['authors'=>TRUE])]);
+			$this->assertSame(
+				'<span class="timeline-text"><a href="anarchy/view.php">Publication of Anarchy</a>, by <a href="/people/errico-malatesta-1853-1932/view.php">Errico Malatesta</a>.</span>',
+				$this->rendered(fn() => $after->DisplayEventText(['eventdate'=>$eventdate, 'url'=>'anarchy/view.php']))
+			);
+
+			unset($eventdate['author']);
+			$this->assertSame(
+				'<a class="timeline-text" href="anarchy/view.php">Publication of Anarchy.</a>',
+				$this->rendered(fn() => $after->DisplayEventText(['eventdate'=>$eventdate, 'url'=>'anarchy/view.php'])),
+				'no author found, no byline'
+			);
+
+			$people = new module_indexsections(['that'=>$this->page(['authors'=>TRUE]), 'eventstyle'=>'people']);
+			$this->assertStringNotContainsString(', by ', $this->rendered(fn() => $people->DisplayEventText(['eventdate'=>$page->eventdates_random[0], 'url'=>'x/view.php'])), 'a person\'s own dates name no author');
+		}
 	}
 
 ?>

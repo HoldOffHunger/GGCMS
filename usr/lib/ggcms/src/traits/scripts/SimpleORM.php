@@ -2156,7 +2156,69 @@
 				'orderby'=>'RAND()',
 			];
 			$eventdates_random = $this->handler->db_access->GetRecords($get_record_where);
-			return $this->eventdates_random = $this->FilterValidChildren(['children'=>$eventdates_random]);
+			$eventdates_random = $this->FilterValidChildren(['children'=>$eventdates_random]);
+			
+			if($this->IndexSetting(['name'=>'IndexEventDateAuthors', 'default'=>FALSE])) {
+				$eventdates_random = $this->SetEventDateAuthors(['eventdates'=>$eventdates_random]);
+			}
+			
+			return $this->eventdates_random = $eventdates_random;
+		}
+		
+			/*
+				The first person each dated entry is associated with -- its
+				author, on most sites -- as 'author', with their Title and Code,
+				so an index page's dates can name them (Ben's note 101).  The
+				first by the association's id, as the random entries' bylines
+				take association[0].  One query for all five.
+			*/
+		
+		public function SetEventDateAuthors($args) {
+			$eventdates = $args['eventdates'];
+			$entry_ids = [];
+			
+			foreach($eventdates as $eventdate) {
+				$entry_ids[] = (int)$eventdate['Entryid'];
+			}
+			
+			if(!count($entry_ids)) {
+				return $eventdates;
+			}
+			
+			$rows = $this->handler->db_access->GetRecords([
+				'type'=>'Association',
+				'select'=>'Association.Entryid, Entry.Title, Entry.Code',
+				'definition'=>[
+					'RAW'=>[
+						'Association.Entryid'=>[
+							'IN',
+							'(' . implode(',', array_map('intval', $entry_ids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
+						],
+					],
+				],
+				'joins'=>[
+					'JOIN'=>[
+						'Entry'=>'Entry.id = Association.ChosenEntryid AND Entry.Publish = 1',
+					],
+				],
+				'orderby'=>'Association.id',
+			]);
+			
+			$authors = [];
+			
+			foreach((is_array($rows) ? $rows : []) as $row) {
+				if(is_array($row) && $row['Code'] && !array_key_exists($row['Entryid'], $authors)) {
+					$authors[$row['Entryid']] = ['Title'=>$row['Title'], 'Code'=>$row['Code']];
+				}
+			}
+			
+			foreach($eventdates as $key => $eventdate) {
+				if(array_key_exists($eventdate['Entryid'], $authors)) {
+					$eventdates[$key]['author'] = $authors[$eventdate['Entryid']];
+				}
+			}
+			
+			return $eventdates;
 		}
 		
 		public function SetRandomTextBodyRecords() {

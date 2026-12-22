@@ -26,8 +26,9 @@
 
 			The site's abstract globals switch more, each off by default
 			(J-256): IndexSectionCounts() puts how many there are in all
-			beside each heading, and IndexTagMinimumCount() leaves rarer tags out
-			of the cloud.
+			beside each heading, IndexTagMinimumCount() leaves rarer tags out
+			of the cloud, and IndexEventDateAuthors() names a work's author
+			on its date.
 		*/
 
 	class module_indexsections extends module_spacing {
@@ -339,12 +340,44 @@
 				}
 
 				print('</time> ');
-				print('<a class="timeline-text" href="' . ggurl($url) . '">' . $eventdate['Title'] . ' of ' . $this->EventSubject(['eventdate'=>$eventdate]) . '.</a>');
+				$this->DisplayEventText(['eventdate'=>$eventdate, 'url'=>$url]);
 				print('</li>');
 			}
 
 			print('</ol>');
 			$this->Close();
+
+			return TRUE;
+		}
+
+			// DisplayEventText()
+			// Tests: IndexSectionsTest::testDisplayEventText()
+			// Test file: tests/src/modules/html/IndexSectionsTest.php
+			/*
+				"Publication of The Title." as one link; with the site's
+				IndexEventDateAuthors() on and the work's author found
+				(SimpleORM::SetEventDateAuthors()), ", by" and the author's
+				own link follow it (Ben's note 101).  A person's dates are
+				about that person, so they never get one.
+			*/
+
+		public function DisplayEventText($args) {
+			$eventdate = $args['eventdate'];
+			$text = $eventdate['Title'] . ' of ' . $this->EventSubject(['eventdate'=>$eventdate]);
+			$author = $eventdate['author'] ?? NULL;
+
+			if($this->event_style === 'people' || !is_array($author) || !$author['Code'] || !$this->Setting(['name'=>'IndexEventDateAuthors', 'default'=>FALSE])) {
+				print('<a class="timeline-text" href="' . ggurl($args['url']) . '">' . $text . '.</a>');
+
+				return TRUE;
+			}
+
+			$author_url = $this->that->EntryAssociationURL(['section'=>$this->that->handler->globals->AssociationSectionCode(), 'code'=>$author['Code']]);
+
+			print('<span class="timeline-text">');
+			print('<a href="' . ggurl($args['url']) . '">' . $text . '</a>');
+			print(', by <a href="' . ggurl($author_url) . '">' . $author['Title'] . '</a>.');
+			print('</span>');
 
 			return TRUE;
 		}
