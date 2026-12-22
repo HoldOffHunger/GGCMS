@@ -62,6 +62,12 @@
 
 	$tag_header->DisplayDefinitions();
 
+			// The Tags Found With It, and Three to Wander To
+
+		// -------------------------------------------------------------
+
+	$tag_header->DisplayRelatedTags();
+
 			// The Entries, a Page at a Time
 
 		// -------------------------------------------------------------
@@ -73,7 +79,7 @@
 	$entrylistnavigation->Display([]);
 
 	print('<div class="block page-wide">');
-	$entrylist->Display(['children'=>$entrysort->Sort(['entries'=>$this->children])]);
+	$entrylist->Display(['children'=>empty($this->browse_order_by) ? $entrysort->Sort(['entries'=>$this->children]) : $this->children]);
 	print('</div>');
 
 	$entrylistnavigation->Display([]);

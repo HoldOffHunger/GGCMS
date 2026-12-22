@@ -68,6 +68,12 @@
 		public $user_likedislike;
 		public $rpc_results;
 		public $user_id;
+		public $browse_sorts;
+		public $browse_sort;
+		public $browse_order_by;
+		public $card_counts;
+		public $related_tags;
+		public $wander_tags;
 		
 						// Security Data
 						// ---------------------------------------------
@@ -244,6 +250,7 @@
 			$this->SetChildRecordsOfChildren();
 			
 			$this->ExtendedSetChildRecordsAssociated();
+			$this->SetBrowseCardCounts();
 			
 			$this->SetTagCounts();
 			$this->SetSocialMediaBasics();
@@ -295,6 +302,8 @@
 			$this->SetSocialMediaBasics();
 			
 			$this->SetTagCounts();
+			$this->SetRelatedTags();
+			$this->SetBrowseCardCounts();
 			
 			$this->SetEntryChildRecordStats([]);
 			$this->SetEntryAssociatedRecordStats([]);
@@ -360,6 +369,7 @@
 		}
 		
 		public function SetBrowseParameters() {
+			$this->SetBrowseSort();
 			$this->SetBrowseParameters_PageAndPerPage();
 			$this->SetBrowseParameters_TotalPages();
 			$this->SetBrowseParameters_RemainingPages();
@@ -373,6 +383,13 @@
 				$this->custom_per_page_selected = true;
 				$possible_per_page = $this->Param('CustomPerPage');
 			}
+			
+			$asked_per_page = (string) $possible_per_page !== '';
+			
+			if(!$asked_per_page) {
+				$possible_per_page = $this->RememberedPerPage();
+			}
+			
 			$this->perpage = (int)$possible_per_page;
 			
 			if($this->page < 1) {
@@ -404,7 +421,206 @@
 			$this->child_record_start_index = $child_record_start_index;
 			$this->child_record_end_index = $child_record_end_index;
 			
+			if($asked_per_page) {
+				$this->RememberPerPage(['perpage'=>$this->perpage]);
+			}
+			
 			return TRUE;
+		}
+		
+			/*
+				A browse page's switches, from the script's abstract globals
+				(clonefrom/scripts/view.php, or a site's own).  A site file
+				written before a switch existed gets today's behaviour.
+			*/
+		
+		public function BrowseSetting($args) {
+			$name = $args['name'];
+			$script_globals = $this->handler->abstractglobals->script ?? NULL;
+			
+			if(!$script_globals || !method_exists($script_globals, $name)) {
+				return $args['default'];
+			}
+			
+			return $script_globals->$name(['action'=>$this->desired_action]);
+		}
+		
+			/*
+				The per-page choice, remembered (J-257).  Set whenever a page
+				is asked for with a size -- the bar's form, or a pager link
+				carrying it -- and read when one is asked for without.  Only
+				pages with a query string are browse pages, and the page cache
+				keeps none of those, so a cached page never carries a
+				visitor's size.
+			*/
+		
+		public function RememberedPerPage() {
+			if(!$this->BrowseSetting(['name'=>'Browse_remembersPerPage', 'default'=>FALSE])) {
+				return '';
+			}
+			
+			if(!$this->handler->cookie) {
+				return '';
+			}
+			
+			$remembered = (int) $this->handler->cookie->GetCookie(['cookie'=>'perpage']);
+			
+			return $remembered > 0 ? $remembered : '';
+		}
+		
+		public function RememberPerPage($args) {
+			$perpage = (int) $args['perpage'];
+			
+			if($perpage < 1 || !$this->handler->cookie) {
+				return FALSE;
+			}
+			
+			if(!$this->BrowseSetting(['name'=>'Browse_remembersPerPage', 'default'=>FALSE])) {
+				return FALSE;
+			}
+			
+			if((int) $this->handler->cookie->GetCookie(['cookie'=>'perpage']) === $perpage) {
+				return FALSE;
+			}
+			
+			return $this->handler->cookie->SetCookie([
+				'key'=>'perpage',
+				'value'=>$perpage,
+				'permanent'=>TRUE,
+			]);
+		}
+		
+			/*
+				The order a browse page lists in.  Title is today's, with no
+				order of its own here, and the templates then sort each page
+				by title as before; the others are the database's order, and
+				a page with one is shown as it comes.
+			*/
+		
+		public function SetBrowseSort() {
+			$orders = $this->BrowseSortOrders();
+			$offered = (array) $this->BrowseSetting(['name'=>'Browse_sorts', 'default'=>['title']]);
+			$offered = array_values(array_filter($offered, function($sort) use ($orders) {
+				return is_string($sort) && array_key_exists($sort, $orders);
+			}));
+			
+			if(!$offered) {
+				$offered = ['title'];
+			}
+			
+			$wanted = $this->Param('sort');
+			
+			$this->browse_sorts = $offered;
+			$this->browse_sort = in_array($wanted, $offered, TRUE) ? $wanted : $offered[0];
+			$this->browse_order_by = $orders[$this->browse_sort];
+			
+			return TRUE;
+		}
+		
+		public function BrowseSortOrders() {
+			$by_title = 'Entry1.ListTitleSortKey, Entry1.ListTitle, Entry1.Title, Entry1.id';
+			
+			return [
+				'title'=>NULL,
+				'newest'=>'Entry1.OriginalCreationDate DESC, Entry1.id DESC',
+				'oldest'=>'Entry1.OriginalCreationDate, Entry1.id',
+				'likes'=>'(SELECT COUNT(*) FROM LikeDislike WHERE LikeDislike.Entryid = Entry1.id AND LikeDislike.LikeOrDislike = 1 AND LikeDislike.Active = 1) DESC, ' . $by_title,
+				'comments'=>'(SELECT COUNT(*) FROM Comment WHERE Comment.Entryid = Entry1.id AND Comment.Approved = 1 AND Comment.Rejected = 0) DESC, ' . $by_title,
+			];
+		}
+		
+			/*
+				Each card's counts: its children (a book's chapters) and the
+				entries associated with it (a person's works), from the stats
+				tables the belt keeps, in one query for the page.
+			*/
+		
+		public function SetBrowseCardCounts() {
+			$this->card_counts = [];
+			
+			if(!$this->BrowseSetting(['name'=>'Browse_cardCounts', 'default'=>FALSE])) {
+				return FALSE;
+			}
+			
+			$ids = [];
+			
+			foreach((array) $this->children as $child) {
+				if(!empty($child['entry']['id'])) {
+					$child = $child['entry'];
+				}
+				
+				if(!empty($child['id'])) {
+					$ids[] = (int) $child['id'];
+				}
+			}
+			
+			if(!$ids) {
+				return FALSE;
+			}
+			
+			$rows = $this->handler->db_access->RunQuery([
+				'sql'=>'SELECT Entry.id, MAX(ChildRecordStats.ChildRecordCount) AS ChildRecordCount, MAX(AssociatedRecordStats.AssociatedRecordCount) AS AssociatedRecordCount ' .
+					'FROM Entry ' .
+					'LEFT JOIN ChildRecordStats ON ChildRecordStats.Entryid = Entry.id ' .
+					'LEFT JOIN AssociatedRecordStats ON AssociatedRecordStats.Entryid = Entry.id AND AssociatedRecordStats.IgnoreParents = \'\' ' .
+					'WHERE Entry.id IN(' . implode(', ', array_unique($ids)) . ') ' .
+					'GROUP BY Entry.id',
+			]);
+			
+			return $this->card_counts = $this->CardCountsFromRows(['rows'=>$rows]);
+		}
+		
+		public function CardCountsFromRows($args) {
+			$counts = [];
+			
+			foreach((array) $args['rows'] as $row) {
+				$children = (int) ($row['ChildRecordCount'] ?? 0);
+				$associated = (int) ($row['AssociatedRecordCount'] ?? 0);
+				
+				if($children > 0 || $associated > 0) {
+					$counts[(int) $row['id']] = ['children'=>$children, 'associated'=>$associated];
+				}
+			}
+			
+			return $counts;
+		}
+		
+			/*
+				On a tag's page: the tags most often on the same entries, and
+				three others at random to wander to (Ben's notes, J-257).
+			*/
+		
+		public function SetRelatedTags() {
+			$this->related_tags = [];
+			$this->wander_tags = [];
+			
+			if(!$this->tag || !$this->BrowseSetting(['name'=>'Browse_relatedTags', 'default'=>FALSE])) {
+				return FALSE;
+			}
+			
+			$this->related_tags = (array) $this->handler->db_access->RunQuery([
+				'sql'=>'SELECT Found.Tag, COUNT(*) AS Shared FROM Tag AS Asked ' .
+					'JOIN Tag AS Found ON Found.Entryid = Asked.Entryid AND Found.Tag != Asked.Tag ' .
+					'JOIN Entry ON Entry.id = Asked.Entryid AND Entry.Publish != 0 ' .
+					'WHERE Asked.Tag = ? ' .
+					'GROUP BY Found.Tag ' .
+					'ORDER BY Shared DESC, Found.Tag ' .
+					'LIMIT ' . (int) $this->RelatedTagsLimit(),
+				'args'=>[$this->tag],
+			]);
+			
+			$this->wander_tags = (array) $this->handler->db_access->RunQuery([
+				'sql'=>'SELECT Tags.Tag FROM (' .
+					'SELECT DISTINCT Tag.Tag FROM Tag JOIN Entry ON Entry.id = Tag.Entryid AND Entry.Publish != 0 WHERE Tag.Tag != ?' .
+					') AS Tags ORDER BY RAND() LIMIT 3',
+				'args'=>[$this->tag],
+			]);
+			
+			return TRUE;
+		}
+		
+		public function RelatedTagsLimit() {
+			return 12;
 		}
 		
 		public function SetBrowseParameters_TotalPages() {
@@ -478,6 +694,7 @@
 			$this->SetSimpleChildAssociationRecords();
 			$this->SetExtendedChildAssociationRecords();
 			$this->SetChildRecordsOfChildren();
+			$this->SetBrowseCardCounts();
 			
 			$this->SetTagCounts();
 			$this->SetSocialMediaBasics();

@@ -558,6 +558,9 @@
 				$orderby = 'ListTitleSortKey,Entry1.ListTitle,Entry1.Title';
 				$start_index = $this->child_record_start_index;
 				$end_index = $this->perpage;
+				
+					// a browse page's other orders (J-257): newest, likes and the rest
+				$orderby_raw = $this->browse_order_by ?? NULL;
 			} elseif($this->object_code && $this->desired_action === 'index') {
 				$start_index = 1;
 				$end_index = 5;
@@ -593,6 +596,7 @@
 				'startindex'=>$start_index,
 				'endindex'=>$end_index,
 				'orderby'=>$orderby,
+				'orderbyraw'=>$orderby_raw ?? NULL,
 				'where'=>$this->where,
 				'alltext'=>$args['alltext'],
 				'noassignment'=>$args['noassignment'],

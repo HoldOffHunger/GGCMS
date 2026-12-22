@@ -111,7 +111,7 @@
 	$entrylistnavigation->Display([]);
 
 	print('<div class="block page-wide">');
-	$entrylist->Display(['children'=>$entrysort->Sort(['entries'=>$this->children])]);
+	$entrylist->Display(['children'=>empty($this->browse_order_by) ? $entrysort->Sort(['entries'=>$this->children]) : $this->children]);
 	print('</div>');
 
 	$entrylistnavigation->Display([]);
