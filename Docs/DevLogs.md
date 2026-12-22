@@ -16,6 +16,9 @@ live installation rather than estimated.
   kind with the field filled. Found preparing October's 4,853 RevoltLib
   descriptions for the warm, where a dry run would have given entry 105 a
   second one (J-829).
+- A second guarded Description in the same entry's rows, or one beside a row
+  filling that entry's blank description, is now an error for the whole
+  entry rather than two descriptions (J-829, Lola's retest).
 
 ## 2026, December 19
 

@@ -884,6 +884,21 @@
 									return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Skipped', 'detail'=>'Entry ' . $group['entryid'] . ' already has ' . $formal . ' ' . $existing['id'] . ' with ' . $field . ' "' . $live . '", and CurrentBlank_' . $formal . '_' . $field . ' asks that it has none.']);
 								}
 							}
+
+								//  The file's own earlier rows count too (R-829.1): a second guarded description in one entry's group, or a row
+								//  that fills one of its records, would leave two, so the file contradicts itself and nothing in the group lands.
+
+							foreach(isset($new_records[$variable_name]) ? $new_records[$variable_name] : [] as $pending) {
+								if(isset($pending['fields'][$parameter]) && trim((string)$pending['fields'][$parameter]) !== '') {
+									return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Error', 'detail'=>'This file adds more than one ' . $formal . ' with ' . $field . ' to Entry ' . $group['entryid'] . ', and CurrentBlank_' . $formal . '_' . $field . ' asks that it has none.']);
+								}
+							}
+
+							foreach(isset($post[$parameter]) && is_array($post[$parameter]) ? $post[$parameter] : [] as $index => $value) {
+								if(isset($records[$variable_name][$index]) && empty($removed[$variable_name][$index]) && trim((string)$value) !== '') {
+									return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Error', 'detail'=>'This file fills ' . $formal . ' ' . $records[$variable_name][$index]['id'] . ' ' . $field . ' on Entry ' . $group['entryid'] . ' and adds another, but CurrentBlank_' . $formal . '_' . $field . ' asks that it has none.']);
+								}
+							}
 						}
 
 						if($this->ImportRecordAlreadyThere(['records'=>$records[$variable_name], 'record'=>$record, 'variablename'=>$variable_name])) {

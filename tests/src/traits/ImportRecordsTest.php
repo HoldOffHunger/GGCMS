@@ -151,6 +151,33 @@
 			$this->assertSame('Error', $result['rows'][0]['outcome']);
 		}
 
+			// R-829.1: the file's own earlier rows count, so two guarded descriptions for one entry, or one that fills a blank
+			// description beside a guarded addition, can't leave two
+		public function testABlankGuardOnANewRecordCountsTheFilesOwnRows() {
+			$subject = $this->subject();
+			$group = ['entryid'=>'12', 'rows'=>[0, 1], 'entryguards'=>[]];
+			$headers = ['Entry_id', 'CurrentBlank_Description_Description', 'Description_Description'];
+			$rows = $this->rows($subject, 'Entry', $headers, [['12', 'Y', 'First'], ['12', 'Y', 'Second']]);
+			$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>[]]];
+			$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+			$this->assertTrue($result['error']);
+			$this->assertSame(['Error', 'Error'], array_column($result['rows'], 'outcome'));
+
+			$headers = ['Entry_id', 'Description_id', 'CurrentBlank_Description_Description', 'Description_Description'];
+			$rows = $this->rows($subject, 'Entry', $headers, [['12', '5', '', 'Filled'], ['12', '', 'Y', 'Added']]);
+			$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>[['id'=>'5', 'Description'=>'']]]];
+			$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+			$this->assertTrue($result['error']);
+			$this->assertSame('Error', $result['rows'][1]['outcome']);
+
+			$rows = $this->rows($subject, 'Entry', $headers, [['12', '', 'Y', 'Only one']]);
+			$group = ['entryid'=>'12', 'rows'=>[0], 'entryguards'=>[]];
+			$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>[['id'=>'5', 'Description'=>'']]]];
+			$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+			$this->assertSame('New record', $result['rows'][0]['outcome']);
+			$this->assertCount(1, $result['newrecords']['description']);
+		}
+
 		public function testCurrentGuardsFollowTheFilesWhitespaceRules() {
 			$subject = $this->subject();
 			$headers = ['Entry_id', 'Current_Entry_Title', 'TextBody_id', 'Current_TextBody_Text', 'TextBody_Text'];
