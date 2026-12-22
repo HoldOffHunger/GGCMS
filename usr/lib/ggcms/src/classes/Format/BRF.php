@@ -106,10 +106,11 @@
 			return TRUE;
 		}
 		
-		public function GenerateBraille() {
-			depreq('braille-handler/braille.php');
-			
-			$braille_input = $this->RunTemplates();
+			// The rendered page as the plain ASCII text the converter reads: paragraphs kept, tags and entities gone,
+			// the conversion table applied, then transliterated, with no control characters left
+
+		public function BrailleText($args) {
+			$braille_input = $args['html'];
 			
 			$braille_input = str_replace('<p', "\n\n" . '<p', $braille_input);
 			$braille_input = str_replace('<br>', "<br>\n", $braille_input);
@@ -121,7 +122,18 @@
 			
 			$braille_input = $this->RunConversionTable(['output'=>$braille_input]);
 			$braille_input = preg_replace("/\n[\n]+/", "\n\n", $braille_input);
+				// J-711: dashes kept as dashes, which the transliteration would make hyphens of (— to --, – to -)
+			$braille_input = str_replace(['⸺', '⸻', '—', '–'], [BrailleHandler::LONG_DASH, BrailleHandler::LONG_DASH, BrailleHandler::DASH, BrailleHandler::DASH], $braille_input);
 			$braille_input = iconv('UTF-8', 'ASCII//TRANSLIT', $braille_input);
+			$braille_input = preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/', '', $braille_input);	// control characters, DEL among them: no cell, and nothing to read
+			
+			return $braille_input;
+		}
+		
+		public function GenerateBraille() {
+			depreq('braille-handler/braille.php');
+			
+			$braille_input = $this->BrailleText(['html'=>$this->RunTemplates()]);
 		#	print_r($braille_input);
 		#	$braille_input = $this->fixSmartQuotes(['input'=>$braille_input]);
 			
@@ -238,8 +250,8 @@ return $input;
 				'&#147;'=>'"',
 				'&#148;'=>'"',
 				'&#149;'=>'*',
-				'&#150;'=>'-',
-				'&#151;'=>'--',
+				'&#150;'=>'–',	// the en and em dashes, as Unicode, so BrailleText() keeps them dashes (J-711)
+				'&#151;'=>'—',
 				'&#152;'=>'~',
 				'&#153;'=>'(TM)',
 				'&#155;'=>'>',
@@ -248,54 +260,35 @@ return $input;
 				'&#159;'=>'Y',
 				
 				/*
-					ASCII punctuation with no braille glyph.
-					
-					These fifteen characters accounted for 2,685 `Missing Braille
-					Glyph` tickets on revoltlib alone.  Once the Windows-1252
-					references above stopped being mangled into `and#151;`, what
-					remained was ordinary punctuation in the source text --
-					hashtags, typewriter quotes, rules of underscores -- reaching a
-					converter that has no cell for any of it.
-					
-					ORDER MATTERS.  str_replace works through this table in
-					sequence, so the doubled backtick has to be listed before the
-					single one or ``Anarchist becomes ""Anarchist.  And every entry
-					here sits AFTER the numeric references above, so a stray
-					&#NNN; is translated before the # rule could turn it into
-					&hashtag NNN;.
-					
-					The words carry their own spacing because the source rarely
-					does: `50%` has to read as `50 percent`, not `50percent`.  The
-					cost is a double space where the source already had one, which
-					is the cheaper of the two mistakes.
+					Quotation marks the converter would otherwise get wrong.
+
+					Every printable ASCII symbol now has its Unified English
+					Braille cell in all three modes (braille.php, J-695), so the
+					symbols themselves pass through: 50% is 50 and the percent
+					sign, as a braille reader expects, not the word.  Until then
+					this table turned # $ % = ^ < > + @ into words and dropped
+					_ { } | ~, which kept ascii mode quiet but not dotted mode:
+					3,270 of revoltlib's 3,287 glyph tickets on 18 Dec 2026 came
+					from view.brf?mode=dotted.
+
+					What stays here is meaning, not spelling.  TeX-style quotes are
+					quotation marks; ORDER MATTERS, so the doubled backtick comes
+					before the single one or ``Anarchist becomes ""Anarchist.  And
+					guillemets are quotation marks too: left alone, the ASCII
+					transliteration after this table turns << and >> out of them,
+					which would read as less-than and greater-than signs -- the
+					commonest source of those tickets.  Every entry sits AFTER the
+					numeric references above, so &#NNN; is translated first.
 				*/
-				
-					//  TeX-style quotes, opened with `` and closed with ''.  The
-					//  backtick has no braille cell at all; the doubled apostrophe
-					//  has one and merely reads as two apostrophes, so it raised no
-					//  ticket and was wrong anyway.  Both halves, or neither.
-				
+
 				'``'=>'"',
 				"''"=>'"',
 				'`'=>'"',
-				
-				'#'=>'hashtag ',
-				'$'=>'dollars ',
-				'%'=>' percent',
-				'='=>' equals ',
-				'^'=>' caret ',
-				'<'=>' less than ',
-				'>'=>' greater than ',
-				'+'=>' plus ',
-				'@'=>' at ',
-				
-					//  Stripped: separators and markup leakage, not prose.
-				
-				'_'=>'',
-				'{'=>'',
-				'}'=>'',
-				'|'=>'',
-				'~'=>'',
+
+				'«'=>'"',
+				'»'=>'"',
+				'‹'=>"'",
+				'›'=>"'",
 			];
 		}
 		

@@ -79,6 +79,13 @@
 			];
 		}
 		
+			// J-689: what happens when a user chooses a password seen in data breaches:
+			// 'off' (no check, no network call), 'warn' (accepted, with a notice) or
+			// 'prevent' (refused).  A site may override it in its own globals.
+		public function CompromisedPasswordPolicy() {
+			return 'prevent';
+		}
+		
 		public function NewRandomPasswordSeed() {
 			return 'aoeuia4y';
 		}
@@ -132,6 +139,14 @@
 			return 'Your Encryption Authority in Domain Format';	# i.e., 'letsencrypt.org'
 		}
 		
+			// J-283: top-level domains whose links and email addresses users may not submit
+			// (comments, suggestions, Google sign-ups).  Admins' own edits aren't checked.
+		public function BlockedTopLevelDomains() {
+			return [
+				'xyz',
+			];
+		}
+		
 		public function EnableDictionaries() {
 			return TRUE;
 		}
@@ -140,6 +155,18 @@
 			return TRUE;
 		}
 		
+			// Slow and unindexed queries as InternalServerIssue rows (J-492).  The
+			// page-cache warm switches this on for its own renders with
+			// GGCMS_QUERY_WATCH=1; nothing else should, and never production.
+		
+		public function QueryWatch_Enabled() {
+			return FALSE;
+		}
+		
+		public function QueryWatch_SlowMilliseconds() {
+			return 200;
+		}
+
 		public function EnableStats() {
 			return TRUE;
 		}
@@ -690,6 +717,25 @@
 
 		public function Search_MaxPages() {
 			return 1000;
+		}
+
+			/*
+				J-267. The searches an empty search page offers, and the
+				search box offers before the site has popular searches of its
+				own. Empty here; a site names its own.
+			*/
+
+		public function Search_DefaultTerms() {
+			return [];
+		}
+
+			/*
+				How many popular searches the nightly build keeps for the
+				search box's type-ahead.
+			*/
+
+		public function Search_SuggestionCount() {
+			return 500;
 		}
 		
 		public function MainMenu_Enabled_Languages() {

@@ -1538,6 +1538,17 @@
 			return $limited_liability_paragraphs;
 		}
 		
+			/*
+				The place whose law governs these terms: GoverningLawPlace() in the
+				abstract globals, one for every site (Ben, 20 Dec 2026, J-460).  It is
+				shown as written in every language.
+			*/
+
+		public function getGoverningLawPlace() {
+			$globals = $this->handler->globals ?? NULL;
+			return is_callable([$globals, 'GoverningLawPlace']) ? (string)$globals->GoverningLawPlace() : '';
+		}
+		
 		public function getGoverningLawSection($args) {
 			$header_index = $args['headerindex'];
 			$image = $args['image'];
@@ -1556,7 +1567,7 @@
 						'<p>These terms and conditions will be regulated by and interpreted in accordance with the established law of :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>San Francisco, California, USA</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'de':
@@ -1569,7 +1580,7 @@
 						'<p>Diese Bedingungen werden durch das geltende Gesetz geregelt und ausgelegt :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>San Francisco, Kalifornien, USA (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'es':
@@ -1582,7 +1593,7 @@
 						'<p>Estos términos y condiciones serán regulados e interpretados de acuerdo con la ley establecida de :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>San Francisco, California, EE.UU. (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'fr':
@@ -1595,7 +1606,7 @@
 						'<p>Les présentes conditions générales seront régies et interprétées conformément au droit en vigueur de :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>San Francisco, Californie, États-Unis (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'ja':
@@ -1608,7 +1619,7 @@
 						'<p>これらの契約条件は、次の確立された法律によって規制され、それに従って解釈されます。</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>米国カリフォルニア州サンフランシスコ (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'it':
@@ -1621,7 +1632,7 @@
 						'<p>Questi termini e condizioni saranno regolati e interpretati in conformità con la legge stabilita di :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>San Francisco, California, Stati Uniti d\'America (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'nl':
@@ -1634,7 +1645,7 @@
 						'<p>Deze algemene voorwaarden worden gereguleerd door en geïnterpreteerd in overeenstemming met de geldende wet van :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>San Francisco, Californië, VS. (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'pl':
@@ -1647,7 +1658,7 @@
 						'<p>Niniejsze zasady i warunki będą regulowane i interpretowane zgodnie z ustalonym prawem :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>San Francisco, Kalifornia, USA (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'pt':
@@ -1660,7 +1671,7 @@
 						'<p>Estes termos e condições serão regulados e interpretados de acordo com a lei estabelecida de :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>São Francisco, Califórnia, EUA (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'ru':
@@ -1673,7 +1684,7 @@
 						'<p>Эти условия будут регулироваться и толковаться в соответствии с установленным законодательством :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>Сан-Франциско, Калифорния, США (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'tr':
@@ -1686,7 +1697,7 @@
 						'<p>Bu şartlar ve koşullar aşağıdakilerin belirlenmiş yasalarına göre düzenlenecek ve yorumlanacaktır :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>San Francisco, Kaliforniya, ABD (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 					
 				case 'zh':
@@ -1699,7 +1710,7 @@
 						'<p>这些条款和条件将根据以下既定法律进行管理和解释 :</p>';
 						
 					$governing_law_paragraphs[] =
-						'<blockquote>旧金山，加利福尼亚州，美国 (San Francisco, California, USA)</blockquote>';
+						'<blockquote>' . htmlspecialchars($this->getGoverningLawPlace(), ENT_QUOTES, 'UTF-8') . '</blockquote>';
 					break;
 			}
 			

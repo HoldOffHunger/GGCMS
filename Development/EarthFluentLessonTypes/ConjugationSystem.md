@@ -66,8 +66,11 @@ needs a new line there or it will not be shown.
 partner (нашёл, найду, Давай найдём; znalazłem, znajdę, Znajdźmy!), because the doing verb's own say "used to find" and
 "will be finding". Flag only verbs whose partner is the plain English: the partners of eat, live, work, think and the
 like mean "ate it up", "lived through", "worked a while". Polish borrows the partner's let's as an internal form
-(not imported). The positive commands (Находи!, Znajduj!) are still the doing verb's: the partner's commands would need
-their own slots and English, and are not done.
+(not imported). A verb also flagged `partner-command` (J-702, 18 Dec 2026) takes its positive commands from the
+partner too, through internal slots (Найди!, Найдите!; Znajdź!, Znajdźcie!), because the doing verb's own say keep
+doing it. Chosen verb by verb: дать/dać, найти/znaleźć, забыть/zapomnieć, помочь/pomóc. The other finished verbs keep
+their own command, which invites someone to go ahead (Бери!, Открывай!, Kupuj!), and every negative stays the doing
+verb's (Не находи!). The English needs nothing new: a finished verb's partner is already the plain English.
 
 **Part numbers are positions in `verbs.list`.** Never reorder or delete a verb in a language that is live: append, or
 flag it `no-<job>`. Otherwise every later lesson's title and address shifts.
@@ -147,6 +150,7 @@ German and Dutch helper and command corrections. Nothing is waiting.
   `sortir` takes `être`) and many false alarms where a form is also another word (`camino`, `juego`). The Italian,
   Portuguese, German and Dutch runs (tasks 141 to 144) found three more, all fixed in `d4cb727`; Italian and Portuguese
   were clean. Expect it to flag every Dutch and German spoken past (`zij heeft gezien`) as the wrong tense: it is not.
+  The Spanish, French, Chinese, Russian and Polish runs (tasks 97, 98, 147 to 149) were read on 18 Dec 2026 (J-192): 45 of their suspects were already fixed by 17 Nov's regeneration and live; the rest were false alarms (forms that are also nouns, and every Russian description naming быть) except two Chinese kinds, now fixed by recipe: `skill` verbs say later with 的 (我会游泳 alone reads as I can swim), and 教 says please as 请你教 (请教 is asking advice). 的 is not lit, because make_lessons_update.py cannot add a piece to a live row. The positive commands of Find!, Forget!, Give! and Help! now come from the partner (`partner-command`, J-702). Still open, in Russian and Polish: Run! is Бегай!/Biegaj!, run around, where the plain command is Беги!/Biegnij! from the other verb of the pair.
 - **The part-of-speech worker** (`E:\AIWorkers\earthfluent_pos\`) found words filed under the wrong lesson type; 2,743
   corrections went live on 15 Nov. Its rule is unreliable for Chinese, Japanese, Korean, Hindi and Indonesian.
 
@@ -154,8 +158,9 @@ German and Dutch helper and command corrections. Nothing is waiting.
 
 1. **The five remaining languages.** Start by reading what each dump holds for a verb, as was done for the others.
 2. **Aspect-pair lessons for Russian and Polish.** The when and let's rows of `finished` verbs now use the partner. Still
-   missing: lessons that teach the pair itself, and the positive commands (Найди!) from the partner. Both need English
-   for the finished verb, which differs verb by verb ("read it through", "set off"): a per-verb field, not a template.
+   missing: lessons that teach the pair itself. They need English for the finished verb, which differs verb by verb
+   ("read it through", "set off"): a per-verb field, not a template. The partner's positive commands are done for the
+   verbs that need them (`partner-command`), where the plain English already fits.
 3. **Only four of eighteen jobs generate lessons** (who, when, going, command). Others that could: saying no, asking a
    question, want-can-must.
 4. **Verbs said with a reflexive word** (`se lever`, `jubilarse`, `uczyć się`) are skipped everywhere.

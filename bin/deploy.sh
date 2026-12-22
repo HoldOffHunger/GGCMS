@@ -27,7 +27,18 @@ fi
 		#  Refuse to deploy on a full disk.  A half-written sync is worse
 		#  than no sync, and this host has been here before.
 
-available_kb=$(df -Pk / | awk 'NR==2 {print $4}')
+		#  An answer that is not a number refuses too.  Compared as one, the
+		#  test fails, the if reads the failure as "enough", and the deploy
+		#  goes on blind (J-727).
+
+available_kb=$(df -Pk / | awk 'NR==2 {print $4}') || available_kb=""
+
+case "$available_kb" in
+	""|*[!0-9]*)
+		echo "deploy: could not read the free space on / (df said '$available_kb').  Refusing." >&2
+		exit 1
+		;;
+esac
 
 if [ "$available_kb" -lt 524288 ]; then
 	echo "deploy: less than 512MB free on /.  Refusing.  See Docs/Operations.md." >&2
@@ -38,9 +49,34 @@ fi
 		#  Fetch.  --ff-only so a divergent local state fails loudly
 		#  rather than producing a merge commit nobody asked for.
 
-echo "==> pulling"
+		#  A detached HEAD is a rollback (Docs/Deployment.md, "Rolling
+		#  back"): the commit was chosen by hand, so it is deployed as it is.
+		#  Pulled, git refused with "You are not currently on a branch" and
+		#  the rollback stopped before it copied anything (J-727).
+
+		#  Only symbolic-ref's own "not a branch" answer, exit 1, means
+		#  detached.  Git's fatal errors (a broken or unreadable checkout,
+		#  exit 128) used to land in the same else and deploy whatever was
+		#  on disk as if it were a rollback, so they refuse, and so does a
+		#  detached HEAD that names no commit git can read.  HEAD^{commit}
+		#  makes git open the object and check it is a commit: a bare
+		#  --short only shortened the name, and forty 1s deployed as
+		#  "rollback 1111111" (Lola, 20 Dec 2026).
+
 cd "$REPO"
-git pull --ff-only
+
+head_status=0
+git symbolic-ref -q HEAD >/dev/null || head_status=$?
+
+if [ "$head_status" -eq 0 ]; then
+	echo "==> pulling"
+	git pull --ff-only
+elif [ "$head_status" -eq 1 ] && rollback=$(git rev-parse -q --verify --short 'HEAD^{commit}'); then
+	echo "==> detached at $rollback, a rollback: not pulling"
+else
+	echo "deploy: git could not read the checkout in $REPO (symbolic-ref said $head_status).  Refusing." >&2
+	exit 1
+fi
 
 		#  Both repositories are pulled before anything is copied, and the
 		#  configuration goes in ahead of the engine.  The configuration
@@ -268,7 +304,7 @@ systemctl restart apache2
 		#  every render on 8443, unchanged but for its port number.  The
 		#  header of ggcms.conf says why.
 		#
-		#  This runs AFTER the Apache reload deliberately.  Reloaded first,
+		#  This runs AFTER the Apache restart deliberately.  Reloaded first,
 		#  nginx would try to bind 80 and 443 while Apache still held them.
 		#
 		#  sites-available only, as with Apache -- the -enabled symlink is

@@ -114,6 +114,9 @@
 				'Croatian'=>[
 					'croation',
 				],
+				'caballerias'=>[
+					'caballarias',
+				],
 				'caballero'=>[
 					'cabalero',
 					'caballlero',
@@ -222,6 +225,9 @@
 				'cabdrivers'=>[
 					'cabrivers',
 					'cadrivers',
+				],
+				'cabeza'=>[
+					'cabaza',
 				],
 				'cabinet'=>[
 					'cabinit',
@@ -578,6 +584,7 @@
 				],
 				'cafeteria'=>[
 					'cafeterai',
+					'cafetaria',
 				],
 				'cafeterias'=>[
 					'cafeterais',
@@ -929,6 +936,7 @@
 				],
 				'calendared'=>[
 					'calendard',
+					'calendered',
 				],
 				'calends'=>[
 					'caends',
@@ -1423,6 +1431,15 @@
 				],
 				'cameo'=>[
 					'camoe',
+				],
+				'camerade'=>[
+					'camarade',
+				],
+				'camerades'=>[
+					'camarades',
+				],
+				'camerae'=>[
+					'camarae',
 				],
 				'cameramen'=>[
 					'cameamen',
@@ -2033,6 +2050,7 @@
 					'cannonballl',
 					'cannoball',
 					'cannonall',
+					'cannonbalI',
 				],
 				'cannonballed'=>[
 					'canonballed',
@@ -2358,6 +2376,7 @@
 				],
 				'cantos'=>[
 					'centos',
+					'cantoes',
 				],
 				'cantrip'=>[
 					'canrip',
@@ -2612,6 +2631,9 @@
 				'capped'=>[
 					'caped',
 					'cappped',
+				],
+				'cappella'=>[
+					'capela',
 				],
 				'cappelletti'=>[
 					'capelletti',
@@ -3180,6 +3202,9 @@
 					'cardauceous',
 					'carduaceuos',
 					'carduacoeus',
+				],
+				'carea'=>[
+					'caraa',
 				],
 				'cared'=>[
 					'carred',
@@ -4497,6 +4522,7 @@
 					'casualies',
 					'casualteis',
 					'casuaties',
+					'casulties',
 				],
 				'casualty'=>[
 					'casaulty',
@@ -4801,6 +4827,7 @@
 				'categorization'=>[
 					'categorizatoin',
 					'categorizaton',
+					'catagorization',
 				],
 				'categorizations'=>[
 					'categorizatoins',
@@ -4816,6 +4843,9 @@
 					'cathegory',
 					'categorie',
 					'catefory',
+				],
+				'catena'=>[
+					'catana',
 				],
 				'catenaries'=>[
 					'catenareis',
@@ -4851,6 +4881,7 @@
 					'caterpilllars',
 					'catepillars',
 					'caterillars',
+					'catarpillars',
 				],
 				'caterwaul'=>[
 					'caterwual',
@@ -5239,6 +5270,7 @@
 				],
 				'causing'=>[
 					'casuing',
+					'cuasing',
 				],
 				'caustic'=>[
 					'cuastic',
@@ -5460,6 +5492,7 @@
 				'ceased'=>[
 					'ceafed',
 					'ceascd',
+					'caesed',
 				],
 				'ceasefire'=>[
 					'caesefire',
@@ -5898,6 +5931,9 @@
 				],
 				'cent'=>[
 					'ceant',
+				],
+				'centagenarian'=>[
+					'centegenarian',
 				],
 				'centai'=>[
 					'cantai',
@@ -7165,6 +7201,7 @@
 					'channnelization',
 					'channelizatoin',
 					'channelizaton',
+					'channalization',
 				],
 				'channelizations'=>[
 					'chanelizations',
@@ -8428,6 +8465,9 @@
 				'cheilitis'=>[
 					'chelitis',
 				],
+				'chelae'=>[
+					'chelea',
+				],
 				'chelate'=>[
 					'cheate',
 					'chlate',
@@ -8435,6 +8475,9 @@
 				'chelerythrine'=>[
 					'chelerythryne',
 					'chelethrine',
+				],
+				'chelicerae'=>[
+					'chelicerea',
 				],
 				'cheliped'=>[
 					'chelipod',
@@ -8571,6 +8614,7 @@
 					'chemoherapeutic',
 					'chemotherapuetic',
 					'chemtherapeutic',
+					'chemotherepeutic',
 				],
 				'chemotherapist'=>[
 					'chemoherapist',
@@ -8696,6 +8740,7 @@
 				'chevalier'=>[
 					'chevaleir',
 					'chevalir',
+					'chevelier',
 				],
 				'chevaliers'=>[
 					'chevaleirs',
@@ -9231,6 +9276,9 @@
 				'chiming'=>[
 					'chming',
 				],
+				'chimney-pieces'=>[
+					'chimey-pieces',
+				],
 				'chimneypiece'=>[
 					'chimneypeice',
 					'chimneypice',
@@ -9242,6 +9290,9 @@
 					'chimneypices',
 					'chimnepieces',
 					'chimneyieces',
+				],
+				'chimneys'=>[
+					'chimeys',
 				],
 				'chimpanzee'=>[
 					'chimpanze',
@@ -10794,6 +10845,7 @@
 				],
 				'cinematographer'=>[
 					'cinimatographer',
+					'cinemetographer',
 				],
 				'cinematographic'=>[
 					'cinimatographic',
@@ -11046,6 +11098,9 @@
 				],
 				'circumlunar'=>[
 					'circumluner',
+				],
+				'circumnavigated'=>[
+					'circunavigated',
 				],
 				'circumnavigation'=>[
 					'circumnavigatoin',
@@ -11401,6 +11456,7 @@
 				],
 				'civil'=>[
 					'eivil',
+					'civl',
 				],
 				'civilian'=>[
 					'civilain',
@@ -11697,6 +11753,9 @@
 				'clangorously'=>[
 					'clangorousely',
 					'clangoruosly',
+				],
+				'clanmate'=>[
+					'clamate',
 				],
 				'clannish'=>[
 					'clanish',
@@ -12408,6 +12467,7 @@
 				'cleavage'=>[
 					'clevage',
 					'claevage',
+					'cleavege',
 				],
 				'cleavages'=>[
 					'claevages',
@@ -13420,6 +13480,9 @@
 				'clypeus'=>[
 					'clypues',
 				],
+				'cnidae'=>[
+					'cnidea',
+				],
 				'cnidarian'=>[
 					'cnidaran',
 					'cnidarain',
@@ -13628,6 +13691,7 @@
 				'coalesced'=>[
 					'caolesced',
 					'coaleced',
+					'coalesed',
 				],
 				'coalescence'=>[
 					'coalescance',
@@ -13641,6 +13705,9 @@
 					'coalescant',
 					'coalesent',
 				],
+				'coalescer'=>[
+					'coaleser',
+				],
 				'coalesces'=>[
 					'caolesces',
 					'coaleces',
@@ -13648,6 +13715,7 @@
 				'coalescing'=>[
 					'caolescing',
 					'coalecing',
+					'coalesing',
 				],
 				'coalface'=>[
 					'caolface',
@@ -15167,6 +15235,7 @@
 					'coinside',
 					'concide',
 					'cioncide',
+					'conincide',
 				],
 				'coincided'=>[
 					'cioncided',
@@ -15430,6 +15499,7 @@
 				],
 				'collagenase'=>[
 					'colagenase',
+					'collaganase',
 				],
 				'collagenic'=>[
 					'callogenic',
@@ -16467,9 +16537,13 @@
 					'columniatoins',
 					'columniatons',
 				],
+				'columnist'=>[
+					'columist',
+				],
 				'columns'=>[
 					'colnmns',
 					'eolnmns',
+					'colums',
 				],
 				'colvasone'=>[
 					'calvasone',
@@ -17153,6 +17227,7 @@
 				'commented'=>[
 					'comented',
 					'commmented',
+					'commentend',
 				],
 				'commenter'=>[
 					'comenter',
@@ -20538,6 +20613,7 @@
 				],
 				'conducted'=>[
 					'condncted',
+					'onducted',
 				],
 				'conductibility'=>[
 					'conductability',
@@ -22187,6 +22263,7 @@
 				],
 				'consecrated'=>[
 					'confecrated',
+					'consecreted',
 				],
 				'consecration'=>[
 					'consecratoin',
@@ -23377,6 +23454,9 @@
 					'conended',
 					'cotended',
 				],
+				'contendent'=>[
+					'contendant',
+				],
 				'contender'=>[
 					'conender',
 					'cotender',
@@ -24544,6 +24624,9 @@
 				],
 				'conveyance'=>[
 					'conveyence',
+				],
+				'conveyancer'=>[
+					'conveyencer',
 				],
 				'conveyances'=>[
 					'conveyences',
@@ -28730,6 +28813,9 @@
 					'covenante',
 					'covenanteee',
 				],
+				'covenanter'=>[
+					'covenenter',
+				],
 				'covenants'=>[
 					'covenents',
 				],
@@ -30020,6 +30106,9 @@
 					'crescant',
 					'cresent',
 				],
+				'crescent-shaped'=>[
+					'crecsent-shaped',
+				],
 				'crescentic'=>[
 					'crecentic',
 					'cresentic',
@@ -30376,6 +30465,9 @@
 					'critisise',
 					'critisize',
 					'critize',
+				],
+				'criticized'=>[
+					'critized',
 				],
 				'critics'=>[
 					'criticists',
@@ -32970,6 +33062,9 @@
 				],
 				'cycloartenol'=>[
 					'cycloartinol',
+				],
+				'cyclododecane'=>[
+					'cyclododecene',
 				],
 				'cycloheximide'=>[
 					'cyclohexamide',

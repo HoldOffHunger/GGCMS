@@ -460,6 +460,7 @@
 				],
 				'abeyance'=>[
 					'abeyence',
+					'abayance',
 				],
 				'abeyancy'=>[
 					'abeyansy',
@@ -684,6 +685,7 @@
 				'abolition'=>[
 					'aboliton',
 					'abolitoin',
+					'abolision',
 				],
 				'abolitionary'=>[
 					'abolitionery',
@@ -794,6 +796,9 @@
 					'abouc',
 					'aboul',
 					'abuot',
+				],
+				'about an'=>[
+					'aboutan',
 				],
 				'above'=>[
 					'above above',
@@ -917,6 +922,9 @@
 					'absces',
 					'absess',
 					'abscesss',
+				],
+				'abscessation'=>[
+					'abcessation',
 				],
 				'abscessed'=>[
 					'abscesed',
@@ -1622,10 +1630,12 @@
 				'accelerator'=>[
 					'acelerator',
 					'acccelerator',
+					'accelarator',
 				],
 				'accelerators'=>[
 					'acelerators',
 					'acccelerators',
+					'accelarators',
 				],
 				'accelerometer'=>[
 					'acelerometer',
@@ -2764,6 +2774,7 @@
 					'acccretion',
 					'accretoin',
 					'accreton',
+					'accresion',
 				],
 				'accretionary'=>[
 					'accretionery',
@@ -3793,6 +3804,9 @@
 				'actions'=>[
 					'actoins',
 				],
+				'activatable'=>[
+					'activatible',
+				],
 				'activation'=>[
 					'activatoin',
 					'activaton',
@@ -4430,6 +4444,8 @@
 				'adequate'=>[
 					'adecuate',
 					'adeqaute',
+					'adaquate',
+					'adequete',
 				],
 				'adequately'=>[
 					'adequatly',
@@ -4985,6 +5001,9 @@
 				'adrenalectomize'=>[
 					'adrenolectomize',
 				],
+				'adrenalectomy'=>[
+					'adrenelectomy',
+				],
 				'adrenaline'=>[
 					'adrenalini',
 				],
@@ -5367,6 +5386,9 @@
 				'aecium'=>[
 					'aecuim',
 					'eacium',
+				],
+				'aedeagus'=>[
+					'aedaegus',
 				],
 				'aedile'=>[
 					'eadile',
@@ -6458,6 +6480,9 @@
 				'afro-cuban all stars'=>[
 					'afro-cuban all-stars',
 				],
+				'afrodescendant'=>[
+					'afrodescendent',
+				],
 				'after'=>[
 					'afer',
 					'affter',
@@ -6469,6 +6494,15 @@
 					'afler',
 					'aftcr',
 					'afte',
+				],
+				'after a'=>[
+					'aftera',
+				],
+				'after an'=>[
+					'afteran',
+				],
+				'after the'=>[
+					'afterthe',
 				],
 				'after which'=>[
 					'afterwhich',
@@ -6726,6 +6760,12 @@
 					'agaiust',
 					'agalnst',
 				],
+				'against a'=>[
+					'againsta',
+				],
+				'against the'=>[
+					'againstthe',
+				],
 				'agalloch'=>[
 					'agallloch',
 					'agaloch',
@@ -6854,6 +6894,7 @@
 					'aggglomerations',
 					'agglomeratoins',
 					'agglomeratons',
+					'agglomarations',
 				],
 				'agglomerative'=>[
 					'aglomerative',
@@ -7032,6 +7073,7 @@
 				'aggregate'=>[
 					'agregate',
 					'agggregate',
+					'aggragate',
 				],
 				'aggregated'=>[
 					'agregated',
@@ -7078,6 +7120,9 @@
 				'aggregatively'=>[
 					'aggregativly',
 					'agregatively',
+				],
+				'aggregator'=>[
+					'aggragator',
 				],
 				'aggresome'=>[
 					'aggregesome',
@@ -8284,6 +8329,9 @@
 				'albendazole'=>[
 					'abendazole',
 				],
+				'albert'=>[
+					'lbert',
+				],
 				'albescent'=>[
 					'albecent',
 					'albescant',
@@ -8429,6 +8477,9 @@
 					'aleives',
 					'alwives',
 				],
+				'alexander'=>[
+					'alexender',
+				],
 				'alexandrine'=>[
 					'alexandrini',
 				],
@@ -8555,6 +8606,7 @@
 				],
 				'alienated'=>[
 					'aleinated',
+					'alianated',
 				],
 				'alienates'=>[
 					'aleinates',
@@ -9941,6 +9993,7 @@
 					'alrcady',
 					'alreacly',
 					'alraedy',
+					'alraady',
 				],
 				'alrighty'=>[
 					'allrighty',
@@ -9978,6 +10031,9 @@
 				],
 				'alter'=>[
 					'altcr',
+				],
+				'alter-egos'=>[
+					'alter-egoes',
 				],
 				'alterabilities'=>[
 					'alterabiliteis',
@@ -10048,6 +10104,7 @@
 				'alternatives'=>[
 					'altenatives',
 					'lternatives',
+					'alternetives',
 				],
 				'althea'=>[
 					'althae',
@@ -10132,12 +10189,16 @@
 				],
 				'alumna'=>[
 					'alumnas',
+					'aluma',
 				],
 				'alumnae'=>[
 					'alumnea',
 				],
 				'alumni'=>[
 					'alumnis',
+				],
+				'alumnus'=>[
+					'alumus',
 				],
 				'alumroot'=>[
 					'alumrooot',
@@ -11060,6 +11121,12 @@
 					'amnoins',
 					'amnons',
 				],
+				'amnioserosa'=>[
+					'anmioserosa',
+				],
+				'amniotes'=>[
+					'amiotes',
+				],
 				'amniotic'=>[
 					'amnoitic',
 				],
@@ -11108,6 +11175,9 @@
 					'amoug',
 					'aniong',
 					'arnong',
+				],
+				'among a'=>[
+					'amonga',
 				],
 				'among its'=>[
 					'among it\'s',
@@ -11284,6 +11354,9 @@
 				],
 				'amours'=>[
 					'amuors',
+				],
+				'amovable'=>[
+					'amovible',
 				],
 				'amoxicillin'=>[
 					'amoxicilin',
@@ -11922,6 +11995,9 @@
 				'anastrozole'=>[
 					'anastrazole',
 				],
+				'anathematised'=>[
+					'anathamatised',
+				],
 				'anatomical'=>[
 					'anathomical',
 				],
@@ -12070,6 +12146,9 @@
 					'nd',
 					'aiid',
 				],
+				'and an'=>[
+					'andan',
+				],
 				'and cultivators'=>[
 					'andcultivators',
 				],
@@ -12187,6 +12266,9 @@
 					'aneer',
 					'anaer',
 				],
+				'anecdotal'=>[
+					'anacdotal',
+				],
 				'anecdotally'=>[
 					'anecdotallly',
 				],
@@ -12248,6 +12330,7 @@
 				],
 				'anesthesia'=>[
 					'anesthesai',
+					'anasthesia',
 				],
 				'anesthesiologist'=>[
 					'anesthesoilogist',
@@ -12834,6 +12917,7 @@
 					'anniversery',
 					'annyversary',
 					'annniversary',
+					'annivarsary',
 				],
 				'annotate'=>[
 					'anotate',
@@ -13514,6 +13598,8 @@
 					'antenae',
 					'antennnae',
 					'antennea',
+					'antannae',
+					'antennee',
 				],
 				'antennas'=>[
 					'antenas',
@@ -13761,6 +13847,7 @@
 					'anthropolgy',
 					'antropology',
 					'enthropology',
+					'anthtropology',
 				],
 				'anthropometric'=>[
 					'enthropometric',
@@ -13834,6 +13921,9 @@
 				],
 				'anti-apartheid'=>[
 					'antiapartheid',
+				],
+				'anti-fascism'=>[
+					'anti-facism',
 				],
 				'anti-fascist'=>[
 					'anti-facist',
@@ -14252,6 +14342,9 @@
 				'antidisestablishmentarianisms'=>[
 					'antidisestablishmentarainisms',
 				],
+				'antidotary'=>[
+					'antidotery',
+				],
 				'antidote'=>[
 					'entidote',
 				],
@@ -14462,6 +14555,9 @@
 				],
 				'antihumanistic'=>[
 					'entihumanistic',
+				],
+				'antihyperglycaemic'=>[
+					'antihyperglyceamic',
 				],
 				'antihysterics'=>[
 					'entihysterics',
@@ -15132,6 +15228,9 @@
 					'antisatelllite',
 					'antiatellite',
 					'antsatellite',
+				],
+				'antisceptic'=>[
+					'anticeptic',
 				],
 				'antiscience'=>[
 					'antisciance',
@@ -16028,6 +16127,7 @@
 				],
 				'apothecary'=>[
 					'apothecery',
+					'apothacary',
 				],
 				'apothecia'=>[
 					'apothecai',
@@ -16458,6 +16558,7 @@
 				'appendage'=>[
 					'apendage',
 					'apppendage',
+					'appandage',
 				],
 				'appendages'=>[
 					'apendages',
@@ -17149,6 +17250,7 @@
 					'apprecaition',
 					'appreciatoin',
 					'appreciaton',
+					'appraciation',
 				],
 				'appreciations'=>[
 					'apreciations',
@@ -17805,6 +17907,9 @@
 				'arapaima'=>[
 					'arapiama',
 				],
+				'ararauna'=>[
+					'araruana',
+				],
 				'araucaria'=>[
 					'araucarai',
 					'aruacaria',
@@ -17935,6 +18040,9 @@
 					'archaaen',
 					'archeaan',
 				],
+				'archaeobotanical'=>[
+					'archeaobotanical',
+				],
 				'archaeologic'=>[
 					'archaelogic',
 					'archaoelogic',
@@ -17959,6 +18067,9 @@
 				],
 				'archaeology'=>[
 					'archeaology',
+				],
+				'archaeon'=>[
+					'archeaon',
 				],
 				'archaeopteryx'=>[
 					'archaoepteryx',
@@ -18338,6 +18449,9 @@
 				],
 				'areola'=>[
 					'aroela',
+				],
+				'areolae'=>[
+					'areolea',
 				],
 				'areolae and areolas'=>[
 					'areolaes',
@@ -19696,6 +19810,7 @@
 					'asension',
 					'ascensoin',
 					'ascenson',
+					'ascention',
 				],
 				'ascensions'=>[
 					'acensions',
@@ -19806,6 +19921,7 @@
 					'acidians',
 					'ascidains',
 					'asidians',
+					'acsidians',
 				],
 				'ascidium'=>[
 					'acidium',
@@ -19836,6 +19952,9 @@
 					'acogonium',
 					'ascogonuim',
 					'asogonium',
+				],
+				'ascomata'=>[
+					'acomata',
 				],
 				'ascomycete'=>[
 					'acomycete',
@@ -19888,6 +20007,7 @@
 					'afcribed',
 					'acribed',
 					'asribed',
+					'acsribed',
 				],
 				'ascribes'=>[
 					'acribes',
@@ -20355,10 +20475,13 @@
 				'assemblage'=>[
 					'asemblage',
 					'asssemblage',
+					'assamblage',
 				],
 				'assemblages'=>[
 					'asemblages',
 					'asssemblages',
+					'assamblages',
+					'assembleges',
 				],
 				'assemble'=>[
 					'asemble',
@@ -21205,6 +21328,9 @@
 				'asteriated'=>[
 					'asteraited',
 				],
+				'asteriscus'=>[
+					'astericus',
+				],
 				'asterisk'=>[
 					'asterick',
 					'asteriks',
@@ -21460,6 +21586,9 @@
 					'athe',
 					'atthe',
 				],
+				'atabegate'=>[
+					'atabagate',
+				],
 				'ataraxia'=>[
 					'ataraxai',
 				],
@@ -21472,6 +21601,9 @@
 				],
 				'ataxia'=>[
 					'ataxai',
+				],
+				'ataxia-telangiectasia'=>[
+					'ataxia-telengiectasia',
 				],
 				'atazanavir'=>[
 					'atzanavir',
@@ -21567,6 +21699,7 @@
 					'athelete',
 					'athlethe',
 					'atlethe',
+					'ahtlete',
 				],
 				'athletic'=>[
 					'atheletic',
@@ -21575,6 +21708,9 @@
 				'athletically'=>[
 					'athleticallly',
 					'athleticaly',
+				],
+				'athletics'=>[
+					'athetics',
 				],
 				'athénée royal'=>[
 					'athénée royale',
@@ -21949,11 +22085,13 @@
 					'attendence',
 					'atendance',
 					'atttendance',
+					'attandance',
 				],
 				'attendances'=>[
 					'atendances',
 					'atttendances',
 					'attendences',
+					'attandances',
 				],
 				'attendant'=>[
 					'attendent',
@@ -22295,6 +22433,7 @@
 					'atttraction',
 					'attractoin',
 					'attracton',
+					'attracsion',
 				],
 				'attractions'=>[
 					'atractions',
@@ -23603,6 +23742,9 @@
 					'auteorotisms',
 					'uatoerotisms',
 				],
+				'autofluorescence'=>[
+					'autofluoresence',
+				],
 				'autogamies'=>[
 					'autogameis',
 					'uatogamies',
@@ -23945,6 +24087,7 @@
 				],
 				'autos'=>[
 					'uatos',
+					'autoes',
 				],
 				'autosome'=>[
 					'uatosome',
@@ -24215,9 +24358,13 @@
 				],
 				'averaged'=>[
 					'averageed',
+					'avaraged',
 				],
 				'averagely'=>[
 					'averagly',
+				],
+				'averaging'=>[
+					'avaraging',
 				],
 				'avermectin'=>[
 					'avemectin',

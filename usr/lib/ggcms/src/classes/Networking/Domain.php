@@ -6,6 +6,8 @@
 		public $host;
 		public $primary_domain;
 		public $primary_domain_lowercased;
+		public $address_suffix = '';		# '.localhost:8000' on int's per-site address, else empty (J-705)
+		public $address_scheme = '';		# 'http' or 'https', the visitor's own, on that address only; else empty
 		
 		public function __construct($args) {
 			$this->handler = $args['handler'];
@@ -40,6 +42,53 @@
 				$server_name = $_GET['domain'];
 			} else {
 				$server_name = $_SERVER['SERVER_NAME'];
+			}
+			
+				/*
+					A name under .localhost is the site of the same name
+					without it.  The suffix means only this machine (RFC
+					6761), so no visitor arrives on one; int answers
+					earthfluent.com.localhost:8000 for earthfluent.com, and
+					until 18 Dec 2026 the database followed the first piece
+					while the settings were looked for under
+					localhost.com.earthfluent and never found.  Only the
+					suffix goes, and only from a name with a dot left before
+					it, so it reaches no site its own name wouldn't (J-705).
+					
+					The suffix, with the port the visitor used, is kept in
+					address_suffix: addresses built for the visitor put it
+					back, so a redirect on int stays on int instead of
+					sending them to production.
+				*/
+			
+				/*
+					The scheme and port are the visitor's, which on int's :8000
+					aren't the connection's: nginx passes the host without its
+					port to an https Apache.  So nginx says them in
+					X-Forwarded-Proto and X-Forwarded-Port, read here and only
+					here, on a .localhost name no production host answers.  A
+					value that isn't plainly one is ignored, and a default
+					port isn't written (R-705.1's retest).
+				*/
+			
+			if(preg_match('#\A([^.]+\.[^:]+?)\.localhost\.?\z#i', (string)$server_name, $matches)) {
+				$server_name = $matches[1];
+				
+				$scheme = strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
+				if($scheme !== 'http' && $scheme !== 'https') {
+					$scheme = ($_SERVER['HTTPS'] ?? '') === 'on' ? 'https' : 'http';
+				}
+				
+				$port = explode(':', (string)($_SERVER['HTTP_HOST'] ?? ''), 2)[1] ?? '';
+				if(!ctype_digit($port)) {
+					$port = (string)($_SERVER['HTTP_X_FORWARDED_PORT'] ?? '');
+				}
+				if(!ctype_digit($port) || $port === ($scheme === 'https' ? '443' : '80')) {
+					$port = '';
+				}
+				
+				$this->address_scheme = $scheme;
+				$this->address_suffix = '.localhost' . ($port !== '' ? ':' . $port : '');
 			}
 			
 			$server_name_pieces = explode('.', $server_name);
@@ -82,7 +131,9 @@
 					harmless now and can drop it at leisure.
 				*/
 
-			if($args['secure']) {
+			if($this->address_scheme !== '') {		# int's .localhost address: the visitor's own scheme (J-705)
+				$primary_domain .= $this->address_scheme . '://';
+			} elseif($args['secure']) {
 				$primary_domain .= 'https://';
 			} else {
 				$primary_domain .= $this->HTTPProtocol();
@@ -95,9 +146,9 @@
 			if($args['domain']) {
 				$primary_domain .= $args['domain'];
 			} elseif($args['lowercased'] || $args['lowercase']) {
-				$primary_domain .= $this->primary_domain_lowercased;
+				$primary_domain .= $this->primary_domain_lowercased . $this->address_suffix;
 			} else {
-				$primary_domain .= $this->primary_domain;
+				$primary_domain .= $this->primary_domain . $this->address_suffix;
 			}
 			
 			return $primary_domain;

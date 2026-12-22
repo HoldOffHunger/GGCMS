@@ -1365,7 +1365,7 @@
 			$sql = 'SELECT COUNT(LikeDislike.id) AS LikeDislikeCount ';
 			$sql .= 'FROM ';
 			$sql .= 'LikeDislike ';
-			$sql .= 'WHERE LikeDislike.Userid = ? AND LikeDislike.LikeOrDislike = 1;';
+			$sql .= 'WHERE LikeDislike.Userid = ? AND LikeDislike.LikeOrDislike = 1 AND LikeDislike.Active = 1;';
 			
 			$sql_bind_string = 'i';
 			$sql_bind_values = [$user['id']];
@@ -1387,7 +1387,7 @@
 			$sql = 'SELECT COUNT(LikeDislike.id) AS LikeDislikeCount ';
 			$sql .= 'FROM ';
 			$sql .= 'LikeDislike ';
-			$sql .= 'WHERE LikeDislike.Userid = ? AND LikeDislike.LikeOrDislike = 0;';
+			$sql .= 'WHERE LikeDislike.Userid = ? AND LikeDislike.LikeOrDislike = 0 AND LikeDislike.Active = 1;';
 			
 			$sql_bind_string = 'i';
 			$sql_bind_values = [$user['id']];
@@ -1467,7 +1467,9 @@
 					}
 				}
 				
-				$sql .= 'LIMIT ' . ($start_index - 1) . ',' . ($end_index) ;
+					// Cast rather than bound, as ORMSiteMap does: LIMIT will not take a
+					// bound string, and an int cast cannot carry anything but a number (J-420).
+				$sql .= 'LIMIT ' . ((int)$start_index - 1) . ',' . ((int)$end_index) ;
 			}
 			
 			$sql .= ';';
@@ -1658,7 +1660,9 @@
 					}
 				}
 				
-				$sql .= 'LIMIT ' . ($start_index - 1) . ',' . ($end_index) ;
+					// Cast rather than bound, as ORMSiteMap does: LIMIT will not take a
+					// bound string, and an int cast cannot carry anything but a number (J-420).
+				$sql .= 'LIMIT ' . ((int)$start_index - 1) . ',' . ((int)$end_index) ;
 			}
 			
 			$sql .= ';';
@@ -1753,7 +1757,9 @@
 					}
 				}
 				
-				$sql .= 'LIMIT ' . ($start_index - 1) . ',' . ($end_index) ;
+					// Cast rather than bound, as ORMSiteMap does: LIMIT will not take a
+					// bound string, and an int cast cannot carry anything but a number (J-420).
+				$sql .= 'LIMIT ' . ((int)$start_index - 1) . ',' . ((int)$end_index) ;
 			}
 #			print("BT:");
 #			print_r($sql_bind_values);
@@ -1880,19 +1886,23 @@
 			$sql .= 'JOIN Assignment AS Assignment1 ON Assignment1.id = ggcms_ranked.ggcms_assignment_id ';
 			$sql .= 'JOIN Entry AS Entry1 ON Entry1.id = Assignment1.Childid ';
 
+			$between_values = [];
+
 			if($start_index && $end_index) {
 				$first_row = $start_index;
 				$last_row = ($start_index - 1) + $end_index;
 
-				$sql .= 'WHERE ggcms_ranked.ggcms_row_number BETWEEN ' . $first_row . ' AND ' . $last_row . ' ';
+				$sql .= 'WHERE ggcms_ranked.ggcms_row_number BETWEEN ? AND ? ';
+				$between_values = [(int)$first_row, (int)$last_row];
 			}
 
 			$sql .= 'ORDER BY Assignment1.Parentid, ggcms_ranked.ggcms_row_number;';
 
+				// The parents' ids bind the inner query; the row range, when paged, binds the outer one (J-420)
 			$child_entries = $this->handler->db_access->FillArraysFromDB([
 				'query'=>$sql,
-				'sqlbindstring'=>str_repeat('i', $parent_ids_count),
-				'recordvalues'=>$parent_ids,
+				'sqlbindstring'=>str_repeat('i', $parent_ids_count + count($between_values)),
+				'recordvalues'=>array_merge(array_values($parent_ids), $between_values),
 			]);
 
 			if(!count($child_entries)) {

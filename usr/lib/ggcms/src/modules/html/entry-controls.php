@@ -28,11 +28,14 @@
 				print('<span class="admin-bar-status is-private">Private</span>');
 			}
 
-			if($that->entry['entrypermission'][0]['user']['Username']){
+		#	if($that->entry['entrypermission'][0]['user']['Username']){
+				// An owner with no username (a Google account) is shown and linked by id (J-294)
+			if(!empty($that->entry['entrypermission'][0]['user']['id'])){
 				$user = $that->entry['entrypermission'][0]['user'];
 
 				print('<span class="admin-bar-owner">From ');
-				print('<a target="_parent" href="/users.php?action=viewuser&amp;user=' . urlencode($user['Username']) . '">' . htmlspecialchars($user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>');
+			#	print('<a target="_parent" href="/users.php?action=viewuser&amp;user=' . urlencode($user['Username']) . '">' . htmlspecialchars($user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</a>');
+				print('<a target="_parent" href="' . ggattr(gguserurl($user)) . '">' . ggattr(ggusername($user)) . '</a>');
 				print(' [id: ' . $user['id'] . ']');
 				print(' (' . $user['EmailAddress'] . ')');
 				print('</span>');

@@ -29,5 +29,18 @@
 			'invalid_ad'=>'有効なサイト内広告を選んでください。',
 			'account_restore_failed'=>'サイト内広告を再表示できませんでした。もう一度お試しください。',
 			'restored'=>'サイト内広告を再表示しました。',
+			'username_heading'=>'ユーザー名',
+			'username_current'=>'あなたのユーザー名は %s です。コメントと一緒に表示されます。',
+			'username_choose'=>'まだユーザー名がありません。コメントと一緒に表示する名前を選んでください。メールアドレスが表示されることはありません。後から変更することはできません。',
+			'username_label'=>'ユーザー名',
+			'save_username'=>'ユーザー名を保存',
+			'username_saved'=>'ユーザー名を保存しました。',
+			'username_empty'=>'ユーザー名を選んでください。',
+			'username_too_long'=>'ユーザー名は60文字以内です。',
+			'username_characters'=>'ユーザー名に引用符や括弧は使えません: " \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'ユーザー名を「User #」で始めることはできません。',
+			'username_taken'=>'そのユーザー名はすでに使われています。',
+			'username_already_set'=>'ユーザー名はすでに設定されています。',
+			'username_failed'=>'ユーザー名を保存できませんでした。もう一度お試しください。',
 		];
 	}

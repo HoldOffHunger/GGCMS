@@ -41,7 +41,7 @@
 				$old_sgml_input = file_get_contents($source_file_location);
 			}
 			
-			if($_GET['forceregen'] ||  !is_file($sgml_file_location) || $old_sgml_input != $sgml_input) {
+			if($this->ForceRegen() || !is_file($sgml_file_location) || $old_sgml_input != $sgml_input) {
 				$sgml_output = $this->ConvertHTMLToFormat();
 				
 				$file_handle_for_source = fopen($sgml_file_location, 'w+');

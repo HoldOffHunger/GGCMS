@@ -56,6 +56,8 @@
 	
 	if($this->login_results['status'] == 'Success') {
 		$message = 'Logged in successfully!';
+	} elseif($this->login_results['status'] == 'Refused') {
+		$message = htmlspecialchars($this->login_results['message'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 	} else {
 		$message = 'Login failed!  Redirecting to login screen.';
 	}

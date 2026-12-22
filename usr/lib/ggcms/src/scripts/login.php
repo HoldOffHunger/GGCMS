@@ -50,6 +50,15 @@
 				return FALSE;	# 404
 			}
 			
+			if($this->Param('google_token_id') && $this->handler->signup_refused) {
+					// J-283: a new Google account on a blocked domain wasn't made
+				$this->login_results = [
+					'status'=>'Refused',
+					'message'=>$this->handler->signup_refused,
+				];
+				return TRUE;
+			}
+			
 			if($this->Param('google_token_id')) {
 					// Google Login?  We must already be authenticated, hook it up.
 				$this->login_results = [
@@ -60,7 +69,9 @@
 			}
 			
 			$username = $this->param('username');
-			$password = $this->param('password');
+		#	$password = $this->param('password');
+				// Untrimmed: Param() trims every value, so a password starting or ending with a space could never sign in (J-294)
+			$password = (string)$this->query_object->Parameter(['parameter'=>'password']);
 			
 			$login_args = [
 				'username'=>$username,

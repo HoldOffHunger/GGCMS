@@ -550,9 +550,9 @@
 				{"english": "Do not say!", "foreign": "Nie mów!", "mark": [{"text": "Nie", "role": "helper word"}], "from": 1, "base": "mówić", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's say!", "foreign": "Mówmy!", "base": "mówić", "features": {"command": "yes", "who": "we"}}
 			]},
-		{"job": "command", "part": 5, "verb": "dawać", "strategy": ["helper word"], "description": "To a friend: Dawaj! To more than one person: Dawajcie! Telling a friend not to puts nie in front: Nie dawaj! Let's comes from the partner, the verb for having done it: Dajmy!", "rows": [
-				{"english": "Give!", "foreign": "Dawaj!", "base": "dawać", "features": {"command": "yes", "who": "you"}},
-				{"english": "Give! said to more than one person", "foreign": "Dawajcie!", "base": "dawać", "features": {"command": "yes", "who": "you-all"}},
+		{"job": "command", "part": 5, "verb": "dawać", "strategy": ["helper word"], "description": "To a friend: Daj! To more than one person: Dajcie! These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts nie in front: Nie dawaj! Let's comes from the partner too: Dajmy!", "rows": [
+				{"english": "Give!", "foreign": "Daj!", "base": "dawać", "features": {"command": "yes", "who": "you"}},
+				{"english": "Give! said to more than one person", "foreign": "Dajcie!", "base": "dawać", "features": {"command": "yes", "who": "you-all"}},
 				{"english": "Do not give!", "foreign": "Nie dawaj!", "mark": [{"text": "Nie", "role": "helper word"}], "from": 1, "base": "dawać", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's give!", "foreign": "Dajmy!", "base": "dawać", "features": {"command": "yes", "who": "we"}}
 			]},
@@ -622,9 +622,9 @@
 				{"english": "Do not search!", "foreign": "Nie szukaj!", "mark": [{"text": "Nie", "role": "helper word"}], "from": 1, "base": "szukać", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's search!", "foreign": "Szukajmy!", "base": "szukać", "features": {"command": "yes", "who": "we"}}
 			]},
-		{"job": "command", "part": 18, "verb": "znajdować", "strategy": ["helper word"], "description": "To a friend: Znajduj! To more than one person: Znajdujcie! Telling a friend not to puts nie in front: Nie znajduj! Let's comes from the partner, the verb for having done it: Znajdźmy!", "rows": [
-				{"english": "Find!", "foreign": "Znajduj!", "base": "znajdować", "features": {"command": "yes", "who": "you"}},
-				{"english": "Find! said to more than one person", "foreign": "Znajdujcie!", "base": "znajdować", "features": {"command": "yes", "who": "you-all"}},
+		{"job": "command", "part": 18, "verb": "znajdować", "strategy": ["helper word"], "description": "To a friend: Znajdź! To more than one person: Znajdźcie! These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts nie in front: Nie znajduj! Let's comes from the partner too: Znajdźmy!", "rows": [
+				{"english": "Find!", "foreign": "Znajdź!", "base": "znajdować", "features": {"command": "yes", "who": "you"}},
+				{"english": "Find! said to more than one person", "foreign": "Znajdźcie!", "base": "znajdować", "features": {"command": "yes", "who": "you-all"}},
 				{"english": "Do not find!", "foreign": "Nie znajduj!", "mark": [{"text": "Nie", "role": "helper word"}], "from": 1, "base": "znajdować", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's find!", "foreign": "Znajdźmy!", "base": "znajdować", "features": {"command": "yes", "who": "we"}}
 			]},
@@ -664,9 +664,9 @@
 				{"english": "Do not study!", "foreign": "Nie studiuj!", "mark": [{"text": "Nie", "role": "helper word"}], "from": 1, "base": "studiować", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's study!", "foreign": "Studiujmy!", "base": "studiować", "features": {"command": "yes", "who": "we"}}
 			]},
-		{"job": "command", "part": 25, "verb": "zapominać", "strategy": ["helper word"], "description": "To a friend: Zapominaj! To more than one person: Zapominajcie! Telling a friend not to puts nie in front: Nie zapominaj! Let's comes from the partner, the verb for having done it: Zapomnijmy!", "rows": [
-				{"english": "Forget!", "foreign": "Zapominaj!", "base": "zapominać", "features": {"command": "yes", "who": "you"}},
-				{"english": "Forget! said to more than one person", "foreign": "Zapominajcie!", "base": "zapominać", "features": {"command": "yes", "who": "you-all"}},
+		{"job": "command", "part": 25, "verb": "zapominać", "strategy": ["helper word"], "description": "To a friend: Zapomnij! To more than one person: Zapomnijcie! These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts nie in front: Nie zapominaj! Let's comes from the partner too: Zapomnijmy!", "rows": [
+				{"english": "Forget!", "foreign": "Zapomnij!", "base": "zapominać", "features": {"command": "yes", "who": "you"}},
+				{"english": "Forget! said to more than one person", "foreign": "Zapomnijcie!", "base": "zapominać", "features": {"command": "yes", "who": "you-all"}},
 				{"english": "Do not forget!", "foreign": "Nie zapominaj!", "mark": [{"text": "Nie", "role": "helper word"}], "from": 1, "base": "zapominać", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's forget!", "foreign": "Zapomnijmy!", "base": "zapominać", "features": {"command": "yes", "who": "we"}}
 			]},
@@ -706,9 +706,9 @@
 				{"english": "Do not sell!", "foreign": "Nie sprzedawaj!", "mark": [{"text": "Nie", "role": "helper word"}], "from": 1, "base": "sprzedawać", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's sell!", "foreign": "Sprzedajmy!", "base": "sprzedawać", "features": {"command": "yes", "who": "we"}}
 			]},
-		{"job": "command", "part": 32, "verb": "pomagać", "strategy": ["helper word"], "description": "To a friend: Pomagaj! To more than one person: Pomagajcie! Telling a friend not to puts nie in front: Nie pomagaj! Let's comes from the partner, the verb for having done it: Pomóżmy!", "rows": [
-				{"english": "Help!", "foreign": "Pomagaj!", "base": "pomagać", "features": {"command": "yes", "who": "you"}},
-				{"english": "Help! said to more than one person", "foreign": "Pomagajcie!", "base": "pomagać", "features": {"command": "yes", "who": "you-all"}},
+		{"job": "command", "part": 32, "verb": "pomagać", "strategy": ["helper word"], "description": "To a friend: Pomóż! To more than one person: Pomóżcie! These two come from the partner, the verb for getting it done, because the doing verb's own command says keep doing it. Telling a friend not to keeps the doing verb and puts nie in front: Nie pomagaj! Let's comes from the partner too: Pomóżmy!", "rows": [
+				{"english": "Help!", "foreign": "Pomóż!", "base": "pomagać", "features": {"command": "yes", "who": "you"}},
+				{"english": "Help! said to more than one person", "foreign": "Pomóżcie!", "base": "pomagać", "features": {"command": "yes", "who": "you-all"}},
 				{"english": "Do not help!", "foreign": "Nie pomagaj!", "mark": [{"text": "Nie", "role": "helper word"}], "from": 1, "base": "pomagać", "features": {"command": "yes", "who": "you", "not": "yes"}},
 				{"english": "Let's help!", "foreign": "Pomóżmy!", "base": "pomagać", "features": {"command": "yes", "who": "we"}}
 			]},

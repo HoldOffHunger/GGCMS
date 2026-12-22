@@ -39,7 +39,7 @@ CREATE TABLE `AcademicReference` (
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`),
   KEY `ReferenceEntryid` (`ReferenceEntryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -67,7 +67,7 @@ CREATE TABLE `Assignment` (
   PRIMARY KEY (`id`),
   KEY `Parentid` (`Parentid`),
   KEY `Childid` (`Childid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -98,7 +98,7 @@ CREATE TABLE `AssociatedRecordStats` (
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`),
   KEY `IgnoreParents` (`IgnoreParents`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -130,7 +130,7 @@ CREATE TABLE `Association` (
   KEY `SubType` (`SubType`),
   KEY `Entryid` (`Entryid`),
   KEY `ChosenEntryid` (`ChosenEntryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -160,7 +160,7 @@ CREATE TABLE `AvailabilityDateRange` (
   KEY `AvailabilityStart` (`AvailabilityStart`),
   KEY `AvailabilityEnd` (`AvailabilityEnd`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -189,7 +189,7 @@ CREATE TABLE `ChildRecordStats` (
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -216,7 +216,7 @@ CREATE TABLE `Comment` (
   `Rejected` tinyint(1) NOT NULL DEFAULT '0',
   `Language` varchar(32) NOT NULL DEFAULT '',
   `IPAddress` varchar(39) NOT NULL DEFAULT '',
-  `Comment` text NOT NULL,
+  `Comment` mediumtext NOT NULL,
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
@@ -226,7 +226,7 @@ CREATE TABLE `Comment` (
   KEY `Rejected` (`Rejected`),
   KEY `OriginalCreationDate` (`OriginalCreationDate`),
   KEY `LastModificationDate` (`LastModificationDate`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -252,7 +252,7 @@ CREATE TABLE `Definition` (
   `Pronunciation` varchar(255) NOT NULL DEFAULT '',
   `PartOfSpeech` varchar(255) NOT NULL DEFAULT '',
   `Etymology` varchar(255) NOT NULL DEFAULT '',
-  `Definition` text NOT NULL,
+  `Definition` mediumtext NOT NULL,
   `Entryid` int NOT NULL DEFAULT '0',
   `Dictionaryid` int NOT NULL DEFAULT '0',
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
@@ -263,7 +263,7 @@ CREATE TABLE `Definition` (
   KEY `Dictionaryid` (`Dictionaryid`),
   KEY `OriginalCreationDate` (`OriginalCreationDate`),
   KEY `LastModificationDate` (`LastModificationDate`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -293,7 +293,7 @@ CREATE TABLE `Description` (
   PRIMARY KEY (`id`),
   KEY `Description` (`Description`(255)),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -340,7 +340,7 @@ CREATE TABLE `Entry` (
   KEY `listtitleindex` (`ListTitle`),
   KEY `listtitlesortkeyindex` (`ListTitleSortKey`),
   KEY `publish` (`Publish`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -371,7 +371,7 @@ CREATE TABLE `EntryCodeReservation` (
   KEY `Entryid` (`Entryid`),
   KEY `LastModificationDate` (`LastModificationDate`),
   KEY `OriginalCreationDate` (`OriginalCreationDate`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -399,7 +399,7 @@ CREATE TABLE `EntryPermission` (
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`),
   KEY `Userid` (`Userid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -431,7 +431,7 @@ CREATE TABLE `EntryTranslation` (
   PRIMARY KEY (`id`),
   KEY `Title` (`Title`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -462,7 +462,7 @@ CREATE TABLE `EventDate` (
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -570,7 +570,7 @@ CREATE TABLE `Image` (
   PRIMARY KEY (`id`),
   KEY `Title` (`Title`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -601,7 +601,7 @@ CREATE TABLE `ImageTranslation` (
   PRIMARY KEY (`id`),
   KEY `Title` (`Title`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -626,12 +626,12 @@ CREATE TABLE `InternalServerError` (
   `Script` varchar(255) NOT NULL DEFAULT '',
   `IncidentCount` int NOT NULL DEFAULT '1',
   `Resolved` tinyint(1) NOT NULL DEFAULT '0',
-  `ErrorMessage` text NOT NULL,
+  `ErrorMessage` mediumtext NOT NULL,
   `URL` varchar(1024) NOT NULL DEFAULT '',
-  `ServerVariable` text NOT NULL,
-  `PostVariable` text NOT NULL,
-  `GetVariable` text NOT NULL,
-  `EnvironmentVariables` text NOT NULL,
+  `ServerVariable` mediumtext NOT NULL,
+  `PostVariable` mediumtext NOT NULL,
+  `GetVariable` mediumtext NOT NULL,
+  `EnvironmentVariables` mediumtext NOT NULL,
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
@@ -639,7 +639,7 @@ CREATE TABLE `InternalServerError` (
   KEY `Resolved` (`Resolved`),
   KEY `OriginalCreationDate` (`OriginalCreationDate`),
   KEY `LastModificationDate` (`LastModificationDate`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -691,19 +691,19 @@ DROP TABLE IF EXISTS `InternalServerErrorOld`;
 CREATE TABLE `InternalServerErrorOld` (
   `id` int NOT NULL AUTO_INCREMENT,
   `Resolved` tinyint(1) NOT NULL DEFAULT '0',
-  `ErrorMessage` text NOT NULL,
+  `ErrorMessage` mediumtext NOT NULL,
   `URL` varchar(1024) NOT NULL DEFAULT '',
-  `ServerVariable` text NOT NULL,
-  `PostVariable` text NOT NULL,
-  `GetVariable` text NOT NULL,
-  `EnvironmentVariables` text NOT NULL,
+  `ServerVariable` mediumtext NOT NULL,
+  `PostVariable` mediumtext NOT NULL,
+  `GetVariable` mediumtext NOT NULL,
+  `EnvironmentVariables` mediumtext NOT NULL,
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `Resolved` (`Resolved`),
   KEY `OriginalCreationDate` (`OriginalCreationDate`),
   KEY `LastModificationDate` (`LastModificationDate`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -731,9 +731,9 @@ CREATE TABLE `InternalServerIssue` (
   `IssueType` varchar(512) NOT NULL DEFAULT '',
   `URL` varchar(1024) NOT NULL DEFAULT '',
   `Description` varchar(2048) NOT NULL DEFAULT '',
-  `ServerVariable` text NOT NULL,
-  `PostVariable` text NOT NULL,
-  `GetVariable` text NOT NULL,
+  `ServerVariable` mediumtext NOT NULL,
+  `PostVariable` mediumtext NOT NULL,
+  `GetVariable` mediumtext NOT NULL,
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
@@ -741,7 +741,7 @@ CREATE TABLE `InternalServerIssue` (
   KEY `Resolved` (`Resolved`),
   KEY `OriginalCreationDate` (`OriginalCreationDate`),
   KEY `LastModificationDate` (`LastModificationDate`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -782,41 +782,6 @@ LOCK TABLES `InternalServerIssueInstance` WRITE;
 /*!40000 ALTER TABLE `InternalServerIssueInstance` ENABLE KEYS */;
 UNLOCK TABLES;
 
---
--- Table structure for table `InternalServerIssueOld`
---
-
-DROP TABLE IF EXISTS `InternalServerIssueOld`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `InternalServerIssueOld` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `IssueType` varchar(512) NOT NULL DEFAULT '',
-  `URL` varchar(1024) NOT NULL DEFAULT '',
-  `Description` varchar(2048) NOT NULL DEFAULT '',
-  `Resolved` tinyint(1) NOT NULL DEFAULT '0',
-  `ServerVariable` text NOT NULL,
-  `PostVariable` text NOT NULL,
-  `GetVariable` text NOT NULL,
-  `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
-  `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
-  PRIMARY KEY (`id`),
-  KEY `IssueType` (`IssueType`),
-  KEY `Resolved` (`Resolved`),
-  KEY `OriginalCreationDate` (`OriginalCreationDate`),
-  KEY `LastModificationDate` (`LastModificationDate`),
-  KEY `URL_index` (`URL`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `InternalServerIssueOld`
---
-
-LOCK TABLES `InternalServerIssueOld` WRITE;
-/*!40000 ALTER TABLE `InternalServerIssueOld` DISABLE KEYS */;
-/*!40000 ALTER TABLE `InternalServerIssueOld` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `LikeDislike`
@@ -830,13 +795,15 @@ CREATE TABLE `LikeDislike` (
   `LikeOrDislike` tinyint(1) NOT NULL DEFAULT '0',
   `Userid` int NOT NULL DEFAULT '0',
   `Entryid` int NOT NULL DEFAULT '0',
+  `Active` tinyint(1) NOT NULL DEFAULT '1',
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
+  UNIQUE KEY `UserEntry` (`Userid`,`Entryid`),
   KEY `LikeOrDislike` (`LikeOrDislike`),
   KEY `Userid` (`Userid`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -865,7 +832,7 @@ CREATE TABLE `Link` (
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -893,7 +860,7 @@ CREATE TABLE `LoginAttempt` (
   PRIMARY KEY (`id`),
   KEY `Username` (`Username`),
   KEY `OriginalCreationDate` (`OriginalCreationDate`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -921,7 +888,7 @@ CREATE TABLE `LookupList` (
   PRIMARY KEY (`id`),
   KEY `Title` (`Title`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -952,7 +919,7 @@ CREATE TABLE `LookupListItem` (
   KEY `ItemKey` (`ItemKey`(255)),
   KEY `ItemValue` (`ItemValue`(255)),
   KEY `LookupListid` (`LookupListid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -980,7 +947,7 @@ CREATE TABLE `PrimaryHostRecord` (
   PRIMARY KEY (`id`),
   KEY `Parentid` (`RecordKey`),
   KEY `Childid` (`RecordValue`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1008,7 +975,7 @@ CREATE TABLE `Price` (
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1041,7 +1008,7 @@ CREATE TABLE `Publication` (
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1071,7 +1038,7 @@ CREATE TABLE `Quote` (
   PRIMARY KEY (`id`),
   KEY `Quote` (`Quote`(255)),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1119,6 +1086,34 @@ LOCK TABLES `RecordChange` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `SearchTerm`
+--
+
+DROP TABLE IF EXISTS `SearchTerm`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `SearchTerm` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `Term` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '',
+  `Searches` int NOT NULL DEFAULT '0',
+  `LastResults` int NOT NULL DEFAULT '0',
+  `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `Term` (`Term`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `SearchTerm`
+--
+
+LOCK TABLES `SearchTerm` WRITE;
+/*!40000 ALTER TABLE `SearchTerm` DISABLE KEYS */;
+/*!40000 ALTER TABLE `SearchTerm` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `Suggestion`
 --
 
@@ -1147,7 +1142,7 @@ CREATE TABLE `Suggestion` (
   KEY `Approved` (`Approved`),
   KEY `OriginalCreationDate` (`OriginalCreationDate`),
   KEY `LastModificationDate` (`LastModificationDate`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1176,7 +1171,7 @@ CREATE TABLE `Tag` (
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`),
   KEY `Tag` (`Tag`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1197,7 +1192,7 @@ DROP TABLE IF EXISTS `TextBody`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `TextBody` (
   `id` int NOT NULL AUTO_INCREMENT,
-  `Text` mediumtext NOT NULL,
+  `Text` longtext NOT NULL,
   `Source` varchar(512) NOT NULL DEFAULT '',
   `Language` varchar(32) NOT NULL DEFAULT '',
   `WordCount` int NOT NULL DEFAULT '0',
@@ -1209,7 +1204,7 @@ CREATE TABLE `TextBody` (
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`),
   FULLTEXT KEY `Text` (`Text`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1237,8 +1232,9 @@ CREATE TABLE `User` (
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
+  UNIQUE KEY `EmailAddress` ((nullif(`EmailAddress`,_utf8mb3''))),
   KEY `Username` (`Username`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1265,7 +1261,7 @@ CREATE TABLE `UserAdmin` (
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `Userid` (`Userid`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1294,7 +1290,7 @@ CREATE TABLE `UserHiddenHouseAd` (
   PRIMARY KEY (`id`),
   KEY `Userid` (`Userid`),
   KEY `AdCode` (`AdCode`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1317,7 +1313,7 @@ CREATE TABLE `UserPermission` (
   KEY `PermissionTypeid` (`PermissionTypeid`),
   KEY `OwnedTable` (`OwnedTable`),
   KEY `Ownedid` (`Ownedid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1342,7 +1338,7 @@ CREATE TABLE `UserPermissionType` (
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1370,7 +1366,7 @@ CREATE TABLE `UserSession` (
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `CookieToken` (`CookieToken`)
-) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1403,7 +1399,7 @@ CREATE TABLE `WordForm` (
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`),
   KEY `BuiltFromEntryid` (`BuiltFromEntryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1434,7 +1430,7 @@ CREATE TABLE `WordPiece` (
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),
   KEY `Entryid` (`Entryid`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --

@@ -308,6 +308,35 @@ without showing you the command and taking a yes. It refuses database
 credentials, `AllowOverride`, MPM sizing, swap and DNS, because those depend on
 the box and a wrong guess is worse than no guess. It names each one instead.
 
+### Search — `scripts/public/search/`
+
+| Script | Does |
+|---|---|
+| `build_search_suggestions.php` | Writes each site's search suggestions to its page-cache folder; `--host=<site>`, `--all`, `--dry-run` |
+
+The search page records each search that found something in the site's
+`SearchTerm` table: the term, how often, how many results it found last time,
+and the day. Never who searched, and never the time of day. A reload, Back or
+a click to the next page carries `counted=1` and is not counted again.
+
+Nightly, this script takes the most-searched terms (at least three searches,
+and something found last time), drops numbers, addresses, emails and anything
+on the bad-word list (`classes/Language/Words/BadWords_en.php`), and writes
+`search-suggestions.json` beside the site's cached pages. nginx and Apache
+serve it as a plain file at `/_cache/<site>/search-suggestions.json`, so
+typing in a search box never reaches PHP. A page-cache flush takes the file
+with it until the next night; the boxes fall back to the site's starting
+searches (`Search_DefaultTerms()` in the site's config) meanwhile.
+
+The same file says which languages the site's texts are in. A site counts as
+multilingual when two or more languages each have at least twenty texts and
+five per cent of the whole; only then does the search page offer "Only texts
+in my language". No site qualifies today.
+
+`--all` runs each site in its own process, as the page-cache warmer does.
+Read-only on the database. The CLI's PHP needs the same database settings as
+the web server's.
+
 ### Database — `scripts/public/sql/`
 
 | Script | Does |
@@ -321,6 +350,7 @@ the box and a wrong guess is worse than no guess. It names each one instead.
 | `check_schema.php` | Confirms the tables exist, match the spine, and hold nothing the config forbids fetching |
 | `check_database_charsets.php` | Lists every database, table and text column that is not utf8mb4, and prints the ALTER without running it |
 | `show_child_record_coverage.php` | How many entries each child table and column actually covers, and which a worker could fill -- see below |
+| `check_user_accounts.php` | Duplicate and broken user accounts on one site or all, and merges a duplicate pair -- see below |
 | `add_child_table.php` | Names a new child table in every file of both repositories that has to name it -- see below |
 | `clonefrom_push.php` | Creates `clonefrom`'s tables in every site that lacks them -- see below |
 | `syncdown.php` | Copies production databases down to a workstation's MySQL -- see below |
@@ -391,6 +421,41 @@ and `character_set_server` are printed as GGCMS connects, which is without
 `clonefrom` is the reference for the first two checks rather than a list kept
 inside the tool, so adding a table to the schema does not require remembering
 that this file exists.
+
+#### `check_user_accounts.php`
+
+RevoltLib had two pairs of accounts with one email address, each pair made
+in the same second: Google sign-in looked the address up and then inserted,
+so two sign-ins arriving together both found nothing and both inserted
+(J-254). User now has a unique key on `EmailAddress`, and a site's
+duplicates have to be merged before it can be added. This finds them.
+
+```bash
+check_user_accounts.php --site=revoltlib              # one site (or --site=a,b)
+check_user_accounts.php --all                         # every site
+check_user_accounts.php --site=revoltlib --merge=24,25            # what merging 25 into 24 would do
+check_user_accounts.php --site=revoltlib --merge=24,25 --apply    # do it
+```
+
+With neither `--site` nor `--all` it prints its usage. It reports, for each
+site: duplicate email addresses and usernames (ignoring case), accounts with
+neither a username nor an email, accounts that can never sign in (no password,
+and no address Google could sign in with), and votes, comments, sessions and
+the rest whose account is gone. A duplicate pair lists what each account
+owns, says `made together: double sign-in` when the two were made within
+five seconds, and suggests a `--merge`: the account with a session is kept,
+or the older if neither or both have one.
+
+`--merge=KEEP,DROP` moves every row the dropped account owns to the kept one
+and deletes it, in one transaction, and copies across a username or address
+the kept account lacks. Where both hold a row that may exist only once -- a
+vote on the same entry, an admin row, a hidden house ad -- the kept row stays
+(a vote taking the earlier of the two first dates) and the dropped copy
+goes. Nothing is written without `--apply`. No email address is printed, so
+the output can go into a review.
+
+`RecordChange` is not counted: its `Userid` holds the `UserSession` id, not
+the account's, so it reaches an account through its session.
 
 #### `show_child_record_coverage.php`
 
@@ -636,9 +701,68 @@ requests reaching PHP, the row cache speeds up the ones that do.
 | Script | Does |
 |---|---|
 | `backup_code.php` | Tars the codebase — all, basics, dependencies, or root |
+| `check_drift.php` | What on the host differs from git: changed, missing and extra files, and uncommitted changes in the checkouts |
+| `find_test_files.php` | Test, experiment and scratch files left among the code |
+| `list_credits.php` | The open-source code GGCMS ships, with versions and licences |
 
-Note this is a tarball, not a git operation. Nothing on the production host
-talks to git; see [Deployment.md](Deployment.md).
+Note `backup_code.php` is a tarball, not a git operation. The host's code
+comes from git checkouts at `/opt/ggcms` and `/opt/ggcms-config`; see
+[Deployment.md](Deployment.md).
+
+All three new tools are read only: they report and never change or delete a
+file.
+
+**Drift**
+
+~~~bash
+check_drift.php                          # the host, every group
+check_drift.php --group=changed,extra
+check_drift.php --limit=0                # every path, not the first 50 a group
+check_drift.php --json
+~~~
+
+The files the host should hold under `/usr/lib/ggcms`, `/etc/ggcms` and
+`/var/www/html` are the two checkouts' tracked files, the configuration
+repository's laid over the engine's, as `bin/deploy.sh` copies them. Each
+deployed file is compared by git's blob hash, so nothing in the checkouts is
+read. The groups are:
+
+* **changed:** in git, but different on the host.
+* **missing:** in git, not on the host.
+* **extra:** on the host and in neither repository. The page cache, the
+  stylesheet builds, the data-volume link and secrets don't count
+  (`SourceDrift::extraAllowed()`).
+* **local:** uncommitted changes inside a checkout, which `git pull
+  --ff-only` would refuse to go past.
+
+`--root=`, `--checkout=` and `--config-checkout=` point it elsewhere: on int,
+`--checkout=/mnt/e/GGCMS --config-checkout=/mnt/e/GreenGluonCMS_Unhireable`.
+It exits 1 when anything differs.
+
+**Leftover files**
+
+`find_test_files.php` reads the deployed trees on a host, or both repositories
+from a checkout (`--root=a,b` for others). It names a code file whose name
+holds a word such as test, experiment, beta, scratch, old, tmp or draft, or
+says "working copy" or "copy of". It also names a `.bak`, `.orig` or `~`
+copy, and a file whose first lines say experimental, scratch, throwaway or
+"do not deploy". Words are whole words, so `holdoffhunger` isn't "old".
+`tests/`, `vendor/` and generated trees aren't read, and
+`LeftoverFiles::knownFiles()` lists real files that only sound like
+leftovers. It exits 1 when it names any.
+
+**Credits**
+
+`list_credits.php` lists what ships, from four sources:
+
+* every `composer.lock`;
+* the banner comments of each `dep/` library composer doesn't manage;
+* JavaScript under the document root whose opening comment names a
+  copyright, licence or version;
+* the `OFL-*.txt` files beside the web fonts.
+
+`--all` adds the test tooling. A version or licence the code doesn't state is
+shown as `-`, not guessed.
 
 ### Entries — `scripts/internal/entries/`
 

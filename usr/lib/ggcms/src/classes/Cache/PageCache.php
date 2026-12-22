@@ -113,6 +113,25 @@
 
 			$uri = explode('?', $uri)[0];		# querystrings are never cached
 
+			/*
+				Decode once, then check the decoded path.  nginx's try_files
+				looks for a file named after $uri, which is the path already
+				percent-decoded, so the file written here must be named the
+				same way: a browser may send ø as %C3%B8 and ' as %27 or not,
+				and both spellings must reach the one file.  Every check
+				below runs on the decoded string, never before it, so
+				%2e%2e%2f is refused as the ../ it decodes to.
+
+				A % left after decoding was encoded twice (%252e), and is
+				refused: decoding again would be decoding after the check.
+			*/
+
+			$uri = rawurldecode($uri);
+
+			if(strpos($uri, '%') !== FALSE || !mb_check_encoding($uri, 'UTF-8')) {
+				return FALSE;
+			}
+
 			if(strlen($uri) === 0 || $uri[0] !== '/') {
 				return FALSE;
 			}
@@ -126,21 +145,39 @@
 			}
 
 			/*
-				Reject anything that is not a plain, already-decoded path.  A
-				percent sign is refused rather than decoded: decoding here
-				would let %2e%2e%2f become ../ after validation, which is the
-				classic way out of a cache directory.
+				Letters, marks and numbers in any script, and a short list of
+				punctuation.  Everything else is refused: control characters,
+				spaces, \ " < > ` | * ? : ; # and anything not named.
 
-				Brackets are allowed.  They cannot climb out of a directory,
-				browsers send them unencoded, and nginx's $uri carries them
-				as they came, so the file written here is the file try_files
-				looks for.  1,564 of revoltlink's entry codes contain one,
-				and until 4 October 2026 not one of those pages could be
-				cached.
+				Brackets were let in on 4 October 2026.  They cannot climb out
+				of a directory, browsers send them as they are, and nginx's
+				$uri carries them unchanged.  1,564 of revoltlink's entry
+				codes contain one.
+
+				Apostrophes, exclamation marks and letters outside A-Z were
+				let in on 18 December 2026 (J-553), for the same reasons:
+				none is a path separator or means anything to the filesystem.
+				EarthFluent's phrase pages ("i-don't-like-it", "terrific!")
+				and names such as støen were 3,582 pages that could never be
+				cached, so every visit to one rendered against production's
+				database.
 			*/
 
-			if(!preg_match('#\A[A-Za-z0-9/_.,~()-]*\z#', $uri)) {
+			if(!preg_match('#\A[\p{L}\p{M}\p{N}/_.,~()\'!-]*\z#u', $uri)) {
 				return FALSE;
+			}
+
+			/*
+				A letter outside ASCII is two to four bytes, so a path can
+				pass MaxPathLength in characters while one segment breaks the
+				filesystem's 255-byte limit on a name.  200 leaves room for the
+				.html or .gz the cache adds.
+			*/
+
+			foreach(explode('/', $uri) as $segment) {
+				if(strlen($segment) > 200) {
+					return FALSE;
+				}
 			}
 
 			if(strpos($uri, '..') !== FALSE) {
@@ -358,6 +395,22 @@
 			return [
 				'view.php',
 				'online-courses.php',
+				'careers.php',
+				'company.php',
+			];
+		}
+
+			/*
+				Pages that exist only at the site's root: /some/entry/careers.php or company.php is
+				the same script under an entry's path, and must not be cached as a
+				copy of its own (J-459, J-460).
+			*/
+
+		public function RootOnlyScripts() {
+			return [
+				'online-courses.php',
+				'careers.php',
+				'company.php',
 			];
 		}
 
@@ -396,6 +449,23 @@
 				'HTML'=>'html',
 				'CSS'=>'css',
 				'BRF'=>'brf',
+				'EPub'=>'epub',		# the handler's own spelling, from Format/EPub.php
+			];
+		}
+
+			// AlreadyCompressedFormats()
+			// Tests: PageCacheTest::testWriteCompressed()
+			// Test file: tests/src/classes/Cache/PageCacheTest.php
+			/*
+				An EPUB is a zip.  Gzipping it again saves nothing, and nginx's
+				gzip_static would serve the .gz with Content-Encoding: gzip on
+				top of a file that is already compressed.  PDF would join it
+				here if it is ever cached (J-558).
+			*/
+
+		public function AlreadyCompressedFormats() {
+			return [
+				'EPub'=>TRUE,
 			];
 		}
 
@@ -462,7 +532,7 @@
 					return FALSE;
 				}
 
-				if($handler->script_name === 'online-courses.php' && $this->SafePath() !== '/online-courses.php') {
+				if(in_array($handler->script_name, $this->RootOnlyScripts()) && $this->SafePath() !== '/' . $handler->script_name) {
 					return FALSE;
 				}
 			}
@@ -731,6 +801,10 @@
 			// Test file: tests/src/classes/Cache/PageCacheTest.php
 		public function WriteCompressed($args) {
 			$location = $this->CompressedLocation(['location'=>$args['location']]);
+
+			if(!empty($this->AlreadyCompressedFormats()[$this->handler->script_format ?? ''])) {
+				return FALSE;
+			}
 
 			if(!function_exists('gzencode')) {
 				return FALSE;

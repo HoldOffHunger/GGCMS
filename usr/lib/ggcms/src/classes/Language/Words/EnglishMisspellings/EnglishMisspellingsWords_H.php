@@ -273,6 +273,9 @@
 				'haematobium'=>[
 					'heamatobium',
 				],
+				'haematology'=>[
+					'heamatology',
+				],
 				'haematophagous'=>[
 					'haematophagus',
 				],
@@ -2032,6 +2035,9 @@
 				],
 				'haptotactic'=>[
 					'haptotatic',
+				],
+				'hapua'=>[
+					'hapau',
 				],
 				'harangue'=>[
 					'harrang',
@@ -5475,6 +5481,7 @@
 					'hemorhage',
 					'hemourrhage',
 					'hemorrrhage',
+					'hemorrage',
 				],
 				'hemorrhaged'=>[
 					'hemourrhaged',
@@ -5766,6 +5773,7 @@
 				'herbaceous'=>[
 					'herbaceuos',
 					'herbacoeus',
+					'herbeceous',
 				],
 				'herbaria'=>[
 					'herbarai',
@@ -8743,6 +8751,9 @@
 					'homescedasticity',
 					'homoschedasticity',
 				],
+				'homoscleromorph'=>[
+					'homocleromorph',
+				],
 				'homosexual'=>[
 					'homosexaul',
 					'homoexual',
@@ -9086,6 +9097,7 @@
 					'hoodooos',
 					'hoodos',
 					'hooodoos',
+					'hoodooes',
 				],
 				'hoods'=>[
 					'hooods',
@@ -11737,6 +11749,9 @@
 				'hyaenas'=>[
 					'hyeanas',
 				],
+				'hyaenodont'=>[
+					'hyeanodont',
+				],
 				'hyaline'=>[
 					'hyalini',
 				],
@@ -11796,6 +11811,9 @@
 				],
 				'hydria'=>[
 					'hydrai',
+				],
+				'hydroabsorbent'=>[
+					'hydroabsorbant',
 				],
 				'hydrocarbonaceous'=>[
 					'hydrocarbonaceuos',
@@ -12078,6 +12096,9 @@
 				'hymn'=>[
 					'liymn',
 				],
+				'hymnals'=>[
+					'hymals',
+				],
 				'hymnary'=>[
 					'hymnery',
 				],
@@ -12191,6 +12212,9 @@
 				'hyperborean'=>[
 					'hyperboraen',
 				],
+				'hypercalcemia'=>[
+					'hypercalcamia',
+				],
 				'hypercalciuria'=>[
 					'hypercalcuria',
 				],
@@ -12212,6 +12236,9 @@
 				],
 				'hypercoagulable'=>[
 					'hypercoagulible',
+				],
+				'hypercompetence'=>[
+					'hypercompetance',
 				],
 				'hyperconscious'=>[
 					'hyperconcious',
@@ -12286,6 +12313,7 @@
 					'hyperextensoin',
 					'hyperextenson',
 					'hyperxtension',
+					'hyperextention',
 				],
 				'hyperextensions'=>[
 					'hyperextensoins',
@@ -12393,6 +12421,9 @@
 				'hypermarkets'=>[
 					'hypemarkets',
 					'hyperarkets',
+				],
+				'hypermasculine'=>[
+					'hypermasuline',
 				],
 				'hypermedia'=>[
 					'hypemedia',
@@ -12799,6 +12830,9 @@
 					'hypolimnoin',
 					'hypolimnon',
 				],
+				'hypolipidaemic'=>[
+					'hypolipideamic',
+				],
 				'hypomania'=>[
 					'hypomanai',
 				],
@@ -12840,6 +12874,7 @@
 				'hypotension'=>[
 					'hypotensoin',
 					'hypotenson',
+					'hypotention',
 				],
 				'hypotensions'=>[
 					'hypotensoins',

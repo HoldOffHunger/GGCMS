@@ -45,6 +45,22 @@
 	</form>
 	<noscript><p><?= $escape($text('javascript_required')) ?></p></noscript>
 
+	<?php if($this->username_token !== '') { // J-294: a username for accounts that have none ?>
+		<h2><?= $escape($text('username_heading')) ?></h2>
+		<?php if($this->current_username !== '') { ?>
+			<p><?= $escape(sprintf($text('username_current'), $this->current_username)) ?></p>
+		<?php } else { ?>
+			<p><?= $escape($text('username_choose')) ?></p>
+			<form method="post" action="/user-preferences.php">
+				<input type="hidden" name="username_token" value="<?= $escape($this->username_token) ?>">
+				<label for="preference-username"><?= $escape($text('username_label')) ?></label>
+				<input id="preference-username" name="username" type="text" required
+					maxlength="<?= (int)Usernames::MAX_LENGTH ?>" value="<?= $escape($this->username_attempt) ?>">
+				<button type="submit" name="set_username" value="1"><?= $escape($text('save_username')) ?></button>
+			</form>
+		<?php } ?>
+	<?php } ?>
+
 	<h2><?= $escape($text('hidden_ads')) ?></h2>
 	<?php if($this->form_token !== '') { ?>
 		<h3><?= $escape($text('hidden_account')) ?></h3>

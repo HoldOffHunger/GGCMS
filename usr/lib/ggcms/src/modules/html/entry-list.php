@@ -25,7 +25,7 @@
 			$child_ids_count = count($child_ids);
 			
 			if($child_ids_count > 0) {
-				$entry_id_string = implode(', ', $child_ids);
+				$entry_id_string = implode(', ', array_map('intval', $child_ids));	# cast: an id list is SQL text here (J-420)
 				$child_entries = $this->that->handler->db_access->RunQuery([
 					'sql'=>'SELECT Entry.* FROM Entry WHERE id IN(' . $entry_id_string . ') ',
 				]);

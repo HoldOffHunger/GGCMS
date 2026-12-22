@@ -81,6 +81,16 @@
 				return FALSE;
 			}
 
+			/*
+				The path comes from PageCache::SafePath(), decoded.  Cloudflare
+				keys its cache by the address as browsers send it, which
+				percent-encodes every byte of a letter outside ASCII (J-553).
+			*/
+
+			$path = preg_replace_callback('/[^\x21-\x7e]/', function($byte) {
+				return '%' . strtoupper(bin2hex($byte[0]));
+			}, $path);
+
 			return [
 				'https://' . $zone . $path,
 				'https://www.' . $zone . $path,

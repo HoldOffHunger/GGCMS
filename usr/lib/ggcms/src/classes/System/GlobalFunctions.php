@@ -31,6 +31,35 @@
 		return ggattr($value);
 	}
 
+		/*
+			A user's public page, and the name to show for it (J-294).  Most
+			accounts come from Google sign-in and have no username, so a link
+			by name alone went to users.php?user= with nothing, or, on the
+			user panel, with the user's email address.  A nameless user is
+			linked by id and shown as users.php names them, 'User #<id>'.
+		*/
+
+		// gguserurl()
+		// Tests: GlobalFunctionsTest::testGguserurl()
+		// Test file: tests/src/classes/System/GlobalFunctionsTest.php
+	function gguserurl($user) {
+		$username = trim((string)($user['Username'] ?? ''));
+		if($username !== '') {
+			return '/users.php?action=viewuser&user=' . urlencode($username);
+		}
+
+		return '/users.php?action=viewuser&userid=' . (int)($user['id'] ?? 0);
+	}
+
+		// ggusername()
+		// Tests: GlobalFunctionsTest::testGguserurl()
+		// Test file: tests/src/classes/System/GlobalFunctionsTest.php
+	function ggusername($user) {
+		$username = trim((string)($user['Username'] ?? ''));
+
+		return $username !== '' ? $username : 'User #' . (int)($user['id'] ?? 0);
+	}
+
 	function depreq($filename) {
 		return require_once(GGCMS_DEP_DIR . $filename);
 	}

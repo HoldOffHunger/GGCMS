@@ -118,6 +118,9 @@
 				'gabionade'=>[
 					'gaboinade',
 				],
+				'gable'=>[
+					'gible',
+				],
 				'gabonese-occupied'=>[
 					'gabonese occupied',
 				],
@@ -188,6 +191,9 @@
 				],
 				'gaeing'=>[
 					'gaieng',
+				],
+				'gaelscoil'=>[
+					'gaelcoil',
 				],
 				'gaff'=>[
 					'gafff',
@@ -829,6 +835,9 @@
 					'gameeepers',
 					'gamkeepers',
 				],
+				'gamelan'=>[
+					'gamalan',
+				],
 				'gamely'=>[
 					'gamly',
 				],
@@ -1402,6 +1411,9 @@
 				'gastroparesis'=>[
 					'gasteroparesis',
 				],
+				'gastroschisis'=>[
+					'gastrochisis',
+				],
 				'gastroscope'=>[
 					'gastrocope',
 					'gastrosope',
@@ -1521,6 +1533,7 @@
 					'gatliercd',
 					'gatliered',
 					'gatherd',
+					'gahtered',
 				],
 				'gathering'=>[
 					'gethering',
@@ -2118,10 +2131,14 @@
 				'gendarmerie'=>[
 					'gendarmerei',
 					'gendarmeri',
+					'gendermerie',
 				],
 				'gendarmeries'=>[
 					'gendarmaries',
 					'gendarmereis',
+				],
+				'gendarmery'=>[
+					'gendarmary',
 				],
 				'gender'=>[
 					'gendcr',
@@ -4643,6 +4660,7 @@
 				'glabella'=>[
 					'glabela',
 					'glabellla',
+					'glaballa',
 				],
 				'glabellar'=>[
 					'glabeller',
@@ -7777,6 +7795,9 @@
 					'granadilas',
 					'granadilllas',
 				],
+				'granados'=>[
+					'granadoes',
+				],
 				'granaries'=>[
 					'granareis',
 					'graneries',
@@ -10062,6 +10083,7 @@
 				'growth'=>[
 					'growtb',
 					'growtli',
+					'growht',
 				],
 				'growthinesses'=>[
 					'growthinisses',
@@ -11675,6 +11697,8 @@
 				],
 				'gymnasium'=>[
 					'gymnasuim',
+					'gymasium',
+					'gynasium',
 				],
 				'gymnasiums'=>[
 					'gymnasuims',
@@ -11686,6 +11710,9 @@
 				'gymnastics'=>[
 					'gymastics',
 					'gynmastics',
+				],
+				'gymnasts'=>[
+					'gymasts',
 				],
 				'gymnospermous'=>[
 					'gymnospermuos',

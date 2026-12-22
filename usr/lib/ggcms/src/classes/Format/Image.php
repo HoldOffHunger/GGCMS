@@ -34,6 +34,11 @@
 				return FALSE;
 			}
 			
+			if(isset($image['redirect'])) {
+				header('Location: ' . $image['redirect'], TRUE, 301);
+				return TRUE;
+			}
+			
 			header($_SERVER['SERVER_PROTOCOL'] . ' 200 OK');
 			header('Content-Disposition: inline; filename="' . ggattr(addcslashes($image['filename'], '"\\')) . '"');
 			header('Content-Type: ' . $image['mimetype']);
@@ -57,6 +62,20 @@
 				of .webp or .jfif, so the 410 of those on the sites on 27
 				September 2026 all came back empty.  Only the path is read now,
 				and only an image type on ServableImageTypes() is served.
+			
+				The name is read as written first, so a + in it is a +:
+				urldecode() alone made 7194-02+(843).jfif a space, and the file
+				could never be found (1,045 hits on revoltlib in December, J-696).
+				Then as a form writes it, + for a space, which links to files with
+				spaces in their names still use.
+			
+				And a name the image's row has since outgrown is redirected, not
+				404'd.  On 7 September ImageFilenameRepairer gave 51 revoltlib rows
+				the "<Entryid>-" prefix their files had always carried, but copies
+				of the pages from before then still ask for the bare names --
+				42,714 times on revoltlib in December.  Only when the folder holds
+				exactly one file that is that name with a number and a dash in
+				front, which is the repairer's rename and nothing else.
 			*/
 		
 		public function ImageRequest($args) {
@@ -69,16 +88,47 @@
 				return FALSE;
 			}
 			
-			$location = GGCMS_DATA_DIR . $this->handler->domain->primary_domain_lowercased . '/www' . urldecode($path);
+			$site_directory = GGCMS_DATA_DIR . $this->handler->domain->primary_domain_lowercased . '/www';
 			
-			if(!is_file($location)) {
+			foreach([rawurldecode($path), urldecode($path)] as $decoded) {
+				if(is_file($site_directory . $decoded)) {
+					return [
+						'location'=>$site_directory . $decoded,
+						'mimetype'=>$servable[$extension],
+						'filename'=>basename($decoded),
+					];
+				}
+			}
+			
+			return $this->RenamedImageRedirect(['sitedirectory'=>$site_directory, 'path'=>rawurldecode($path)]);
+		}
+			
+			// RenamedImageRedirect()
+			// Tests: ImageTest::testABareNameRedirectsToItsPrefixedFile()
+			// Test file: tests/src/classes/Format/ImageTest.php
+			
+		public function RenamedImageRedirect($args) {
+			$folder = dirname($args['path']);
+			$name = basename($args['path']);
+			
+			if(strpos($folder, '/image/') !== 0 || strpos($folder, '..') !== FALSE || !is_dir($args['sitedirectory'] . $folder)) {
+				return FALSE;
+			}
+			
+			$renamed = [];
+			
+			foreach(scandir($args['sitedirectory'] . $folder) as $file) {
+				if(preg_match('/^[0-9]+-/', $file) && substr($file, strlen(strtok($file, '-')) + 1) === $name) {
+					$renamed[] = $file;
+				}
+			}
+			
+			if(count($renamed) !== 1) {
 				return FALSE;
 			}
 			
 			return [
-				'location'=>$location,
-				'mimetype'=>$servable[$extension],
-				'filename'=>basename(urldecode($path)),
+				'redirect'=>implode('/', array_map('rawurlencode', explode('/', $folder))) . '/' . rawurlencode($renamed[0]),
 			];
 		}
 			

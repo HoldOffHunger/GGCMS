@@ -207,7 +207,7 @@
 				],
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Childid = Entry.id AND Assignment.Parentid = ' . $this->target_parent,
+						'Assignment'=>'Assignment.Childid = Entry.id AND Assignment.Parentid = ' . (int)$this->target_parent,	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 					],
 				],
 			];

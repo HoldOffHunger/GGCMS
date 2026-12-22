@@ -29,5 +29,18 @@
 			'invalid_ad'=>'请选择有效的站内广告。',
 			'account_restore_failed'=>'无法恢复显示该站内广告，请重试。',
 			'restored'=>'已恢复显示站内广告。',
+			'username_heading'=>'用户名',
+			'username_current'=>'你的用户名是 %s，会显示在你的评论旁。',
+			'username_choose'=>'你还没有用户名。请选择一个显示在评论旁的名字；你的电子邮件地址永远不会显示。设置后无法更改。',
+			'username_label'=>'用户名',
+			'save_username'=>'保存用户名',
+			'username_saved'=>'用户名已保存。',
+			'username_empty'=>'请选择一个用户名。',
+			'username_too_long'=>'用户名最多 60 个字符。',
+			'username_characters'=>'用户名不能包含引号或括号：" \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'用户名不能以“User #”开头。',
+			'username_taken'=>'该用户名已被使用。',
+			'username_already_set'=>'你的用户名已经设置。',
+			'username_failed'=>'无法保存用户名，请重试。',
 		];
 	}

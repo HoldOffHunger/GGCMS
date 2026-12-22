@@ -1,6 +1,15 @@
 <?php
 
+		// The page headings below read their translations from lookup lists,
+		// so every script has getListAndItems(), not only those that load it.
+
+	if(!trait_exists('SimpleLookupLists', FALSE)) {
+		ggreq('traits/scripts/SimpleLookupLists.php');
+	}
+
 	class basicscript extends baseformat {
+		use SimpleLookupLists;
+		
 		public $html_format_data;
 		public $header_title_text;
 		public $description_text;

@@ -15,6 +15,21 @@
 */
 
 class BrailleHandler {
+	/*
+		J-711: print dashes, carried through BRF.php's ASCII transliteration,
+		which would make two hyphens of an em dash and one of an en dash.
+		BRF::BrailleText() puts these in their place first, and convertWord
+		gives each its cell.  They are printable ASCII, so nothing after
+		the transliteration strips them, and nothing reads BrailleText()'s
+		output but this converter.
+	*/
+	const DASH = '{=dash=}';			// — and –: UEB 7.2's dash
+	const LONG_DASH = '{=long-dash=}';	// ⸺ and ⸻: the long dash, 7.2.4
+
+	public $mode;				// ascii, dotted or binary
+	public $errors = [];		// the characters with no cell, for BRF.php to log
+	public $skip_next_error = 0;
+
 	/**
 	* Het braille alfabet
 	* De verdeling van de punten ten opzichte van de 0/1 notatie is bij bijvoorbeeld
@@ -169,50 +184,79 @@ class BrailleHandler {
 	public $brailleSpecialCharacters = [
 		'capital' =>    '⠠',
 		'integer' =>    '⠼',
+		'grade 1' =>	'⠰',		// 6.5.2: a to j after a digit
 		',' =>          '⠂',
 		';' =>          '⠆',
 		':' =>          '⠒',
 		'.' =>          '⠲',
 		'?' =>          '⠦',
 		'!' =>          '⠖',
-		'"' =>          '⠶', // Double quotes
-		'(' =>          '⠐⠣',
-		'[' =>          '⠐⠣',
-		'*' =>          '⡠',
-		')' =>          '⠐⠜',
-		']' =>          '⠐⠜',
-		'\'' =>         '⡀', // Single quote
-		'’' =>		'⡀',
-		'-' =>          '⠤',
-		'—' =>		'⠤',
+			// UEB (Rules of Unified English Braille, third edition 2024), checked for J-704.  Double quotes are
+			// chosen in convertWord: '"' is the closing one, and the three named cells beside it are the others (7.6.1, 7.6.7, 7.6.8)
+		'"' =>          '⠴',		// closing double quotation mark, 7.6.1
+		'opening double quote' =>		'⠦',		// 7.6.1
+		'opening double quote inside a word' =>	'⠘⠦',		// 7.6.7: a lone ⠦ there reads as a question mark
+		'double quote standing alone' =>	'⠘⠴',		// 7.6.8: a lone ⠴ reads as "was"
+		'(' =>          '⠐⠣',		// 7.1
+		'[' =>          '⠨⠣',		// 7.1
+		'*' =>          '⠐⠔',		// 3.3
+		')' =>          '⠐⠜',		// 7.1
+		']' =>          '⠨⠜',		// 7.1
+		'\'' =>         '⠄', // Single quote: the apostrophe, 7.6.6
+		'’' =>		'⠄',
+		'-' =>          '⠤',		// hyphen, 7.2
+		'—' =>		'⠠⠤',		// dash, 7.2
+		'long dash' =>	'⠐⠠⠤',		// 7.2.4: print's two- and three-em dashes
 		'/' =>          '⠸⠌',
 		'\\' =>         '⠸⠡',
+			// UEB (Rules of Unified English Braille, 2013, section 3): the ascii table's cells for the same symbols, as dots
+		'#' =>		'⠸⠹',
+		'$' =>		'⠈⠎',
+		'%' =>		'⠨⠴',
+		'&' =>		'⠈⠯',
+		'+' =>		'⠐⠖',		// 3.17
+		'<' =>		'⠈⠣',
+		'=' =>		'⠐⠶',
+		'>' =>		'⠈⠜',
+		'@' =>		'⠈⠁',
+		'^' =>		'⠈⠢',
+		'_' =>		'⠨⠤',
+		'`' =>		'⠘⠡',
+		'{' =>		'⠸⠣',
+		'|' =>		'⠸⠳',
+		'}' =>		'⠸⠜',
+		'~' =>		'⠈⠔',
 	];
 	
 	public $brailleAsciiSpecialCharacters = [
 		'capital' =>    ',',
 		'integer' =>    '#',
+		'grade 1' =>	';',
 		',' =>          '1',
 		';' =>          '2',
 		':' =>          '3',
 		'.' =>          '4',
 		'?' =>          '8',
 		'!' =>          '6',
-		'"' =>          '0', // Double quotes
-		'(' =>          '7',
+		'"' =>          '0', // Double quotes: see the dotted table
+		'opening double quote' =>		'8',
+		'opening double quote inside a word' =>	'^8',
+		'double quote standing alone' =>	'^0',
+		'(' =>          '"<',
 		'*' =>          '"9',
-		')' =>          '7',
+		')' =>          '">',
 		'\'' =>         '\'', // Single quote
 		'’' =>		'\'',
 		'-' =>          '-',
-		'—' =>		'-',
+		'—' =>		',-',
+		'long dash' =>	'",-',
 		'/' =>          '_/',
 		'\\' =>         '_*',
 		'#' =>		'_?',
 		'$' =>		'@s',
 		'%' =>		'.0',
 		'&' =>		'@&',
-		'+' =>		'"4',
+		'+' =>		'"6',
 		'<' =>		'@<',
 		'>' =>		'@>',
 		'=' =>		'"7',
@@ -225,28 +269,52 @@ class BrailleHandler {
 		'{' =>		'_<',
 		'}' =>		'_>',
 		'~' =>		'@9',
+		'|' =>		'_\\',		// UEB vertical line, dots 456 1256
 	];
 	
 	public $brailleBinarySpecialCharacters = [
 		'capital' =>    '000001',
 		'integer' =>    '010111',
+		'grade 1' =>	'000101',
 		',' =>          '001000',
 		';' =>          '001010',
 		':' =>          '001100',
 		'.' =>          '001101',
 		'?' =>          '001011',
 		'!' =>          '001110',
-		'"' =>          '001111', // Double quotes
+		'"' =>          '000111', // Double quotes: see the dotted table
+		'opening double quote' =>		'001011',
+		'opening double quote inside a word' =>	'010100001011',
+		'double quote standing alone' =>	'010100000111',
 		'(' =>          '000100101001',
-		'[' =>          '000100101001',
-		'*' =>          '000110',
+		'[' =>          '010001101001',
+		'*' =>          '000100000110',
 		')' =>          '000100010110',
-		']' =>          '000100010110',
+		']' =>          '010001010110',
 		'\'' =>         '000010', // Single quote
 		'’' =>         '000010', // Single quote
 		'-' =>          '000011',
+		'—' =>		'000001000011',
+		'long dash' =>	'000100000001000011',
 		'/' =>          '010101010010',
 		'\\' =>         '010101100001',
+			// UEB (Rules of Unified English Braille, 2013, section 3): the ascii table's cells for the same symbols, as dots
+		'#' =>		'010101110101',
+		'$' =>		'010000011010',
+		'%' =>		'010001000111',
+		'&' =>		'010000111011',
+		'+' =>		'000100001110',
+		'<' =>		'010000101001',
+		'=' =>		'000100001111',
+		'>' =>		'010000010110',
+		'@' =>		'010000100000',
+		'^' =>		'010000001001',
+		'_' =>		'010001000011',
+		'`' =>		'010100100001',
+		'{' =>		'010101101001',
+		'|' =>		'010101101101',
+		'}' =>		'010101010110',
+		'~' =>		'010000000110',
 	];
 	
 	/**
@@ -309,7 +377,7 @@ class BrailleHandler {
 		// Loop door de paragrafen heen en zet deze om
 		foreach ($paragraphs as $paragraph) {
 			// Kijk of er sprake is van een break punt
-			if (empty($paragraph)) {
+			if ($paragraph === '') {
 				$output[] = [
 					'braille'=>"\n",
 				];
@@ -369,7 +437,7 @@ class BrailleHandler {
 		// Loop door de woorden heen en zet deze om
 		foreach ($words as $word) {
 			// Kijk of er sprake is van een break punt
-			if (empty($word)) {
+			if ($word === '') {
 				$output[] = [
 					'braille'=>$space,
 				];
@@ -399,21 +467,27 @@ class BrailleHandler {
 		// De geformateerde braille string
 		$braille = '';
 		
-		// Geeft aan of een bepaalde indicator wordt toegevoegd
-		$indicatorAdded = false;
-		$indicator = '';
+		/*
+			J-714: numeric mode, as UEB 6 has it.  A numeric indicator sets it
+			(6.1.1), digits, full stops and commas keep it (6.2.1), and anything
+			else ends it (6.3.1), so the next digit takes the indicator again:
+			1789, is one number, 9-10 is two.  A lower-case a to j in numeric
+			mode would read as a digit, so it takes the grade 1 indicator first
+			(6.5.2): 3b.  Until then every digit of a word that was not digits
+			alone took an indicator of its own.
+		*/
+		$numeric = false;
 		
-		// Kijk of het woord alleen cijfers is
-		if (preg_match('/^[0-9]+$/', $word)) {
-			$indicatorAdded = true;
-			if($this->mode === 'binary') {
-				$indicator = $this->brailleBinarySpecialCharacters['integer'];
-			} elseif($this->mode === 'ascii') {
-				$indicator = $this->brailleAsciiSpecialCharacters['integer'];
-			} else {
-				$indicator = $this->brailleSpecialCharacters['integer'];
-			}
-		}
+		/*
+			J-715: a number also sets grade 1 mode, which only a space, hyphen or
+			dash ends (UEB 6.5.1), and no contraction may follow a number in it
+			(6.5.3): 4th is #dTH, not #d and the th sign.  So ascii mode
+			contracts the cells before a number, and those after the hyphen or
+			dash that ends grade 1 mode (6.5.4), and leaves the rest as spelt:
+			$finished holds what is settled, $braille what is still to contract.
+		*/
+		$grade_1 = false;
+		$finished = '';
 		
 		// Zet het woord per karakter om
 		for ($i = 0; $i < strlen($word); ++ $i) {
@@ -429,18 +503,127 @@ class BrailleHandler {
 				$third_letter = '';
 			}
 			
-			$braille .= $this->convertCharacter($word[$i], $indicatorAdded, $word, $next_letter, $third_letter);
+			if(ctype_digit($word[$i])) {
+				if(!$grade_1) {
+					$finished .= $this->contracted($braille);
+					$braille = '';
+					$grade_1 = true;
+				}
+				if(!$numeric) {
+					$braille .= $this->specialCell('integer');
+					$numeric = true;
+				}
+				$braille .= $this->convertCharacter($word[$i], true, $word, $next_letter, $third_letter);
+				continue;
+			}
+			
+			if($numeric && $word[$i] !== '.' && $word[$i] !== ',') {
+				if($word[$i] >= 'a' && $word[$i] <= 'j') {
+					$braille .= $this->specialCell('grade 1');
+				}
+				$numeric = false;
+			}
+			
+			if($word[$i] === '"') {
+				$braille .= $this->specialCell($this->doubleQuote($word, $i));
+				continue;
+			}
+			
+			foreach([self::DASH=>'—', self::LONG_DASH=>'long dash'] as $placeholder=>$key) {
+				if(substr_compare($word, $placeholder, $i, strlen($placeholder)) === 0) {
+					$braille .= $this->specialCell($key);
+					$i += strlen($placeholder) - 1;
+					if($grade_1) {	// a dash ends grade 1 mode
+						$finished .= $braille;
+						$braille = '';
+						$grade_1 = false;
+					}
+					continue 2;
+				}
+			}
+			
+			$braille .= $this->convertCharacter($word[$i], false, $word, $next_letter, $third_letter);
+			
+			if($grade_1 && $word[$i] === '-') {	// so does a hyphen
+				$finished .= $braille;
+				$braille = '';
+				$grade_1 = false;
+			}
 		}
 
-		if($this->mode === 'ascii') {
-			$braille = str_ireplace(array_keys($this->getAsciiReplacements()), array_values($this->getAsciiReplacements()), $braille);
-		}
+		$braille = $finished . ($grade_1 ? $braille : $this->contracted($braille));
 		
 		// Geef de uitkomst terug
 		return [
 			'text' => $word,
-			'braille' => $indicator . $braille,
+			'braille' => $braille,
 		];
+	}
+	
+	/*
+		Which double quotation mark a straight " is (J-704).  Print's straight
+		quotes are opening or closing by what they do (UEB 7.6.1), and the
+		character after one says which nearly always: across six of
+		RevoltLib's most quoted texts, 4,319 of 4,362 agreed with a reading of
+		the whole line, and most of the rest were spacing slips in the source.
+		An opening mark anywhere but the start of a word reads as a question
+		mark, and a mark with no letter or digit beside it reads as a word,
+		so those take the two-cell forms (7.6.7, 7.6.8).  The start of a word
+		is what UEB 2.6.2 counts: only hyphens, dashes, opening brackets and
+		quotes before it.  A quote there with a letter or digit anywhere
+		after it opens, whatever comes next: "--so, "...and and "!Kung each
+		start a quotation (7.6.1), and a closing mark never starts a word.
+	*/
+	
+	public function doubleQuote($word, $position) {
+			// the dash placeholders read as the dashes they stand for: their names are not letters in the text
+		$before = str_replace([self::DASH, self::LONG_DASH], '-', substr($word, 0, $position));
+		$after = str_replace([self::DASH, self::LONG_DASH], '-', substr($word, $position + 1));
+		
+			// UEB 2.6.1: a hyphen or dash ends a word as a space does (when—"Yes," and so-"called" open a quote)
+		$at_start = preg_match('/\A[-(\[{"\']*\z/', preg_replace('/\A.*-/s', '', $before));
+		
+		if(!preg_match('/[A-Za-z0-9]/', $before . $after)) {
+				// a quote opening a spaced ellipsis, as in ". . . has: the two-cell opening form, 7.6.8
+			if($at_start && ($after[0] ?? '') === '.') {
+				return 'opening double quote inside a word';
+			}
+			
+			return 'double quote standing alone';
+		}
+		
+		if($at_start && preg_match('/[A-Za-z0-9]/', $after)) {
+			return 'opening double quote';
+		}
+		
+		$next = $after[0] ?? '';
+		
+		if($next === '' || !preg_match('/[A-Za-z0-9\']/', $next)) {
+			return '"';
+		}
+		
+		return 'opening double quote inside a word';
+	}
+	
+	// Ascii mode's contractions, over cells already converted.
+	public function contracted($braille) {
+		if($this->mode !== 'ascii') {
+			return $braille;
+		}
+		
+		// Case-sensitive: letters come out in capitals, and the lower-case cells are digits (1 is a) and the symbols
+		// $ and @ (@s, @a), which must never join a contraction -- c@r is not C, @ and the ar sign
+		return str_replace(array_keys($this->getAsciiReplacements()), array_values($this->getAsciiReplacements()), $braille);
+	}
+	
+	public function specialCell($key) {
+		if($this->mode === 'binary') {
+			return $this->brailleBinarySpecialCharacters[$key];
+		} elseif($this->mode === 'ascii') {
+			return $this->brailleAsciiSpecialCharacters[$key];
+		}
+		
+		return $this->brailleSpecialCharacters[$key];
 	}
 	
 	public function getAsciiReplacements() {
@@ -498,11 +681,11 @@ class BrailleHandler {
 	* @access array
 	* @author WIM
 	*/
-	public function convertCharacter($character, $indicatorAdded = false, $word, $next_letter, $third_letter) {
+	public function convertCharacter($character, $indicatorAdded, $word, $next_letter, $third_letter) {
 		// De geformateerde braille string
 		$braille = '';
 		
-		if(empty($character)) {
+		if($character === '') {	// not empty(): "0" is empty to PHP, and every zero went missing (J-714)
 			return $braille;
 		}
 		
@@ -625,8 +808,9 @@ class BrailleHandler {
 		So the conversion is unchanged and the accumulation is a string. Peak
 		memory is one word's array plus the output, rather than every word at
 		once, and the bytes returned are identical -- the two loops below
-		mirror convertText and convertSentence exactly, including the quirk
-		that empty($paragraph) treats a paragraph of "0" as blank.
+		mirror convertText and convertSentence exactly.  Each tests for an
+		empty string, not empty(), which until J-714 took a word or paragraph
+		of "0" for a blank one.
 
 		convertText is left alone. It is the documented shape of this
 		dependency and something outside this file may want the structure;
@@ -639,7 +823,7 @@ class BrailleHandler {
 		$paragraphs = explode("\n", $text);
 
 		foreach ($paragraphs as $paragraph) {
-			if (empty($paragraph)) {
+			if ($paragraph === '') {
 				$output .= "\n";
 
 				continue;
@@ -676,7 +860,7 @@ class BrailleHandler {
 		}
 
 		foreach ($words as $word) {
-			if (empty($word)) {
+			if ($word === '') {
 				$output .= $space;
 
 				continue;

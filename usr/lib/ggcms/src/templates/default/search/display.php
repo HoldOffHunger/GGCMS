@@ -25,10 +25,10 @@
 	$viewtopbar->Display(['file'=>__FILE__]);
 
 	print('<div class="block page-wide">');
-	print('<form method="get" action="search.php">');
+	print('<form id="search-form" method="get" action="search.php" data-search="' . ggattr((string)$this->search_term) . '">');
 	print('<p>');
 	print('<label for="search">Search</label> ');
-	print('<input id="search" name="search" type="search" value="' . ggattr((string)$this->search_term) . '"> ');
+	print('<input id="search" name="search" type="search" autocomplete="off" value="' . ggattr((string)$this->search_term) . '"> ');
 	print('<label for="perpage">Per page</label> ');
 	print('<select id="perpage" name="perpage">');
 
@@ -45,7 +45,51 @@
 	print('</select> ');
 	print('<button type="submit">Search</button>');
 	print('</p>');
+
+		// J-267: narrow to the page's language, only where the site has texts
+		// in more than one in earnest
+	$reading_language = $this->SearchReadingLanguage();
+
+	if($reading_language !== '') {
+		$language_names = method_exists($this->language_object, 'GetListOfLanguageCodes') ? $this->language_object->GetListOfLanguageCodes() : [];
+		$language_name = isset($language_names[$reading_language]) ? $language_names[$reading_language] : $reading_language;
+
+		print('<p class="search-language">');
+		print('<label><input id="search-textlanguage" type="checkbox" name="textlanguage" value="' . ggattr($reading_language) . '"');
+
+		if($this->search_language === $reading_language) {
+			print(' checked');
+		}
+
+		print('> Only texts in ' . $this->EscapeSearchText(['text'=>$language_name]) . '</label>');
+		print('</p>');
+	}
+
 	print('</form>');
+
+		// Filled by search-suggest.js from this browser's own storage; never sent anywhere
+	print('<div id="search-recent" class="search-recent" hidden></div>');
+
+	$starting_searches = function($heading) {
+		if(!$this->search_default_terms) {
+			return FALSE;
+		}
+
+		print('<h2 class="block-title">' . $this->EscapeSearchText(['text'=>$heading]) . '</h2>');
+		print('<ul class="search-starting">');
+
+		foreach($this->search_default_terms as $term) {
+			print('<li><a href="' . ggurl($this->StartingSearchHref(['term'=>$term])) . '">' . $this->EscapeSearchText(['text'=>$term]) . '</a></li>');
+		}
+
+		print('</ul>');
+
+		return TRUE;
+	};
+
+	if(!$this->search_term) {
+		$starting_searches('Try searching for');
+	}
 
 	if($this->search_term && $this->search_results_count) {
 		if($this->search_relaxed) {
@@ -77,6 +121,11 @@
 
 			print('<article class="entry-card">');
 			print('<div class="entry-card-body">');
+
+			if(!empty($entry['matchpercent'])) {
+				print('<p class="entry-card-match">' . (int)$entry['matchpercent'] . '% match</p>');
+			}
+
 			print('<h3 class="entry-card-title">');
 
 			if($url) {
@@ -183,6 +232,10 @@
 		}
 
 		print('</ul>');
+	}
+
+	if($this->search_term && !$this->search_results_count) {
+		$starting_searches('Or try');
 	}
 
 	print('</div>');

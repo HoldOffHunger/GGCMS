@@ -248,7 +248,7 @@
 			$sql .= ' KEY Resolved (Resolved),';
 			$sql .= ' KEY OriginalCreationDate (OriginalCreationDate),';
 			$sql .= ' KEY LastModificationDate (LastModificationDate)';
-			$sql .= ' ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3;';
+			$sql .= ' ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;';
 
 			$this->runSQL(['sql'=>$sql]);
 

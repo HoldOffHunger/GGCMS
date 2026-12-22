@@ -140,7 +140,7 @@
 			$sql = 'SELECT Comment.* FROM Comment JOIN Entry ON Entry.id = Comment.Entryid AND Entry.Publish = 1 WHERE Userid = ? AND Approved = 1 AND Rejected = 0 ';
 			
 			if(isset($args['limit'])) {
-				$sql .= 'LIMIT ' . $args['limit'];
+				$sql .= 'LIMIT ' . (int)$args['limit'];	# cast: LIMIT won't take a bound string (J-420)
 			}
 			
 			$comments = $this->handler->db_access->RunQuery([
@@ -162,10 +162,10 @@
 		}
 		
 		public function SetUserLikesDislikes($args) {
-			$sql = 'SELECT LikeDislike.* FROM LikeDislike JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE Userid = ? ';
+			$sql = 'SELECT LikeDislike.* FROM LikeDislike JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE Userid = ? AND LikeDislike.Active = 1 ';
 			
 			if(isset($args['limit'])) {
-				$sql .= 'LIMIT ' . $args['limit'];
+				$sql .= 'LIMIT ' . (int)$args['limit'];	# cast: LIMIT won't take a bound string (J-420)
 			}
 			
 			$likedislikes = $this->handler->db_access->RunQuery([
@@ -263,7 +263,7 @@
 		
 		public function SetLikeParameters() {
 			$this->where = [
-				'sql'=>'JOIN LikeDislike ON LikeDislike.Entryid = Entry1.id AND LikeDislike.LikeOrDislike = 1 AND LikeDislike.Userid = ? ',
+				'sql'=>'JOIN LikeDislike ON LikeDislike.Entryid = Entry1.id AND LikeDislike.LikeOrDislike = 1 AND LikeDislike.Active = 1 AND LikeDislike.Userid = ? ',
 				'bind'=>'i',
 				'value'=>[$this->user['id']],
 				'extraselect'=>'LikeDislike.LastModificationDate AS LikeDislikeModificationDate, LikeDislike.OriginalCreationDate AS LikeDislikeOriginalCreationDate',

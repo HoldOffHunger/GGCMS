@@ -183,6 +183,18 @@ The existing tables broadly follow this, with the two date columns as a
 deliberate tail. `Comment` is the clearest exception — its `text` body sits
 mid-table.
 
+## Every value is bound
+
+Every value is bound; where MySQL won't bind, it's cast to int on the building
+line. LIMIT won't take a bound string, and the `joins` of `GetRecords()` and a
+`RAW` condition are SQL text with nowhere to carry a binding, so an id or a
+count that goes into one of those is cast with `(int)` (or `array_map('intval', …)`
+for a list) on the line that builds the SQL, with a comment saying why. Table
+and column names come from the record description, never from a reader, and stay
+as they are. `DeleteOtherRecords()` takes its extra condition as `extrafield`,
+`extravalue` and `extrafieldtype`, and binds the value; the old `extrawhere`
+fragment is refused (J-420).
+
 ## Joining
 
 **Choose by cardinality, not by taste.**
@@ -200,6 +212,22 @@ database in another region, where round trips are already the dominant cost. See
 
 The pattern is `SELECT ... WHERE Parentid IN (1,2,3)`, then group the results by
 parent in code.
+
+## A vote is never deleted
+
+`LikeDislike` keeps one row per reader per entry (unique key `UserEntry`).
+Undoing a vote sets `Active` to 0 and voting again sets it back, so the row's
+`OriginalCreationDate` is the first time that reader voted on that entry,
+through every change of mind. Every count and list of votes reads
+`Active = 1` only -- the page's counts, a user's likes, the export of their
+data -- and a withdrawn vote never shows as pressed (J-254).
+
+`User` has a unique key on `NULLIF(EmailAddress, '')`: one account per
+address, ignoring case under the table's collation, while password accounts
+with no address are free to repeat the blank. Google sign-in relies on it to
+stop a double sign-in making two accounts. A site with duplicate addresses
+cannot take the key until they are merged with `check_user_accounts.php`
+(see [CommandLineTools.md](CommandLineTools.md)).
 
 ## Indexes cannot rescue a leading wildcard
 

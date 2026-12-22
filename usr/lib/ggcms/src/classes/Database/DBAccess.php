@@ -19,6 +19,9 @@
 		public $page_cache_dirty_scope;
 		public $page_cache_dirty;
 
+			// TRUE while pages warm, so each query is timed and explained (QueryWatch, J-492)
+		public $query_watch = FALSE;
+
 			/*
 				Set for a run that has promised to re-render its own pages
 				(import_entries.php --keep-cache).  Static, because an import
@@ -56,6 +59,12 @@
 			$hardcoded_table_entries = new HardcodedTableDescriptions($args);
 			$this->hardcoded_table_entries = $hardcoded_table_entries;
 			
+			if(!class_exists('QueryWatch', FALSE)) {
+				ggreq('classes/Database/QueryWatch.php');
+			}
+			
+			$this->query_watch = QueryWatch::Enabled(['globals'=>$this->handler->globals ?? NULL]);
+
 			if($this->handler->globals->useDBFileCache()) {
 					// warroom.php and dbstatus.php open one DBAccess per site.
 				if(!class_exists('DBFileCache', FALSE)) {
@@ -226,7 +235,13 @@
 			$query = $args['query'];
 			$objects = [];
 			
+			$watch_started = $this->query_watch ? hrtime(TRUE) : 0;
 			$query_result = $this->db_link->query($query);
+			
+			if($watch_started && $query_result) {
+				QueryWatch::Saw(['db_access'=>$this, 'query'=>$query, 'nanoseconds'=>hrtime(TRUE) - $watch_started]);
+			}
+			
 			if($query_result) {
 				while ($row = $query_result->fetch_assoc()) {
 					$objects[] = $row;
@@ -399,7 +414,10 @@
 				];
 				$cleansed_limit_results = $this->handler->cleanser->CleanseInput_Integer($cleanse_limit_args);
 				$cleansed_limit = $cleansed_limit_results['cleansedinput'];
-				return ' LIMIT ' . $cleansed_limit;
+				
+					// Cast rather than bound, as ORMSiteMap does: LIMIT will not take a
+					// bound string, and an int cast cannot carry anything but a number (J-420).
+				return ' LIMIT ' . (int)$cleansed_limit;
 			}
 			
 			return '';
@@ -456,6 +474,7 @@
 				$objects = [];
 	#			print_r($query);
 				$execute_line = __LINE__;
+				$watch_started = $this->query_watch ? hrtime(TRUE) : 0;
 				$executed = $this->ExecuteStatement(['statement'=>$statement, 'query'=>$query]);
 				
 				if($executed === NULL) {
@@ -475,6 +494,16 @@
 					return $this->GetError($get_error_args);
 				}
 				$result = $statement->get_result();
+				
+				if($watch_started) {
+					QueryWatch::Saw([
+						'db_access'=>$this,
+						'query'=>$query,
+						'nanoseconds'=>hrtime(TRUE) - $watch_started,
+						'sqlbindstring'=>$sqlbindstring,
+						'values'=>$recordvalues,
+					]);
+				}
 				
 				if($result) {
 					while ($row = $result->fetch_assoc()) {
@@ -644,8 +673,13 @@
 			
 			$record_schema_query = 'DESCRIBE ' . $record_type;
 			
+			$watch_started = $this->query_watch ? hrtime(TRUE) : 0;
 			$result = $this->db_link->query($record_schema_query);
 			
+			if($watch_started && $result) {
+				QueryWatch::Saw(['db_access'=>$this, 'query'=>$record_schema_query, 'nanoseconds'=>hrtime(TRUE) - $watch_started]);
+			}
+
 			return $result;
 		}
 		
@@ -1076,7 +1110,23 @@
 			$field = $args['field'];
 			$fieldtype = $args['fieldtype'];
 			$notin = $args['notin'];
-			$extrawhere = $args['extrawhere'];
+			
+				/*
+					The extra condition was a WHERE fragment its caller wrote
+					("LookupListid = 5"), glued into the SQL as it came.  It is now
+					a field, a value and a type, and the value is bound (J-420).
+					The only caller was dbstatus.php's lookup-list editor.
+				*/
+			
+		#	$extrawhere = $args['extrawhere'];
+			$extra_field = $args['extrafield'] ?? NULL;
+			$extra_value = $args['extravalue'] ?? NULL;
+			$extra_bind = (($args['extrafieldtype'] ?? 's') === 'i' || ($args['extrafieldtype'] ?? 's') === 'int') ? 'i' : 's';
+			$extrawhere = $extra_field ? $extra_field . ' = ?' : '';
+			
+			if(array_key_exists('extrawhere', $args)) {
+				throw new InvalidArgumentException('DeleteOtherRecords() no longer takes extrawhere: pass extrafield, extravalue and extrafieldtype.');
+			}
 			
 			$sql = 'DELETE FROM ' . $type;
 			$sql_bind_string = '';
@@ -1101,10 +1151,17 @@
 				$sql .= ' WHERE ' . $extrawhere;
 			}
 			
+			$record_values = array_values($notin);
+			
+			if($extrawhere) {
+				$sql_bind_string .= $extra_bind;
+				$record_values[] = $extra_value;
+			}
+			
 			$fill_arrays_from_db_args = [
 				'query'=>$sql,
 				'sqlbindstring'=>$sql_bind_string,
-				'recordvalues'=>$notin,
+				'recordvalues'=>$record_values,
 			];
 			return $this->FillArraysFromDB($fill_arrays_from_db_args);
 		}
@@ -1176,6 +1233,7 @@
 				'User',
 				'LoginAttempt',		# or every wrong password would flush the site's page cache
 				'UserHiddenHouseAd',	# a reader's own choice; cached pages are anonymous and never show it
+				'SearchTerm',		# J-267: a search's count; a reader searching must never flush the site
 
 					/*
 						Derived statistics, recomputed and rewritten during an

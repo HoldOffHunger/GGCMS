@@ -348,6 +348,10 @@
 					print("\n\t" . '<script src="/javascript/night-reading.js" defer></script>');
 				}
 
+				if($this->SiteSearchEnabled()) {
+					print("\n\t" . '<script src="/javascript/search-suggest.js" data-defaults="' . ggattr(json_encode($this->SearchDefaultTerms(), JSON_UNESCAPED_UNICODE)) . '" defer></script>');
+				}
+
 				if($this->HouseAdsEnabled()) {
 					print("\n\t" . '<script src="/javascript/house-ads.js" data-classification="' . htmlspecialchars($this->globals->SiteClassification(), ENT_QUOTES, 'UTF-8') . '" data-shape="' . htmlspecialchars($this->globals->SiteShape(), ENT_QUOTES, 'UTF-8') . '"' . $this->HouseAdsReaderAttributes() . ' defer></script>');
 				}
@@ -404,6 +408,27 @@
 				The site bar's night-reading toggle is only drawn where the
 				site's globals switch it on, so its script only goes there too.
 			*/
+
+			/*
+				J-267: the search boxes' type-ahead and remembered searches,
+				wherever the site bar draws a search box. The starting
+				searches ride along on the tag, the same for every reader, so
+				a cached page stays one page.
+			*/
+
+		public function SiteSearchEnabled() {
+			return is_object($this->globals) && isset($this->globals->mainmenu['search']['enabled']) && $this->globals->mainmenu['search']['enabled'];
+		}
+
+		public function SearchDefaultTerms() {
+			if(!is_object($this->globals) || !method_exists($this->globals, 'Search_DefaultTerms')) {
+				return [];
+			}
+
+			$terms = $this->globals->Search_DefaultTerms();
+
+			return is_array($terms) ? array_values(array_filter(array_map('strval', $terms), 'strlen')) : [];
+		}
 
 		public function NightReadingEnabled() {
 			return is_object($this->globals) && method_exists($this->globals, 'NightReading') && $this->globals->NightReading();

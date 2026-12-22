@@ -651,6 +651,10 @@
 				],
 				'javelina'=>[
 					'javelini',
+					'javalina',
+				],
+				'javelinas'=>[
+					'javalinas',
 				],
 				'jawbone'=>[
 					'jabone',
@@ -992,6 +996,9 @@
 				'jelq'=>[
 					'jelk',
 				],
+				'jemadar'=>[
+					'jemedar',
+				],
 				'jemmied'=>[
 					'jemmmied',
 					'jemmeid',
@@ -1238,6 +1245,7 @@
 					'jewlery',
 					'jewlrey',
 					'jewelery',
+					'jewellary',
 				],
 				'jewelling'=>[
 					'jewellling',
@@ -1702,6 +1710,9 @@
 					'johnncakes',
 					'johnnyakes',
 				],
+				'johnson'=>[
+					'jhnson',
+				],
 				'johnston press'=>[
 					'johnson press',
 				],
@@ -1721,6 +1732,7 @@
 					'joiued',
 					'jioned',
 					'joind',
+					'jouned',
 				],
 				'joiner'=>[
 					'joinir',
@@ -1740,6 +1752,7 @@
 				],
 				'joins'=>[
 					'jions',
+					'joines',
 				],
 				'joint'=>[
 					'jiont',
@@ -1989,6 +2002,8 @@
 					'jornalist',
 					'joumalist',
 					'juornalist',
+					'jounalist',
+					'journalis',
 				],
 				'journalistic'=>[
 					'joumalistic',
@@ -2197,6 +2212,9 @@
 					'josticks',
 					'joysicks',
 					'joyticks',
+				],
+				'juanilama'=>[
+					'jaunilama',
 				],
 				'juarez'=>[
 					'jaurez',
@@ -2544,6 +2562,7 @@
 				'junior'=>[
 					'juniour',
 					'junoir',
+					'junor',
 				],
 				'juniority'=>[
 					'junoirity',

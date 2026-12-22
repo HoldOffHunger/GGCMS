@@ -171,7 +171,7 @@ function formatInput(args) {
 	
 	input = $('<div/>').html(input).text();
 	
-	ipnut = $.trim(input).toLowerCase();
+	input = $.trim(input).toLowerCase();
 	
 	return input;
 }
@@ -236,7 +236,7 @@ function replaceBulk(args) {
 	}
 	regex = regex.join('|');
 	solution = solution.replace( new RegExp( regex, 'g' ), function(matched){
-		if(map[matched]) {
+		if(map.hasOwnProperty(matched)) {
 			return map[matched];
 		}
 		

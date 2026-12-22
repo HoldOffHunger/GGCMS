@@ -10,7 +10,7 @@
 	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
 	bootstrap="tests/bootstrap.php"
 	cacheDirectory=".phpunit.cache"
-	defaultTestSuite="src,cli"
+	defaultTestSuite="src,cli,bin"
 	colors="true"
 >
 	<php>
@@ -23,6 +23,9 @@
 		</testsuite>
 		<testsuite name="cli">
 			<directory>tests/cli</directory>
+		</testsuite>
+		<testsuite name="bin">
+			<directory>tests/bin</directory>
 		</testsuite>
 		<testsuite name="lint">
 			<directory>tests/lint</directory>

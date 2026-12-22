@@ -31,7 +31,9 @@
 		public $errors;
 		public $master_record;
 		public $username_record_conflict;
+		public $username_problem = '';		# a Usernames::Problem() code for a refused new username (J-294)
 		public $comment_results;
+		public $comment_refused;
 		public $comments;
 		public $younger_siblings;
 		public $older_siblings;
@@ -1648,7 +1650,7 @@
 		}
 		
 		public function GetEntryLikesDislikesCount($args) {
-			$entry = $args['entry'];
+			$entry = $args['entry'] ?? NULL;
 			
 			if(!$entry || !$entry['id']) {
 				$entry = $this->entry;
@@ -1659,6 +1661,7 @@
 				'select'=>'Count(id) as count',
 				'definition'=>[
 					'LikeOrDislike'=>1,
+					'Active'=>1,
 					'Entryid'=>$entry['id'],
 				],
 			];
@@ -1670,6 +1673,7 @@
 				'select'=>'Count(id) as count',
 				'definition'=>[
 					'LikeOrDislike'=>0,
+					'Active'=>1,
 					'Entryid'=>$entry['id'],
 				],
 			];
@@ -1975,13 +1979,14 @@
 		public function SetRandomLikeRecords() {
 			$definition = [
 				'LikeOrDislike'=>1,
+				'Active'=>1,
 			];
 			
 			if($this->where['value']) {
 				$definition['RAW'] = [
 						'Entryid'=>[
 							'NOT IN',
-							'(' . implode(',', $this->where['value']) . ')',
+							'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					];
 			}
@@ -1990,7 +1995,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = LikeDislike.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = LikeDislike.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = LikeDislike.Entryid AND Entry.Publish = 1',
 					],
 				],
@@ -2038,7 +2043,7 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
@@ -2048,7 +2053,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = EventDate.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = EventDate.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = EventDate.Entryid AND Publish = 1',
 					],
 				],
@@ -2066,14 +2071,14 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
 			
 			$joins = [
 				'JOIN'=>[
-					'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = TextBody.Entryid',
+					'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = TextBody.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 					'Entry'=>'Entry.id = TextBody.Entryid AND Entry.Publish = 1',
 				],
 			];
@@ -2119,7 +2124,7 @@
 					'RAW'=>[
 						'TextBody.id'=>[
 							'IN',
-							'(' . implode(',', $textbody_ids) . ')',
+							'(' . implode(',', array_map('intval', $textbody_ids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],
@@ -2141,7 +2146,7 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
@@ -2151,7 +2156,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = Description.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = Description.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = Description.Entryid AND Entry.Publish = 1',
 					],
 				],
@@ -2170,7 +2175,7 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
@@ -2180,7 +2185,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = Quote.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = Quote.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = Quote.Entryid AND Entry.Publish = 1',
 					],
 				],
@@ -2199,7 +2204,7 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
@@ -2209,7 +2214,7 @@
 				'definition'=>$definition,
 				'joins'=>[
 					'JOIN'=>[
-						'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = Image.Entryid',
+						'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = Image.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 						'Entry'=>'Entry.id = Image.Entryid AND Entry.Publish = 1',
 					],
 				],
@@ -2228,14 +2233,14 @@
 				$definition['RAW'] = [
 					'Entryid'=>[
 						'NOT IN',
-						'(' . implode(',', $this->where['value']) . ')',
+						'(' . implode(',', array_map('intval', $this->where['value'])) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 					],
 				];
 			}
 			
 			$joins = [
 				'JOIN'=>[
-					'Assignment'=>'Assignment.Parentid = ' . $this->entry['id'] . ' AND Assignment.Childid = Tag.Entryid',
+					'Assignment'=>'Assignment.Parentid = ' . (int)$this->entry['id'] . ' AND Assignment.Childid = Tag.Entryid',	# cast: a join's ON is SQL text and can't carry a binding (J-420)
 					'Entry'=>'Entry.id = Tag.Entryid AND Entry.Publish = 1',
 				],
 			];
@@ -2295,7 +2300,7 @@
 					'RAW'=>[
 						'Tag.id'=>[
 							'IN',
-							'(' . implode(',', $tag_ids) . ')',
+							'(' . implode(',', array_map('intval', $tag_ids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],
@@ -2758,6 +2763,15 @@
 					$comments = trim($this->Param('Comments'));
 					
 					if($comments) {
+							// J-283: no links or addresses on blocked domains, .xyz to begin with
+						$blocked_domains = new BlockedDomains(['globals'=>$this->handler->globals]);
+						$blocked_found = $blocked_domains->FindBlockedDomains($comments . "\n" . $this->Param('Username'));
+						
+						if(count($blocked_found)) {
+							$this->comment_refused = $blocked_domains->RefusalMessage($blocked_found);
+							return TRUE;
+						}
+						
 						$comment_definition = [
 							'Entryid'=>$this->entry['id'],
 							'Userid'=>$this->authentication_object->user_session['User.id'],
@@ -2777,7 +2791,13 @@
 							$comment_definition['IPAddress'] = $_SERVER['REMOTE_ADDR'];
 							
 							if(!$this->authentication_object->user_session['User.Username']) {
-								$new_username = strip_tags($this->Param('Username'));
+									// Checked before strip_tags(), so '<b>' is refused rather than quietly emptied (J-294)
+								$this->username_problem = Usernames::Problem($this->Param('Username'));
+								if($this->username_problem !== '') {
+									return TRUE;		# nothing saved; the form shows why and keeps the comment
+								}
+								
+								$new_username = Usernames::Clean(strip_tags($this->Param('Username')));
 								
 								if($new_username) {
 									$user_get_args = [
@@ -3012,7 +3032,7 @@
 					'RAW'=>[
 						'id'=>[
 							'IN',
-							'(' . implode(',', $userids) . ')',
+							'(' . implode(',', array_map('intval', $userids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],
@@ -3062,7 +3082,7 @@
 					'RAW'=>[
 						'id'=>[
 							'IN',
-							'(' . implode(',', $entryids) . ')',
+							'(' . implode(',', array_map('intval', $entryids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],
@@ -3114,7 +3134,7 @@
 					'RAW'=>[
 						'id'=>[
 							'IN',
-							'(' . implode(',', $entryids) . ')',
+							'(' . implode(',', array_map('intval', $entryids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
 						],
 					],
 				],

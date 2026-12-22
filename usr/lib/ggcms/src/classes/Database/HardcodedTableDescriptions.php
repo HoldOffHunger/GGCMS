@@ -2157,6 +2157,16 @@
 					'Extra' => '',
 				],
 				
+				'Active' => [
+					'Type' => 'tinyint(1)',
+					'TypeBase' => 'tinyint',
+					'TypeAttribute' => 1,
+					'Null' => 'NO',
+					'Key' => '',
+					'Default' => 1,
+					'Extra' => '',
+				],
+				
 				'OriginalCreationDate' => [
 					'Type' => 'datetime',
 					'TypeBase' => 'datetime',

@@ -1189,7 +1189,10 @@
 								'field'=>'id',
 								'fieldtype'=>'i',
 								'notin'=>$lookup_list_item_ids_saved,
-								'extrawhere'=>'LookupListid = ' . $lookup_list['id'],
+							#	'extrawhere'=>'LookupListid = ' . $lookup_list['id'],
+								'extrafield'=>'LookupListid',
+								'extravalue'=>$lookup_list['id'],
+								'extrafieldtype'=>'i',
 							];
 							
 							$delete_results = $this->db_access_object->DeleteOtherRecords($delete_item_args);
@@ -1320,8 +1323,8 @@
 							[
 								'RAW'=>[
 									'id'=>[
-										'>= ' . $min_id . ' AND id <= ',	# DB Accessor, I'm comin' for you!
-										$max_id,
+										'>= ' . (int)$min_id . ' AND id <= ',	# DB Accessor, I'm comin' for you!  (cast on the building line, J-420)
+										(int)$max_id,
 									],
 								],
 							];
@@ -1606,7 +1609,7 @@
 					$bad_link_entryid_hash[$bad_link['Entryid']] = $bad_link;
 				}
 				
-				$entryidstring = implode(',', $entryids);
+				$entryidstring = implode(',', array_map('intval', $entryids));	# cast: an id list is SQL text here (J-420)
 				
 				$get_record_where = [
 					'type'=>'Entry',
@@ -2024,7 +2027,7 @@
 					$entry_ids[] = $entry['Childid'];
 				}
 				
-				$entry_id_string = implode(',', $entry_ids);
+				$entry_id_string = implode(',', array_map('intval', $entry_ids));	# cast: an id list is SQL text here (J-420)
 				
 				$left_join = '';
 				
@@ -2066,7 +2069,7 @@
 		}
 		
 		public function getPrimaryEntries($args) {
-			$sql = 'SELECT Entry.*, ass.Childid from Entry JOIN Assignment ass ON ass.Parentid = ' . $this->master_record['id'] . ' AND ass.Childid = Entry.id';
+			$sql = 'SELECT Entry.*, ass.Childid from Entry JOIN Assignment ass ON ass.Parentid = ' . (int)$this->master_record['id'] . ' AND ass.Childid = Entry.id';	# cast: a number built into the SQL (J-420)
 			
 			$extra_where = $args['extrawhere'];
 			
@@ -2094,7 +2097,7 @@
 			
 			$entries = $this->db_access_object->RunQuery([
 				'sql'=>'SELECT Entry.*, ass.id AS Assignmentid, ass.Childid from Entry JOIN Assignment ass ON ass.Childid = Entry.id ' .
-				'WHERE LENGTH(Entry.Code) > ' . $length,
+				'WHERE LENGTH(Entry.Code) > ' . (int)$length,	# cast: a number built into the SQL (J-420)
 			]);
 			
 			$entries_count = count($entries);
@@ -2202,7 +2205,7 @@
 					$entry_ids[] = $entry['Childid'];
 				}
 				
-				$entry_id_string = implode(',', $entry_ids);
+				$entry_id_string = implode(',', array_map('intval', $entry_ids));	# cast: an id list is SQL text here (J-420)
 				
 				$sql = 'SELECT Entry.*, ass.id AS Assignmentid, ass.Childid from Entry JOIN Assignment ass ON ass.Parentid IN(' . $entry_id_string . ') AND ass.Childid = Entry.id ';
 				
@@ -2317,7 +2320,9 @@
 						$new_misspellings = [];
 						
 						foreach($misspellings as $misspelling) {
-							$misspelling = str_replace('*', '\\\\*', $misspelling);
+						#	$misspelling = str_replace('*', '\\\\*', $misspelling);
+								// Bound, not inside a SQL string, so one backslash, not the two MySQL's string syntax ate (J-420)
+							$misspelling = str_replace('*', '\\*', $misspelling);
 							$new_misspellings[] = '[[:<:]]' . $misspelling . '[[:>:]]';
 						}
 						
@@ -2325,7 +2330,9 @@
 						
 						
 						$misspelling_string = implode('|', $misspellings);
-						$sql = 'SELECT * FROM Entry WHERE ' . $record_field . ' REGEXP "' . $misspelling_string . '"';
+					#	$sql = 'SELECT * FROM Entry WHERE ' . $record_field . ' REGEXP "' . $misspelling_string . '"';
+							// The misspellings are bound (J-420); $record_field is one of $valid_entry_fields' names
+						$sql = 'SELECT * FROM Entry WHERE ' . $record_field . ' REGEXP ?';
 						
 						if($where) {
 							$sql .= ' AND ' . $where;
@@ -2333,6 +2340,7 @@
 						
 						$entries = $this->db_access_object->RunQuery([
 							'sql'=>$sql,
+							'args'=>[$misspelling_string],
 						]);
 						
 						$this->search_results = $entries;
@@ -2351,7 +2359,7 @@
 			$entry_start_id = $args['entrystartid'];
 			$entry_end_id = $args['entryendid'];
 			
-			$where = 'Entry.id >= ' . $entry_start_id . ' AND Entry.id <= ' . $entry_end_id . ' ';
+			$where = 'Entry.id >= ' . (int)$entry_start_id . ' AND Entry.id <= ' . (int)$entry_end_id . ' ';	# cast: a number built into the SQL (J-420)
 			
 			$new_misspellings = [];
 			
@@ -2381,7 +2389,7 @@
 				$entry_id_list[] = $search_result['TextBody_Entryid'];
 			}
 			
-			$textbody_id_string = join(',', $textbody_id_list);
+			$textbody_id_string = join(',', array_map('intval', $textbody_id_list));	# cast: an id list is SQL text here (J-420)
 			
 			$sql = 'SELECT * FROM TextBody WHERE ID IN(' . $textbody_id_string . ')';
 			
@@ -2389,7 +2397,7 @@
 				'sql'=>$sql,
 			]);
 			
-			$entry_id_string = join(',', $entry_id_list);
+			$entry_id_string = join(',', array_map('intval', $entry_id_list));	# cast: an id list is SQL text here (J-420)
 			
 			$sql = 'SELECT * FROM Assignment WHERE Childid IN(' . $entry_id_string . ')';
 			
@@ -2453,7 +2461,7 @@
 			$entry_start_id = $args['entrystartid'];
 			$entry_end_id = $args['entryendid'];
 			
-			$where = 'Entryid >= ' . $entry_start_id . ' AND Entryid <= ' . $entry_end_id . ' AND SpellCheckImmune = 0 ';
+			$where = 'Entryid >= ' . (int)$entry_start_id . ' AND Entryid <= ' . (int)$entry_end_id . ' AND SpellCheckImmune = 0 ';	# cast: a number built into the SQL (J-420)
 			
 			$sql = 'SELECT Text, Entryid FROM TextBody WHERE ' . $where;
 			
@@ -2467,7 +2475,7 @@
 				$entry_id_list[] = $text['Entryid'];
 			}
 			
-			$entry_id_string = join(',', $entry_id_list);
+			$entry_id_string = join(',', array_map('intval', $entry_id_list));	# cast: an id list is SQL text here (J-420)
 			
 			$sql = 'SELECT * FROM Assignment WHERE Childid IN(' . $entry_id_string . ')';
 			#print("BT: SQL!" . $sql . "|<BR><BR>");

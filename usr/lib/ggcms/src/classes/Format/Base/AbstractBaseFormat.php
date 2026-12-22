@@ -142,6 +142,27 @@
 			return $this->human_readable = $this->query_object->Parameter(['parameter'=>'humanreadable']);
 		}
 		
+			// ForceRegen()
+			// Tests: AbstractBaseFormatTest::testForceRegen()
+			// Test file: tests/src/classes/Format/Base/AbstractBaseFormatTest.php
+			/*
+				?forceregen=1 rebuilds a book's file from every chapter, the most
+				expensive request the engine has, and anyone could ask for it,
+				crawlers included.  It is an administrator's tool now.  From
+				anyone else it is ignored, not refused: the visitor gets the
+				book as it stands (J-558).
+			*/
+
+		public function ForceRegen() {
+			if(empty($_GET['forceregen'])) {
+				return FALSE;
+			}
+
+			$authentication = $this->handler->authentication ?? NULL;
+
+			return $authentication && $authentication->CheckAuthenticationForCurrentObject_IsAdmin();
+		}
+		
 		public function HandleHTTPHeaders() {
 			$headers = $this->HTTPHeaders();
 			
@@ -171,8 +192,18 @@
 			// Source Files
 			// -----------------------------------------------
 		
+			/*
+				A format's files sit in src/data/<format>/<host>/, and nothing
+				made that folder: on int data/ is empty, so every book failed
+				to write and its view.epub answered 404 after rendering the
+				whole thing (J-558, the check after S-3's deploy).  Both
+				locations make it now.
+			*/
+		
 		public function SetSourceFileLocation() {
 			$source_file_location = GGCMS_DIR . 'data/' . $this->handler->script_format_lower . '/' . $this->domain_object->host . '/' . $this->filename_internal . '.html';
+			
+			$this->MakeDirectoryFor(['location'=>$source_file_location]);
 			
 			return $this->source_file_location = $source_file_location;
 		}
@@ -180,7 +211,29 @@
 		public function SetOutputFileLocation() {
 			$output_file_location = GGCMS_DIR . 'data/' . $this->handler->script_format_lower . '/' . $this->domain_object->host . '/' . $this->filename_internal . '.' . $this->handler->script_format_lower;
 			
+			$this->MakeDirectoryFor(['location'=>$output_file_location]);
+			
 			return $this->output_file_location = $output_file_location;
+		}
+		
+			// MakeDirectoryFor()
+			// Tests: EPubTest::testMakeDirectoryFor()
+			// Test file: tests/src/classes/Format/EPubTest.php
+			/*
+				The folder a file is about to be written in, made if it's
+				missing.  Two requests making it at once both see it missing,
+				and the loser's mkdir fails because it now exists, so only a
+				folder still missing afterwards is a failure.
+			*/
+		
+		public function MakeDirectoryFor($args) {
+			$directory = dirname($args['location']);
+			
+			if(is_dir($directory)) {
+				return TRUE;
+			}
+			
+			return @mkdir($directory, 0755, TRUE) || is_dir($directory);
 		}
 		
 			// Script Running

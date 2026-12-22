@@ -139,7 +139,7 @@
 			$limit = (int) $this->Param('limit');
 			
 			if($limit > 0 && $limit < 1001) {
-				$order_sql .= 'LIMIT ' . $limit . ' ';
+				$order_sql .= 'LIMIT ' . (int)$limit . ' ';	# cast: LIMIT won't take a bound string (J-420)
 			} else {
 				$order_sql .= 'LIMIT 10 ';
 			}

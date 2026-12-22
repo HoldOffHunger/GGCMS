@@ -89,8 +89,8 @@ Conservative by construction. Every condition must pass:
 | Empty query string, or a quiz's | A parameter makes the response specific; quizzes below |
 | No `loggedin` / `AuthenticationToken` cookie | Anonymous visitors only |
 | Not a 404 | The URL space is infinite; caching misses fills the disk |
-| Format is `HTML` | Start narrow |
-| HTML script is `view.php` or root `/online-courses.php` | Only public views and the shared directory |
+| Format is `HTML`, `CSS`, `BRF` or `EPub` | Start narrow; the braille and EPUB renders are the slowest in the engine |
+| HTML script is `view.php`, or root `/online-courses.php` `/careers.php` or `/company.php` (`RootOnlyScripts()`) | Only public views, the shared directory and the careers and company pages (J-459, J-460) |
 | `isSecure()` is false | Those pages set no-store and re-authenticate |
 | HTTP 200 | |
 | No `Set-Cookie` or `Location` header | A cookie makes the response personal |
@@ -158,16 +158,37 @@ read-only mount must make the site slow, never broken.
 ## Path safety
 
 The cache key is the request URI, and the request URI is entirely
-attacker-controlled. `PageCache::SafePath()` rejects:
+attacker-controlled.
 
-* anything not matching `[A-Za-z0-9/_.,~()-]` — brackets are allowed because
-  browsers send them unencoded and 1,564 of revoltlink's entry codes have one
-* **any percent sign** — refused rather than decoded, because decoding after
-  validation is how `%2e%2e%2f` becomes `../`
+`PageCache::SafePath()` **decodes the path once, then checks the decoded
+string**. nginx's `try_files` looks for a file named after `$uri`, which is
+already percent-decoded, so the file PHP writes has to be named the same way.
+A browser may send `ø` as `%C3%B8`, and `'` as `%27` or as itself, and every
+spelling has to reach the one file. Checking only after decoding is what keeps
+`%2e%2e%2f` safe: it's refused as the `../` it becomes. Until 18 December 2026
+a percent sign was refused outright, which kept 3,582 pages with an apostrophe,
+an exclamation mark or a letter outside A–Z from ever being cached (J-553).
+
+It rejects:
+
+* a `%` still there after decoding (double encoding, `%252e`), and a path that
+  isn't valid UTF-8 once decoded
+* anything but letters, marks and numbers in any script, and `/_.,~()'!-`.
+  Brackets came in on 4 Oct 2026 for revoltlink's 1,564 codes. Apostrophes,
+  exclamation marks and other scripts' letters came in with J-553, for
+  EarthFluent's phrase pages and names such as `støen`. None of them separates
+  a path or means anything to the filesystem. Spaces, control characters,
+  `\`, `"`, `<`, `>`, the backtick, `|`, `*`, `?`, `:`, `;`, `#` and anything
+  not named stay refused.
 * `..` and `//` anywhere
 * null bytes
-* paths over 512 characters
+* paths over 512 bytes, and any one segment over 200 bytes. A letter outside
+  ASCII is two to four bytes, and a name over 255 bytes breaks the filesystem.
 * paths more than 24 segments deep
+
+The Cloudflare purge (`EdgeCache::PageURLs()`) gets the decoded path and
+percent-encodes every byte outside ASCII again, because Cloudflare keys its
+cache by the address as browsers send it.
 
 That last one is not paranoia. The URL path is a walk through the entry graph,
 so its depth is unbounded *by design*, and a crawler wandering the graph would
@@ -284,8 +305,19 @@ PUT an empty rules list to
 * **`RecordUserStatistics` never runs on a cache hit.** Traffic served from
   cache is invisible to GGCMS's own statistics, and Apache's access log becomes
   the only record. This is a real trade and it is not yet resolved.
-* **Only `view.php` in HTML.** RSS, ATOM and the other formats are equally
-  cacheable in principle and are not cached today.
-* **No cache warming.** The first request for each URL still pays full price.
-  With roughly 60,000 unique URLs and a cache that only clears on a database
-  write, warming would mostly matter after a deploy.
+* **Only `view.php` in HTML, and three other formats.** Stylesheets, braille
+  (since 4 Sep 2026) and EPUB (J-558, 18 Dec 2026) are cached. A crawl asked
+  RevoltLib for 5,924 EPUBs in 35 minutes on 11 Dec, each built from every
+  chapter, and held the database at 100%. A cached EPUB is `view.epub.epub`.
+  It gets **no `.gz`**: it's already a zip, and gzip_static would send it with
+  `Content-Encoding: gzip` on top (`AlreadyCompressedFormats()`; PDF would
+  join it). nginx gives the cached book `application/epub+zip` and the
+  engine's `Content-Disposition`, from the folder it sits in. It sits under
+  the site's cache directory, so a flush takes it with the pages. RSS, ATOM,
+  PDF and the other formats are cacheable in principle and not cached yet.
+* **Warming happens on int, not on the host.** A page nobody has asked for
+  since its cache cleared still pays full price on production. Pages are
+  warmed by rendering them on int from a fresh copy of production's data and
+  laying them over production's cache (the WarmingPages skill in the App
+  Hub's GGCMS skills); production's own cache is never flushed to make room
+  ([Environments.md](Environments.md), rule 7).

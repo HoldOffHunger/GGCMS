@@ -18,8 +18,135 @@ live installation rather than estimated.
   `/anarchism/notes-[feb-1887]/view.php`, whose entries still exist under new
   codes. Those visitors come round the clock as generic desktop Chrome, one
   hit each: crawlers re-checking old links more than readers.
+- Every value now reaches its query bound, or cast to an integer on the line
+  that builds the SQL where MySQL or the builder can't take a placeholder:
+  the LIMITs in `GetRecords()`, the paged ORM queries, search, news, the
+  users pages, the war room and the dictionary; the entry ids in joins and
+  `RAW` lists across the random-records functions, search, transfer and
+  `dbstatus.php`; and `GetRecordsChildren()`'s row range, now bound.
+  `DeleteOtherRecords()` binds its extra condition instead of taking a WHERE
+  fragment, and `dbstatus.php`'s Entry misspelling search binds its pattern.
+  Pages read as before (J-420).
+- Undoing a vote no longer deletes it. The row stays with `Active` at 0, and
+  voting again sets it back, so a vote's first date survives every change of
+  mind; every count and list reads active votes only. Voting with a password
+  account was proved on int, which settles Ben's old note that voting was
+  broken for anyone but Google: that was the downvote fault fixed in
+  September (J-254).
+- Google sign-in can no longer make two accounts for one address. RevoltLib
+  had two such pairs, each made in the same second by a double sign-in.
+  `User` now has a unique key on the address, the second insert is refused,
+  and that request signs in as the account the first just made. The new
+  `check_user_accounts.php` finds duplicate and broken accounts on any site
+  and merges a pair (J-254).
+- Search remembers what readers look for, without remembering readers. Each
+  search that finds something adds one to its term in a new `SearchTerm`
+  table, by the day only; a reload or the next page carries `counted=1` and
+  is not counted twice. A nightly script turns the popular terms into a
+  static file the search boxes fetch once, on first focus, so suggestions
+  cost PHP nothing. Results show how well each matched, as a percentage of
+  the best result. A reader's own recent searches stay in their browser and
+  can be forgotten with one click. The empty search page offers the site's
+  sections as starting searches. On int, fifty recordings took 178 ms
+  together, under 4 ms each.
+- A language filter is built but shown nowhere yet. RevoltLib's texts are
+  15,078 English, two Turkish and one Polish, so no site is multilingual
+  enough to need it.
+- Users can no longer submit links or email addresses on `.xyz` domains. A
+  comment, a suggestion (its URL or its explanation) or a new Google sign-up
+  that names one is refused with a message saying why, and the text stays
+  in the box. The list is `BlockedTopLevelDomains()` in each site's globals,
+  `['xyz']` in `clonefrom.php`, and a site whose globals don't say gets
+  `['xyz']` too. Admins' own edits in `modify.php` aren't checked, existing
+  accounts on `.xyz` still sign in, nothing already saved is changed, and
+  links in from `.xyz` sites are fine (J-283).
+- Three read-only source checks (J-295). `check_drift.php` compares a host
+  with git: what differs, what's missing, what's extra, and uncommitted
+  changes in the checkouts deploy.sh pulls. `find_test_files.php` names test
+  and scratch files left among the code, and found one in the engine,
+  `dbstatus/Working Copy of GetMySQLDatabases.php`. `list_credits.php`
+  lists the open-source code shipped, with versions and licences. It shows
+  jQuery 2.1.4 from 2015 and the unused Guzzle 3.9.3 still shipping.
+- Every table moves to utf8mb4 (J-444). The tables were still utf8mb3, and a
+  few old ones latin1, so an emoji or a rare CJK character typed into a site
+  was quietly saved as something else: on int, every site turned an emoji in
+  an entry's title into a different character, without an error. The schema
+  file and the two tools that create tables now make utf8mb4 tables, and the
+  board's patch converts the live databases table by table.
+- Converting is slow where a table carries a full-text index: kept, the index
+  is updated row by row, and RevoltLib's TextBody ran more than 38 minutes on
+  int without finishing. Dropped, converted and added back, it took 8 minutes
+  and 5.5.
+- InternalServerIssueOld is dropped on every site instead of converted: the
+  archive ConvertISEandISITables left behind, which nothing reads.
+  RevoltLib's was 1.8 GB and took 21.5 minutes of the conversion on int.
+- The workarounds for utf8mb3 stay until production is converted: DBAccess's
+  held collation error, ORM's guard on Entry.Code and LogRedaction's
+  replacement character.
+- Entry codes are plain ASCII. The code generator sends each piece through
+  ICU (NFKC, Russian-Latin/BGN, Any-Latin, Latin-ASCII) and keeps only
+  `[a-z0-9-]`, so Greek, Cyrillic, Hebrew, Hangul and Devanagari titles get
+  readable codes, and a Han or kana word beside a Latin form of the same name
+  is dropped rather than read as Mandarin.  Ōsugi Sakae's code had become
+  `??`, which starts a query string, so his page was never reachable (J-554).
+- A reserved code is found by its decoded path as well as as sent.  The
+  reservation holds `støen`; the request sends `st%C3%B8en`, so old paths with
+  any letter outside ASCII answered 404 (J-554).
+- A Latin letter inside Japanese text no longer empties its code.
+  `Tシャツを買いたい` and `CDを聞く` lost every word to the rule that drops
+  Han beside a Latin form, and the save died at "NO CODE!"; they now read as
+  `t-shatsu-wo-kaitai` and `cd-wo-kiku`.  A Han word alone beside Latin
+  words, or a Latin form in brackets, still wins (J-554).
+- Chosen passwords can now be screened against Have I Been Pwned's breach data
+  (`BreachedPasswords`), sending only the first five characters of the
+  password's SHA-1. A new per-site global, `CompromisedPasswordPolicy()`, says
+  `off`, `warn` or `prevent`, and is `prevent` everywhere. An outage lets the
+  password through and logs it. Nothing calls it yet: GGCMS has no page where a
+  user sets or changes a password, so the pages J-294 adds will (J-689).
+- Accounts without a username work properly. Google sign-in gives none,
+  and that's 87 of RevoltLib's 95 accounts. The user panel's "public
+  profile" link put the email address in the URL and found no one; it and
+  the other links to a user's page now go by id when there's no name. Such
+  a user can pick a username on the preferences page, not only in the box
+  on a first comment. Usernames may no longer hold quotes or brackets. A
+  password starting or ending with a space can now sign in, since it's no
+  longer trimmed. The login page says when JavaScript is off, since the
+  Google button needs it (J-294).
 
 ## 2026, December 18
+
+- Pages whose address holds an apostrophe, an exclamation mark or a letter
+  outside A–Z can be cached. `SafePath()` refused any `%` and any such
+  character, so EarthFluent's phrase pages (`i-don't-like-it`, `terrific!`)
+  and names such as `støen`, 3,519 pages on the two busiest sites, rendered
+  against the database on every visit. The path is now decoded once and then
+  checked, because nginx's `$uri` is decoded and the file has to carry its
+  name; `%2e%2e%2f` is refused as the `../` it becomes. Letters in any script,
+  `'` and `!` are allowed, a segment is capped at 200 bytes, and Cloudflare's
+  purge re-encodes the letters the way browsers send them (J-553).
+
+- jQuery UI's icons appear: the close buttons, datepicker arrows, resize
+  handles and checkbox marks. `css/jquery-ui.min.css` asked for six sprites
+  in `css/images/` that were never added, and every request 404ed (J-699).
+
+- A book's EPUB is cached. It is built once, from every chapter, then
+  served by nginx without PHP until the site's cache flushes: on 11 Dec a
+  crawl asked RevoltLib for 5,924 EPUBs in 35 minutes and held the database
+  at 100%. No `.gz` is written for a zip. `?forceregen=1`, the most expensive
+  request the engine has, is ignored unless an administrator asks, in EPUB,
+  PDF, DAISY, RTF and SGML. And `mimetype` is now the EPUB's first entry,
+  stored, as the container format requires; it was last (J-558).
+- The warm now catches slow queries and queries that read a whole
+  table, before production runs them. While it renders, every query is
+  timed, and each SELECT shape is explained once per page. One over 200 ms
+  is a SlowQuery issue, a full read of a table over 1,000 rows an
+  UnindexedQuery, one ticket per shape with literals as ?, and the warm
+  ends by listing them worst first. Off outside the warm, where it costs
+  one boolean check a query. A first 2,000-page RevoltLib warm found
+  four unindexed shapes, the worst a tag query reading all 85,318 rows
+  of Tag. Most slow hits were queries that take 0.15 ms alone but about
+  200 ms with sixteen renders competing, so the slow list measures the
+  warm's own contention as much as the query (J-492).
 
 - Stylesheet builds are no longer deleted. The builder removed a build a
   month after it stopped being current, which is too soon for a page that
@@ -29,6 +156,14 @@ live installation rather than estimated.
   unstyled, WordWeight about 99% of them. Now only an interrupted build's
   `.partial` is removed, and the ship scripts carry the builds a warm's
   pages name (J-692).
+
+- A script page's OPDS feed no longer sends e-book apps to addresses
+  that don't exist. `/privacy.opds` linked `/privacy.opdsview.pdf` and
+  fifteen like it, because a script page's address was treated like an
+  entry's folder: SortWords logged 248 of those 404s this month. A script
+  page's feed now links only the page itself. Its PDF, RTF and EPUB
+  renders don't work, so a download link would only have traded the 404
+  for a broken file. Entry feeds are unchanged (J-698).
 
 ## 2026, December 14
 

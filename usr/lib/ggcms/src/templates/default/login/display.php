@@ -60,11 +60,28 @@
 		$auth = new module_auth(['that'=>$this]);
 		$auth->Display();
 		
+			// Ben's note: "Tell Me If Javascript is Off Upon Login" (J-294).  The Google button needs it; the form below doesn't.
+		print('<noscript><div class="horizontal-center width-80percent margin-top-5px border-2px"><p class="margin-5px">');
+		print('JavaScript is off in your browser, so the Google sign-in button can\'t load. Turn JavaScript on to sign in with Google, or use a username and password below if you have one.');
+		print('</p></div></noscript>');
+		
 		print('<div class="clear-float"></div>');
 		
 			// Display Login Failure Message
 		
 		// -------------------------------------------------------------
+	
+	if($this->handler->signup_refused) {
+		$divider_padding_start_args = [
+			'class'=>'horizontal-center width-40percent margin-top-5px border-2px background-color-red15',
+		];
+		
+		$divider->displaystart($divider_padding_start_args);
+		
+		print('<b>' . htmlspecialchars($this->handler->signup_refused, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</b>');
+		
+		$divider->displayend([]);
+	}
 	
 	if($this->query_object->Parameter(['parameter'=>'failure'])) {
 		$divider_padding_start_args = [

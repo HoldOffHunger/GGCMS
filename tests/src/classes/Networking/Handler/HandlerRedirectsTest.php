@@ -143,6 +143,13 @@
 			$this->assertLessThan(array_search('dog', $candidates, TRUE), array_search('dutch/nouns-part-1/dog', $candidates, TRUE));
 
 			$this->assertSame(['old-code'], $redirects->ReservedCodeCandidates(['request_uri'=>'/old-code']));
+
+				// J-554: a reservation holds its letters as saved; the request sends them encoded
+			$candidates = $redirects->ReservedCodeCandidates(['request_uri'=>'/people/mariel-cristina-st%C3%B8en/']);
+			$this->assertSame('people/mariel-cristina-støen/', $candidates[0]);
+			$this->assertContains('mariel-cristina-støen', $candidates);
+			$this->assertContains('people/mariel-cristina-st%C3%B8en', $candidates, 'the path as sent is still asked');
+			$this->assertContains("i-don't-like-it", $redirects->ReservedCodeCandidates(['request_uri'=>'/french/phrases/i-don%27t-like-it/']));
 			$this->assertSame(['old-code'], $redirects->ReservedCodeCandidates(['request_uri'=>'/old-code?v=123']));
 			$this->assertSame(
 				$redirects->ReservedCodeCandidates(['request_uri'=>'/dutch/nouns-part-1/view.php']),
@@ -291,6 +298,33 @@
 			$_GET = ['stopredirect'=>'1'];
 
 			$this->assertFalse($redirects->handleBadLinkRedirect(), 'never twice');
+		}
+
+			// R-705.1's retest: on int's :8000 a redirect keeps the visitor's own scheme and port
+
+		public function testRedirectsKeepIntsAddress() {
+			$handler = $this->newWithoutConstructor(['class'=>'Handler']);
+			$handler->db_access = new class { public function DBEnd() { return TRUE; } };
+			$handler->domain = (object)['primary_domain_lowercased'=>'example.com', 'address_suffix'=>'.localhost:8000', 'address_scheme'=>'http'];
+			$handler->entry_path_handler = new class { public function EntryPathNamesEntries() { return FALSE; } };
+
+			$redirects = new class(['handler'=>$handler]) extends HandlerRedirects {
+				public function handleRedirect() { return TRUE; }
+			};
+
+			$_SERVER['HTTPS'] = 'on';
+			$_SERVER['REQUEST_URI'] = '/people)/';
+			$_GET = [];
+			$handler->redirect_url = NULL;
+
+			$this->assertTrue($redirects->handleBadLinkRedirect());
+			$this->assertSame('http://example.com.localhost:8000/people/?stopredirect=1', $handler->redirect_url);
+
+			$handler->domain = (object)['primary_domain_lowercased'=>'example.com'];
+			$handler->redirect_url = NULL;
+
+			$this->assertTrue($redirects->handleBadLinkRedirect());
+			$this->assertSame('https://example.com/people/?stopredirect=1', $handler->redirect_url, 'a real name as before');
 		}
 
 			/*
@@ -457,6 +491,53 @@
 			$this->assertFalse($redirects->RedirectsToSelf(['url'=>'https://example.com/a/b/']), 'a different query');
 			$this->assertFalse($redirects->RedirectsToSelf(['url'=>'https://example.com/a/b']), 'a different path');
 			$this->assertFalse($redirects->RedirectsToSelf(['url'=>'']));
+		}
+
+			// J-37: a redirect keeps the format asked for, and only the settings the formats read
+		public function testFormatScriptForRedirect() {
+			$redirects = $this->newRedirects();
+			$handler = $redirects->handler;
+			$saved_get = $_GET;
+
+			$cases = [
+				['view', 'brf', [], 'view.brf'],
+				['view', 'BRF', ['mode'=>'dotted', 'evil'=>'1'], 'view.brf?mode=dotted'],
+				['view', 'txt', ['wrapped'=>'1'], 'view.txt?wrapped=1'],
+				['view', 'pdf', ['mobilefriendly'=>'1', 'action'=>'browseByTag'], 'view.pdf?mobilefriendly=1'],
+				['view', 'sgml', ['mode'=>"dotted\r\nX: y"], 'view.sgml'],
+				['view', 'php', [], ''],
+				['view', '', [], ''],
+				['modify', 'brf', [], ''],
+				['view', 'b/rf', [], ''],
+			];
+
+			foreach($cases as [$file, $extension, $get, $expected]) {
+				$handler->script_file = $file;
+				$handler->script_extension = $extension;
+				$_GET = $get;
+
+				$this->assertSame($expected, $redirects->FormatScriptForRedirect(), $file . '.' . $extension);
+			}
+
+			$_GET = $saved_get;
+		}
+
+			// J-37: view.brf is view.php in Braille, not a misplaced script
+		public function testMisplacedScriptLeavesFormatsAlone() {
+			$redirects = $this->newRedirects();
+			$handler = $redirects->handler;
+			$saved_uri = $_SERVER['REQUEST_URI'] ?? NULL;
+
+			$_SERVER['REQUEST_URI'] = '/anarchism/characters/view.brf';
+			$handler->script_name = 'view.brf';
+			$handler->script_file = 'view';
+			$handler->script_extension = 'brf';
+			$handler->redirect_url = '';
+
+			$this->assertFalse($redirects->handleMisplacedScriptRedirect());
+			$this->assertSame('', $handler->redirect_url);
+
+			$_SERVER['REQUEST_URI'] = $saved_uri;
 		}
 	}
 

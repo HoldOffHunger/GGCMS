@@ -94,7 +94,7 @@
 				'/css/view/display.css'=>'/css/view/display.css',
 				'/a_b-c.d,e~f/'=>'/a_b-c.d,e~f/',
 				'/groups/action-against-poisoning-(aap)/'=>'/groups/action-against-poisoning-(aap)/',
-				'/groups/action-against-poisoning-%28aap%29/'=>FALSE,
+				'/groups/action-against-poisoning-%28aap%29/'=>'/groups/action-against-poisoning-(aap)/',
 				''=>FALSE,
 				'relative/path'=>FALSE,
 				'/../etc/passwd'=>FALSE,
@@ -102,7 +102,29 @@
 				'/a//b'=>FALSE,
 				"/a\0b"=>FALSE,
 				'/a b'=>FALSE,
-				'/caf' . "\xc3\xa9"=>FALSE,
+				'/caf' . "\xc3\xa9"=>'/caf' . "\xc3\xa9",
+
+					// J-553: decoded once, then checked; nginx's $uri spells it decoded
+				"/german/phrases/phrases-approval-part-2/i-don't-like-it/"=>"/german/phrases/phrases-approval-part-2/i-don't-like-it/",
+				'/german/phrases/phrases-approval-part-2/i-don%27t-like-it/'=>"/german/phrases/phrases-approval-part-2/i-don't-like-it/",
+				'/japanese/phrases/phrases-approval-part-3/terrific!/'=>'/japanese/phrases/phrases-approval-part-3/terrific!/',
+				'/people/mariel-cristina-st' . "\xc3\xb8" . 'en/'=>'/people/mariel-cristina-st' . "\xc3\xb8" . 'en/',
+				'/people/mariel-cristina-st%C3%B8en/'=>'/people/mariel-cristina-st' . "\xc3\xb8" . 'en/',
+				'/people/' . "\xce\x9c\xce\xb9\xcf\x87\xce\xb1\xce\xae\xce\xbb" . '/'=>'/people/' . "\xce\x9c\xce\xb9\xcf\x87\xce\xb1\xce\xae\xce\xbb" . '/',
+				'/people/' . "\xd0\x9a\xd1\x80\xd0\xbe\xd0\xbf\xd0\xbe\xd1\x82\xd0\xba\xd0\xb8\xd0\xbd" . '/'=>'/people/' . "\xd0\x9a\xd1\x80\xd0\xbe\xd0\xbf\xd0\xbe\xd1\x82\xd0\xba\xd0\xb8\xd0\xbd" . '/',
+				'/a/%2e%2e%2fb'=>FALSE,
+				'/a/%252e%252e/b'=>FALSE,
+				'/a%00b'=>FALSE,
+				'/a%C3%28b/'=>FALSE,
+				'/' . str_repeat('a', 201) . '/'=>FALSE,
+				'/' . str_repeat('a', 200) . '/'=>'/' . str_repeat('a', 200) . '/',
+				'/' . str_repeat("\xc3\xb8", 101) . '/'=>FALSE,
+				'/a%20b/'=>FALSE,
+				'/a"b/'=>FALSE,
+				'/a\\b/'=>FALSE,
+				'/a<b/'=>FALSE,
+				'/a;b/'=>FALSE,
+				'/a%2Fb/../c'=>FALSE,
 				'/' . str_repeat('a', 512)=>FALSE,
 				str_repeat('/a', 25)=>FALSE,
 				str_repeat('/a', 24)=>str_repeat('/a', 24),
@@ -231,12 +253,30 @@
 			$this->assertFalse($directory->IsCacheable(['output'=>$this->htmlPage()]));
 		}
 
+		public function testOnlyTheRootCareersPageMayBeCached() {
+			$careers = $this->newPageCache(['script'=>'careers.php']);
+			$_SERVER['REQUEST_URI'] = '/careers.php';
+			$this->assertTrue($careers->IsCacheable(['output'=>$this->htmlPage()]));
+			$_SERVER['REQUEST_URI'] = '/some/entry/careers.php';
+			$this->assertFalse($careers->IsCacheable(['output'=>$this->htmlPage()]));
+		}
+
+		public function testOnlyTheRootCompanyPageMayBeCached() {
+			$company = $this->newPageCache(['script'=>'company.php']);
+			$_SERVER['REQUEST_URI'] = '/company.php';
+			$this->assertTrue($company->IsCacheable(['output'=>$this->htmlPage()]));
+			$_SERVER['REQUEST_URI'] = '/some/entry/company.php';
+			$this->assertFalse($company->IsCacheable(['output'=>$this->htmlPage()]));
+		}
+
 		public function testCacheableScripts() {
-			$this->assertSame(['view.php', 'online-courses.php'], $this->newPageCache([])->CacheableScripts());
+			$this->assertSame(['view.php', 'online-courses.php', 'careers.php', 'company.php'], $this->newPageCache([])->CacheableScripts());
 		}
 
 		public function testCacheableFormats() {
-			$this->assertSame(['HTML'=>'html', 'CSS'=>'css', 'BRF'=>'brf'], $this->newPageCache([])->CacheableFormats());
+			$this->assertSame(['HTML'=>'html', 'CSS'=>'css', 'BRF'=>'brf', 'EPub'=>'epub'], $this->newPageCache([])->CacheableFormats());
+			$this->assertTrue($this->newPageCache(['format'=>'EPub'])->IsCacheable_Script(), 'a book is cached (J-558)');
+			$this->assertSame('epub', $this->newPageCache(['format'=>'EPub'])->CacheSuffix());
 		}
 
 		public function testBrowserCacheHeader() {
@@ -283,6 +323,11 @@
 
 			$this->assertTrue($this->newPageCache(['format'=>'CSS'])->IsCacheable_Output(['output'=>$css]));
 			$this->assertFalse($this->newPageCache(['format'=>'CSS'])->IsCacheable_Output(['output'=>"\n<br />\n<b>Warning</b>: " . $css]), 'a stylesheet that starts with a PHP error');
+
+			$epub = "PK\x03\x04" . str_repeat("\x00book", 40);
+
+			$this->assertTrue($this->newPageCache(['format'=>'EPub'])->IsCacheable_Output(['output'=>$epub]), 'a zip starts PK, not <');
+			$this->assertFalse($this->newPageCache(['format'=>'EPub'])->IsCacheable_Output(['output'=>'<b>Fatal error</b>: ' . str_repeat('x', 80)]), 'an error page is not a book');
 		}
 
 		public function testWriteCache() {
@@ -349,6 +394,11 @@
 
 			$this->assertTrue($this->newPageCache([])->WriteCompressed(['location'=>$location, 'output'=>'hello']));
 			$this->assertSame('hello', gzdecode(file_get_contents($location . '.gz')));
+
+			$book = $this->scratchDirectory() . '/view.epub.epub';
+
+			$this->assertFalse($this->newPageCache(['format'=>'EPub'])->WriteCompressed(['location'=>$book, 'output'=>'PK']), 'a zip is not gzipped again');
+			$this->assertFileDoesNotExist($book . '.gz');
 		}
 
 		public function testFlushPage() {

@@ -31,6 +31,15 @@
 				[['HTTP_HOST'=>'localhost', 'SERVER_NAME'=>'localhost'], ['domain'=>'earthfluent.com'], 'earthfluent.com', 'earthfluent'],
 				[['HTTP_HOST'=>'localhost', 'SERVER_NAME'=>'localhost'], ['domain'=>'php.x/../../etc/passwd'], 'localhost', 'localhost'],
 				[['HTTP_HOST'=>'revoltlib.com', 'SERVER_NAME'=>'revoltlib.com'], ['domain'=>'earthfluent.com'], 'revoltlib.com', 'revoltlib'],
+					# J-705: int's per-site address is the site, settings and database alike
+				[['HTTP_HOST'=>'earthfluent.com.localhost', 'SERVER_NAME'=>'earthfluent.com.localhost'], [], 'earthfluent.com', 'earthfluent'],
+				[['HTTP_HOST'=>'www.revoltlib.com.localhost', 'SERVER_NAME'=>'www.revoltlib.com.localhost'], [], 'revoltlib.com', 'revoltlib'],
+				[['HTTP_HOST'=>'EarthFluent.com.LocalHost.', 'SERVER_NAME'=>'EarthFluent.com.LocalHost.'], [], 'EarthFluent.com', 'EarthFluent'],
+					# Not a site under .localhost: left as they are
+				[['HTTP_HOST'=>'earthfluent.localhost', 'SERVER_NAME'=>'earthfluent.localhost'], [], 'earthfluent.localhost', 'earthfluent'],
+				[['HTTP_HOST'=>'localhost.example.com', 'SERVER_NAME'=>'localhost.example.com'], [], 'localhost.example.com', 'localhost'],
+				[['HTTP_HOST'=>'earthfluent.com.localhost.example.com', 'SERVER_NAME'=>'earthfluent.com.localhost.example.com'], [], 'earthfluent.com.localhost.example.com', 'earthfluent'],
+				[['HTTP_HOST'=>'earthfluent.com.localhost', 'SERVER_NAME'=>'earthfluent.com.localhost'], ['domain'=>'revoltlib.com'], 'earthfluent.com', 'earthfluent'],
 			];
 
 			foreach($cases as [$server, $get, $expected_domain, $expected_host]) {
@@ -43,6 +52,84 @@
 				$this->assertSame($expected_domain, $domain->primary_domain, json_encode([$server, $get]));
 				$this->assertSame($expected_host, $domain->host, 'the database label follows the domain');
 			}
+		}
+
+			/*
+				J-705: on int's per-site address the site is the real one, but
+				an address built for the visitor keeps .localhost and its port,
+				so a redirect on int never lands on production.
+			*/
+
+		public function testAddressesKeepTheLocalhostSuffix() {
+			$cases = [
+				[['HTTP_HOST'=>'revoltlib.com.localhost:8000', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>''], '.localhost:8000', 'http://revoltlib.com.localhost:8000'],
+				[['HTTP_HOST'=>'revoltlib.com.localhost', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>''], '.localhost', 'http://revoltlib.com.localhost'],
+				[['HTTP_HOST'=>'revoltlib.com.localhost:x', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>''], '.localhost', 'http://revoltlib.com.localhost'],
+				[['HTTP_HOST'=>'revoltlib.com', 'SERVER_NAME'=>'revoltlib.com', 'HTTPS'=>'on'], '', 'https://revoltlib.com'],
+			];
+
+			foreach($cases as [$server, $suffix, $address]) {
+				$_SERVER = $server;
+				$_GET = [];
+
+				$domain = $this->newDomain();
+				$domain->address_suffix = '';
+				$domain->SetPrimaryDomain();
+
+				$this->assertSame('revoltlib.com', $domain->primary_domain_lowercased, 'the site is the real one');
+				$this->assertSame($suffix, $domain->address_suffix, json_encode($server));
+				$this->assertSame($address, $domain->GetPrimaryDomain(['lowercased'=>1, 'secure'=>0, 'www'=>0, 'domain'=>'']), json_encode($server));
+			}
+		}
+
+			/*
+				R-705.1's retest: int's port 8000 server passes the host
+				without its port to an https Apache, so PHP sees HTTPS on and
+				no port, and every address came out https://<site>.localhost/,
+				where nothing listens.  On a .localhost name the visitor's
+				scheme and port come from nginx's X-Forwarded-Proto and
+				X-Forwarded-Port; nowhere else are those read.
+			*/
+
+		public function testAddressesOnIntsPort8000() {
+			$cases = [
+					// int's nginx on :8000, as local_sync.sh writes it
+				[['HTTP_HOST'=>'revoltlib.com.localhost', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>'on', 'HTTP_X_FORWARDED_PROTO'=>'http', 'HTTP_X_FORWARDED_PORT'=>'8000'], '.localhost:8000', 'http', 'http://revoltlib.com.localhost:8000'],
+					// straight to Apache on :8443
+				[['HTTP_HOST'=>'revoltlib.com.localhost:8443', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>'on'], '.localhost:8443', 'https', 'https://revoltlib.com.localhost:8443'],
+					// a default port isn't written
+				[['HTTP_HOST'=>'revoltlib.com.localhost', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>'on', 'HTTP_X_FORWARDED_PROTO'=>'http', 'HTTP_X_FORWARDED_PORT'=>'80'], '.localhost', 'http', 'http://revoltlib.com.localhost'],
+					// junk in the headers falls back to the connection
+				[['HTTP_HOST'=>'revoltlib.com.localhost', 'SERVER_NAME'=>'revoltlib.com.localhost', 'HTTPS'=>'on', 'HTTP_X_FORWARDED_PROTO'=>'gopher', 'HTTP_X_FORWARDED_PORT'=>'80a'], '.localhost', 'https', 'https://revoltlib.com.localhost'],
+					// a real name never reads them
+				[['HTTP_HOST'=>'revoltlib.com', 'SERVER_NAME'=>'revoltlib.com', 'HTTPS'=>'on', 'HTTP_X_FORWARDED_PROTO'=>'http', 'HTTP_X_FORWARDED_PORT'=>'8000'], '', '', 'https://revoltlib.com'],
+			];
+
+			foreach($cases as [$server, $suffix, $scheme, $address]) {
+				$_SERVER = $server;
+				$_GET = [];
+
+				$domain = $this->newDomain();
+				$domain->address_suffix = '';
+				$domain->address_scheme = '';
+				$domain->SetPrimaryDomain();
+
+				$this->assertSame('revoltlib.com', $domain->primary_domain_lowercased, 'the site is the real one');
+				$this->assertSame($suffix, $domain->address_suffix, json_encode($server));
+				$this->assertSame($scheme, $domain->address_scheme, json_encode($server));
+				$this->assertSame($address, $domain->GetPrimaryDomain(['lowercased'=>1, 'secure'=>0, 'www'=>0, 'domain'=>'']), json_encode($server));
+				$this->assertSame($address, $domain->GetPrimaryDomain(['lowercased'=>1, 'secure'=>1, 'www'=>0, 'domain'=>'']), 'secure: ' . json_encode($server));
+			}
+		}
+
+			// Int's nginx tells Apache the visitor's own scheme and port on :8000
+
+		public function testLocalSyncPassesTheVisitorsSchemeAndPort() {
+			$sync = file_get_contents(realpath(GGCMS_DIR . '../../../..') . '/bin/local_sync.sh');
+
+			$this->assertStringContainsString('proxy_set_header X-Forwarded-Proto $scheme;', $sync);
+			$this->assertStringContainsString('proxy_set_header X-Forwarded-Port  $server_port;', $sync);
+			$this->assertStringContainsString('$scheme:\/\/$http_host', $sync, "nginx's own redirects keep the port");
 		}
 
 		public function testIsHostName() {

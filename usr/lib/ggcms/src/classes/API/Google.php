@@ -49,7 +49,7 @@
 				if($payload) {
 					$email_address = $payload['email'];
 					
-					$user_record_args = [
+					$lookup_args = [
 						'type'=>'User',
 						'definition'=>[
 							'EmailAddress'=>$email_address,
@@ -62,7 +62,7 @@
 						],
 					];
 					
-					$user_account = $this->handler->db_access->GetRecords($user_record_args);
+					$user_account = $this->handler->db_access->GetRecords($lookup_args);
 					if(!empty($user_account['line'])) {
 						throw new RuntimeException('Unable to look up Google account.');
 					}
@@ -72,6 +72,13 @@
 						$this->handler->authentication->Login_Successful(['useraccount'=>$user_account]);
 						$results['newuser'] = 0;
 					} else {
+							// J-283: no new accounts on blocked domains, .xyz to begin with
+						$blocked_domains = new BlockedDomains(['globals'=>$this->handler->globals]);
+						if($blocked_domains->IsBlockedDomain($email_address)) {
+							$results['refused'] = $blocked_domains->RefusalMessage([]) . ' Please sign up with another email address.';
+							return $results;
+						}
+						
 							/*
 								No password.  Every account made here used to get
 								SHA-256 of the password seed, one fixed string
@@ -87,14 +94,50 @@
 							],
 						];
 						
-						$user_creation_results = $this->handler->db_access->CreateRecord($user_record_args);
-						if(!empty($user_creation_results['line']) || empty($user_creation_results['id'])) {
-							throw new RuntimeException('Unable to create Google account.');
+						$duplicate = FALSE;
+						
+						try {
+							$user_creation_results = $this->handler->db_access->CreateRecord($user_record_args);
+						} catch(mysqli_sql_exception $exception) {
+							if($exception->getCode() !== 1062) {
+								throw $exception;
+							}
+							
+							$duplicate = TRUE;
 						}
 						
-						$this->handler->authentication->user_account = [$user_creation_results];
-						$this->handler->authentication->Login_Successful(['useraccount'=>[$user_creation_results]]);
-						$results['newuser'] = 1;
+							/*
+								Two sign-ins arriving together (a double click,
+								or the button firing twice) both found nothing
+								above and both inserted: RevoltLib has two such
+								pairs, each made in the same second.  User's
+								unique key on EmailAddress now refuses the
+								second insert, and the loser signs in as the
+								account the winner just made.  mysqli throws
+								the refusal (PHP 8.1+) and DBAccess passes it
+								on, so it is caught above; errornumber is kept
+								for a link with exceptions turned off.
+							*/
+						
+						if($duplicate || ($user_creation_results['errornumber'] ?? 0) == 1062) {
+							$user_account = $this->handler->db_access->GetRecords($lookup_args);
+							
+							if(!empty($user_account['line']) || empty($user_account[0]['id'])) {
+								throw new RuntimeException('Unable to look up Google account.');
+							}
+							
+							$this->handler->authentication->user_account = $user_account;
+							$this->handler->authentication->Login_Successful(['useraccount'=>$user_account]);
+							$results['newuser'] = 0;
+						} else {
+							if(!empty($user_creation_results['line']) || empty($user_creation_results['id'])) {
+								throw new RuntimeException('Unable to create Google account.');
+							}
+							
+							$this->handler->authentication->user_account = [$user_creation_results];
+							$this->handler->authentication->Login_Successful(['useraccount'=>[$user_creation_results]]);
+							$results['newuser'] = 1;
+						}
 					}
 					
 					$this->handler->authentication->CheckCurrentAuthentication();

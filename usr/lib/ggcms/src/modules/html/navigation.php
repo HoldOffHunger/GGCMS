@@ -138,6 +138,22 @@
 				]);
 			}
 
+			if(is_callable([$site, 'FooterLinksToCareers']) && $site->FooterLinksToCareers()) {
+				$display_text .= $this->DisplayBottomNavigation_Link([
+					'current'=>$this_page === 'Careers',
+					'url'=>'/careers.php',
+					'text'=>'Careers',
+				]);
+			}
+
+			if(is_callable([$site, 'FooterLinksToCompany']) && $site->FooterLinksToCompany()) {
+				$display_text .= $this->DisplayBottomNavigation_Link([
+					'current'=>$this_page === 'Company',
+					'url'=>'/company.php',
+					'text'=>'Company',
+				]);
+			}
+
 			$extra_link = $this->globals->SiteLinks_ExtraURL();
 			
 			if($extra_link) {

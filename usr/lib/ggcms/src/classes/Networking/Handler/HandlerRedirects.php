@@ -155,19 +155,34 @@
 			return $request_uri;
 		}
 
+			// VisitorScheme()
+			// Tests: HandlerRedirectsTest::testRedirectsKeepIntsAddress()
+			/*
+				The scheme a redirect sends the visitor back on: the
+				connection's, except on int's .localhost address, where it's
+				the visitor's own as Domain read it (J-705).  A property, not a
+				Domain method, since tests hand in a plain object.
+			*/
+		
+		public function VisitorScheme() {
+			$scheme = $this->handler->domain->address_scheme ?? '';
+			
+			if($scheme !== '') {
+				return $scheme . '://';
+			}
+			
+			return $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://';
+		}
+		
 		public function handleUndesirableParameters() {
 			if($_GET['stopredirect']) {		# already redirected once; never chain
 				return FALSE;
 			}
 
 			if($_GET['fbclid']) {
-				if($_SERVER['HTTPS'] === 'on') {
-					$redirect_url = 'https://';
-				} else {
-					$redirect_url = 'http://';
-				}
+				$redirect_url = $this->VisitorScheme();
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				$redirect_url .= $this->RequestPath();
 				
@@ -180,13 +195,9 @@
 			}
 			
 			if(preg_match('/\?$/', $_SERVER['REQUEST_URI'])) {
-				if($_SERVER['HTTPS'] === 'on') {
-					$redirect_url = 'https://';
-				} else {
-					$redirect_url = 'http://';
-				}
+				$redirect_url = $this->VisitorScheme();
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				$redirect_url .= $this->RequestPath();
 				
@@ -201,7 +212,15 @@
 		}
 		
 		public function handleMatchingCodeRedirect() {
-			$path = pathinfo(explode('?', $this->RequestPath(), 2)[0], PATHINFO_FILENAME);
+			$request_path = explode('?', $this->RequestPath(), 2)[0];
+
+				# J-37: for view.brf and the other formats, the code is the
+				# piece before the script, as it is for the HTML page.
+			if($this->FormatScriptForRedirect() !== '' && preg_match('#/view\.[A-Za-z0-9]+$#', $request_path)) {
+				$request_path = substr($request_path, 0, strrpos($request_path, '/') + 1);
+			}
+
+			$path = pathinfo($request_path, PATHINFO_FILENAME);
 			
 			$new_url_pieces = explode('/', $path);
 			$last_piece = array_pop($new_url_pieces);
@@ -415,7 +434,15 @@
 			$possible_script = parse_url($possible_script, PHP_URL_PATH);
 			
 			$filename = pathinfo($possible_script, PATHINFO_FILENAME); // returns 'filename' for 'filename.md'
-			
+
+				# J-37: view.brf, view.sgml and the rest are view.php in another
+				# format, not a misplaced script.  Turning them into view.php
+				# sent a reader asking for Braille to the HTML page.  At the root,
+				# /view.pdf has no entry to keep a format for, and still goes home.
+			if($filename === 'view' && $this->FormatScriptForRedirect() !== '' && count(array_filter($new_url_pieces, 'strlen')) > 0) {
+				return FALSE;
+			}
+
 			if(is_file(GGCMS_DIR . '/scripts/' . $filename . '.php') || is_file(GGCMS_DIR . '/scripts/' . $possible_script)) {
 				if($possible_script === 'view.php') {
 					$possible_script = '';
@@ -447,13 +474,9 @@
 		
 		public function handleScriptRedirect() {
 			if($this->handler->script->script->redirect_script) {
-				if($_SERVER['HTTPS'] === 'on') {
-					$redirect_url .= 'https://';
-				} else {
-					$redirect_url .= 'http://';
-				}
+				$redirect_url .= $this->VisitorScheme();
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				if(isset($this->handler->script->script->redirect_base)) {
 					$redirect_url .= $this->handler->script->script->redirect_base;
@@ -505,13 +528,9 @@
 			
 			$redirect_url = '';
 			
-			if($_SERVER['HTTPS'] === 'on') {
-				$redirect_url .= 'https://';
-			} else {
-				$redirect_url .= 'http://';
-			}
+			$redirect_url .= $this->VisitorScheme();
 			
-			$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+			$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 			
 			$new_dir = $this->RequestPath();
 			$new_dir = preg_replace("/[\/]+/", '/', $new_dir);
@@ -581,13 +600,9 @@
 
 			$redirect_url = '';
 
-			if($_SERVER['HTTPS'] === 'on') {
-				$redirect_url .= 'https://';
-			} else {
-				$redirect_url .= 'http://';
-			}
+			$redirect_url .= $this->VisitorScheme();
 
-			$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+			$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 			$redirect_url .= $canonical_path;
 
 			if(strlen($request_query)) {
@@ -696,13 +711,9 @@
 			if($new_url !== $candidate) {
 				$redirect_url = '';
 				
-				if($_SERVER['HTTPS'] === 'on') {
-					$redirect_url .= 'https://';
-				} else {
-					$redirect_url .= 'http://';
-				}
+				$redirect_url .= $this->VisitorScheme();
 				
-				$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+				$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 				
 				$redirect_url .= $new_url . $trailing_slash;
 				
@@ -832,8 +843,24 @@
 				Chinese one, and served it.  The path is the entry's own.
 			*/
 
+			// A reservation holds the code as it was saved, so /people/mariel-cristina-støen is stored with its ø, while the request
+			// arrives as st%C3%B8en, and an apostrophe may arrive as %27.  The decoded path is asked for first, then the path as sent
+			// (J-554: the codes latinized that day were found only when their old letters came unencoded)
 		public function ReservedCodeCandidates($args) {
-			$url_pieces = explode('/', explode('?', $args['request_uri'], 2)[0]);
+			$path = explode('?', $args['request_uri'], 2)[0];
+			$decoded_path = rawurldecode($path);
+
+			$candidates = $this->ReservedCodeCandidates_ForPath(['path'=>$decoded_path]);
+
+			if($decoded_path !== $path) {
+				$candidates = array_merge($candidates, $this->ReservedCodeCandidates_ForPath(['path'=>$path]));
+			}
+
+			return array_values(array_unique($candidates));
+		}
+
+		public function ReservedCodeCandidates_ForPath($args) {
+			$url_pieces = explode('/', $args['path']);
 			unset($url_pieces[0]);
 			$full_code = implode('/', $url_pieces);
 
@@ -1387,12 +1414,8 @@
 			
 			$redirect_url = '';
 			
-			if($_SERVER['HTTPS'] === 'on') {
-				$redirect_url .= 'https://';
-			} else {
-				$redirect_url .= 'http://';
-			}
-			$redirect_url .= $this->handler->domain->primary_domain_lowercased;
+			$redirect_url .= $this->VisitorScheme();
+			$redirect_url .= $this->handler->domain->primary_domain_lowercased . ($this->handler->domain->address_suffix ?? '');
 			
 			$entry_record_count = count($entry_records['parents']);
 			for($i = 0; $i < $entry_record_count; $i++) {
@@ -1413,14 +1436,45 @@
 					$redirect_url .= 'view.php';
 				}
 				$redirect_url .= '?action=' . $this->handler->desired_action;
-			} elseif(!empty($args['legacy_code'])) {
-				$quiz = $this->LegacyQuizQuery(['depth'=>$entry_record_count]);
+			} else {
+				$quiz = !empty($args['legacy_code']) ? $this->LegacyQuizQuery(['depth'=>$entry_record_count]) : '';
+
 				if($quiz) {
 					$redirect_url .= 'view.php?' . $quiz;
+				} elseif($action !== 'Edit') {
+					$redirect_url .= $this->FormatScriptForRedirect();
 				}
 			}
-			
+
 			return $this->handler->redirect_url = $redirect_url;
+		}
+
+			/*
+				J-37, 18 December 2026.  An old or shortened address that asked
+				for another format -- view.brf, view.sgml, view.txt?wrapped=1 --
+				used to be sent to the entry's HTML page, so a reader asking for
+				Braille got HTML, and a crawler asked again tomorrow.  At least
+				4,200 a day on production.  Keep the format, and the few query
+				settings the formats themselves read; nothing else from the query
+				travels.
+			*/
+
+		public function FormatScriptForRedirect() {
+			$extension = strtolower((string)($this->handler->script_extension ?? ''));
+
+			if(($this->handler->script_file ?? '') !== 'view' || $extension === '' || $extension === 'php' || !preg_match('/^[a-z0-9]{1,8}$/', $extension)) {
+				return '';
+			}
+
+			$kept = [];
+
+			foreach(['wrapped', 'mode', 'mobilefriendly'] as $setting) {
+				if(isset($_GET[$setting]) && is_string($_GET[$setting]) && preg_match('/^[A-Za-z0-9_-]{1,20}$/', $_GET[$setting])) {
+					$kept[$setting] = $_GET[$setting];
+				}
+			}
+
+			return 'view.' . $extension . (count($kept) ? '?' . http_build_query($kept) : '');
 		}
 
 		public function LegacyQuizQuery($args) {

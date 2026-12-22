@@ -151,12 +151,15 @@
 		$display_name = $this->handler->authentication->user_account['EmailAddress'];
 	}
 	
-	print('Hello, ' . $display_name . '!');
+#	print('Hello, ' . $display_name . '!');
+	print('Hello, ' . ggattr($display_name) . '!');
 	print('</p></div>');
 	
 	print('<div style="margin-right:200px;" class="float-right border-2px margin-5px background-color-gray13 margin-left-20px"><p class="horizontal-left margin-5px font-family-arial">');
 	
-	print('<a href="/users.php?action=viewuser&user=' . urlencode($display_name) . '">');
+#	print('<a href="/users.php?action=viewuser&user=' . urlencode($display_name) . '">');
+		// By id when there's no username: the email address went into the URL, and the page found no one (J-294)
+	print('<a href="' . ggattr(gguserurl($this->handler->authentication->user_account)) . '">');
 	print('Your Public Profile Page');
 	print('</a>');
 	

@@ -29,5 +29,18 @@
 			'invalid_ad'=>'Wählen Sie eine gültige Eigenanzeige.',
 			'account_restore_failed'=>'Die Eigenanzeige konnte nicht wieder angezeigt werden. Versuchen Sie es erneut.',
 			'restored'=>'Eigenanzeige wird wieder angezeigt.',
+			'username_heading'=>'Benutzername',
+			'username_current'=>'Dein Benutzername ist %s. Er wird bei deinen Kommentaren angezeigt.',
+			'username_choose'=>'Du hast noch keinen Benutzernamen. Wähle einen, der bei deinen Kommentaren angezeigt wird; deine E-Mail-Adresse wird nie angezeigt. Er kann später nicht geändert werden.',
+			'username_label'=>'Benutzername',
+			'save_username'=>'Benutzernamen speichern',
+			'username_saved'=>'Benutzername gespeichert.',
+			'username_empty'=>'Wähle einen Benutzernamen.',
+			'username_too_long'=>'Benutzernamen dürfen höchstens 60 Zeichen lang sein.',
+			'username_characters'=>'Benutzernamen dürfen keine Anführungszeichen oder Klammern enthalten: " \' ` ( ) [ ] { } < >',
+			'username_reserved'=>'Benutzernamen dürfen nicht mit „User #“ beginnen.',
+			'username_taken'=>'Dieser Benutzername ist bereits vergeben.',
+			'username_already_set'=>'Dein Benutzername ist bereits festgelegt.',
+			'username_failed'=>'Der Benutzername konnte nicht gespeichert werden. Versuche es noch einmal.',
 		];
 	}
