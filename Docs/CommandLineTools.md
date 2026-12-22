@@ -787,6 +787,37 @@ assignment, entries with a nonzero missing parent, and broken `Entryid`
 references by child table. The full report lists the entry ID, title and code.
 Both modes read the database without changing it.
 
+`check_associations.php` reports unhealthy `Association` rows, on one site or
+all. Nothing checked them before: the Edit page offers as choices whatever
+Types and SubTypes are already in the table, so a blank or a misspelling, once
+saved, is offered back to every editor after it.
+
+```bash
+check_associations.php --site=examplelib             # one site (or --site=a,b)
+check_associations.php --all --summary               # counts per site per problem
+check_associations.php --all --json                  # one object per site
+```
+
+With neither `--site` nor `--all` it prints its usage. For each site it
+reports a blank Type; a blank SubType where the Type needs one; an unknown
+pair, naming the known pair it resembles when it differs only by case or
+surrounding spaces; an `Entryid` that names no entry; and an exact duplicate
+(same `Entryid`, `ChosenEntryid`, Type and SubType as an earlier row). Each
+finding gives the association id, the pair, and both entries' ids, titles and
+codes. Sites with no associations share one line. A `ChosenEntryid` that
+names no entry is `check_orphan_entries.php`'s to report, not this tool's.
+
+The good pairs are configuration: `AssociationPairs()` in
+`etc/ggcms/clonefrom/associations/pairs.php`, a map from each Type to the
+SubTypes it takes, where an empty string means the Type is complete without
+one (its rows are counted as `healthy with no SubType`, not flagged). A site
+adds its own pairs at `etc/ggcms/<reverse-dns>/associations/pairs.php`, in
+`AbstractGlobals_Associations_pairs_override`. Each site's list is read in its
+own php process, because every override declares the same class name.
+
+Read-only: it runs `SELECT` and never fixes. A repair is a file for
+`import_entries.php`, applied separately.
+
 ```bash
 apply_translation_review.php earthfluent.com --lang=es --limit=20
 apply_translation_review.php earthfluent.com --lang=es --limit=20 --apply
