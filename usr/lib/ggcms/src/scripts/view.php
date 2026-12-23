@@ -384,7 +384,8 @@
 				$possible_per_page = $this->Param('CustomPerPage');
 			}
 			
-			$asked_per_page = (string) $possible_per_page !== '';
+				# "abc", 0 or -5 is no size asked for, so it can't replace a remembered one
+			$asked_per_page = (int) $possible_per_page >= $this->browse_MinPerPage();
 			
 			if(!$asked_per_page) {
 				$possible_per_page = $this->RememberedPerPage();
@@ -408,8 +409,8 @@
 			
 			$child_record_start_index = ($this->page - 1) * $this->perpage + 1;
 			if($child_record_start_index > $this->entry_count) {
+					# a stale page number: back to page 1, at the same size
 				$this->page = 1;
-				$this->perpage = $this->browse_DefaultPerPage();
 				$child_record_start_index = 1;
 			}
 			$child_record_end_index = $child_record_start_index + $this->perpage - 1;

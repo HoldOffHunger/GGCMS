@@ -102,6 +102,73 @@
 			$this->assertSame(30, $view->perpage);
 		}
 
+			// A page number past the end sends the visitor to page 1, at the
+			// size they asked for or had remembered (Lola's finding, R-257.1).
+		public function testSetBrowseParameters_StalePage() {
+			$cases = [
+				'asked for, past the end'=>[['perpage'=>'20', 'page'=>'6'], 81, 20, 20, [20]],
+				'asked for, nothing listed'=>[['perpage'=>'20'], 0, 20, 0, [20]],
+				'a custom size, past the end'=>[['perpage'=>'custom', 'CustomPerPage'=>'25', 'page'=>'9'], 81, 25, 25, [25]],
+				'remembered, past the end'=>[['page'=>'6'], 81, 50, 50, []],
+				'the last page is not past the end'=>[['perpage'=>'20', 'page'=>'5'], 81, 20, 81, [20]],
+			];
+
+			foreach($cases as $name => $case) {
+				[$params, $entry_count, $perpage, $end_index, $remembered] = $case;
+
+				$cookie = new ViewBrowseFixtureCookie(['perpage'=>'50']);
+				$view = $this->View(['cookie'=>$cookie, 'entry_count'=>$entry_count, 'params'=>$params]);
+				$view->SetBrowseParameters_PageAndPerPage();
+
+				$this->assertSame($perpage, $view->perpage, $name);
+				$this->assertSame($end_index === 81 ? 5 : 1, $view->page, $name);
+				$this->assertSame($end_index === 81 ? 81 : 1, $view->child_record_start_index, $name);
+				$this->assertSame($end_index, $view->child_record_end_index, $name);
+				$this->assertSame($remembered, array_column($cookie->set, 'value'), $name);
+			}
+		}
+
+			// A size that isn't one is no choice: it neither replaces the
+			// remembered size nor is remembered itself.
+		public function testSetBrowseParameters_NotASize() {
+			foreach(['abc', '0', '-5'] as $not_a_size) {
+				foreach([['perpage'=>$not_a_size], ['perpage'=>'custom', 'CustomPerPage'=>$not_a_size]] as $params) {
+					$cookie = new ViewBrowseFixtureCookie(['perpage'=>'50']);
+					$view = $this->View(['cookie'=>$cookie, 'params'=>$params]);
+					$view->SetBrowseParameters_PageAndPerPage();
+					$this->assertSame(50, $view->perpage, $not_a_size);
+					$this->assertSame([], $cookie->set, $not_a_size);
+
+					$view = $this->View(['params'=>$params]);
+					$view->SetBrowseParameters_PageAndPerPage();
+					$this->assertSame(30, $view->perpage, $not_a_size . ', nothing remembered');
+				}
+			}
+		}
+
+			// The switches as shipped: every one off, so a site that says
+			// nothing keeps today's browse pages and sets no cookie.
+		public function testClonefromSwitchesAreOff() {
+			require_once dirname(__DIR__, 3) . '/etc/ggcms/clonefrom/scripts/view.php';
+
+			$globals = (new ReflectionClass('AbstractGlobals_view'))->newInstanceWithoutConstructor();
+
+			$this->assertFalse($globals->Browse_remembersPerPage([]));
+			$this->assertSame(['title'], $globals->Browse_sorts([]));
+			$this->assertFalse($globals->Browse_cardCounts([]));
+			$this->assertFalse($globals->Browse_relatedTags([]));
+
+			$cookie = new ViewBrowseFixtureCookie(['perpage'=>'50']);
+			$view = $this->View(['cookie'=>$cookie, 'globals'=>$globals, 'params'=>['perpage'=>'20']]);
+			$view->SetBrowseParameters_PageAndPerPage();
+			$this->assertSame(20, $view->perpage);
+			$this->assertSame([], $cookie->set);
+
+			$view = $this->View(['cookie'=>$cookie, 'globals'=>$globals]);
+			$view->SetBrowseParameters_PageAndPerPage();
+			$this->assertSame(30, $view->perpage);
+		}
+
 		public function testSetBrowseSort() {
 				// the site's list, less what the engine doesn't know
 			$view = $this->View(['params'=>['sort'=>'likes']]);

@@ -41,12 +41,12 @@
 				The browse pages (browse, browseByTag, browseAssociated).
 
 				A visitor's own per-page choice is kept in a cookie and used
-				on every browse page of the site until they choose again.  It
-				changes nothing until a visitor chooses, so it is on.
+				on every browse page of the site until they choose again.  Off
+				until a site turns it on.
 			*/
 
 		public function Browse_remembersPerPage($args) {
-			return TRUE;
+			return FALSE;
 		}
 
 			/*
