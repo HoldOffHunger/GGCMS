@@ -15,7 +15,9 @@ live installation rather than estimated.
   block (`read-next.php`) shows up to three at the end of a text: at the foot
   of a text on one page, after a work's chapters, and on its last chapter,
   which shows its own or else the work's. Other chapters show none, and with
-  nothing to recommend nothing is printed. No site has any yet (J-46).
+  nothing to recommend nothing is printed. A card says "by" only for a person
+  credited as the author, never an editor or a translator. No site has any
+  yet (J-46).
 - Every reader of `Association` now says which rows it wants. All of them took
   whatever an entry had, and the first for its author, so a recommendation
   would have been shown as one. `AssociationTypes` has the rule: a credit is

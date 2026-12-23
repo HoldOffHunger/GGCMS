@@ -97,6 +97,10 @@
 					'image'=>[['FileDirectory'=>'12', 'IconFileName'=>'flynn.jpg']],
 				],
 				['id'=>98, 'Code'=>'bare', 'Title'=>'Bare', 'parents'=>[['id'=>1, 'Code'=>'anarchism']], 'association'=>NULL, 'image'=>[]],
+				[
+					'id'=>2945, 'Code'=>'across-the-north-sea', 'Title'=>'Across the North Sea', 'parents'=>[['id'=>1, 'Code'=>'anarchism']],
+					'association'=>[['Type'=>'Role', 'SubType'=>'Editor', 'entry'=>['Title'=>'Charlotte Wilson']]], 'image'=>[],
+				],
 			];
 
 			ob_start();
@@ -106,12 +110,13 @@
 			$this->assertTrue($shown);
 			$this->assertSame(3, $that->asked[0]['max']);
 			$this->assertSame(1, substr_count($output, '<h2 class="block-title">Read next</h2>'));
-			$this->assertSame(2, substr_count($output, '<article class="author-card">'));
+			$this->assertSame(3, substr_count($output, '<article class="author-card">'));
 			$this->assertStringContainsString('<a href="' . ggurl('/anarchism/sabotage/view.php') . '">Sabotage & Co</a>', $output);
 			$this->assertStringContainsString('src="/image/1/2/flynn.jpg"', $output);
 			$this->assertSame(1, substr_count($output, '<img'), 'no picture, no frame for one');
 			$this->assertSame(1, substr_count($output, '>by '), 'no author, no by');
 			$this->assertStringContainsString('by Elizabeth Gurley Flynn', $output);
+			$this->assertStringNotContainsString('Charlotte Wilson', $output, 'an editor is not an author');
 
 				// Recommendations that no longer lead anywhere print nothing, not an empty heading
 			$that->recommended = [];
@@ -135,8 +140,16 @@
 			};
 
 			$this->assertSame('B', $module->AuthorName(['entry'=>['association'=>[$name('Role', 'Editor', 'A'), $name('Role', 'Author', 'B')]]]));
-			$this->assertSame('A', $module->AuthorName(['entry'=>['association'=>[$name('Role', 'Artist', 'A')]]]));
-			$this->assertSame('B', $module->AuthorName(['entry'=>['association'=>[$name('', 'Author', 'B')]]]), 'a blank Type');
+			$this->assertSame('B', $module->AuthorName(['entry'=>['association'=>[$name('Role', 'Author', 'B'), $name('Role', 'Author', 'C')]]]), 'the first of two authors');
+
+				// Lola's case (R-46.1): "Across the North Sea" on RevoltLib has an editor and no author.  Nobody else is ever called the author.
+			foreach([['Role', 'Editor'], ['Role', 'Translator'], ['Role', 'Artist'], ['Role', 'Preface Author'], ['Role', ''], ['Role', NULL], ['', 'Author'], ['Writing', 'Author'], [NULL, NULL]] as $credit) {
+				$this->assertSame('', $module->AuthorName(['entry'=>['association'=>[$name($credit[0], $credit[1], 'Charlotte Wilson')]]]), json_encode($credit) . ' is not an author credit');
+			}
+
+				// "0" is a name like any other; one with nothing to see in it is not
+			$this->assertSame('0', $module->AuthorName(['entry'=>['association'=>[$name('Role', 'Author', '0'), $name('Role', 'Author', 'B')]]]));
+			$this->assertSame('B', $module->AuthorName(['entry'=>['association'=>[$name('Role', 'Author', ''), $name('Role', 'Author', "\u{A0}\u{200B} "), $name('Role', 'Author', 'B')]]]));
 			$this->assertSame('', $module->AuthorName(['entry'=>['association'=>[$name('Writing', '', 'A Book')]]]));
 			$this->assertSame('', $module->AuthorName(['entry'=>['association'=>[['Type'=>'Role', 'SubType'=>'Author']]]]), 'an author who is not published');
 			$this->assertSame('', $module->AuthorName(['entry'=>['association'=>NULL]]));
@@ -148,6 +161,9 @@
 			$this->assertSame('/anarchism/imogen/book-1/view.php', $module->EntryURL(['entry'=>['id'=>'803', 'Code'=>'book-1', 'parents'=>[
 				['id'=>1, 'Code'=>'anarchism'], ['id'=>802, 'Code'=>'imogen'], ['id'=>803, 'Code'=>'book-1'],
 			]]]));
+			$this->assertSame('/anarchism/0/1/view.php', $module->EntryURL(['entry'=>['id'=>'9', 'Code'=>'1', 'parents'=>[
+				['id'=>1, 'Code'=>'anarchism'], ['id'=>8, 'Code'=>'0'], ['id'=>0, 'Code'=>NULL], ['id'=>7, 'Code'=>''],
+			]]]), 'a code of "0" is a code');
 		}
 
 			// In its own order, published only, each once, never the entry itself nor the page's own

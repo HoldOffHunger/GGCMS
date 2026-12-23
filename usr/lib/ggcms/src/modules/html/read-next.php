@@ -140,28 +140,26 @@
 			// AuthorName()
 			// Tests: ReadNextTest::testAuthorName()
 			// Test file: tests/src/modules/html/ReadNextTest.php
-			// Its first Author, or else the first other Role -- an artist -- and '' when nobody is named.
+			/*
+				The first person credited as its Author, as the entry's own page
+				picks one (entry-record.php), or '' when nobody is.  Its editor,
+				its translator or its artist is not its author, and is not named.
+			*/
 
 		public function AuthorName($args) {
-			$other = '';
-
 			foreach((array)($args['entry']['association'] ?? []) as $association) {
-				$name = $this->CleanTitle(['title'=>$association['entry']['Title'] ?? '']);
-
-				if($name === '') {
+				if(($association['Type'] ?? '') !== 'Role' || ($association['SubType'] ?? '') !== 'Author') {
 					continue;
 				}
 
-				if($association['SubType'] === 'Author') {
-					return $name;
-				}
+				$name = $this->CleanTitle(['title'=>$association['entry']['Title'] ?? '']);
 
-				if($other === '' && $association['Type'] === 'Role') {
-					$other = $name;
+				if(preg_match('/[^\p{Z}\p{C}]/u', $name)) {		# something to see: "0" is a name, a no-break space is not
+					return $name;
 				}
 			}
 
-			return $other;
+			return '';
 		}
 
 			// EntryURL()
@@ -173,7 +171,7 @@
 			$codes = [];
 
 			foreach($entry['parents'] as $parent) {
-				if($parent['Code'] && (int)$parent['id'] !== (int)$entry['id']) {
+				if((string)$parent['Code'] !== '' && (int)$parent['id'] !== (int)$entry['id']) {
 					$codes[] = $parent['Code'];
 				}
 			}
