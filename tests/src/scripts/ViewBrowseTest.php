@@ -131,7 +131,7 @@
 			// A size that isn't one is no choice: it neither replaces the
 			// remembered size nor is remembered itself.
 		public function testSetBrowseParameters_NotASize() {
-			foreach(['abc', '0', '-5'] as $not_a_size) {
+			foreach(['abc', '0', '-5', '20books', '20 books', '2.5', '1e2', '0x20', '+20', ' '] as $not_a_size) {
 				foreach([['perpage'=>$not_a_size], ['perpage'=>'custom', 'CustomPerPage'=>$not_a_size]] as $params) {
 					$cookie = new ViewBrowseFixtureCookie(['perpage'=>'50']);
 					$view = $this->View(['cookie'=>$cookie, 'params'=>$params]);

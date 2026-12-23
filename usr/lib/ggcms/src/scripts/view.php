@@ -384,8 +384,8 @@
 				$possible_per_page = $this->Param('CustomPerPage');
 			}
 			
-				# "abc", 0 or -5 is no size asked for, so it can't replace a remembered one
-			$asked_per_page = (int) $possible_per_page >= $this->browse_MinPerPage();
+				# "abc", "20books", 0 or -5 is no size asked for, so it can't replace a remembered one
+			$asked_per_page = preg_match('/^\s*[0-9]+\s*$/', (string) $possible_per_page) && (int) $possible_per_page >= $this->browse_MinPerPage();
 			
 			if(!$asked_per_page) {
 				$possible_per_page = $this->RememberedPerPage();
