@@ -300,7 +300,12 @@
 					continue;
 				}
 
-				return strlen($text) > 750 ? mb_strcut($text, 0, 750) . '...' : $text;
+				if(strlen($text) <= 750) {
+					return $text;
+				}
+
+					// The limit can fall inside an entity, whose start would show as "&eacu"
+				return preg_replace('/&(?:#?[a-zA-Z0-9]*)$/D', '', mb_strcut($text, 0, 750)) . '...';
 			}
 
 			return '';
@@ -315,7 +320,8 @@
 			*/
 
 		public function LeadingBlankLength($args) {
-			$blank = '[\s\p{Z}\p{Cc}\p{Cf}]';
+				// Unicode calls the last few letters or marks, though they draw nothing: fillers, joiners, a blank braille cell
+			$blank = '[\s\p{Z}\p{Cc}\p{Cf}\x{34F}\x{115F}\x{1160}\x{17B4}\x{17B5}\x{2800}\x{3164}\x{FE00}-\x{FE0F}\x{FFA0}]';
 			$entity = '&(?:#[xX]([0-9a-fA-F]+)|#([0-9]+)|(nbsp|shy)|([a-zA-Z]+)(?=;));?';
 
 			if(preg_match_all('/\G(?:' . $blank . '++|' . $entity . ')/u', $args['text'], $matches, PREG_SET_ORDER) === FALSE) {
@@ -335,7 +341,7 @@
 						$character = $number > 0 && $number <= 0x10FFFF && ($number < 128 || $number > 159) ? (string)mb_chr((int)$number, 'UTF-8') : '';
 					}
 
-					if(!preg_match('/^' . $blank . '$/Du', $character)) {
+					if(!preg_match('/^' . $blank . '+$/Du', $character)) {		# &ThickSpace; is two
 						break;
 					}
 				}

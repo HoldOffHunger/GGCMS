@@ -299,10 +299,15 @@
 		public function testUserPageExcerptStripsEncodedBlanks() {
 			$users = $this->Users();
 
-			foreach(['&#32;', '&#032;', '&#x20;', '&#X20;', '&#9;', '&#10;', '&#13;', '&#160', '&nbsp', '&ensp;', '&emsp;', '&thinsp;', '&NewLine;', '&Tab;', '&shy;', '&ZeroWidthSpace;', '&#8203;', '&#65279;', "\u{200B}&#32; "] as $blank) {
+			foreach(['&#32;', '&#032;', '&#x20;', '&#X20;', '&#9;', '&#10;', '&#13;', '&#160', '&nbsp', '&ensp;', '&emsp;', '&thinsp;', '&NewLine;', '&Tab;', '&shy;', '&ZeroWidthSpace;', '&ThickSpace;', '&ThickSpace;&nbsp', '&#x3164;', '&#xFE0F;', "\u{2800}", '&#8203;', '&#65279;', "\u{200B}&#32; "] as $blank) {
 				$this->assertSame('Story', $users->UserPageExcerpt(['textbody'=>['Text'=>str_repeat($blank, 150) . 'Story']]), $blank);
 				$this->assertSame('', $users->UserPageExcerpt(['textbody'=>['Text'=>'<p>' . str_repeat($blank, 150) . '</p>']]), $blank);
 				$this->assertSame('Story', $users->UserPageExcerpt(['textbody'=>['FirstThousandCharacters'=>str_repeat($blank, 100), 'Text'=>'Story']]), $blank);
+			}
+
+				// An entity the limit falls inside is dropped whole, not left as "&eacu"
+			foreach(['&eacute;', '&#233;'] as $last) {
+				$this->assertSame(str_repeat('a', 747) . '...', $users->UserPageExcerpt(['textbody'=>['Text'=>str_repeat('a', 747) . $last . ' and more']]), $last);
 			}
 
 				// What shows is kept as it was written
