@@ -50,6 +50,68 @@
 			$this->assertSame([0, 1, 2, 3, 4], array_keys($sorted));
 			$this->assertSame([], $subject->SortNewestFirst(['entries'=>NULL]));
 		}
+
+			// A database that answers with the association rows given, and keeps the query it was asked
+		public function subjectWithAssociations($rows) {
+			$subject = $this->subject(NULL);
+			$subject->handler->db_access = new class($rows) {
+				public $rows;
+				public $query;
+
+				public function __construct($rows) {
+					$this->rows = $rows;
+				}
+
+				public function GetRecords($query) {
+					$this->query = $query;
+					return $this->rows;
+				}
+			};
+
+			return $subject;
+		}
+
+			// "Are We Good Enough?" on RevoltLib: its editor, Charlotte Wilson, was associated before its author
+		public function testSetEventDateAuthorsTakesTheAuthorNotTheEditor() {
+			$subject = $this->subjectWithAssociations([
+				['Entryid'=>2960, 'Type'=>'Role', 'SubType'=>'Editor', 'Title'=>'Charlotte Wilson', 'Code'=>'charlotte'],
+				['Entryid'=>2960, 'Type'=>'Role', 'SubType'=>'Author', 'Title'=>'Peter Kropotkin', 'Code'=>'peter'],
+			]);
+
+			$eventdates = $subject->SetEventDateAuthors(['eventdates'=>[['Entryid'=>2960]]]);
+
+			$this->assertSame(['Title'=>'Peter Kropotkin', 'Code'=>'peter'], $eventdates[0]['author']);
+			$this->assertStringContainsString('Association.Type', $subject->handler->db_access->query['select']);
+			$this->assertStringContainsString('Association.SubType', $subject->handler->db_access->query['select']);
+		}
+
+		public function testSetEventDateAuthorsWithoutAnAuthorCredit() {
+			$subject = $this->subjectWithAssociations([
+				['Entryid'=>1, 'Type'=>'Role', 'SubType'=>'Translator', 'Title'=>'A Translator', 'Code'=>'translator'],
+				['Entryid'=>2, 'Type'=>'Writing', 'SubType'=>'', 'Title'=>'A Recommended Writing', 'Code'=>'writing'],
+				['Entryid'=>3, 'Type'=>'Role', 'SubType'=>'Preface Author', 'Title'=>'A Preface Author', 'Code'=>'preface'],
+				['Entryid'=>4, 'Type'=>'Role', 'SubType'=>'Author', 'Title'=>'', 'Code'=>'untitled'],
+			]);
+
+			$eventdates = $subject->SetEventDateAuthors(['eventdates'=>[['Entryid'=>1], ['Entryid'=>2], ['Entryid'=>3], ['Entryid'=>4], ['Entryid'=>5]]]);
+
+			foreach($eventdates as $eventdate) {
+				$this->assertArrayNotHasKey('author', $eventdate, 'entry ' . $eventdate['Entryid'] . ' has no author to name');
+			}
+		}
+
+			// Two dates of one work, and a work with two authors: the first author credited, on both dates
+		public function testSetEventDateAuthorsWithRepeats() {
+			$subject = $this->subjectWithAssociations([
+				['Entryid'=>7, 'Type'=>'Role', 'SubType'=>'Author', 'Title'=>'First Author', 'Code'=>'first'],
+				['Entryid'=>7, 'Type'=>'Role', 'SubType'=>'Author', 'Title'=>'Second Author', 'Code'=>'second'],
+			]);
+
+			$eventdates = $subject->SetEventDateAuthors(['eventdates'=>[['Entryid'=>7], ['Entryid'=>7]]]);
+
+			$this->assertSame(['First Author', 'First Author'], array_column(array_column($eventdates, 'author'), 'Title'));
+			$this->assertSame([], $subject->SetEventDateAuthors(['eventdates'=>[]]));
+		}
 	}
 
 ?>

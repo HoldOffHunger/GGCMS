@@ -2166,11 +2166,13 @@
 		}
 		
 			/*
-				The first person each dated entry is associated with -- its
-				author, on most sites -- as 'author', with their Title and Code,
-				so an index page's dates can name them (Ben's note 101).  The
-				first by the association's id, as the random entries' bylines
-				take association[0].  One query for all five.
+				Each dated entry's author, as 'author', with their Title and
+				Code, so an index page's dates can name them (Ben's note 101).
+				Only a Role / Author association is an author, as on the
+				entry's own page: an editor, a translator or a recommended
+				writing is not, and an entry without an author gets none.  The
+				first by the association's id, if there are several.  One query
+				for all five.
 			*/
 		
 		public function SetEventDateAuthors($args) {
@@ -2187,7 +2189,7 @@
 			
 			$rows = $this->handler->db_access->GetRecords([
 				'type'=>'Association',
-				'select'=>'Association.Entryid, Entry.Title, Entry.Code',
+				'select'=>'Association.Entryid, Association.Type, Association.SubType, Entry.Title, Entry.Code',
 				'definition'=>[
 					'RAW'=>[
 						'Association.Entryid'=>[
@@ -2207,7 +2209,11 @@
 			$authors = [];
 			
 			foreach((is_array($rows) ? $rows : []) as $row) {
-				if(is_array($row) && $row['Code'] && !array_key_exists($row['Entryid'], $authors)) {
+				if(!is_array($row) || ($row['Type'] ?? '') !== 'Role' || ($row['SubType'] ?? '') !== 'Author') {
+					continue;
+				}
+				
+				if($row['Title'] && $row['Code'] && !array_key_exists($row['Entryid'], $authors)) {
 					$authors[$row['Entryid']] = ['Title'=>$row['Title'], 'Code'=>$row['Code']];
 				}
 			}
