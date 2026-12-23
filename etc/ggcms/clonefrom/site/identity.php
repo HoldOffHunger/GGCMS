@@ -136,6 +136,18 @@
 		}
 
 			/*
+				Whether a page with a text and no description of its own is
+				described, in a shared link or a search result, by how its text
+				opens.  FALSE describes it with the site's own description.  For
+				a site whose texts are a few lines each, where the opening says
+				what the page is.
+			*/
+
+		public function DescribeByText() {
+			return FALSE;
+		}
+
+			/*
 				Other domains answering for this site, named in robots.txt.  An
 				array, sorted by the caller.
 			*/

@@ -529,6 +529,12 @@ REGEX;
 						return $description['Description'];
 					}
 				}
+				
+				$opening = $this->GetHTMLFormatData_TextOpening();
+				
+				if($opening !== '') {
+					return $opening;
+				}
 			}
 			
 			if($this->master_record && $this->master_record['id']) {
@@ -546,6 +552,42 @@ REGEX;
 				return $this->description_text = $description_text;
 			}
 			return FALSE;
+		}
+		
+			/*
+				How the entry's own text opens, as plain text, for a site whose
+				identity says DescribeByText(); '' for any other, and for an entry
+				with no text.  Cut at a word, with an ellipsis, past 300
+				characters.
+			*/
+		
+		public function GetHTMLFormatData_TextOpening() {
+			$site = $this->handler->abstractglobals->site ?? NULL;
+			
+			if(!is_object($site) || !method_exists($site, 'DescribeByText') || !$site->DescribeByText()) {
+				return '';
+			}
+			
+			if(empty($this->entry['textbody'][0]['Text'])) {
+				return '';
+			}
+			
+				# a space for each tag, so two paragraphs don't run together
+			$text = html_entity_decode(strip_tags(str_replace('<', ' <', $this->entry['textbody'][0]['Text'])), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+			$text = trim(preg_replace('/\s+/u', ' ', $text));
+			
+			if(mb_strlen($text, 'UTF-8') <= 300) {
+				return $text;
+			}
+			
+			$opening = mb_substr($text, 0, 300, 'UTF-8');
+			$last_space = mb_strrpos($opening, ' ', 0, 'UTF-8');
+			
+			if($last_space) {
+				$opening = mb_substr($opening, 0, $last_space, 'UTF-8');
+			}
+			
+			return rtrim($opening, ' ,;:.-') . "\u{2026}";
 		}
 		
 		public function GetHTMLFormatData_Abstract() {

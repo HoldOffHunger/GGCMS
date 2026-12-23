@@ -222,19 +222,47 @@
 			return TRUE;
 		}
 
+			/*
+				The titles of the two sections above an entry: from its own
+				parents where the list has them, its last being the entry, or
+				else from the page, whose children these are.  Empty when there
+				aren't two.
+			*/
+
+		public function SectionsAbove($args) {
+			$parents = $args['child']['parents'] ?? [];
+
+			if(!$parents) {
+				$parents = $this->that->record_list ?? [];
+				$parents[] = $args['child'];
+			}
+
+			$sections = array_column(array_slice(array_values($parents), -3, 2), 'Title');
+
+			return count($sections) === 2 && count($parents) >= 3 ? $sections : [];
+		}
+
+			/*
+				numbered_title is what a numbered entry is called in the list,
+				"Quote #": an entry whose ListTitleSortKey is a number is listed
+				as "Quote #6 on Anarchism and Revolution", from that key and the
+				two sections above it.  The key is the entry's for good, so an
+				entry added later doesn't renumber the rest.  Any other entry
+				goes by its own title.
+			*/
+
 		public function ChildTitle($args) {
 			$child = $args['child'];
 			$list_args = $args['args'];
 
 			$title = $child['ListTitle'] ? $child['ListTitle'] : $child['Title'];
 
-			if($list_args['title_prefix']) {
-				$title = $list_args['title_prefix'] . $title;
-			}
+			if(!empty($list_args['numbered_title']) && ctype_digit((string)$child['ListTitleSortKey'])) {
+				$sections = $this->SectionsAbove(['child'=>$child]);
 
-			if($list_args['title_suffix']) {
-				$parent_count = count($child['parents']);
-				$title .= $list_args['title_suffix'] . $child['parents'][$parent_count - 3]['Title'] . ' &amp; ' . $child['parents'][$parent_count - 2]['Title'];
+				if($sections) {
+					$title = $list_args['numbered_title'] . (int)$child['ListTitleSortKey'] . ' on ' . implode(' and ', $sections);
+				}
 			}
 
 			if($child['Subtitle']) {
