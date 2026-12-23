@@ -26,6 +26,23 @@
 		return dayKey(date);
 	}
 
+		// Whether something is a day the calendar has: "2026-02-31" has the right shape, but reads back as 3 March
+	function isDay(key) {
+		return typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key) && dayKey(fromKey(key)) === key;
+	}
+
+		// The real days in a list, each once, in the order they came
+	function realDays(list) {
+		var seen = {};
+		return list.filter(function(key) {
+			if(!isDay(key) || seen[key]) {
+				return false;
+			}
+			seen[key] = true;
+			return true;
+		});
+	}
+
 		// Days practised in a row, back from today. Today not practised yet doesn't break it (the day isn't over).
 		// One missed day in any seven is forgiven as a rest day; a second within seven days of the first, or two in a
 		// row, ends the streak there.
@@ -59,31 +76,35 @@
 		return {days: days, rests: rests};
 	}
 
-		// Days practised this week (Monday to Sunday, local)
+		// Days practised this week (Monday to Sunday, local). It walks the week's own days, so nothing else in the list
+		// (an impossible date, a repeat, a day still to come) can add to the count.
 	function thisWeek(dates, today) {
-		var date = fromKey(today);
-		var monday = addDays(today, -((date.getDay() + 6) % 7));
-		var seen = {};
-		dates.forEach(function(key) {
-			if(key >= monday && key <= today) {
-				seen[key] = true;
+		var practised = {};
+		dates.forEach(function(key) { practised[key] = true; });
+
+		var count = 0;
+		for(var back = (fromKey(today).getDay() + 6) % 7; back >= 0; back--) {
+			if(practised[addDays(today, -back)]) {
+				count++;
 			}
-		});
-		return Object.keys(seen).length;
+		}
+		return count;
 	}
 
-		// Add today to one language's dates, keeping only the last 400 days
+		// Add today to one language's dates, keeping only the last 400 days. Days still to come are dropped, except
+		// tomorrow: a learner who flies west across the date line has practised it.
 	function record(dates, today) {
 		var oldest = addDays(today, -KEEP_DAYS);
-		var kept = dates.filter(function(key) { return key > oldest && key !== today; });
+		var tomorrow = addDays(today, 1);
+		var kept = realDays(dates).filter(function(key) { return key > oldest && key <= tomorrow && key !== today; });
 		kept.push(today);
 		kept.sort();
 		return kept;
 	}
 
 		// What storage holds, kept only as an object of language to "2026-12-22" dates. An array or anything else at the
-		// root, a language holding something other than a list, and anything in a list that isn't a date are dropped,
-		// so corrupt but valid JSON never throws and the next practice day is still recorded.
+		// root, a language holding something other than a list, and anything in a list that isn't a day the calendar has
+		// (or is there twice) are dropped, so corrupt but valid JSON never throws and the next practice day is still recorded.
 	function clean(all) {
 		var kept = {};
 		if(!all || typeof all !== 'object' || Array.isArray(all)) {
@@ -91,17 +112,16 @@
 		}
 		Object.keys(all).forEach(function(language) {
 			if(Array.isArray(all[language])) {
-				kept[language] = all[language].filter(function(key) {
-					return typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key);
-				});
+				kept[language] = realDays(all[language]);
 			}
 		});
 		return kept;
 	}
 
+		// The goal as kept or picked: a whole number from 1 to 7 and nothing else ("5days" is no goal), or the default
 	function goalOf(value) {
-		var goal = parseInt(value, 10);
-		return goal >= 1 && goal <= 7 ? goal : DEFAULT_GOAL;
+		var goal = String(value).trim();
+		return /^[1-7]$/.test(goal) ? +goal : DEFAULT_GOAL;
 	}
 
 	function streakLine(result) {

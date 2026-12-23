@@ -112,3 +112,95 @@ test('one corrupt language does not cost another its days, and stray entries amo
 	assert.deepStrictEqual(s.clean(null), {});
 	assert.deepStrictEqual(s.clean({a: 'bad', b: {}, c: ['2026-12-22', 7]}), {c: ['2026-12-22']});
 });
+
+	// The kinds of thing storage can hold besides what practised() wrote (R-634.1, Lola's pass at 411e4e77)
+
+test('a date the calendar does not have is never counted, stored or passed straight to the sums', () => {
+	const february = ['2026-02-28', '2026-02-29', '2026-02-30', '2026-02-31', '2026-03-01'];
+	assert.deepStrictEqual(s.clean({German: february}), {German: ['2026-02-28', '2026-03-01']});
+	assert.strictEqual(s.thisWeek(s.clean({German: february}).German, '2026-03-01'), 2);
+	assert.strictEqual(s.thisWeek(february, '2026-03-01'), 2);
+	assert.deepStrictEqual(s.record(february, '2026-03-02'), ['2026-02-28', '2026-03-01', '2026-03-02']);
+	assert.deepStrictEqual(s.clean({a: ['2026-00-10', '2026-13-01', '2026-04-31', '2026-01-00', '0000-00-00', '0026-01-01']}), {a: []});
+		// 29 February is real in a leap year only
+	assert.deepStrictEqual(s.clean({a: ['2028-02-29', '2027-02-29', '2100-02-29']}), {a: ['2028-02-29']});
+});
+
+test('only an exact date string is a date', () => {
+	assert.deepStrictEqual(s.clean({a: ['2026-12-22\n', ' 2026-12-22', '2026-12-22T10:00', '2026-1-2', '٢٠٢٦-١٢-٢٢', '', '0', 0, true, ['2026-12-22'], {}]}), {a: []});
+});
+
+test('repeated days count once', () => {
+	const repeated = ['2026-12-22', '2026-12-21', '2026-12-22', '2026-12-21'];
+	assert.deepStrictEqual(s.clean({a: repeated}), {a: ['2026-12-22', '2026-12-21']});
+	assert.strictEqual(s.thisWeek(repeated, '2026-12-22'), 2);
+	assert.deepStrictEqual(s.streak(repeated, '2026-12-22'), {days: 2, rests: 0});
+	assert.deepStrictEqual(s.record(repeated, '2026-12-23'), ['2026-12-21', '2026-12-22', '2026-12-23']);
+});
+
+test('days still to come count for nothing, and are dropped at the next save', () => {
+	const ahead = ['2026-12-22', '2026-12-23', '2026-12-24', '2027-01-05', '9999-12-31'];
+	assert.strictEqual(s.thisWeek(ahead, '2026-12-22'), 1);
+	assert.deepStrictEqual(s.streak(ahead, '2026-12-22'), {days: 1, rests: 0});
+		// tomorrow is kept: a learner who flies west across the date line has really practised it
+	assert.deepStrictEqual(s.record(ahead, '2026-12-22'), ['2026-12-22', '2026-12-23']);
+});
+
+test('a huge list is cut to the last 400 days, and counts no more than its real days', () => {
+	const huge = [];
+	for(let i = 0; i < 200000; i++) {
+		huge.push(s.addDays('2026-12-22', -(i % 1000)));
+	}
+	huge.push('2026-02-31');
+	const kept = s.record(s.clean({a: huge}).a, '2026-12-22');
+	assert.strictEqual(kept.length, 400);
+	assert.strictEqual(kept[399], '2026-12-22');
+	assert.strictEqual(s.thisWeek(huge, '2026-12-22'), 2);
+	assert.strictEqual(s.streak(kept, '2026-12-22').days, 400);
+});
+
+test('a week that crosses the year, and Sunday at its end, count their own days only', () => {
+		// Monday 28 Dec 2026 to Sunday 3 Jan 2027
+	const days = ['2026-12-27', '2026-12-28', '2026-12-31', '2026-12-32', '2027-01-01', '2027-01-03', '2027-01-04'];
+	assert.strictEqual(s.thisWeek(days, '2027-01-01'), 3);
+	assert.strictEqual(s.thisWeek(days, '2027-01-03'), 4);
+	assert.strictEqual(s.thisWeek(days, '2027-01-04'), 1);
+});
+
+test('a clock change moves no day, even where it skips midnight', () => {
+	const zone = process.env.TZ;
+	try {
+			// each is a Sunday; Santiago and Beirut change at midnight itself, so those days start at one o'clock
+		[['America/New_York', '2026-03-08'], ['America/New_York', '2026-11-01'], ['Europe/London', '2026-03-29'],
+			['America/Santiago', '2026-09-06'], ['Asia/Beirut', '2026-03-29']].forEach(([name, day]) => {
+			process.env.TZ = name;
+			const days = [s.addDays(day, -1), day, s.addDays(day, 1)];
+			assert.strictEqual(new Set(days).size, 3, name);
+			assert.deepStrictEqual(s.clean({a: days}), {a: days}, name);
+			assert.deepStrictEqual(s.streak(days, days[2]), {days: 3, rests: 0}, name);
+			assert.strictEqual(s.thisWeek(days, day), 2, name);
+		});
+	} finally {
+		if(zone === undefined) { delete process.env.TZ; } else { process.env.TZ = zone; }
+	}
+});
+
+test('a goal of 0, text, or a number with anything after it is the default', () => {
+	['0', 0, '', ' ', '-1', '8', '2.5', '3 days', '1e1', 'three', 'NaN', '[]', undefined, {}].forEach((goal) => {
+		assert.strictEqual(s.goalOf(goal), 3, String(goal));
+	});
+	assert.strictEqual(s.goalOf(7), 7);
+	assert.strictEqual(s.goalOf(' 1 '), 1);
+	assert.strictEqual(s.goalOf('5days'), 3);
+	assert.strictEqual(s.goalOf('5'), 5);
+});
+
+test('the badge ignores impossible and repeated days in storage, and the next practice day saves a clean list', () => {
+	const today = s.dayKey(new Date());
+	const month = today.slice(0, 8);
+	const page = mounted(JSON.stringify({German: [today, today, month + '32', month + '00', '2026-02-31', '9999-12-31']}), ['German']);
+	assert.strictEqual(page.badges[0].parts['.learning-streak-week'].textContent, '1 of 3 days this week');
+	assert.strictEqual(page.badges[0].parts['.learning-streak-days'].textContent, '1 day in a row');
+	page.practised();
+	assert.deepStrictEqual(JSON.parse(page.items['earthfluent-practice']), {German: [today]});
+});
