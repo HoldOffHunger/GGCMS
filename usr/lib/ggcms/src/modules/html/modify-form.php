@@ -369,6 +369,8 @@
 			// button does; Save's never had one.
 
 		public function DisplayButtons() {
+			$this->DisplayRewarm();
+
 			if($this->action === 'Save') {
 				print($this->adding ? '<center>Save This Entry : ' : '<center>');
 				$this->form->DisplayFormField(['type'=>'submit', 'name'=>'Save', 'value'=>'Save']);
@@ -382,6 +384,42 @@
 
 			$this->form->DisplayFormField(['type'=>'hidden', 'name'=>'action', 'value'=>$this->action]);
 
+			print('</center>');
+
+			return TRUE;
+		}
+
+			/*
+				Which cached pages this save clears (J-937).  Everything is shown
+				greyed out where the site has not turned it on, so an editor can
+				see that it exists; the save refuses it there as well.
+			*/
+
+		public function DisplayRewarm() {
+			if(!$this->that->isUserAdmin()) {
+				return FALSE;
+			}
+
+			$chosen = $this->that->RewarmChoice();
+
+			print('<center><label for="Rewarm">Rewarm: </label><select name="Rewarm" id="Rewarm">');
+
+			foreach($this->that->RewarmChoices() as $choice => $label) {
+				print('<option value="' . ggattr($choice) . '"');
+
+				if($choice === $chosen) {
+					print(' selected="selected"');
+				}
+
+				if($choice === 'everything' && !$this->that->RewarmEverythingAllowed()) {
+					print(' disabled="disabled" title="Off for this site: turn on RewarmEverything() in its site/identity.php"');
+				}
+
+				print('>' . $label . '</option>');
+			}
+
+			print('</select>');
+			print('<div id="rewarm-hint" style="display:none;">Its title, place or visibility is changing, and the pages beside it show those too: "Entry, Parents and Siblings" refreshes them.</div>');
 			print('</center>');
 
 			return TRUE;

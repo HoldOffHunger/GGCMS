@@ -120,6 +120,45 @@
 			]);
 		}
 
+			/*
+				Several pages at once, a few requests for all of them.  Past
+				MaxPagesToPurge() the zone goes instead: it is one request, and
+				costs the server only the reading of pages it still has cached.
+			*/
+
+			// PurgePages()
+			// Tests: EdgeCacheTest::testPurgePages()
+			// Test file: tests/src/classes/Cache/EdgeCacheTest.php
+		public function PurgePages($args) {
+			$paths = array_values(array_unique($args['paths']));
+
+			if(!count($paths)) {
+				return TRUE;
+			}
+
+			if(count($paths) > $this->MaxPagesToPurge()) {
+				return $this->PurgeDomain(['domain'=>$args['domain']]);
+			}
+
+			$urls = [];
+
+			foreach($paths as $path) {
+				$urls = array_merge($urls, (array)($this->PageURLs(['domain'=>$args['domain'], 'path'=>$path]) ?: []));
+			}
+
+			$purged = TRUE;
+
+			foreach(array_chunk($urls, 30) as $some_urls) {		# Cloudflare takes 30 addresses a request on every plan
+				$purged = $this->Purge(['domain'=>$args['domain'], 'body'=>['files'=>$some_urls]]) && $purged;
+			}
+
+			return $purged;
+		}
+
+		public function MaxPagesToPurge() {
+			return 60;
+		}
+
 		public function Purge($args) {
 			$domain = $args['domain'];
 			$body = $args['body'];

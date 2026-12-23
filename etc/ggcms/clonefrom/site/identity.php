@@ -126,6 +126,16 @@
 				// -----------------------------------------------
 
 			/*
+				Whether modify.php's Rewarm dropdown offers Everything, which
+				clears every cached page of the site on a save.  TRUE only for a
+				site small enough to be drawn again without anybody noticing.
+			*/
+
+		public function RewarmEverything() {
+			return FALSE;
+		}
+
+			/*
 				Other domains answering for this site, named in robots.txt.  An
 				array, sorted by the caller.
 			*/

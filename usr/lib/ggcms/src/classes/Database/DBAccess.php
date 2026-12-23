@@ -30,6 +30,17 @@
 			*/
 
 		public static $keep_page_cache = FALSE;
+
+			/*
+				The pages this request's content writes may clear, when an editor
+				chose them on modify.php's Rewarm dropdown (J-937): a plan as
+				PageCache::FlushPlan() takes it, and an empty one clears nothing.
+				NULL, everywhere else, is the whole domain, as it always was.
+				page_cache_plan_paths is what has gone so far, for Cloudflare.
+			*/
+
+		public static $page_cache_plan = NULL;
+		public static $page_cache_plan_paths = [];
 		
 		public $ip_address;
 		
@@ -1653,6 +1664,10 @@
 
 				$page_cache = new PageCache(['handler'=>$this->handler]);
 
+				if($this->page_cache_dirty_scope === 'domain' && self::$page_cache_plan !== NULL) {
+					return $this->FlushPageCachePlanNow(['pagecache'=>$page_cache]);
+				}
+
 				if($this->page_cache_dirty_scope === 'page') {
 					$page_cache->FlushPage([]);
 				} else {
@@ -1701,6 +1716,39 @@
 			}
 
 			return TRUE;
+		}
+
+			/*
+				Again after the script has finished, for a page a reader drew
+				while the save was still being written.  Cloudflare is told
+				last, and is told every chosen address, cached here or not.
+			*/
+
+		public function FlushPageCachePlanNow($args) {
+			$page_cache = $args['pagecache'];
+			$hosts = $this->PageCacheHostsToFlush();
+
+			if(!$hosts || !count(self::$page_cache_plan)) {
+				return TRUE;
+			}
+
+			$paths = array_merge(
+				self::$page_cache_plan_paths,
+				array_column(self::$page_cache_plan, 'path'),
+				$page_cache->FlushPlan(['domains'=>$hosts, 'plan'=>self::$page_cache_plan])
+			);
+
+			if(!class_exists('EdgeCache')) {
+				ggreq('classes/Cache/EdgeCache.php');
+			}
+
+			$edge_cache = new EdgeCache([]);
+
+			if($edge_cache->Token() === FALSE) {
+				return TRUE;
+			}
+
+			return $edge_cache->PurgePages(['domain'=>$hosts[0], 'paths'=>$paths]);
 		}
 
 			/*

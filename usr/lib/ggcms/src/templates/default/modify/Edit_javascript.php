@@ -1,5 +1,6 @@
 jquery.timepicker.min.js
 confirm.js
+rewarm-hint.js
 disable-buttons.js
 datepicker.js
 timepicker.js

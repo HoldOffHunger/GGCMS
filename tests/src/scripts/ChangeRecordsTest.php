@@ -52,6 +52,19 @@
 		}
 	}
 
+		// A site that has answered whether Rewarm may clear everything
+	class ChangeRecordsTestSite {
+		public $everything;
+
+		public function __construct($args) {
+			$this->everything = $args['everything'];
+		}
+
+		public function RewarmEverything() {
+			return $this->everything;
+		}
+	}
+
 	#[PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]
 	class ChangeRecordsTest extends GGCMSTestCase {
 		protected function setUp(): void {
@@ -470,6 +483,74 @@
 
 			$hidden = $this->switches(['record'=>NULL, 'mode'=>'hidden']);
 			$this->assertStringContainsString('name="textbody_SpellCheckImmune-Hidden"', $hidden, 'the row Add Text copies has them too, renamed to [] when copied');
+		}
+
+			// modify.php as one user of a site, for the Rewarm dropdown (J-937)
+		public function rewarmSubject($params, $admin = TRUE, $everything = NULL) {
+			$subject = $this->subject('modify', $params);
+			$subject->handler = new stdClass();
+			$subject->handler->authentication = new stdClass();
+			$subject->handler->authentication->user_session = ['UserAdmin.id'=>$admin ? 1 : 0];
+			$subject->handler->abstractglobals = new stdClass();
+			$subject->handler->abstractglobals->site = new stdClass();
+
+			if($everything !== NULL) {
+				$subject->handler->abstractglobals->site = new ChangeRecordsTestSite(['everything'=>$everything]);
+			}
+
+			return $subject;
+		}
+
+		public function testRewarmChoice() {
+			$this->load('modify');
+
+			$this->assertSame('parents', $this->rewarmSubject([])->RewarmChoice(), 'the default');
+			$this->assertSame('parents', $this->rewarmSubject(['Rewarm'=>'all of it'])->RewarmChoice());
+			$this->assertSame('parents', $this->rewarmSubject(['Rewarm'=>['nothing']])->RewarmChoice());
+
+			foreach(['siblings', 'parents', 'entry', 'nothing'] as $choice) {
+				$this->assertSame($choice, $this->rewarmSubject(['Rewarm'=>$choice])->RewarmChoice());
+				$this->assertSame('parents', $this->rewarmSubject(['Rewarm'=>$choice], FALSE)->RewarmChoice(), 'only an administrator chooses');
+			}
+
+			$this->assertSame('parents', $this->rewarmSubject(['Rewarm'=>'everything'])->RewarmChoice(), 'a site older than the switch');
+			$this->assertSame('parents', $this->rewarmSubject(['Rewarm'=>'everything'], TRUE, FALSE)->RewarmChoice(), 'greyed out, and posted all the same');
+			$this->assertSame('everything', $this->rewarmSubject(['Rewarm'=>'everything'], TRUE, TRUE)->RewarmChoice());
+			$this->assertSame('parents', $this->rewarmSubject(['Rewarm'=>'everything'], FALSE, TRUE)->RewarmChoice());
+		}
+
+		public function testRewarmPlan() {
+			$this->load('modify');
+			$subject = $this->rewarmSubject([]);
+			$plan = function($choice, $paths, $below = []) use ($subject) {
+				return array_map(function($step) {
+					return $step['reach'] . ' ' . $step['path'];
+				}, $subject->RewarmPlan(['choice'=>$choice, 'paths'=>$paths, 'below'=>$below]));
+			};
+
+			$this->assertSame(['page /a/b/c/', 'page /a/b/', 'page /a/', 'page /'], $plan('parents', ['/a/b/c/']));
+			$this->assertSame(['page /a/b/c/', 'page /a/b/', 'children /a/b/', 'page /a/', 'page /'], $plan('siblings', ['/a/b/c/']));
+			$this->assertSame(['page /a/b/c/'], $plan('entry', ['/a/b/c/']));
+			$this->assertSame([], $plan('nothing', ['/a/b/c/'], ['/a/b/c/']));
+			$this->assertSame(['page /'], $plan('siblings', ['/']), 'the front page has nothing beside it');
+			$this->assertSame(['page /a/c/', 'page /a/', 'page /', 'page /b/c/', 'page /b/'], $plan('parents', ['/a/c/', '/b/c/']), 'two parents');
+			$this->assertSame(['page /a/', 'section /a/'], $plan('entry', ['/a/'], ['/a/', '/']), 'never the whole site');
+		}
+
+		public function testRewarmPathsBelow() {
+			$this->load('modify');
+			$subject = $this->rewarmSubject([]);
+			$entry = ['Title'=>'One', 'ListTitle'=>'One', 'Publish'=>1];
+			$below = function($new, $new_paths, $choice = 'parents') use ($subject, $entry) {
+				return $subject->RewarmPathsBelow(['choice'=>$choice, 'oldentry'=>$entry, 'newentry'=>$new, 'oldpaths'=>['/a/one/'], 'newpaths'=>$new_paths]);
+			};
+
+			$this->assertSame([], $below(['Publish'=>'1'] + $entry, ['/a/one/']), 'a new picture leaves the pages below alone');
+			$this->assertSame(['/a/one/'], $below($entry, ['/a/two/'], 'entry'), 'renamed: the old address leads nowhere');
+			$this->assertSame(['/a/one/'], $below(['Publish'=>0] + $entry, ['/a/one/'], 'entry'), 'unpublished');
+			$this->assertSame(['/a/one/'], $below([], []), 'deleted');
+			$this->assertSame(['/a/one/'], $below(['Title'=>'Two'] + $entry, ['/a/one/']), 'its title is in the breadcrumbs below');
+			$this->assertSame([], $below(['Title'=>'Two'] + $entry, ['/a/one/'], 'entry'));
 		}
 	}
 

@@ -2804,6 +2804,45 @@
 			return $codes;
 		}
 
+			/*
+				Every address an entry answers at, each as GetEntryCodePath()
+				gives its one: an entry filed under three parents has three.
+				A branch that loops, or runs too deep, is left out.
+			*/
+
+		public function GetEntryCodePaths($args) {
+			$entryid = (int)$args['entryid'];
+			$masterid = (int)$args['masterid'];
+			$seen = $args['seen'] ?? [];
+
+			if(!$entryid || $entryid === $masterid) {
+				return [[]];
+			}
+
+			if(isset($seen[$entryid]) || count($seen) > 10) {
+				return [];
+			}
+
+			$seen[$entryid] = TRUE;
+
+			$records = $this->handler->db_access->FillArraysFromDB([
+				'query'=>'SELECT Entry.Code, Assignment.Parentid FROM Entry LEFT JOIN Assignment ON Assignment.Childid = Entry.id WHERE Entry.id = ? ORDER BY Assignment.id LIMIT 50',
+				'sqlbindstring'=>'i',
+				'recordvalues'=>[$entryid],
+			]);
+
+			$paths = [];
+
+			foreach(is_array($records) ? $records : [] as $record) {
+				foreach($this->GetEntryCodePaths(['entryid'=>$record['Parentid'], 'masterid'=>$masterid, 'seen'=>$seen]) as $path) {
+					$path[] = $record['Code'];
+					$paths[implode('/', $path)] = $path;
+				}
+			}
+
+			return array_values($paths);
+		}
+
 		public function DeleteEntry($args) {
 			$entry = $args['entry'];
 			

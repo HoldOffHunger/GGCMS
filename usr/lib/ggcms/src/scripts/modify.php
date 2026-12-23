@@ -164,6 +164,8 @@
 				return $this->Delete();
 			}
 
+			$this->StartRewarm();
+
 			if(!$this->UpdateEntry()) {
 				return FALSE;	# Causes 404
 			}
@@ -218,11 +220,20 @@
 		
 			/*
 				The belt is ChangeRecordsVerbs::DeleteEntryWithChildRecords();
-				nothing about a delete is reported beyond its status.
+				nothing about a delete is reported beyond its status and
+				the cached pages it cleared.
 			*/
 
 		public function Delete() {
-			return $this->DeleteEntryWithChildRecords();
+			$this->StartRewarm();
+
+			$deleted = $this->DeleteEntryWithChildRecords();
+
+			if($deleted && $this->saveattemptresults) {
+				$this->save_status .= $this->FlushPageCacheAndReport();
+			}
+
+			return $deleted;
 		}
 
 						// Save Entry
@@ -231,6 +242,8 @@
 			//  The belt is ChangeRecordsVerbs::SaveEntry(); SaveReport() tells the editor.
 
 		public function Save() {
+			$this->StartRewarm();
+
 			if(!$this->SaveEntry()) {
 				return FALSE;	# Trigger 404
 			}

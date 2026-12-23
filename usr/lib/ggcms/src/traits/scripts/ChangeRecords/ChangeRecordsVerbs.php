@@ -117,6 +117,8 @@
 				return FALSE;
 			}
 
+			$this->RememberRewarmPaths();
+
 			if(!$this->parent['id'] && (!$this->master_record || !$this->master_record['id'])) {
 				return $this->SaveEntry();
 			}
@@ -193,6 +195,8 @@
 			if(!$this->canUserDelete()) {
 				return FALSE;	# 404, as a refusal to see it is
 			}
+
+			$this->RememberRewarmPaths();
 
 			$this->delete_in_progress = 1;
 

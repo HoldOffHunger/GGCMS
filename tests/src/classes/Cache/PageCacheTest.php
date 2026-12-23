@@ -454,6 +454,99 @@
 			$this->assertTrue($this->newPageCache([])->RemoveDirectory(['location'=>$this->cache_root . '/linked']));
 			$this->assertFileExists($outside . '/keep.txt', 'a symlink inside the tree is unlinked, never followed');
 		}
+
+			// A small site, cached: each page in more than one form
+		public function cachedSite() {
+			foreach(['example.com', 'www.example.com'] as $domain) {
+				foreach(['/', '/a/', '/a/b/', '/a/b/c/', '/a/b/c/d/', '/a/b/e/', '/a/f/', '/g/'] as $path) {
+					$directory = $this->cache_root . '/' . $domain . $path;
+					@mkdir($directory, 0777, TRUE);
+
+					foreach(['index.html', 'index.html.gz', 'view.php.html', 'view.epub.epub'] as $file) {
+						file_put_contents($directory . $file, 'x');
+					}
+				}
+			}
+		}
+
+			// The pages of example.com that are still cached, by address
+		public function stillCached($domain = 'example.com') {
+			$left = [];
+
+			foreach(['/', '/a/', '/a/b/', '/a/b/c/', '/a/b/c/d/', '/a/b/e/', '/a/f/', '/g/'] as $path) {
+				$files = array_filter((array)glob($this->cache_root . '/' . $domain . $path . '*'), 'is_file');
+
+				if(count($files)) {
+					$this->assertCount(4, $files, 'a page goes in every form or in none: ' . $path);
+					$left[] = $path;
+				}
+			}
+
+			return $left;
+		}
+
+		public function testFlushPlan() {
+			$domains = ['example.com', 'www.example.com'];
+			$cases = [
+				[[], ['/', '/a/', '/a/b/', '/a/b/c/', '/a/b/c/d/', '/a/b/e/', '/a/f/', '/g/']],
+				[[['path'=>'/a/b/c/', 'reach'=>'page']], ['/', '/a/', '/a/b/', '/a/b/c/d/', '/a/b/e/', '/a/f/', '/g/']],
+				[[['path'=>'/a/b/', 'reach'=>'children']], ['/', '/a/', '/a/b/', '/a/b/c/d/', '/a/f/', '/g/']],
+				[[['path'=>'/a/b/', 'reach'=>'section']], ['/', '/a/', '/a/f/', '/g/']],
+				[[['path'=>'/', 'reach'=>'section']], ['/a/', '/a/b/', '/a/b/c/', '/a/b/c/d/', '/a/b/e/', '/a/f/', '/g/']],
+			];
+
+			foreach($cases as $case) {
+				$this->cachedSite();
+				$paths = $this->newPageCache([])->FlushPlan(['domains'=>$domains, 'plan'=>$case[0]]);
+
+				$this->assertSame($case[1], $this->stillCached());
+				$this->assertSame($case[1], $this->stillCached('www.example.com'));
+				$this->assertSame(count(array_unique($paths)), count($paths), 'an address is named once, however many files it had');
+			}
+
+			$this->cachedSite();
+			$paths = $this->newPageCache([])->FlushPlan(['domains'=>$domains, 'plan'=>[['path'=>'/g/', 'reach'=>'page']]]);
+			sort($paths);
+			$this->assertSame(['/g/', '/g/view.epub', '/g/view.php'], $paths);
+		}
+
+		public function testFlushPlan_StaysInsideTheSite() {
+			$this->cachedSite();
+			@mkdir($this->cache_root . '/other.com/a/', 0777, TRUE);
+			file_put_contents($this->cache_root . '/other.com/a/index.html', 'x');
+			file_put_contents($this->scratchDirectory() . '/outside.html', 'x');
+
+			$plan = [];
+
+			foreach(['/../other.com/a/', '/../', '/../../', 'a/', '', "/a/\0/", '/nowhere/'] as $path) {
+				foreach(['page', 'children', 'section'] as $reach) {
+					$plan[] = ['path'=>$path, 'reach'=>$reach];
+				}
+			}
+
+			$this->assertSame([], $this->newPageCache([])->FlushPlan(['domains'=>['example.com'], 'plan'=>$plan]));
+			$this->assertCount(8, $this->stillCached());
+			$this->assertFileExists($this->cache_root . '/other.com/a/index.html');
+			$this->assertFileExists($this->scratchDirectory() . '/outside.html');
+		}
+
+		public function testPathOfFile() {
+			$this->cachedSite();
+			$root = realpath($this->cache_root) . '/example.com';
+			$cases = [
+				'/index.html'=>'/',
+				'/a/b/index.html.gz'=>'/a/b/',
+				'/a/b/view.php.html'=>'/a/b/view.php',
+				'/a/b/view.epub.epub'=>'/a/b/view.epub',
+				'/a/b/view.php__quizmode=1.html'=>'/a/b/view.php?quizmode=1',
+			];
+
+			foreach($cases as $file => $path) {
+				$this->assertSame($path, $this->newPageCache([])->PathOfFile(['file'=>$root . $file]));
+			}
+
+			$this->assertFalse($this->newPageCache([])->PathOfFile(['file'=>'/etc/passwd']));
+		}
 	}
 
 ?>

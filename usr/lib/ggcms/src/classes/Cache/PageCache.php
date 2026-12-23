@@ -912,6 +912,141 @@
 			return $this->RemoveDirectory(['location'=>$location]);
 		}
 
+			/*
+				The pages a save asked for, and no others (J-937).
+
+				'domains' => every hostname the site is cached under.
+				'plan' => [['path'=>'/a/b/', 'reach'=>...], ...], where reach is
+				  page      the page at that address, in every form it is cached in
+				  children  the pages directly below it, and not the page itself
+				  section   the page and everything below it
+
+				Returns the addresses cleared, as a browser would ask for them,
+				which is what Cloudflare has to be told.
+			*/
+
+			// FlushPlan()
+			// Tests: PageCacheTest::testFlushPlan()
+			// Test file: tests/src/classes/Cache/PageCacheTest.php
+		public function FlushPlan($args) {
+			$already_removed = count($this->removed_files);
+
+			foreach($args['domains'] as $domain) {
+				foreach($args['plan'] as $step) {
+					$location = $this->PlanLocation(['domain'=>$domain, 'path'=>$step['path']]);
+
+					if($location === FALSE) {
+						continue;
+					}
+
+					if($step['reach'] === 'section' && $step['path'] !== '/') {		# the front page's section is the whole site
+						$this->RemoveDirectory(['location'=>$location]);
+					} elseif($step['reach'] === 'children') {
+						foreach((array)@scandir($location) as $item) {
+							if($item !== '.' && $item !== '..' && is_dir($location . '/' . $item) && !is_link($location . '/' . $item)) {
+								$this->RemovePageFiles(['location'=>$location . '/' . $item]);
+							}
+						}
+					} else {
+						$this->RemovePageFiles(['location'=>$location]);
+					}
+				}
+			}
+
+			$paths = [];
+
+			foreach(array_slice($this->removed_files, $already_removed) as $file) {
+				$paths[] = $this->PathOfFile(['file'=>$file]);
+			}
+
+			return array_values(array_unique(array_filter($paths)));
+		}
+
+			/*
+				Where an address is cached, or FALSE when it is not cached, or
+				is anywhere but inside this domain's own directory.
+			*/
+
+		public function PlanLocation($args) {
+			$path = $args['path'];
+
+			if(!is_string($path) || strlen($path) === 0 || $path[0] !== '/' || strpos($path, "\0") !== FALSE) {
+				return FALSE;
+			}
+
+			$real_domain = realpath($this->CacheRootLocation() . '/' . $args['domain']);
+			$real_location = realpath($this->CacheRootLocation() . '/' . $args['domain'] . $path);
+
+			if($real_domain === FALSE || $real_location === FALSE || !is_dir($real_location)) {
+				return FALSE;
+			}
+
+			if($real_location !== $real_domain && strpos($real_location, $real_domain . '/') !== 0) {
+				return FALSE;
+			}
+
+			return $real_location;
+		}
+
+			/*
+				One page in every form it is cached in: index.html, view.php,
+				view.epub and the rest, but none of the pages below it.  The
+				compressed copies go first, for the reason FlushPage() gives.
+			*/
+
+		public function RemovePageFiles($args) {
+			$location = $args['location'];
+			$compressed = [];
+			$plain = [];
+
+			foreach((array)@scandir($location) as $item) {
+				if(!is_file($location . '/' . $item)) {
+					continue;
+				}
+
+				if(substr($item, -3) === '.gz') {
+					$compressed[] = $item;
+				} else {
+					$plain[] = $item;
+				}
+			}
+
+			foreach(array_merge($compressed, $plain) as $item) {
+				if(@unlink($location . '/' . $item)) {
+					$this->removed_files[] = $location . '/' . $item;
+				}
+			}
+
+			return TRUE;
+		}
+
+			// PathOfFile(): CacheLocation() backwards, from a cached file to the address it answers
+			// Tests: PageCacheTest::testPathOfFile()
+			// Test file: tests/src/classes/Cache/PageCacheTest.php
+		public function PathOfFile($args) {
+			$root = realpath($this->CacheRootLocation());
+			$file = $args['file'];
+
+			if($root === FALSE || strpos($file, $root . '/') !== 0) {
+				return FALSE;
+			}
+
+			$path = substr($file, strlen($root) + 1);
+			$path = substr($path, (int)strpos($path, '/'));		# the domain is the first directory
+
+			if(substr($path, -3) === '.gz') {
+				$path = substr($path, 0, -3);
+			}
+
+			if(substr($path, -11) === '/index.html') {
+				return substr($path, 0, -10);
+			}
+
+			$path = substr($path, 0, (int)strrpos($path, '.'));		# the cache's own suffix
+
+			return str_replace('__', '?', $path);
+		}
+
 			// FlushAll()
 			// Tests: PageCacheTest::testFlushAll()
 			// Test file: tests/src/classes/Cache/PageCacheTest.php

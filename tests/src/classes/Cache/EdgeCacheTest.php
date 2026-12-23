@@ -84,6 +84,34 @@
 			$this->assertFalse($edge_cache->PurgePage(['domain'=>'revoltlib.com', 'path'=>'/people/']));
 			$this->assertFalse($edge_cache->ZoneNames());
 		}
+
+		public function testPurgePages() {
+			$edge_cache = new class([]) extends EdgeCache {
+				public $sent = [];
+
+				public function Purge($args) {
+					$this->sent[] = $args['body'];
+
+					return TRUE;
+				}
+			};
+
+			$this->assertTrue($edge_cache->PurgePages(['domain'=>'revoltlib.com', 'paths'=>[]]));
+			$this->assertSame([], $edge_cache->sent, 'nothing to purge sends nothing');
+
+			$paths = [];
+
+			for($i = 0; $i < 20; $i++) {
+				$paths[] = '/people/' . $i . '/';
+			}
+
+			$edge_cache->PurgePages(['domain'=>'revoltlib.com', 'paths'=>array_merge($paths, $paths)]);
+			$this->assertSame([30, 10], array_map(function($body) { return count($body['files']); }, $edge_cache->sent));
+
+			$edge_cache->sent = [];
+			$edge_cache->PurgePages(['domain'=>'revoltlib.com', 'paths'=>array_map('strval', array_map(function($i) { return '/' . $i . '/'; }, range(1, 61)))]);
+			$this->assertSame([['purge_everything'=>TRUE]], $edge_cache->sent, 'too many to name');
+		}
 	}
 
 ?>
