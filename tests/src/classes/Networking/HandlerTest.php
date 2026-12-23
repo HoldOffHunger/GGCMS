@@ -26,11 +26,11 @@
 			$displayed = function($environment, $production_site) use ($handler) {
 				putenv(Environment::VARIABLE . '=' . $environment);
 				ini_set('display_errors', 0);
-				$handler->globals = new class($production_site) {
+				$handler->globals = new class {
 					public $answer;
-					public function __construct($answer) { $this->answer = $answer; }
 					public function isProductionSite() { return $this->answer; }
 				};
+				$handler->globals->answer = $production_site;
 				$handler->Construct_ProductionSite();
 
 				return (bool)ini_get('display_errors');
