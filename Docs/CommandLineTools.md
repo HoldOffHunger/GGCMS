@@ -744,13 +744,14 @@ shown as `-`, not guessed.
 |---|---|
 | `apply_translation_review.php` | Applies reviewed translation corrections to `EntryTranslation` |
 | `apply_spellcheck_fixes.php` | Applies reviewed AI Workers spellcheck fixes to `TextBody` |
+| `check_titles.php` | Titles, list titles and codes that look wrong, each with why; reads only |
 | `modify_entry.php` | Drives `modify.php` from a shell — creates and edits entries |
 | `import_academic_references.php` | Imports the reference worker's citations into `AcademicReference` |
 | `import_entries.php` | Drives `importer.php` from a shell -- new entries, changes and deletions from a file, with a report of every row |
 | `transfer_entry.php` | Drives `transfer.php` from a shell -- moves one entry, with everything beneath it, and reserves its old paths |
 
-These write content, and none of them may ever be scheduled. They change what
-visitors read.
+Except for `check_titles.php`, these write content, and none of them may ever
+be scheduled. They change what visitors read.
 
 `check_empty_fields.php DOMAIN` reads Entry and the site's enabled child
 tables. It reports entry coverage and filled and blank row counts for content
@@ -817,6 +818,44 @@ After a successful `--apply` it marks those records `shipped` in the store, and
 flushes the page cache for the domain. It passes the domain to `FlushDomain()`
 explicitly, because the engine's own path reads `$_SERVER['HTTP_HOST']`, which
 does not exist in a shell — see [PageCache.md](PageCache.md).
+
+#### `check_titles.php`
+
+~~~bash
+check_titles.php --site=revoltlib                  # every check, ten lines each
+check_titles.php --site=revoltlib --check=lost-letters,code-length --all
+check_titles.php --all-sites                       # counts only, every site
+~~~
+
+Read only: every query is a `SELECT`. It lists the entries whose title, list
+title or code looks wrong, each with why. A finding is a suspicion, and a
+person decides; a fix goes in as an import file.
+
+| Check | Names |
+|---|---|
+| `trailing-article` | "Hemp Report, The", with or without a bracket or a colon after it, and a title that ends in "the" or "an". List titles aren't read: there it is right |
+| `subtitle-in-title` | A colon, or a full stop between sentences, that should split the title. Titles whose subtitle is filled are counted, and listed with `--with-subtitle` |
+| `title-in-body` | A text whose first line or lines are its own title, with its subtitle or its "by" line or neither. A first sentence that starts with the title's words isn't one |
+| `numbered-chapter` | "Chapter 01". `audit_number_padding.php` plans the fix |
+| `curly-quotes` | Curly quote marks and apostrophes in list titles |
+| `empty-list-title` | List titles left blank |
+| `code-length` | Codes longer than `MaxEntryCodeLength()`, blank, or holding anything but small letters, digits and single hyphens between words. The site's first entry, whose code is the domain, is let by |
+| `author-in-title` | A title that holds its own author's name, or the part of it their list title files them under: "Kropotkin to Lenin" |
+| `lost-letters` | Letters an old character set conversion lost: "Le?n", or a title cut off at the letter, "Ricardo Flores Mag" |
+
+`MaxEntryCodeLength()` is in `clonefrom.php`, 80, and a site's own globals can
+override it. 80 is the most the code generator writes: 70, and a birth and
+death year. `--max-code-length=N` tries another. Nothing refuses a longer code.
+
+**`lost-letters` and real questions.** A question's "?" follows a word and
+stands before a space or the end, so a "?" anywhere else is reported. After a
+word it is reported only when the code has the letter: "Jos?" with `jose`. A
+title counts as cut short when its list title or its code goes on where it
+stops, or when a bracket never closes. A title whose list title and code were
+cut in the same place can't be seen here.
+
+`--published` leaves out unpublished entries. It exits 1 when something wanted
+couldn't be read, not when it finds anything.
 
 #### `apply_spellcheck_fixes.php`
 

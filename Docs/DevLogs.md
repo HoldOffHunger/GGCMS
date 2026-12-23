@@ -9,6 +9,13 @@ live installation rather than estimated.
 
 ## 2026, December 22
 
+- `check_titles.php` lists entries whose title, list title or code looks wrong,
+  with nine checks from Ben's notes. It found something nobody was looking for:
+  an old character set conversion took the accented letters out of 83 of
+  RevoltSource's titles, subtitles and list titles, and 9 of RevoltLib's. Some
+  became "?" and some took the rest of the name with them, so Magón is
+  "Ricardo Flores Mag" on both sites. The codes were made before the loss, or
+  by hand, and still spell most of them (J-261).
 - A plain address inside a link is no longer linked a second time.
   `HyperlinkizeText()` knew when it was inside a tag, but not when it was
   between `<a href>` and `</a>`, so a link whose words were an address got
