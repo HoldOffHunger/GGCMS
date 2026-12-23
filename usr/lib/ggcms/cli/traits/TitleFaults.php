@@ -30,16 +30,20 @@
 				is decoded once, as a browser does it, so "&amp;rsquo;" stays the
 				"&rsquo;" it shows.  A code is an address, and isn't decoded.
 
-				PHP's own decoder leaves two things a browser reads: a number with
-				no semicolon, and Windows' numbers for its quotes, "&#146;".
+				PHP's own decoder leaves three things a browser reads: a number with
+				no semicolon, Windows' numbers for its quotes, "&#146;", and HTML's
+				oldest names with no semicolon, "&nbsp", even run into a word.  Those
+				names are Latin-1's and a few for the markup itself.
 			*/
 
 		public function decodedText($args) {
-			$pattern = '/&(?:#(?:[xX]0*([0-9a-fA-F]{1,6})(?![0-9a-fA-F])|0*([0-9]{1,7})(?![0-9]));?|[a-zA-Z][a-zA-Z0-9]*;)/';
+			$pattern = '/&(?:#(?:[xX]0*([0-9a-fA-F]{1,6})(?![0-9a-fA-F])|0*([0-9]{1,7})(?![0-9]));?|([a-zA-Z][a-zA-Z0-9]*);?)/';
 
 			return preg_replace_callback($pattern, function($match) {
-				if(!isset($match[1])) {
-					return html_entity_decode($match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+				if(isset($match[3])) {
+					$decoded = html_entity_decode($match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+					return $decoded === $match[0] ? $this->withOldEntityDecoded(['name'=>$match[3]]) . substr($match[0], 1 + strlen($match[3])) : $decoded;
 				}
 
 				$number = $match[1] !== '' ? hexdec($match[1]) : (int)$match[2];
@@ -48,6 +52,31 @@
 					// Windows gave five of its numbers no character, and PHP makes those "?", which would pass for a lost letter.
 				return $number === 0 || $character === FALSE || ($character === '?' && $number !== 63) ? $match[0] : $character;
 			}, (string)$args['text']);
+		}
+
+			// "nbspLabor" is a space and "Labor"; a name that starts with none of the old ones keeps its "&".
+		public function withOldEntityDecoded($args) {
+			static $old = NULL;
+
+			if($old === NULL) {
+				$old = ['AMP'=>'&', 'LT'=>'<', 'GT'=>'>', 'QUOT'=>'"', 'COPY'=>'©', 'REG'=>'®'];
+
+				foreach(get_html_translation_table(HTML_ENTITIES, ENT_COMPAT | ENT_HTML401, 'UTF-8') as $character=>$entity) {
+					if(mb_ord($character, 'UTF-8') < 256) {
+						$old[substr($entity, 1, -1)] = $character;
+					}
+				}
+			}
+
+			for($length = strlen($args['name']); $length > 1; $length--) {
+				$start = substr($args['name'], 0, $length);
+
+				if(isset($old[$start])) {
+					return $old[$start] . substr($args['name'], $length);
+				}
+			}
+
+			return '&' . $args['name'];
 		}
 
 		public function storedText($args) {

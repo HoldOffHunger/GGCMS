@@ -377,6 +377,26 @@
 		public function testBrokenBytes() {
 			$this->assertCount(1, $this->lostLetters(['Title'=>"Le\xF3n Dario", 'ListTitle'=>'x', 'Code'=>'x']));
 		}
+
+			// A browser reads HTML's oldest entities without their semicolon, and only those
+		public function testEntitiesWithoutASemicolon() {
+			foreach(['&nbsp', '&nbsp&nbsp;', '&nbsp &#160', '&NBSP;'] as $blank) {
+				$this->assertSame($blank === '&NBSP;' ? [] : ['no list title'], $this->newSubject()->emptyListTitle(['entry'=>$this->entry(['ListTitle'=>$blank])]), $blank);
+			}
+
+			foreach([
+				'Caf&eacute'=>'Café',
+				'L&eacuteon'=>'Léon',
+				'Labor &amp Capital'=>'Labor & Capital',
+				'&frac12 &sup1 &sup'=>'½ ¹ &sup',
+				'&copy &COPY &lt &LT'=>'© © < <',
+				'&notit; &notin;'=>'¬it; ∉',
+				'&ampnbsp;'=>'&nbsp;',
+				'&ldquo &hearts &euro AT&T'=>'&ldquo &hearts &euro AT&T',
+			] as $text=>$shown) {
+				$this->assertSame($shown, $this->newSubject()->decodedText(['text'=>$text]), $text);
+			}
+		}
 	}
 
 ?>
