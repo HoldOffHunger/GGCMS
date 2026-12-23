@@ -165,14 +165,18 @@
 					return ($rank[0] <=> $rank[1]) ?: strnatcmp($left, $right);
 				});
 
+				$kept = $keys[0];
+				$enforcing = $args['present'][$kept]['unique'] ? $kept : NULL;
+
 				foreach(array_slice($keys, 1) as $key) {
-						// An invisible unique index still refuses a repeat, which the visible one kept doesn't
-					if($args['present'][$key]['unique'] && !$args['present'][$keys[0]]['unique']) {
+						// An invisible unique index still refuses a repeat, which the visible one kept doesn't, so one of those stays too
+					if($args['present'][$key]['unique'] && $enforcing === NULL) {
+						$enforcing = $key;
 						continue;
 					}
 
 						// Two unique indexes, or a primary key and a unique one, are still one too many
-					$duplicates[$key] = $args['present'][$keys[0]]['name'];
+					$duplicates[$key] = $args['present'][$args['present'][$key]['unique'] ? $enforcing : $kept]['name'];
 				}
 			}
 

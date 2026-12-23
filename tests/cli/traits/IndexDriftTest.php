@@ -198,6 +198,22 @@
 				'reference'=>[],
 				'present'=>[['name'=>'Again', 'columns'=>['Code'], 'non_unique'=>0, 'change'=>$invisible], $working],
 			]));
+
+				// But one that refuses repeats is enough, and an invisible index that does neither is always too many
+			$this->assertEquals([
+				'U2'=>'duplicate -- UNIQUE BTREE (Code) INVISIBLE, the same as U1',
+				'U3'=>'duplicate -- UNIQUE BTREE (Code) INVISIBLE, the same as U1',
+				'Plain'=>'duplicate -- BTREE (Code) INVISIBLE, the same as Zed',
+			], $this->problems([
+				'reference'=>[],
+				'present'=>[
+					['name'=>'U3', 'columns'=>['Code'], 'non_unique'=>0, 'change'=>$invisible],
+					['name'=>'Plain', 'columns'=>['Code'], 'change'=>$invisible],
+					['name'=>'U2', 'columns'=>['Code'], 'non_unique'=>0, 'change'=>$invisible],
+					$working,
+					['name'=>'U1', 'columns'=>['Code'], 'non_unique'=>0, 'change'=>$invisible],
+				],
+			]));
 		}
 
 		public function testIndexProblemsReportsADuplicateOnce() {
