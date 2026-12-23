@@ -64,7 +64,7 @@
 	$domain = $database . '.com';
 	$site = GGCMS_DATA_DIR . 'tests/ImageFileChecker/' . $domain;
 
-	$jpeg = "\xFF\xD8\xFF\xDA\0\x08123456pixels\xFF\xD9";
+	$jpeg = "\xFF\xD8\xFF\xC0\0\x0B\x08\0\1\0\1\1\1\x11\0\xFF\xDA\0\x08123456pixels\xFF\xD9";
 	$frame = ',' . "\0\0\0\0\1\0\1\0\0\2\2aa\0";
 	$gif = "GIF89a\1\0\1\0\0\0\0";
 	$accented = "3-Gor\u{2019}kii-\u{041C}.JPG";
@@ -82,7 +82,8 @@
 		'www/image/a/b/5-moving.jpg'=>'',
 		'www/image/a/b/no-extension'=>$jpeg,
 		'www/image/a/b/drawing.svg'=>'<svg/>',
-		'www/image/a/b/really-webp.jpg'=>'RIFF' . pack('V', 8) . 'WEBP....',
+		'www/image/a/b/really-webp.jpg'=>'RIFF' . pack('V', 24) . 'WEBPVP8 ' . pack('V', 12) . 'twelve bytes',
+		'www/image/a/b/hollow.png'=>"\x89PNG\r\n\x1A\n" . hex2bin('0000000049454e44ae426082'),
 		'www/elsewhere/empty.txt'=>'',
 		'www/elsewhere/notes.txt'=>'words, and not in the image folder',
 	];
@@ -124,15 +125,16 @@
 		}
 
 		expectLines($output, [
-			'zero-bytes    3 empty of 15 files',
+			'zero-bytes    3 empty of 16 files',
 			"www/elsewhere/empty.txt\t0 B\tno row names it",
-			'not-an-image  1 not an image, 1 cut short, of 11 files',
+			'not-an-image  1 not an image, 2 cut short, of 12 files',
+			"png cut short\twww/image/a/b/hollow.png",
 			"holds text/plain\twww/image/a/b/2-text.jpg",
 			"jpeg cut short\twww/image/a/b/2-cut.jpg",
 			'gifs          2 GIF files: 1 animated (1 with every frame the same), 1 with no JPEG beside them (1 pictures)',
 			"animated, 2 frames, all the same\twww/image/a/b/5-moving.GIF",
 			"no JPEG\twww/image/a/b/5-moving.GIF",
-			'by-type       jpeg 6, gif 2, not an image 1, svg 1, webp 1; 2 named as another type',
+			'by-type       jpeg 6, gif 2, not an image 1, svg 1, png 1, webp 1; 2 named as another type',
 			"holds jpeg\twww/image/a/b/no-extension",
 			"holds webp\twww/image/a/b/really-webp.jpg",
 			'undescribed   2 of 5 images: 2 no title, 1 no description, 2 on an untagged entry, 1 all three',
@@ -146,7 +148,7 @@
 		}
 
 		$db->query("UPDATE Image SET FileName = 'really-webp.jpg' WHERE id IN (10, 11)");
-		expectLines(runFixture($domain, [$domain, '--check=by-type'])[1], ["holds webp\twww/image/a/b/really-webp.jpg\t16 B\tentry 1, 2"], ['zero-bytes', 'undescribed']);
+		expectLines(runFixture($domain, [$domain, '--check=by-type'])[1], ["holds webp\twww/image/a/b/really-webp.jpg\t32 B\tentry 1, 2"], ['zero-bytes', 'undescribed']);
 
 		expectLines(runFixture($domain, ['--missing=description', '--check=undescribed', $domain])[1], ['image 12'], ['image 11', 'gifs']);
 		expectLines(runFixture($domain, [$domain, '--check=zero-bytes', '--limit=1'])[1], ['Showing 1 of 3; --all for the rest.']);
@@ -154,7 +156,7 @@
 
 			// Every site: counts and no lists; the site that can't be read fails the run without stopping it.
 		[$passed, $output] = runFixture($domain, ['--all-sites']);
-		expectLines($output, [$domain, '3 empty of 15 files', 'nofixturedatabase.invalid', 'Database not read', 'No files here'], ['2-cut.jpg']);
+		expectLines($output, [$domain, '3 empty of 16 files', 'nofixturedatabase.invalid', 'Database not read', 'No files here'], ['2-cut.jpg']);
 
 		if($passed !== FALSE) {
 			throw new RuntimeException('A site that could not be read did not fail the run.');

@@ -30,11 +30,27 @@
 			$thumbnail = "\xFF\xD8\xFF\xDAthumb\xFF\xD9";
 
 			return "\xFF\xD8\xFF\xE1" . pack('n', strlen($thumbnail) + 2) . $thumbnail
+				. $this->jpegFrame()
 				. "\xFF\xDA" . pack('n', 8) . '123456' . str_repeat("pixels\xFF\x00", 40) . "\xFF\xD9";
 		}
 
+			// A frame header: eight bits, one pixel each way, one component.
+		public function jpegFrame() {
+			return "\xFF\xC0" . pack('n', 11) . "\x08\0\1\0\1\1\1\x11\0";
+		}
+
 		public function pngChunk($args) {
-			return pack('N', strlen($args['data'])) . $args['type'] . $args['data'] . '....';
+			return pack('N', strlen($args['data'])) . $args['type'] . $args['data'] . pack('N', crc32($args['type'] . $args['data']));
+		}
+
+		public function webp($args) {
+			$body = 'WEBP';
+
+			foreach($args['chunks'] as $chunk) {
+				$body .= $chunk[0] . pack('V', strlen($chunk[1])) . $chunk[1] . (strlen($chunk[1]) % 2 ? "\0" : '');
+			}
+
+			return 'RIFF' . pack('V', strlen($body)) . $body;
 		}
 
 		public function png() {
@@ -120,7 +136,7 @@
 			$across = substr($jpeg, 0, $picture_start) . str_repeat('p', 1048575) . "\xFF\xD9" . str_repeat('v', 200000);
 			$this->assertTrue($this->inspect(['bytes'=>$across])['whole']);
 
-			$webp = 'RIFF' . pack('V', 24) . 'WEBP' . str_repeat('w', 20);
+			$webp = $this->webp(['chunks'=>[['VP8 ', str_repeat('w', 20)]]]);
 			$this->assertTrue($this->inspect(['bytes'=>$webp])['whole']);
 			$this->assertFalse($this->inspect(['bytes'=>substr($webp, 0, -1)])['whole']);
 
@@ -143,6 +159,77 @@
 			$this->assertFalse($this->newSubject()->inspectImageFile([
 				'path'=>$this->emptyScratchDirectory() . '/absent.jpg', 'size'=>5, 'ending'=>TRUE,
 			]));
+		}
+
+			// An opening and an ending with no picture between them, or a chain that isn't one.
+		public function testInspectImageFileWantsAPicture() {
+			$signature = "\x89PNG\r\n\x1A\n";
+			$header = $this->pngChunk(['type'=>'IHDR', 'data'=>pack('NN', 1, 1) . "\x08\0\0\0\0"]);
+			$text = $this->pngChunk(['type'=>'tEXt', 'data'=>'Title']);
+			$data = $this->pngChunk(['type'=>'IDAT', 'data'=>'pixels']);
+			$no_data = $this->pngChunk(['type'=>'IDAT', 'data'=>'']);
+			$end = $this->pngChunk(['type'=>'IEND', 'data'=>'']);
+
+			$scan = "\xFF\xDA" . pack('n', 8) . '123456';
+			$frame = $this->jpegFrame();
+			$tables = "\xFF\xC4" . pack('n', 5) . 'abc';
+
+			$vp8 = ['VP8 ', str_repeat('w', 20)];
+			$extended = ['VP8X', str_repeat('x', 10)];
+			$animated = ['ANMF', str_repeat('a', 16) . 'VP8 ' . pack('V', 12) . str_repeat('w', 12)];
+
+			$cases = [
+				'png, a signature and an end'=>["\x89PNG\r\n\x1A\n" . hex2bin('0000000049454e44ae426082'), FALSE],
+				'png, no picture data'=>[$signature . $header . $text . $end, FALSE],
+				'png, empty picture data'=>[$signature . $header . $no_data . $end, FALSE],
+				'png, no header'=>[$signature . $data . $end, FALSE],
+				'png, header not first'=>[$signature . $text . $header . $data . $end, FALSE],
+				'png, header of another length'=>[$signature . $this->pngChunk(['type'=>'IHDR', 'data'=>pack('NN', 1, 1)]) . $data . $end, FALSE],
+				'png, no width'=>[$signature . $this->pngChunk(['type'=>'IHDR', 'data'=>pack('NN', 0, 1) . "\x08\0\0\0\0"]) . $data . $end, FALSE],
+				'png, an end with something in it'=>[$signature . $header . $data . $this->pngChunk(['type'=>'IEND', 'data'=>'more']), FALSE],
+				'png, an end with the wrong checksum'=>[$signature . $header . $data . substr($end, 0, -4) . '....', FALSE],
+				'png, an end cut in its checksum'=>[$signature . $header . $data . substr($end, 0, -1), FALSE],
+				'png, padded with zeros'=>[$signature . $header . $data . str_repeat("\0", 5000) . $end, FALSE],
+				'png, whole'=>[$signature . $header . $text . $no_data . $data . $data . $end, TRUE],
+				'png, whole, bytes after it'=>[$signature . $header . $data . $end . 'saved by a camera', TRUE],
+
+				'jpeg, a signature and an end'=>["\xFF\xD8\xFF\xD9", FALSE],
+				'jpeg, no scan'=>["\xFF\xD8" . $frame . "\xFF\xD9", FALSE],
+				'jpeg, no frame'=>["\xFF\xD8" . $scan . "pixels\xFF\xD9", FALSE],
+				'jpeg, tables and no frame'=>["\xFF\xD8" . $tables . $scan . "pixels\xFF\xD9", FALSE],
+				'jpeg, a frame of no width'=>["\xFF\xD8" . substr_replace($frame, "\0\0", 7, 2) . $scan . "pixels\xFF\xD9", FALSE],
+				'jpeg, an empty scan'=>["\xFF\xD8" . $frame . $scan . "\xFF\xD9", FALSE],
+				'jpeg, stray bytes and an end'=>["\xFF\xD8\xFF\xE0\0\2stray\xFF\xD9", FALSE],
+				'jpeg, zeros and an end'=>["\xFF\xD8\xFF\xE0\0\2" . str_repeat("\0", 300000) . "\xFF\xD9", FALSE],
+				'jpeg, whole'=>["\xFF\xD8" . $frame . $scan . "pixels\xFF\xD9", TRUE],
+				'jpeg, whole, progressive'=>["\xFF\xD8" . substr_replace($frame, "\xC2", 1, 1) . $scan . 'pixels' . $tables . $scan . "pixels\xFF\xD9", TRUE],
+				'jpeg, whole, stray bytes between headers'=>["\xFF\xD8\xFF\xE0\0\2" . str_repeat('s', 9000) . "\xFF\0" . $frame . $scan . "pixels\xFF\xD9", TRUE],
+
+				'gif, a frame with nothing in it'=>["GIF89a\1\0\1\0\0\0\0,\0\0\0\0\1\0\1\0\0\2\0;", FALSE],
+				'gif, an empty frame and a real one'=>["GIF89a\1\0\1\0\0\0\0,\0\0\0\0\1\0\1\0\0\2\0,\0\0\0\0\1\0\1\0\0\2\2aa\0;", TRUE],
+
+				'webp, a header alone'=>[$this->webp(['chunks'=>[]]), FALSE],
+				'webp, an empty picture'=>[$this->webp(['chunks'=>[['VP8 ', '']]]), FALSE],
+				'webp, a picture\'s own header alone'=>[$this->webp(['chunks'=>[['VP8L', '/1234']]]), FALSE],
+				'webp, extended, no picture'=>[$this->webp(['chunks'=>[$extended, ['EXIF', 'camera']]]), FALSE],
+				'webp, a picture longer than the file says'=>['RIFF' . pack('V', 32) . 'WEBPVP8 ' . pack('V', 900) . str_repeat('w', 20), FALSE],
+				'webp, a picture after the end the file gives'=>[$this->webp(['chunks'=>[]]) . 'VP8 ' . pack('V', 20) . str_repeat('w', 20), FALSE],
+				'webp, whole, lossy'=>[$this->webp(['chunks'=>[$vp8]]), TRUE],
+				'webp, whole, lossless'=>[$this->webp(['chunks'=>[['VP8L', '/12345']]]), TRUE],
+				'webp, whole, after an odd-length profile'=>[$this->webp(['chunks'=>[$extended, ['ICCP', 'odd'], $vp8]]), TRUE],
+				'webp, whole, animated'=>[$this->webp(['chunks'=>[$extended, ['ANIM', 'loops!'], $animated]]), TRUE],
+			];
+
+			$whole = [];
+
+			foreach($cases as $name=>$case) {
+				$inspected = $this->inspect(['bytes'=>$case[0]]);
+
+				$this->assertSame(strtok($name, ','), $inspected['kind'], $name);
+				$whole[$name] = $inspected['whole'];
+			}
+
+			$this->assertSame(array_map(function($case) { return $case[1]; }, $cases), $whole);
 		}
 
 		public function testWalkGIF() {

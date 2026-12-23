@@ -7,7 +7,9 @@
 		first few kilobytes and never from the extension.  Where a format also
 		says where it ends, the ending is checked too, by walking from block to
 		block and seeking over what lies between: a picture cut short by an
-		interrupted upload has a perfect opening and no end.
+		interrupted upload has a perfect opening and no end.  An opening and an
+		ending with no picture between them isn't whole either, so each walk
+		also asks for the format's header and for picture data of some length.
 
 		Nothing here decodes a pixel, and nothing here writes.  A file whose
 		structure is whole and whose pixels are scrambled passes; for that, ask
@@ -112,11 +114,11 @@
 		}
 
 			// inspectImageFile()
-			// Tests: ImageContentsTest::testInspectImageFile()
+			// Tests: ImageContentsTest::testInspectImageFile(), ImageContentsTest::testInspectImageFileWantsAPicture()
 			// Test file: tests/cli/traits/ImageContentsTest.php
 			/*
-				One file's kind, whether its ending is there, and for a GIF its
-				frames.  whole is NULL where the format's ending isn't checked.
+				One file's kind, whether its picture and its ending are there,
+				and for a GIF its frames.  whole is NULL where the format's ending isn't checked.
 				Returns FALSE for a file that can't be read, which is a
 				different thing from a file that isn't an image.
 
@@ -158,7 +160,7 @@
 			} else if($args['ending'] && $kind === 'png') {
 				$inspected['whole'] = $this->isWholePNG(['handle'=>$handle, 'size'=>$size]);
 			} else if($args['ending'] && $kind === 'webp') {
-				$inspected['whole'] = unpack('V', $head, 4)[1] + 8 <= $size;
+				$inspected['whole'] = $this->isWholeWebP(['handle'=>$handle, 'size'=>$size]);
 			}
 
 			fclose($handle);
@@ -173,7 +175,8 @@
 				A JPEG's headers are length-prefixed, so they are stepped over
 				until the picture data begins.  The end marker is only looked
 				for after that point, because a camera's embedded thumbnail is
-				a whole JPEG with an end marker of its own.
+				a whole JPEG with an end marker of its own.  A frame header,
+				which gives the picture its size, has to come before the data.
 
 				It is nearly always in the last few bytes.  Phones append video
 				and maps after it, though, so a file without one in its last
@@ -185,6 +188,7 @@
 			$size = $args['size'];
 
 			$offset = 2;
+			$framed = FALSE;
 
 			while(TRUE) {
 				fseek($handle, $offset);
@@ -194,12 +198,18 @@
 					return FALSE;
 				}
 
-				if($marker[0] !== "\xFF") {
-						// Stray bytes between headers; decoders skip them.
-					break;
-				}
-
 				$code = ord($marker[1]);
+
+				if($marker[0] !== "\xFF" || $code === 0x00) {
+						// Stray bytes between headers; decoders skip them.
+					$offset = $this->nextJPEGMarker(['handle'=>$handle, 'offset'=>$offset + 1]);
+
+					if($offset === FALSE) {
+						return FALSE;
+					}
+
+					continue;
+				}
 
 				if($code === 0xFF) {
 					$offset++;
@@ -217,11 +227,23 @@
 					continue;
 				}
 
+				if($code >= 0xC0 && $code <= 0xCF && !in_array($code, [0xC4, 0xC8, 0xCC], TRUE)) {
+						// Precision, height, width, components.  A height of 0 is allowed: it may be given after the scan.
+					$frame = (string)fread($handle, 6);
+					$framed = strlen($frame) === 6 && unpack('n', $frame, 3)[1] > 0 && $frame[5] !== "\0";
+				}
+
 				$offset += 2 + unpack('n', $marker, 2)[1];
 
 				if($code === 0xDA) {
 					break;
 				}
+			}
+
+			fseek($handle, $offset);
+
+			if(!$framed || fread($handle, 2) === "\xFF\xD9") {
+				return FALSE;
 			}
 
 			$tail = max($offset, $size - 65536);
@@ -249,14 +271,106 @@
 			return FALSE;
 		}
 
-			// A PNG is a chain of length-prefixed chunks that ends with IEND.
+			// The offset of the next 0xFF, or FALSE when there are none left.
+		public function nextJPEGMarker($args) {
+			$handle = $args['handle'];
+			$offset = $args['offset'];
+
+			fseek($handle, $offset);
+
+			while(($bytes = (string)fread($handle, 65536)) !== '') {
+				$found = strpos($bytes, "\xFF");
+
+				if($found !== FALSE) {
+					return $offset + $found;
+				}
+
+				$offset += strlen($bytes);
+			}
+
+			return FALSE;
+		}
+
+			/*
+				A PNG is a chain of length-prefixed chunks: IHDR first, IDAT
+				holding the picture, and IEND, which is empty and so always the
+				same twelve bytes.  Bytes after IEND are let be, as decoders do
+				and as a JPEG's are above.
+			*/
+
 		public function isWholePNG($args) {
 			$handle = $args['handle'];
 			$size = $args['size'];
 
-			$offset = 8;
+			fseek($handle, 8);
+			$header = (string)fread($handle, 16);
+
+			if(strlen($header) < 16 || !str_starts_with($header, "\0\0\0\x0DIHDR")) {
+				return FALSE;
+			}
+
+			$dimensions = unpack('Nwidth/Nheight', $header, 8);
+
+			if(!$dimensions['width'] || !$dimensions['height']) {
+				return FALSE;
+			}
+
+			$offset = 8 + 12 + 13;
+			$pictured = FALSE;
 
 			while($offset + 12 <= $size) {
+				fseek($handle, $offset);
+				$chunk = (string)fread($handle, 12);
+
+				if(strlen($chunk) < 12) {
+					return FALSE;
+				}
+
+				$type = substr($chunk, 4, 4);
+				$length = unpack('N', $chunk)[1];
+
+				if($type === 'IEND') {
+					return $pictured && $chunk === "\0\0\0\0IEND\xAE\x42\x60\x82";
+				}
+
+				if(!ctype_alpha($type)) {
+						// Not a chunk: an upload that reserved the space and never filled it.
+					return FALSE;
+				}
+
+				if($type === 'IDAT' && $length > 0) {
+					$pictured = TRUE;
+				}
+
+				$offset += 12 + $length;
+			}
+
+			return FALSE;
+		}
+
+			/*
+				A WebP says how long it is, then holds a chain of chunks padded
+				to an even length.  One must be a picture, or a frame of an
+				animation, that is longer than its own header and lies inside
+				the length the file gives.
+			*/
+
+		public function isWholeWebP($args) {
+			$handle = $args['handle'];
+			$size = $args['size'];
+
+			$header_bytes = ['VP8 '=>10, 'VP8L'=>5, 'ANMF'=>16 + 8];
+
+			fseek($handle, 4);
+			$end = 8 + unpack('V', (string)fread($handle, 4))[1];
+
+			if($end > $size) {
+				return FALSE;
+			}
+
+			$offset = 12;
+
+			while($offset + 8 <= $end) {
 				fseek($handle, $offset);
 				$chunk = (string)fread($handle, 8);
 
@@ -264,11 +378,18 @@
 					return FALSE;
 				}
 
-				if(substr($chunk, 4) === 'IEND') {
+				$type = substr($chunk, 0, 4);
+				$length = unpack('V', $chunk, 4)[1];
+
+				if($offset + 8 + $length > $end) {
+					return FALSE;
+				}
+
+				if($length > ($header_bytes[$type] ?? INF)) {
 					return TRUE;
 				}
 
-				$offset += 12 + unpack('N', $chunk)[1];
+				$offset += 8 + $length + $length % 2;
 			}
 
 			return FALSE;
@@ -288,7 +409,8 @@
 				Some encoders leave off the final semicolon and every browser
 				forgives it, so a file that stops cleanly between blocks is
 				whole.  One that stops inside a block, or trails off into bytes
-				that aren't blocks, is not.
+				that aren't blocks, is not.  Nor is one whose every frame is
+				empty.
 			*/
 
 		public function walkGIF($args) {
@@ -296,6 +418,7 @@
 
 			$frames = 0;
 			$read = 0;
+			$pictured = FALSE;
 			$pictures = [];
 
 			$result = function($whole) use(&$frames, &$read, &$pictures) {
@@ -321,11 +444,11 @@
 				$introducer = (string)fread($handle, 1);
 
 				if($introducer === '') {
-					return $result($frames > 0 && !$stray);
+					return $result($pictured && !$stray);
 				}
 
 				if($introducer === ';') {
-					return $result($frames > 0);
+					return $result($pictured);
 				}
 
 				if($introducer === "\0") {
@@ -367,6 +490,7 @@
 				}
 
 				$read++;
+				$pictured = $pictured || $picture !== md5('');
 				$pictures[md5($descriptor . $opening . $picture)] = TRUE;
 			}
 		}

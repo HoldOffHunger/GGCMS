@@ -1561,8 +1561,9 @@ How each one decides:
 
 * **The type comes from the contents**, never the extension: the first 4 KB of
   each file (64 KB for a file that opens with a tag, as an SVG does).
-* **Cut short** means the format's own ending is missing. JPEG, PNG, GIF and
-  WebP are checked, by stepping from block to block without decoding. A picture
+* **Cut short** means the format's own ending is missing, or there is no
+  picture before it: a PNG of a signature and an end marker, say. JPEG, PNG, GIF
+  and WebP are checked, by stepping from block to block without decoding. A picture
   with a whole structure and scrambled pixels passes; `scan_images.php
   --check=dimensions` asks ImageMagick instead. The ending of a BMP, TIFF, ICO,
   AVIF, HEIC or SVG isn't checked.
