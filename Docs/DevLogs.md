@@ -16,8 +16,8 @@ live installation rather than estimated.
   of a text on one page, after a work's chapters, and on its last chapter,
   which shows its own or else the work's. Other chapters show none, and with
   nothing to recommend nothing is printed. A card says "by" only for a person
-  credited as the author, never an editor or a translator. No site has any
-  yet (J-46).
+  credited as the author, or as the artist where there is no author, never
+  an editor or a translator. No site has any yet (J-46).
 - Every reader of `Association` now says which rows it wants. All of them took
   whatever an entry had, and the first for its author, so a recommendation
   would have been shown as one. `AssociationTypes` has the rule: a credit is

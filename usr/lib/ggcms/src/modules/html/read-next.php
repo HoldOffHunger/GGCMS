@@ -142,24 +142,37 @@
 			// Test file: tests/src/modules/html/ReadNextTest.php
 			/*
 				The first person credited as its Author, as the entry's own page
-				picks one (entry-record.php), or '' when nobody is.  Its editor,
-				its translator or its artist is not its author, and is not named.
+				picks one (entry-record.php), or else its first Artist, who made
+				a song or a picture that has no author.  '' when nobody is: an
+				editor or a translator is neither, and is not named.
 			*/
 
 		public function AuthorName($args) {
+			$artist = '';
+
 			foreach((array)($args['entry']['association'] ?? []) as $association) {
-				if(($association['Type'] ?? '') !== 'Role' || ($association['SubType'] ?? '') !== 'Author') {
+				$credit = $association['SubType'] ?? '';
+
+				if(($association['Type'] ?? '') !== 'Role' || !in_array($credit, ['Author', 'Artist'], TRUE)) {
 					continue;
 				}
 
 				$name = $this->CleanTitle(['title'=>$association['entry']['Title'] ?? '']);
 
-				if(preg_match('/[^\p{Z}\p{C}]/u', $name)) {		# something to see: "0" is a name, a no-break space is not
+				if(!preg_match('/[^\p{Z}\p{C}]/u', $name)) {		# nothing to see: a no-break space is no name, "0" is
+					continue;
+				}
+
+				if($credit === 'Author') {
 					return $name;
+				}
+
+				if($artist === '') {
+					$artist = $name;
 				}
 			}
 
-			return '';
+			return $artist;
 		}
 
 			// EntryURL()

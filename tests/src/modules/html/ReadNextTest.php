@@ -143,9 +143,14 @@
 			$this->assertSame('B', $module->AuthorName(['entry'=>['association'=>[$name('Role', 'Author', 'B'), $name('Role', 'Author', 'C')]]]), 'the first of two authors');
 
 				// Lola's case (R-46.1): "Across the North Sea" on RevoltLib has an editor and no author.  Nobody else is ever called the author.
-			foreach([['Role', 'Editor'], ['Role', 'Translator'], ['Role', 'Artist'], ['Role', 'Preface Author'], ['Role', ''], ['Role', NULL], ['', 'Author'], ['Writing', 'Author'], [NULL, NULL]] as $credit) {
+			foreach([['Role', 'Editor'], ['Role', 'Translator'], ['Role', 'Preface Author'], ['Role', ''], ['Role', NULL], ['', 'Author'], ['Writing', 'Author'], [NULL, NULL]] as $credit) {
 				$this->assertSame('', $module->AuthorName(['entry'=>['association'=>[$name($credit[0], $credit[1], 'Charlotte Wilson')]]]), json_encode($credit) . ' is not an author credit');
 			}
+
+				// A song's artist made it, and is credited so on Y'all Hearing This; a book's illustrator gives way to its author
+			$this->assertSame('A', $module->AuthorName(['entry'=>['association'=>[$name('Role', 'Editor', 'E'), $name('Role', 'Artist', 'A'), $name('Role', 'Artist', 'C')]]]));
+			$this->assertSame('B', $module->AuthorName(['entry'=>['association'=>[$name('Role', 'Artist', 'A'), $name('Role', 'Author', 'B')]]]));
+			$this->assertSame('', $module->AuthorName(['entry'=>['association'=>[$name('', 'Artist', 'A'), $name('Role', 'Artist', "\u{A0}")]]]));
 
 				// "0" is a name like any other; one with nothing to see in it is not
 			$this->assertSame('0', $module->AuthorName(['entry'=>['association'=>[$name('Role', 'Author', '0'), $name('Role', 'Author', 'B')]]]));
