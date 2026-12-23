@@ -1104,8 +1104,8 @@ the field must still have; `CurrentBlank_<header>` of `Y` guards it as still
 empty. On a row adding a new child record (no `Description_id`), a
 `CurrentBlank_` guard skips the row if the entry already has a record of
 that kind with the field filled, so a description is never added beside one
-already there, nor beside one an earlier row of the same file adds or
-fills (that is an error); a `Current_` guard with a value is an error there,
+already there, nor beside one any other row of the same file adds or
+fills (that is an error, whichever row carries the guard); a `Current_` guard with a value is an error there,
 since a new record has no current value. A header nobody knows refuses the whole
 file, by name.
 

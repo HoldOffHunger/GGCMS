@@ -18,7 +18,8 @@ live installation rather than estimated.
   second one (J-829).
 - A second guarded Description in the same entry's rows, or one beside a row
   filling that entry's blank description, is now an error for the whole
-  entry rather than two descriptions (J-829, Lola's retest).
+  entry rather than two descriptions, whichever row carries the guard and
+  whichever comes first (J-829, Lola's retests).
 
 ## 2026, December 19
 

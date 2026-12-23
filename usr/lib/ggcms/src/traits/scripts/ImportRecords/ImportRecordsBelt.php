@@ -760,6 +760,7 @@
 			$results = [];
 			$changed = FALSE;
 			$new_records = [];
+			$blank_guards = [];
 			$removed = [];
 			$exact_text = [];
 
@@ -870,6 +871,9 @@
 							//  records of this kind has the field filled: a description is never added beside one already there. Until
 							//  21 Dec 2026 a new record's guards were never read, and the guard made for filling blanks let a second through.
 
+						$position = isset($new_records[$variable_name]) ? count($new_records[$variable_name]) : 0;
+						$guards = [];
+
 						foreach($record['guards'] as $parameter => $expected) {
 							$field = $this->ImportFieldName(['variablename'=>$variable_name, 'parameter'=>$parameter]);
 
@@ -885,20 +889,7 @@
 								}
 							}
 
-								//  The file's own earlier rows count too (R-829.1): a second guarded description in one entry's group, or a row
-								//  that fills one of its records, would leave two, so the file contradicts itself and nothing in the group lands.
-
-							foreach(isset($new_records[$variable_name]) ? $new_records[$variable_name] : [] as $pending) {
-								if(isset($pending['fields'][$parameter]) && trim((string)$pending['fields'][$parameter]) !== '') {
-									return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Error', 'detail'=>'This file adds more than one ' . $formal . ' with ' . $field . ' to Entry ' . $group['entryid'] . ', and CurrentBlank_' . $formal . '_' . $field . ' asks that it has none.']);
-								}
-							}
-
-							foreach(isset($post[$parameter]) && is_array($post[$parameter]) ? $post[$parameter] : [] as $index => $value) {
-								if(isset($records[$variable_name][$index]) && empty($removed[$variable_name][$index]) && trim((string)$value) !== '') {
-									return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Error', 'detail'=>'This file fills ' . $formal . ' ' . $records[$variable_name][$index]['id'] . ' ' . $field . ' on Entry ' . $group['entryid'] . ' and adds another, but CurrentBlank_' . $formal . '_' . $field . ' asks that it has none.']);
-								}
-							}
+							$guards[] = ['variablename'=>$variable_name, 'parameter'=>$parameter, 'position'=>$position];
 						}
 
 						if($this->ImportRecordAlreadyThere(['records'=>$records[$variable_name], 'record'=>$record, 'variablename'=>$variable_name])) {
@@ -907,6 +898,7 @@
 						}
 
 						$new_records[$variable_name][] = $record;
+						$blank_guards = array_merge($blank_guards, $guards);
 						$touched[$formal] = TRUE;
 						$changed = TRUE;
 
@@ -923,6 +915,29 @@
 				}
 
 				$results[$row_index] = ['outcome'=>$outcome, 'details'=>$details, 'entryid'=>$group['entryid']];
+			}
+
+				//  The file's own rows count too (R-829.1), read once they are all known, so neither their order nor which of them
+				//  carries the guard matters. A guarded new record beside another one, or beside a blank one the file fills, would
+				//  leave two: the file contradicts itself, and nothing in the group lands.
+
+			foreach($blank_guards as $guard) {
+				$variable_name = $guard['variablename'];
+				$parameter = $guard['parameter'];
+				$formal = $this->RecordQueryDefinitions()[$variable_name]['formal'];
+				$field = $this->ImportFieldName(['variablename'=>$variable_name, 'parameter'=>$parameter]);
+
+				foreach(isset($new_records[$variable_name]) ? $new_records[$variable_name] : [] as $position => $pending) {
+					if($position !== $guard['position'] && isset($pending['fields'][$parameter]) && trim((string)$pending['fields'][$parameter]) !== '') {
+						return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Error', 'detail'=>'This file adds more than one ' . $formal . ' with ' . $field . ' to Entry ' . $group['entryid'] . ', and CurrentBlank_' . $formal . '_' . $field . ' asks that it has none.']);
+					}
+				}
+
+				foreach(isset($post[$parameter]) && is_array($post[$parameter]) ? $post[$parameter] : [] as $index => $value) {
+					if(isset($records[$variable_name][$index]) && empty($removed[$variable_name][$index]) && trim((string)$value) !== '') {
+						return $this->ImportGroupError(['group'=>$group, 'outcome'=>'Error', 'detail'=>'This file fills ' . $formal . ' ' . $records[$variable_name][$index]['id'] . ' ' . $field . ' on Entry ' . $group['entryid'] . ' and adds another, but CurrentBlank_' . $formal . '_' . $field . ' asks that it has none.']);
+					}
+				}
 			}
 
 				//  Removals last, from the end, so the positions above stayed true while they were used.

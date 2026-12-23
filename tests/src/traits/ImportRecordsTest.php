@@ -178,6 +178,33 @@
 			$this->assertCount(1, $result['newrecords']['description']);
 		}
 
+			// R-829.1: whichever row carries the guard, and whichever comes first
+		public function testABlankGuardOnANewRecordCountsEveryRowOfTheEntry() {
+			$subject = $this->subject();
+			$headers = ['Entry_id', 'Description_id', 'Delete', 'CurrentBlank_Description_Description', 'Description_Description', 'Description_Source'];
+			$blank = [['id'=>'5', 'Description'=>'', 'Source'=>'']];
+			$cases = [
+				'guarded, then plain'=>[[], [['12', '', '', 'Y', 'First', ''], ['12', '', '', '', 'Second', '']], 'Error'],
+				'plain, then guarded'=>[[], [['12', '', '', '', 'First', ''], ['12', '', '', 'Y', 'Second', '']], 'Error'],
+				'guarded between plain ones'=>[[], [['12', '', '', '', 'First', ''], ['12', '', '', 'Y', 'Second', ''], ['12', '', '', '', 'Third', '']], 'Error'],
+				'guarded, then a blank one filled'=>[$blank, [['12', '', '', 'Y', 'Added', ''], ['12', '5', '', '', 'Filled', '']], 'Error'],
+				'a blank one filled, then guarded'=>[$blank, [['12', '5', '', '', 'Filled', ''], ['12', '', '', 'Y', 'Added', '']], 'Error'],
+				'guarded, then a blank one deleted'=>[$blank, [['12', '', '', 'Y', 'Added', ''], ['12', '5', 'Y', '', '', '']], 'New record'],
+				'guarded, then one without the field'=>[[], [['12', '', '', 'Y', 'Added', ''], ['12', '', '', '', '', 'A book']], 'New record'],
+				'two plain ones'=>[[], [['12', '', '', '', 'First', ''], ['12', '', '', '', 'Second', '']], 'New record'],
+			];
+
+			foreach($cases as $name => [$descriptions, $lines, $outcome]) {
+				$rows = $this->rows($subject, 'Entry', $headers, $lines);
+				$this->assertSame([], array_merge(...array_column($rows, 'errors')), $name);
+				$group = ['entryid'=>'12', 'rows'=>array_keys($lines), 'entryguards'=>[]];
+				$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>$descriptions]];
+				$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+				$this->assertSame($outcome, $result['rows'][0]['outcome'], $name);
+				$this->assertSame($outcome === 'Error', !empty($result['error']), $name);
+			}
+		}
+
 		public function testCurrentGuardsFollowTheFilesWhitespaceRules() {
 			$subject = $this->subject();
 			$headers = ['Entry_id', 'Current_Entry_Title', 'TextBody_id', 'Current_TextBody_Text', 'TextBody_Text'];
