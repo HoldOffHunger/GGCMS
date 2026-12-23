@@ -149,6 +149,9 @@
 				$this->rendered(fn() => $after->DisplayEventText(['eventdate'=>$eventdate, 'url'=>'anarchy/view.php']))
 			);
 
+			$zero = ['author'=>['Title'=>'Zero', 'Code'=>'0']] + $eventdate;
+			$this->assertStringContainsString(', by <a href="/people/0/view.php">Zero</a>.', $this->rendered(fn() => $after->DisplayEventText(['eventdate'=>$zero, 'url'=>'anarchy/view.php'])));
+
 			unset($eventdate['author']);
 			$this->assertSame(
 				'<a class="timeline-text" href="anarchy/view.php">Publication of Anarchy.</a>',

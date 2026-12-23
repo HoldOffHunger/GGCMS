@@ -366,7 +366,7 @@
 			$text = $eventdate['Title'] . ' of ' . $this->EventSubject(['eventdate'=>$eventdate]);
 			$author = $eventdate['author'] ?? NULL;
 
-			if($this->event_style === 'people' || !is_array($author) || !$author['Code'] || !$this->Setting(['name'=>'IndexEventDateAuthors', 'default'=>FALSE])) {
+			if($this->event_style === 'people' || !is_array($author) || (string)$author['Code'] === '' || !$this->Setting(['name'=>'IndexEventDateAuthors', 'default'=>FALSE])) {
 				print('<a class="timeline-text" href="' . ggurl($args['url']) . '">' . $text . '.</a>');
 
 				return TRUE;

@@ -2213,7 +2213,7 @@
 					continue;
 				}
 				
-				if($row['Title'] && $row['Code'] && !array_key_exists($row['Entryid'], $authors)) {
+				if((string)$row['Title'] !== '' && (string)$row['Code'] !== '' && !array_key_exists($row['Entryid'], $authors)) {
 					$authors[$row['Entryid']] = ['Title'=>$row['Title'], 'Code'=>$row['Code']];
 				}
 			}

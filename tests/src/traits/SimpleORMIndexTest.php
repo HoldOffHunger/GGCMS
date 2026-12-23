@@ -112,6 +112,23 @@
 			$this->assertSame(['First Author', 'First Author'], array_column(array_column($eventdates, 'author'), 'Title'));
 			$this->assertSame([], $subject->SetEventDateAuthors(['eventdates'=>[]]));
 		}
+
+			// "0" is a code and a title like any other; only an empty one can't be linked or printed
+		public function testSetEventDateAuthorsWithAZero() {
+			$subject = $this->subjectWithAssociations([
+				['Entryid'=>1, 'Type'=>'Role', 'SubType'=>'Author', 'Title'=>'Zero', 'Code'=>'0'],
+				['Entryid'=>2, 'Type'=>'Role', 'SubType'=>'Author', 'Title'=>'0', 'Code'=>'zero'],
+				['Entryid'=>3, 'Type'=>'Role', 'SubType'=>'Author', 'Title'=>'No Code', 'Code'=>''],
+				['Entryid'=>4, 'Type'=>'Role', 'SubType'=>'Author', 'Title'=>NULL, 'Code'=>NULL],
+			]);
+
+			$eventdates = $subject->SetEventDateAuthors(['eventdates'=>[['Entryid'=>1], ['Entryid'=>2], ['Entryid'=>3], ['Entryid'=>4]]]);
+
+			$this->assertSame(['Title'=>'Zero', 'Code'=>'0'], $eventdates[0]['author'] ?? NULL);
+			$this->assertSame(['Title'=>'0', 'Code'=>'zero'], $eventdates[1]['author'] ?? NULL);
+			$this->assertArrayNotHasKey('author', $eventdates[2]);
+			$this->assertArrayNotHasKey('author', $eventdates[3]);
+		}
 	}
 
 ?>
