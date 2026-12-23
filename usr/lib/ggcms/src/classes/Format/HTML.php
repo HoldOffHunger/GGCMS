@@ -1098,7 +1098,8 @@
 				print('/image/');
 				print(implode('/', str_split($image['FileDirectory'])));
 				print('/');
-				print($image['IconFileName']);
+					# the standard size: an icon is 160 by 200, under the 200 by 200 Facebook asks for (J-936)
+				print(!empty($image['StandardFileName']) ? $image['StandardFileName'] : $image['IconFileName']);
 				print('">' . "\n");
 				$displayed = 1;
 			}
