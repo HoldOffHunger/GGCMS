@@ -381,11 +381,16 @@ args hash and a table description. Writes go through exactly four methods:
 * `DeleteRecords()`
 * `DeleteOtherRecords()`
 
-Those four are the only places in the system where data changes. The thirty-odd
+Those four are where content changes, and each marks the page cache and the row
+cache dirty first. Three things write their own SQL beside them: `ORM`'s deletes
+(`DeleteEntry()`, `DeleteAssignment()`, `DeleteChosenAssociations()` and
+`DeleteChildRecords()`), which mark both caches the same way through
+`MarkCachesDirty()`; `CreateCountedRecord()`, for error and issue tickets; and
+`SearchTerms`, for search counts. The thirty-odd
 `SaveRecordFromQuery_*` methods of the belt `modify.php` and `importer.php` share
-(`traits/scripts/ChangeRecords/`) all bottom out there. Any hook
-that needs to know "did anything change" belongs at those four points and
-nowhere else.
+(`traits/scripts/ChangeRecords/`) all bottom out in the four. Any hook
+that needs to know "did anything change" belongs beside those two marks,
+`MarkPageCacheDirty()` and `MarkRowCacheDirty()`, and nowhere else.
 
 `DBAccessUpgraded` is swapped in for administrators and adds query logging.
 `DBFileCache` is an existing row-level file cache, gated on

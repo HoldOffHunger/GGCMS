@@ -142,6 +142,9 @@
 			// MySQL Table Schemas
 			// -------------------------------------------------
 		
+			// GetTableSchemas()
+			// Tests: DBAdminTest::testGetTableSchemas()
+			// Test file: tests/src/classes/Database/DBAdminTest.php
 		public function GetTableSchemas() {
 			$tables = $this->GetTableNames();
 			
@@ -156,7 +159,7 @@
 					'type'=>$table,
 				];
 				
-				$table_description = $this->GetRecordDescription($get_record_description_args);
+				$table_description = $this->dbaccessobject->GetRecordDescription($get_record_description_args);
 				
 				foreach($table_description as $field => $field_description) {
 					$record_type = $field_description['Type'];
@@ -634,7 +637,7 @@
 						
 						$admin_creations[] = $this->dbaccessobject->CreateRecord($user_admin_insert_args);
 					} else {
-						$errors[] = 'Admin account already cloned: User' . $user_account['id'] . ' (' . $user_account['Username'] . ' : ' . $user_account['Password'] . ').';
+						$errors[] = 'Admin account already cloned: User' . $user_account['id'] . ' (' . $user_account['Username'] . ').';
 					}
 				}
 				

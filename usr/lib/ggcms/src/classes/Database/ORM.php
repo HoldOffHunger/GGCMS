@@ -129,7 +129,21 @@
 					break;
 			}
 			
-			return $recordtype;
+			return $recordtype ?? NULL;
+		}
+		
+			/*
+				The column a searched field is kept in, where it is not the field's
+				own name.  Asking Link for a column called Link was a 500.
+			*/
+		
+		public function GetRecordColumnByField($args) {
+			$columns = [
+				'Link'=>'URL',
+				'TextBody'=>'Text',
+			];
+			
+			return $columns[$args['field']] ?? $args['field'];
 		}
 		
 		public function SearchForEntries($args) {
@@ -335,6 +349,9 @@
 			return $record_results;
 		}
 		
+			// SearchForEntries_ByChildField_ChildRecords()
+			// Tests: ORMTest::testSearchForEntries_ByChildFieldAsksForColumnsThatExist()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function SearchForEntries_ByChildField_ChildRecords($args) {
 			$fieldname = $args['fieldname'];
 			$fieldvalue = $args['fieldvalue'];
@@ -346,7 +363,11 @@
 			
 			$recordtype = $this->GetRecordTypeByField($record_type_args);
 			
-			$sql = 'SELECT * FROM ' . $recordtype . ' WHERE ' . $fieldname . ' ';
+			if(!$recordtype) {
+				return [];
+			}
+			
+			$sql = 'SELECT * FROM ' . $recordtype . ' WHERE ' . $this->GetRecordColumnByField($record_type_args) . ' ';
 			
 			if($matchlike) {
 				$sql .= 'RLIKE';
@@ -1191,35 +1212,21 @@
 			return $new_entries_list;
 		}
 		
+			// GetRecordChildrenCount()
+			// Tests: ORMTest::testGetRecordChildrenCount()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function GetRecordChildrenCount($args) {
 			$entry = $args['entry'];
 			
-			if($this->handler->db_access->db_file_cache) {
-				$cache_count = $this->handler->db_access->db_file_cache->ReadCache([
-					'type'=>'ggcms_ChildRecordCount',
-					'arguments'=>[$entry['id']],
-				]);
-			} else {
-				$cache_count = FALSE;
-			}
-			
 			/*
-				A cache hit is an array with a value AT INDEX 0.  The original
-				test was in_array(0, $cache_count), which asks whether zero is
-				one of the VALUES -- so a cached count of 12,736 failed it and
-				fell through to `return 0`, and every child-record count on
-				the site read zero.
-
-				It could never hit in any case.  ReadCache only reassembles
-				elements that are arrays carrying an 'id' key, and this cache
-				writes a bare integer, so the read always comes back empty.
-				Falling through to the SQL below is therefore both correct and
-				what now happens; the count is recomputed rather than wrong.
+				Counted every time.  There was a row cache of these, ggcms_ChildRecordCount,
+				and it could never answer: ReadCache only reassembles elements that
+				are arrays carrying an 'id' key, and this wrote a bare integer.  Nor
+				could it have been right, since publishing a child changes its
+				parent's count and names only the child.  So each count cost a read
+				that missed and left a file nothing would read, 120,306 of the
+				422,078 files looked at on int on 23 Dec 2026.
 			*/
-
-			if(is_array($cache_count) && array_key_exists(0, $cache_count)) {
-				return $cache_count[0];
-			}
 			
 			$sql = 'SELECT COUNT(Entry1.id) AS ChildRecordCount ';
 			$sql .= 'FROM ';
@@ -1240,14 +1247,6 @@
 			
 			$child_record_count = $this->handler->db_access->FillArraysFromDB($fill_arrays_from_db_args);
 			$child_count = $child_record_count[0]['ChildRecordCount'];
-			
-			if($this->handler->db_access->db_file_cache) {
-				$this->handler->db_access->db_file_cache->WriteCache([
-					'type'=>'ggcms_ChildRecordCount',
-					'arguments'=>[$entry['id']],
-					'data'=>[$child_count],
-				]);
-			}
 			
 			return $child_count;
 		}
@@ -1403,6 +1402,9 @@
 			return $likedislikes_record_count[0]['LikeDislikeCount'];
 		}
 		
+			// GetRecordImages()
+			// Tests: ORMTest::testGetRecordImagesBindsEveryValue()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function GetRecordImages($args) {
 		#	print("BT: GetRecordImages()!");
 			$entry = $args['entry'];
@@ -1423,6 +1425,7 @@
 			$sql .= 'JOIN Image ON Image.Entryid = Entry1.id ';
 			
 			$sql_bind_string = '';
+			$sql_bind_values = [];
 			
 			if($where && count($where)) {
 				$sql .= $where['sql'];
@@ -1435,7 +1438,7 @@
 					$sql .= 'AND Entry1.id = ? ';
 					
 					$sql_bind_string .= 'i';
-					$sql_bind_values = [$entry['id']];
+					$sql_bind_values[] = $entry['id'];
 				}
 			} elseif($publish) {
 				$sql .= 'WHERE Entry1.Publish = 1 ';
@@ -1444,14 +1447,14 @@
 					$sql .= 'AND Entry1.id = ? ';
 					
 					$sql_bind_string .= 'i';
-					$sql_bind_values = [$entry['id']];
+					$sql_bind_values[] = $entry['id'];
 				}
 			} else {
 				if($entry && $entry['id']) {
 					$sql .= 'WHERE Entry1.id = ? ';
 					
 					$sql_bind_string .= 'i';
-					$sql_bind_values = [$entry['id']];
+					$sql_bind_values[] = $entry['id'];
 				}
 			}
 			
@@ -1587,6 +1590,9 @@
 			return $new_entries_list;
 		}
 		
+			// GetRecordAssociated()
+			// Tests: ORMTest::testGetRecordAssociatedLeavesOutAParentOnItsOwn()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function GetRecordAssociated($args) {
 			$entry = $args['entry'];
 			$start_index = $args['startindex'];
@@ -1639,7 +1645,8 @@
 			}
 			
 			if($ignore_parent) {
-				$sql .= 'AND (ISNULL(EntryParent.Code) || EntryParent.Code != ?) ';
+				$sql .= (($where && count($where)) || $publish) ? 'AND ' : 'WHERE ';
+				$sql .= '(ISNULL(EntryParent.Code) || EntryParent.Code != ?) ';
 				$sql .= 'AND (ISNULL(EntryGrandParent.Code) || EntryGrandParent.Code != ?) ';
 				$sql .= 'AND (ISNULL(EntryGreatGrandParent.Code) || EntryGreatGrandParent.Code != ?) ';
 				$sql .= 'GROUP BY Entry1.id ';
@@ -2587,7 +2594,6 @@
 						$query_results_by_entryid_and_table[$table][$record_result[$record_key]][] = $record_result;
 					}
 					
-					$string = preg_replace('/[\x00-\x1F\x7F-\xFF]/', '', $string);
 				}
 				
 				foreach ($entries_list as $entry) {
@@ -2804,8 +2810,28 @@
 			return $codes;
 		}
 
+			/*
+				The deletes below write their own SQL, so they say for themselves
+				what DBAccess's write functions say for everything else: that the
+				page cache and the row cache now hold something that is gone.
+				They used not to, and a deleted entry went on answering at its old
+				address from its row-cached tree.
+			*/
+
+		public function MarkCachesDirty($args) {
+			$this->handler->db_access->MarkPageCacheDirty($args);
+			$this->handler->db_access->MarkRowCacheDirty($args);
+
+			return TRUE;
+		}
+
+			// DeleteEntry()
+			// Tests: ORMTest::testDeletesMarkTheCachesDirty()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function DeleteEntry($args) {
 			$entry = $args['entry'];
+			
+			$this->MarkCachesDirty(['type'=>'Entry', 'where'=>['id'=>$entry['id']]]);
 			
 			$sql = 'DELETE FROM Entry WHERE id = ?;';
 			$sql_bind_string = 'i';
@@ -2833,6 +2859,8 @@
 
 		public function DeleteAssignment($args) {
 			$entry = $args['entry'];
+			
+			$this->MarkCachesDirty(['type'=>'Assignment', 'where'=>['Childid'=>$entry['id']]]);
 			
 			$sql = 'DELETE FROM Assignment WHERE Childid = ?;';
 			$sql_bind_string = 'i';
@@ -2870,8 +2898,21 @@
 			return $this->handler->db_access->FillArraysFromDB($fill_arrays_from_db_args);
 		}
 
+			// DeleteChosenAssociations()
+			// Tests: ORMTest::testDeleteChosenAssociationsMarksTheEntriesThatMadeThem()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function DeleteChosenAssociations($args) {
 			$entry = $args['entry'];
+
+			$this->MarkCachesDirty(['type'=>'Association', 'where'=>['ChosenEntryid'=>$entry['id']]]);
+
+			if($this->handler->db_access->db_file_cache) {
+				foreach($this->GetChosenAssociations(['entry'=>$entry]) as $association) {
+					if(!empty($association['Entryid'])) {		# the entry that made it has it in its own cached rows
+						$this->MarkCachesDirty(['type'=>'Association', 'where'=>['Entryid'=>$association['Entryid']]]);
+					}
+				}
+			}
 
 			$sql = 'DELETE FROM Association WHERE ChosenEntryid = ?;';
 			$sql_bind_string = 'i';
@@ -2890,6 +2931,8 @@
 			$entry = $args['parent'];
 			$record_type = $args['recordtype'];
 			$record_ids_to_keep = $args['recordidstokeep'];
+			
+			$this->MarkCachesDirty(['type'=>$record_type, 'where'=>['Entryid'=>$entry['id']]]);
 			
 			if($record_type == 'Association') {
 				$sql = 'DELETE Association FROM ' . $record_type;
@@ -2971,11 +3014,14 @@
 			return FALSE;
 		}
 		
+			// GetLastChildEdited()
+			// Tests: ORMTest::testGetLastChildEditedReadsTheEntryAlone()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function GetLastChildEdited($args) {
 			$entry = $args['entry'];
 			$where = $args['where'];
 			
-			$sql = 'SELECT * FROM Entry ';
+			$sql = 'SELECT Entry.* FROM Entry ';
 			$sql .= 'JOIN Assignment ON Parentid = ? and Childid = Entry.id ';
 			
 			if($where) {
@@ -3048,8 +3094,15 @@
 			return [];
 		}
 		
+			// buildRecordTreeForEntryids()
+			// Tests: ORMTest::testBuildRecordTreeForEntryidsOfNothing()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function buildRecordTreeForEntryids($args) {
 			$entry_ids = $args['entryids'];
+			
+			if(!$entry_ids) {
+				return [];
+			}
 			
 			$max = $this->handler->globals->buildRecordTreeForEntryid_MaxDepth();
 			

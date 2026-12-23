@@ -32117,10 +32117,13 @@
 				]
 			];
 		}
+
+			// ErrorCode()
+			// Tests: MySQLErrorCodeTest::testErrorCode()
+			// Test file: tests/src/classes/Database/MySQLErrorCodeTest.php
+		public function ErrorCode($args) {
+			return $this->ErrorCodes()[$args['errornumber']] ?? NULL;
+		}
 	}
-	
-	$mysql_error = new MySQLErrorCode();
-	
-	print_r($mysql_error->ErrorCodes()->{13236});
 
 ?>

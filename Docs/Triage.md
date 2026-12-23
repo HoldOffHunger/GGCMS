@@ -973,16 +973,14 @@ crashed on every call (fixed then). What is left is for when it is finished:
 calling `index()` for an entry with more than 400 children, and there is no
 `index()`; and the `Form` table it reads is in no schema file.
 
-### `DBFileCache` write and read disagree about shape
+### `DBFileCache` write and read disagree about shape (resolved 23 December 2026)
 
-`ReadCache()` only reassembles elements that are arrays carrying an `id` key.
-`GetRecordChildrenCount()` writes a bare integer. The read therefore always
-returns `[]`. The correctness fix is in (the count now falls through to SQL),
-but **that cache remains inert** — it writes entries nothing can ever read.
-
-Evidence: `ggcms_ChildRecordCount/` holds 287 files, all written between 26 and
-29 February 2024, and nothing since. The cache froze itself on day four,
-because `WriteCache` sits below the guard that started returning early.
+`ReadCache()` only reassembles elements that are arrays carrying an `id` key,
+and `GetRecordChildrenCount()` wrote a bare integer, so its cache,
+`ggcms_ChildRecordCount/`, could never be read. It could not have been right
+either: publishing a child changes its parent's count and names only the child.
+The count is now read from the table every time, and nothing is written (J-717).
+The files already there are read by nothing and can be cleared.
 
 ### Generated stylesheets (resolved 30 August 2026)
 

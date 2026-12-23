@@ -77,6 +77,35 @@
 
 			$this->assertSame('text', $columns['InternalServerErrorInstance']['UserReport'] ?? NULL);
 		}
+
+			/*
+				Docs/Database.md, "Every table has the same spine": an int id that
+				is the whole primary key, the two dates last, and nothing nullable.
+				Form and FormQuestion predate the names of the dates.
+			*/
+
+		public function testEveryTableHasTheSameSpine() {
+			preg_match_all('/^CREATE TABLE `(\w+)` \((.*?)^\) ENGINE=(\w+)/ms', $this->schema(), $tables, PREG_SET_ORDER);
+
+			$this->assertNotEmpty($tables);
+
+			foreach($tables as [, $table, $body, $engine]) {
+				preg_match_all('/^\s+`(\w+)` (.*)$/m', $body, $columns, PREG_SET_ORDER);
+
+				$this->assertSame('InnoDB', $engine, $table);
+				$this->assertSame('id', $columns[0][1], $table);
+				$this->assertStringStartsWith('int NOT NULL AUTO_INCREMENT', $columns[0][2], $table);
+				$this->assertStringContainsString('PRIMARY KEY (`id`)', $body, $table);
+
+				$dates = in_array($table, ['Form', 'FormQuestion']) ? ['FirstModified', 'LastModified'] : ['OriginalCreationDate', 'LastModificationDate'];
+
+				$this->assertSame($dates, array_column(array_slice($columns, -2), 1), $table);
+
+				foreach($columns as $column) {
+					$this->assertStringContainsString('NOT NULL', $column[2], $table . '.' . $column[1]);
+				}
+			}
+		}
 	}
 
 ?>

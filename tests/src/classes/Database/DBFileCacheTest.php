@@ -114,7 +114,7 @@
 			file_put_contents(dirname($cache->scratch_root) . '/SECRET', '[{"id":1,"Term":"LEAKED"}]');
 
 			$this->assertFalse($cache->ReadCache(['directory'=>'dictionaries', 'arguments'=>[strtoupper('../../secret')]]));
-			$this->assertSame([], $cache->ReadCache_Item(['full_directory'=>$cache->scratch_root . '/dictionaries/', 'argument'=>'39', 'blanks'=>['38', '39']]), 'a known blank is an empty hit');
+			$this->assertSame([], $cache->ReadCache_Item(['full_directory'=>$cache->scratch_root . '/dictionaries/', 'argument'=>'39', 'blanks'=>['38'=>TRUE, '39'=>TRUE]]), 'a known blank is an empty hit');
 		}
 
 		public function testDeleteCache() {
@@ -156,7 +156,7 @@
 			file_put_contents($directory . '_blanks.txt', "\xEF\xBB\xBF" . "3\n9");
 
 			$this->assertFalse($cache->ReadCache_blanks(['full_directory'=>$directory]), 'the answer is kept for the life of the request');
-			$this->assertSame(['3', '9'], $this->newCache()->ReadCache_blanks(['full_directory'=>$directory]), 'a fresh request reads it, without its BOM');
+			$this->assertSame([3=>TRUE, 9=>TRUE], $this->newCache()->ReadCache_blanks(['full_directory'=>$directory]), 'a fresh request reads it, without its BOM');
 		}
 
 		public function testFileNameMax() {
@@ -231,6 +231,135 @@
 			sort($array);
 
 			return $array;
+		}
+
+			/*
+				Two requests missing the same entry at once both wrote its file, and
+				the second write was added after the first: [..][..], which is not
+				JSON, so the file could never be read, and because it existed it was
+				never written again.  int's caches held 4,322 such files on
+				23 Dec 2026, among 422,078.
+			*/
+
+		public function testReadCache_ItemForgetsAFileItCannotRead() {
+			$cache = $this->newCache();
+			$directory = $cache->DomainFileCacheLocation() . '/ggcms_EntryRecords';
+			mkdir($directory, 0755, TRUE);
+
+			foreach(['doubled'=>'[{"id":7}][{"id":7}]', 'cut short'=>'[{"id":7', 'empty'=>'', 'null'=>'null'] as $name => $contents) {
+				file_put_contents($directory . '/7', $contents);
+
+				$this->assertFalse($cache->ReadCache(['type'=>'ggcms_EntryRecords', 'arguments'=>[7]]), $name . ' is a miss');
+				$this->assertFileExists($directory . '/7', 'a new file may be one another request is writing');
+
+				touch($directory . '/7', time() - 3600);
+				clearstatcache();
+
+				$this->assertFalse($cache->ReadCache(['type'=>'ggcms_EntryRecords', 'arguments'=>[7]]), $name . ' is a miss');
+
+				$cache->WriteCache(['type'=>'ggcms_EntryRecords', 'arguments'=>[7], 'data'=>[['id'=>7]]]);
+
+				$this->assertSame([['id'=>7]], $cache->ReadCache(['type'=>'ggcms_EntryRecords', 'arguments'=>[7]]), $name . ' is replaced by the next write');
+			}
+		}
+
+			// Bytes that are not UTF-8 cannot be JSON, and an empty file in their place would be a miss for good
+		public function testWriteCache_ItemWritesNothingItCannotEncode() {
+			$cache = $this->newCache();
+			$cache->WriteCache(['type'=>'ggcms_EntryRecords', 'arguments'=>[7], 'data'=>[['id'=>7, 'Title'=>"caf\xE9"]]]);
+
+			$this->assertSame([], glob($cache->DomainFileCacheLocation() . '/ggcms_EntryRecords/*'));
+		}
+
+			// The second of two writers leaves the first one's file as it is
+		public function testWriteCache_ItemNeverAddsToAFile() {
+			$cache = $this->newCache();
+			$directory = $cache->DomainFileCacheLocation() . '/ggcms_EntryRecords/';
+			mkdir($directory, 0755, TRUE);
+
+				// Both have passed is_file() before either writes, which is what a race is
+			$write = 'define("GGCMS_DIR", $argv[1]); require($argv[1] . "classes/Database/DBFileCache.php"); error_reporting(0);'
+				. '$cache = new DBFileCache(["handler"=>NULL]); while(microtime(TRUE) < (float)$argv[3]);'
+				. 'for($i = 0; $i < 300; $i++) { $cache->WriteCache_Item(["full_directory"=>$argv[2], "argument"=>$i, "argument_data"=>[["id"=>$i]]]); }';
+			$start = microtime(TRUE) + 0.7;
+			$writers = [];
+
+			for($i = 0; $i < 4; $i++) {
+				$writers[] = proc_open([PHP_BINARY, '-r', $write, '--', GGCMS_DIR, $directory, (string)$start], [], $pipes);
+			}
+
+			foreach($writers as $writer) {
+				proc_close($writer);
+			}
+
+			for($i = 0; $i < 300; $i++) {
+				$this->assertSame('[{"id":' . $i . '}]', file_get_contents($directory . $i));
+			}
+		}
+
+			// Each argument has its own file, and nothing is left beside them
+		public function testWriteCache_ItemLeavesOnlyItsOwnFile() {
+			$cache = $this->newCache();
+			$cache->WriteCache(['type'=>'ggcms_EntryRecords', 'arguments'=>[7, 0], 'data'=>[['id'=>7], ['id'=>0]]]);
+
+			$names = array_values(array_diff(scandir($cache->DomainFileCacheLocation() . '/ggcms_EntryRecords'), ['.', '..']));
+			$this->assertSame(['0', '7'], $names, 'and an argument of 0 is a name like any other');
+		}
+
+		public function blanksCache() {
+			$cache = $this->newCache();
+			mkdir($cache->DomainFileCacheLocation() . '/ggcms_EntryChildRecords/Image', 0755, TRUE);
+			touch($cache->DomainFileCacheLocation() . '/ggcms_EntryChildRecords/Image_blanks.txt');
+
+			return $cache;
+		}
+
+			// A page writes one type several times; the second write used to drop the first one's blanks
+		public function testWriteCache_BlankKeepsWhatAnEarlierWriteAdded() {
+			$cache = $this->blanksCache();
+			$type = ['type'=>'ggcms_EntryChildRecords', 'subtype'=>'Image', 'field'=>'Entryid', 'data'=>[]];
+
+			$cache->WriteCache($type + ['arguments'=>[18]]);
+			$cache->WriteCache($type + ['arguments'=>[7, 21]]);
+
+			$this->assertSame("7\n18\n21", file_get_contents($cache->DomainFileCacheLocation() . '/ggcms_EntryChildRecords/Image_blanks.txt'));
+			$this->assertSame([], $cache->ReadCache($type + ['arguments'=>[7, 18, 21]]), 'and this request knows it');
+		}
+
+			/*
+				An entry given its first image leaves the blanks file.  A page that
+				had read the file before then, and wrote its own blanks after, put
+				the entry back, and its image never appeared.
+			*/
+
+		public function testWriteCache_BlankDoesNotBringBackAnEntryThatLeft() {
+			$rendering = $this->blanksCache();
+			$type = ['type'=>'ggcms_EntryChildRecords', 'subtype'=>'Image', 'field'=>'Entryid'];
+			$blanks_file = $rendering->DomainFileCacheLocation() . '/ggcms_EntryChildRecords/Image_blanks.txt';
+			file_put_contents($blanks_file, "7\n18");
+
+			$rendering->ReadCache($type + ['arguments'=>[7]]);
+
+			$editing = new DBFileCacheTestSubject(['handler'=>$rendering->handler]);
+			$editing->scratch_root = $rendering->scratch_root;
+			$editing->DeleteCache($type + ['arguments'=>[7]]);
+
+			$rendering->WriteCache($type + ['arguments'=>[21], 'data'=>[]]);
+
+			$this->assertSame("18\n21", file_get_contents($blanks_file));
+		}
+
+			// "1e3" is a word, not entry 1000: a loose comparison took one for the other
+		public function testReadCache_ItemMatchesABlankExactly() {
+			$cache = $this->blanksCache();
+			$type = ['type'=>'ggcms_EntryChildRecords', 'subtype'=>'Image'];
+			file_put_contents($cache->DomainFileCacheLocation() . '/ggcms_EntryChildRecords/Image_blanks.txt', "0\n39\n1000");
+
+			$this->assertSame([], $cache->ReadCache($type + ['arguments'=>[39]]), 'an id asked for as a number');
+			$this->assertSame([], $cache->ReadCache($type + ['arguments'=>['39']]), 'or as text');
+			$this->assertSame([], $cache->ReadCache($type + ['arguments'=>[0]]));
+			$this->assertFalse($cache->ReadCache($type + ['arguments'=>['1e3']]));
+			$this->assertFalse($cache->ReadCache($type + ['arguments'=>['039']]));
 		}
 	}
 

@@ -18,4 +18,26 @@
 
 			$this->assertSame(['earthfluent.com', 'revoltlib.com'], $admin->ViewAllPrimaryHosts(['directory'=>$directory]));
 		}
+
+			// dbstatus.php's table schemas called a function DBAdmin has never had
+		public function testGetTableSchemas() {
+			$this->requireEngine(['file'=>'classes/Database/DBAdmin.php']);
+
+			$admin = new class([]) extends DBAdmin {
+				public function __construct($args) {}
+				public function GetTableNames() { return ['Tag']; }
+			};
+			$admin->dbaccessobject = new class {
+				public function GetRecordDescription($args) {
+					return ['id'=>['Type'=>'int', 'Null'=>'NO', 'Key'=>'PRI', 'Default'=>NULL, 'Extra'=>'auto_increment']];
+				}
+			};
+
+			$this->assertSame([
+				'Tag'=>[
+					['Field', 'Type', 'Null', 'Key', 'Default', 'Extra'],
+					['id', 'int', 'NO', 'PRI', NULL, 'auto_increment'],
+				],
+			], $admin->GetTableSchemas());
+		}
 	}

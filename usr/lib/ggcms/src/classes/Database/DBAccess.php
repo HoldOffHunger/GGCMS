@@ -424,13 +424,10 @@
 		}
 		
 		public function refValues($arr){
-			if (strnatcmp(phpversion(),'5.3') >= 0) { //Reference is required for PHP 5.3+
-				$refs = [];
-				foreach($arr as $key => $value)
-					$refs[$key] = &$arr[$key];
-				return $refs;
-			}
-			return $arr;
+			$refs = [];
+			foreach($arr as $key => $value)
+				$refs[$key] = &$arr[$key];		# bind_param takes references
+			return $refs;
 		}
 		
 		public function FillArraysFromDB($args) {
@@ -441,7 +438,12 @@
 			$record_type = $args['record_type'];
 			
 			$prepare_line = __LINE__;	# Current line number
-			$statement = $this->db_link->prepare($query);
+			
+			try {
+				$statement = $this->db_link->prepare($query);
+			} catch(mysqli_sql_exception $exception) {
+				throw $this->ExceptionNamingQuery(['exception'=>$exception, 'query'=>$query]);
+			}
 			
 #			print("BT: " . $query);
 #			print_r($recordvalues);
@@ -555,7 +557,7 @@
 				return $args['statement']->execute();
 			} catch(mysqli_sql_exception $exception) {
 				if($exception->getCode() !== 3988) {
-					throw $exception;
+					throw $this->ExceptionNamingQuery(['exception'=>$exception, 'query'=>$args['query']]);
 				}
 				
 				if(preg_match('/^\s*SELECT\b/i', $args['query'])) {
@@ -566,6 +568,40 @@
 			}
 		}
 		
+			// ExceptionNamingQuery()
+			// Tests: DBAccessTest::testFillArraysFromDBNamesTheQueryThatThrew()
+			// Test file: tests/src/classes/Database/DBAccessTest.php
+			/*
+				The same refusal, with the number and the query it came from.  The
+				code is kept, since callers tell a duplicate (1062) by it.
+				
+				An error ticket is keyed by its message, so what differs between
+				two runs of one query is left out: how many ids it was given, and
+				which page was asked for.  Bound values are never in the text.
+			*/
+		
+		public function ExceptionNamingQuery($args) {
+			$exception = $args['exception'];
+			
+			$query = trim(preg_replace('/\s+/', ' ', $args['query']));
+			$query = preg_replace('/\?(\s*,\s*\?)+/', '?...', $query);
+			$query = preg_replace('/\bIN\s*\((\s*\d+\s*,)+\s*\d+\s*\)/i', 'IN(...)', $query);
+			$query = preg_replace('/\bLIMIT\s+\d+(\s*,\s*\d+)?/i', 'LIMIT ...', $query);
+			
+			if(strlen($query) > 500) {
+				$query = mb_strcut($query, 0, 500) . '...';
+			}
+			
+			return new mysqli_sql_exception(
+				$exception->getMessage() . ' (MySQL ' . $exception->getCode() . ', in: ' . $query . ')',
+				$exception->getCode(),
+				$exception
+			);
+		}
+		
+			// GetError()
+			// Tests: DBAccessTest::testGetErrorNamesTheError()
+			// Test file: tests/src/classes/Database/DBAccessTest.php
 		public function GetError($args) {
 			$error_pieces = $args;
 			
@@ -574,6 +610,14 @@
 			$error['type'] = 'MySQL';
 			$error['error'] = $this->db_link->error;
 			$error['errornumber'] = $this->db_link->errno;
+			
+			if($error['errornumber']) {
+				if(!class_exists('MySQLErrorCode', FALSE)) {
+					require_once(__DIR__ . '/MySQLErrorCode.php');
+				}
+				
+				$error['errorname'] = (new MySQLErrorCode())->ErrorCode(['errornumber'=>$error['errornumber']])['internal_code'] ?? '';
+			}
 			
 			foreach ($error_pieces as $error_piece_key => $error_piece_value) {
 				$error[$error_piece_key] = $error_piece_value;
@@ -658,7 +702,7 @@
 					];
 				}
 			} else {
-				die('Failed : ' . $this->database . "|" . $record_schema_query);
+				die('Failed : ' . $this->database . "|" . 'DESCRIBE ' . $args['type']);
 			}
 			
 			#http://php.net/manual/en/pdo.errorinfo.php
@@ -702,6 +746,9 @@
 			];
 		}
 		
+			// GetRecordWhere()
+			// Tests: DBAccessTest::testGetRecordWhereKeepsEveryRawField()
+			// Test file: tests/src/classes/Database/DBAccessTest.php
 		public function GetRecordWhere($args) {
 			$record_description = $args['recorddescription'];
 			$record_where = $args['recordwhere'];
@@ -726,10 +773,11 @@
 					}
 					
 					foreach($value as $valuekey => $valuevalue) {
-						$fieldkey = $valuekey;
-						$operator = ' ' .  $valuevalue[0] . ' ';
-						$binding = $valuevalue[1];
+						$sql_where_clauses[] = $valuekey . ' ' . $valuevalue[0] . ' ' . $valuevalue[1];
+						$all_bindings[] = $valuevalue[1];
 					}
+					
+					continue;
 				} elseif(!(is_array($value))) {
 					$fieldkey = $key;
 					$operator = ' = ';
@@ -790,7 +838,25 @@
 			// Update Information
 			// -------------------------------------------------
 		
+			// UpdateRecord()
+			// Tests: DBAccessTest::testUpdateRecord()
+			// Test file: tests/src/classes/Database/DBAccessTest.php
+			/*
+				Refused without a condition: the clause that reads the id back is
+				added with AND, and with no WHERE before it that made every row's
+				LastModificationDate the result of a comparison, in an update of the
+				whole table.
+			*/
+		
 		public function UpdateRecord($args) {
+			if($args['type'] && empty($args['where'])) {
+				throw new InvalidArgumentException('UpdateRecord() was given no condition, and would have changed every row of ' . $args['type'] . '.');
+			}
+			
+			if($args['type'] && !array_diff_key((array)$args['update'], ['id'=>TRUE])) {
+				throw new InvalidArgumentException('UpdateRecord() was given nothing to change in ' . $args['type'] . '.');
+			}
+			
 			$this->MarkPageCacheDirty($args);
 			$this->MarkRowCacheDirty($args);
 
@@ -1102,7 +1168,14 @@
 			// Delete Other Information
 			// -------------------------------------------------
 		
+			// DeleteOtherRecords()
+			// Tests: DBAccessTest::testDeleteOtherRecordsRefusesToEmptyATable()
+			// Test file: tests/src/classes/Database/DBAccessTest.php
 		public function DeleteOtherRecords($args) {
+			if(empty($args['notin']) && empty($args['extrafield'])) {
+				throw new InvalidArgumentException('DeleteOtherRecords() was given nothing to keep and no condition, and would have emptied ' . $args['type'] . '.');
+			}
+			
 			$this->MarkPageCacheDirty($args);
 			$this->MarkRowCacheDirty($args);
 
@@ -1303,6 +1376,10 @@
 				return FALSE;
 			}
 
+			if($args['type'] === 'User') {
+				return $this->MarkRowCacheDirty_User($args);
+			}
+
 			if(in_array($args['type'], $this->NonContentRecordTypes())) {
 				return FALSE;
 			}
@@ -1381,21 +1458,6 @@
 						$comment_named_its_entry = TRUE;
 					}
 				}
-
-					/*
-						ggcms_UserIds caches Username and EmailAddress, and a
-						commenter naming themselves for the first time updates
-						User by its own id -- SimpleORM's comment path does
-						exactly that.  The foreign keys above never catch it,
-						because here the User IS the record rather than a
-						reference to one.
-					*/
-
-				if($args['type'] === 'User') {
-					if($field_set['id']) {
-						$this->row_cache_dirty_user_ids[$field_set['id']] = TRUE;
-					}
-				}
 			}
 
 
@@ -1413,6 +1475,43 @@
 			if($args['type'] === 'Comment' && !$comment_named_its_entry) {
 				$this->row_cache_dirty_all_comments = TRUE;
 			}
+
+			if($this->row_cache_dirty) {
+				return TRUE;
+			}
+
+			$this->row_cache_dirty = TRUE;
+
+			register_shutdown_function([$this, 'FlushRowCacheNow']);
+
+			return TRUE;
+		}
+
+			/*
+				ggcms_UserIds caches Username and EmailAddress, and a commenter
+				naming themselves for the first time updates User by its own id --
+				SimpleORM's comment path does exactly that.  The foreign keys above
+				never catch it, because here the User IS the record rather than a
+				reference to one.
+
+				Its own function because User is not content.  When it joined
+				NonContentRecordTypes(), to stop a sign-up flushing the page cache,
+				the row cache began to skip it too, and a changed name was never
+				seen again.  Only the user's own file goes.
+			*/
+
+			// MarkRowCacheDirty_User()
+			// Tests: DBAccessTest::testMarkRowCacheDirtyFlushesAChangedUser()
+			// Test file: tests/src/classes/Database/DBAccessTest.php
+		public function MarkRowCacheDirty_User($args) {
+			$user_id = $args['where']['id'] ?? $args['update']['id'] ?? NULL;
+
+			if(!$user_id) {
+				return FALSE;		# a sign-up, with nothing cached yet
+			}
+
+			$this->row_cache_dirty_user_ids = (array)$this->row_cache_dirty_user_ids;
+			$this->row_cache_dirty_user_ids[$user_id] = TRUE;
 
 			if($this->row_cache_dirty) {
 				return TRUE;

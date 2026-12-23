@@ -3,7 +3,7 @@ error_reporting(E_ALL);set_error_handler(function($n,$m){throw new ErrorExceptio
 require dirname(__DIR__, 3) . '/src/classes/Database/ORM.php';
 $failed=0;
 foreach(['Tag','Association'] as $type){foreach([[],[8,9]] as $keep){
- $db=new class{public $calls=[];public function FillArraysFromDB($args){$this->calls[]=$args;return [];}};
+ $db=new class{public $calls=[];public function MarkPageCacheDirty($args){} public function MarkRowCacheDirty($args){} public function FillArraysFromDB($args){$this->calls[]=$args;return [];}};
  $orm=new ORM(['handler'=>(object)['db_access'=>$db]]);$result=$orm->DeleteChildRecords(['parent'=>['id'=>7],'recordtype'=>$type,'recordidstokeep'=>$keep]);
  $last=end($db->calls);$query='DELETE FROM '.$type.' WHERE Entryid = ?'.($keep?' AND id NOT IN (?, ?)':'');
  $ok=$result===TRUE&&$last['query']===$query&&$last['sqlbindstring']===str_repeat('i',1+count($keep))&&$last['recordvalues']===array_merge([7],$keep);
