@@ -2366,9 +2366,14 @@
 						21 as the one before it and listed 12 to 21 above
 						itself (J-259).  An entry with no sort key keeps the
 						old answer, since its siblings' keys are empty too.
+
+						The id decides between two with the same key and the
+						same title (a book with two "Chapter 6"s), which would
+						otherwise be neither before nor after each other and
+						drop out of both lists.
 					*/
 
-				$sql .= 'WHERE Entry1.Publish = 1 AND (Entry1.ListTitleSortKey ' . $type_operator . ' ? OR (Entry1.ListTitleSortKey = ? AND Entry1.ListTitle ' . $type_operator . ' ?)) ';
+				$sql .= 'WHERE Entry1.Publish = 1 AND (Entry1.ListTitleSortKey ' . $type_operator . ' ? OR (Entry1.ListTitleSortKey = ? AND (Entry1.ListTitle ' . $type_operator . ' ? OR (Entry1.ListTitle = ? AND Entry1.id ' . $type_operator . ' ?)))) ';
 
 					/*
 						The siblings are chosen by ListTitle, so they are ordered
@@ -2381,16 +2386,18 @@
 
 				$direction = ($type_operator == '<') ? ' DESC' : '';
 
-				$sql .= 'ORDER BY Entry1.ListTitleSortKey' . $direction . ', Entry1.ListTitle' . $direction . ' ';
+				$sql .= 'ORDER BY Entry1.ListTitleSortKey' . $direction . ', Entry1.ListTitle' . $direction . ', Entry1.id' . $direction . ' ';
 				
 				$sql .= 'LIMIT 10;';
 				
-				$sql_bind_string = 'isss';
+				$sql_bind_string = 'issssi';
 				$sql_bind_values = [
 					$parent['id'],
 					(string) $entry['ListTitleSortKey'],
 					(string) $entry['ListTitleSortKey'],
 					$entry['ListTitle'],
+					$entry['ListTitle'],
+					(int) $entry['id'],
 				];
 				
 				$fill_arrays_from_db_args = [

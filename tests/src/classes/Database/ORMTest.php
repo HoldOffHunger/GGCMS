@@ -6,8 +6,10 @@
 			ORM::GetSiblings with a fake database holding one book's chapters.
 			The fake answers the two ways the query has chosen siblings: by
 			ListTitle alone, as it did, and by the sort key with ListTitle
-			among equal keys, as it does now (J-259).  Either way it orders
-			by the sort key and then ListTitle, as the query does.
+			among equal keys and the id among equal titles, as it does now
+			(J-259).  Either way it orders
+			by the columns the query's own ORDER BY names, and rows it leaves
+			tied come back in the order they were given.
 		*/
 
 	class ORMTest_SiblingsDatabase {
@@ -27,6 +29,10 @@
 			foreach($this->rows as $row) {
 				if($by_sort_key) {
 					$compared = strcmp($row['ListTitleSortKey'], $values[1]) ?: strcmp($row['ListTitle'], $values[3]);
+
+					if(!$compared && strpos($sql, 'Entry1.id ' . ($older ? '>' : '<') . ' ?') !== FALSE) {
+						$compared = $row['id'] <=> $values[5];
+					}
 				}
 				else {
 					$compared = strcmp($row['ListTitle'], $values[1]);
@@ -37,13 +43,21 @@
 				}
 			}
 
-			usort($chosen, function($a, $b) {
-				return strcmp($a['ListTitleSortKey'], $b['ListTitleSortKey']) ?: strcmp($a['ListTitle'], $b['ListTitle']);
-			});
+			preg_match('/ORDER BY (.+?) LIMIT/', $sql, $order_by);
+			$orders = explode(', ', $order_by[1]);
 
-			if(!$older) {
-				$chosen = array_reverse($chosen);
-			}
+			usort($chosen, function($a, $b) use ($orders) {
+				foreach($orders as $order) {
+					$column = str_replace(['Entry1.', ' DESC'], '', $order);
+					$compared = $a[$column] <=> $b[$column];
+
+					if($compared) {
+						return strpos($order, ' DESC') !== FALSE ? -$compared : $compared;
+					}
+				}
+
+				return 0;
+			});
 
 			return array_slice($chosen, 0, 10);
 		}
@@ -100,6 +114,7 @@
 			$sorted = $args['sorted'] ?? TRUE;
 
 			return [
+				'id'=>$args['id'] ?? $number,
 				'ListTitle'=>'Chapter ' . $number,
 				'ListTitleSortKey'=>$sorted ? 'Chapter ' . str_pad((string) $number, 10, '0', STR_PAD_LEFT) : '',
 			];
@@ -136,27 +151,73 @@
 				// The values travel beside the query, never in it.
 
 			foreach($orm->handler->db_access->queries as $query) {
-				$this->assertSame('isss', $query['sqlbindstring']);
-				$this->assertSame([535, 'Chapter 0000000005', 'Chapter 0000000005', 'Chapter 5'], $query['recordvalues']);
+				$this->assertSame('issssi', $query['sqlbindstring']);
+				$this->assertSame([535, 'Chapter 0000000005', 'Chapter 0000000005', 'Chapter 5', 'Chapter 5', 5], $query['recordvalues']);
 			}
 
 				// With no sort keys -- a course of lessons, say -- ListTitle decides, as it did.
 
 			$rows = [];
 
-			foreach(['Lesson A', 'Lesson B', 'Lesson C'] as $title) {
-				$rows[] = ['ListTitle'=>$title, 'ListTitleSortKey'=>''];
+			foreach(['Lesson A', 'Lesson B', 'Lesson C'] as $index => $title) {
+				$rows[] = ['id'=>$index + 1, 'ListTitle'=>$title, 'ListTitleSortKey'=>''];
 			}
 
 			$orm = $this->newSiblingsORM(['rows'=>$rows]);
 
 			$siblings = $orm->GetSiblings([
-				'entry'=>['ListTitle'=>'Lesson B', 'ListTitleSortKey'=>''],
+				'entry'=>['id'=>2, 'ListTitle'=>'Lesson B', 'ListTitleSortKey'=>''],
 				'parent'=>['id'=>1],
 			]);
 
 			$this->assertSame(['Lesson A'], $this->siblingTitles(['entries'=>$siblings['younger']]));
 			$this->assertSame(['Lesson C'], $this->siblingTitles(['entries'=>$siblings['older']]));
+		}
+
+			/*
+				Two chapters with the same sort key and the same title are each
+				other's neighbours, by id: 5082 then 5083, seen from either one
+				and from the chapters around them (Lola's finding, R-259.1).
+			*/
+
+		public function testGetSiblings_SameTitle() {
+				// given out of order, so only the query's own order can right them
+			$rows = [
+				$this->siblingChapter(['number'=>7, 'id'=>12]),
+				$this->siblingChapter(['number'=>6, 'id'=>5083]),
+				$this->siblingChapter(['number'=>6, 'id'=>5082]),
+				$this->siblingChapter(['number'=>5, 'id'=>9000]),
+			];
+
+			$reading_order = [9000, 5082, 5083, 12];
+
+			$orm = $this->newSiblingsORM(['rows'=>$rows]);
+
+			foreach($rows as $row) {
+				$siblings = $orm->GetSiblings(['entry'=>$row, 'parent'=>['id'=>5074]]);
+				$place = array_search($row['id'], $reading_order);
+
+				$this->assertSame(array_slice($reading_order, 0, $place), array_column($siblings['younger'], 'id'), 'before ' . $row['id']);
+				$this->assertSame(array_slice($reading_order, $place + 1), array_column($siblings['older'], 'id'), 'after ' . $row['id']);
+			}
+
+				// More alike than one page of siblings holds, and with no sort key: the nearest ten each way.
+
+			$rows = [];
+
+			for($id = 25; $id >= 1; $id--) {
+				$rows[] = ['id'=>$id, 'ListTitle'=>'Untitled', 'ListTitleSortKey'=>''];
+			}
+
+			$orm = $this->newSiblingsORM(['rows'=>$rows]);
+
+			$siblings = $orm->GetSiblings([
+				'entry'=>['id'=>'13', 'ListTitle'=>'Untitled', 'ListTitleSortKey'=>''],
+				'parent'=>['id'=>1],
+			]);
+
+			$this->assertSame(range(3, 12), array_column($siblings['younger'], 'id'));
+			$this->assertSame(range(14, 23), array_column($siblings['older'], 'id'));
 		}
 	}
 
