@@ -5,6 +5,15 @@
 		always empty, so what setcookie() sent cannot be read back.
 	*/
 
+	class CookieTestRecorder extends Cookie {
+		public $sent;
+
+		public function SendCookie($args) {
+			$this->sent = $args;
+			return TRUE;
+		}
+	}
+
 	class CookieTest extends GGCMSTestCase {
 		public function newCookie() {
 			$_COOKIE = ['AuthenticationToken'=>'abc', 'language'=>'ja'];
@@ -39,6 +48,40 @@
 
 		public function testCookieHTTPOnlyOption() {
 			$this->assertFalse($this->newCookie()->CookieHTTPOnlyOption(), 'the default; the login token asks for TRUE itself');
+		}
+
+			// What SetCookie() would hand to setcookie()
+		public function sentBySetCookie($args) {
+			$handler = (object)[
+				'time'=>(object)['time'=>1000000000],
+				'domain'=>(object)['primary_domain_lowercased'=>'site.test'],
+			];
+
+			$cookie = new CookieTestRecorder(['handler'=>$handler]);
+
+			$this->assertTrue($cookie->SetCookie($args));
+
+			return $cookie->sent;
+		}
+
+		public function testSetCookieAsBefore() {
+			$this->assertSame([
+				'key'=>'AuthenticationToken',
+				'value'=>'abc',
+				'options'=>['expires'=>1315360000, 'path'=>'/', 'domain'=>'site.test', 'secure'=>TRUE, 'httponly'=>TRUE],
+			], $this->sentBySetCookie(['key'=>'AuthenticationToken', 'value'=>'abc', 'secure'=>TRUE, 'httponly'=>TRUE]), 'no SameSite unless it is asked for');
+
+			$this->assertSame(1000014400, $this->sentBySetCookie(['key'=>'a', 'value'=>'b'])['options']['expires'], 'four hours');
+		}
+
+		public function testSetCookieWithAnExpiryAndSameSite() {
+			$sent = $this->sentBySetCookie(['key'=>'a', 'value'=>'b', 'secure'=>TRUE, 'httponly'=>TRUE, 'samesite'=>'Lax', 'expires'=>1000000099]);
+			$this->assertSame(1000000099, $sent['options']['expires'], 'not the ten years a secure cookie gets by default');
+			$this->assertSame('Lax', $sent['options']['samesite']);
+
+			$cleared = $this->sentBySetCookie(['key'=>'a', 'value'=>NULL, 'secure'=>TRUE, 'samesite'=>'Lax']);
+			$this->assertSame('', $cleared['value']);
+			$this->assertLessThan(1000000000, $cleared['options']['expires']);
 		}
 	}
 

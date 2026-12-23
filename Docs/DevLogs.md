@@ -7,6 +7,25 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 23
+
+- A box at sign-in, "Trust this device", keeps that browser signed in for 90
+  days, on as many browsers as a reader likes. It is off until a site's
+  globals say `TrustedDevicesEnabled()`, and needs the new `UserTrustedDevice`
+  table first. The browser holds a second cookie in two parts: a selector that
+  finds the row, and a validator of which only the SHA-256 is stored. The
+  validator is replaced each time it signs a browser in, so an old one turning
+  up again is a copy, and that device is signed out. Reader preferences lists
+  a reader's devices, each with its own button, and one to sign out
+  everywhere. A password changed by any tool ends every trusted device, since
+  each row keeps a hash of the password it was trusted under (J-244).
+- Signing out after fifteen idle minutes now ends the session in the database.
+  `ReAuthenticate()` had just given it a new token, and
+  `Logout_ResetDatabase()` cleared the old one, which no row held any more, so
+  the new one stayed good for 160 hours. For the same reason the first form
+  sent from Reader preferences after an idle spell was refused with "Reload
+  your preferences"; its forms now carry the new token (J-244).
+
 ## 2026, December 22
 
 - A plain address inside a link is no longer linked a second time.

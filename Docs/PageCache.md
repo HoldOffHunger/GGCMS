@@ -87,7 +87,7 @@ Conservative by construction. Every condition must pass:
 |---|---|
 | `GET` | Nothing with side effects |
 | Empty query string, or a quiz's | A parameter makes the response specific; quizzes below |
-| No `loggedin` / `AuthenticationToken` cookie | Anonymous visitors only |
+| No `loggedin` / `AuthenticationToken` / `TrustedDeviceAuthenticationToken` cookie | Anonymous visitors only; the last is explained below |
 | Not a 404 | The URL space is infinite; caching misses fills the disk |
 | Format is `HTML`, `CSS`, `BRF` or `EPub` | Start narrow; the braille and EPUB renders are the slowest in the engine |
 | HTML script is `view.php`, or root `/online-courses.php` `/careers.php` or `/company.php` (`RootOnlyScripts()`) | Only public views, the shared directory and the careers and company pages (J-459, J-460) |
@@ -99,6 +99,17 @@ Conservative by construction. Every condition must pass:
 A page wrongly served from cache is a correctness bug that can show one
 visitor's view to another. A page wrongly *not* cached costs only what the site
 costs today. When in doubt, do not cache.
+
+### Trusted devices: a cookie named for the cache
+
+"Trust this device" (J-244, `TrustedDevices`) signs a browser in again after its
+session has lapsed, on whatever page it asks for. That only works if the request
+reaches PHP, and by then the browser may hold no `AuthenticationToken` at all.
+So its cookie is called `TrustedDeviceAuthenticationToken`: `.htaccess`, nginx
+and Cloudflare each look for `authenticationtoken` anywhere in the Cookie
+header, and all three pass it to PHP without a change. **Don't rename it** to
+anything without that text in it. The page that signs the browser in sets two
+cookies, so `IsCacheable_Response()` refuses it as well.
 
 ### Quizzes: the one query string cached
 

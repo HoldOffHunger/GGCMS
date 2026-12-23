@@ -82,6 +82,17 @@
 			$this->assertSame(1, $second->handler->authentication->signed_in_as);
 		}
 
+			// J-244: the sign-in page's box is in the form the Google button posts
+		public function testTheTrustThisDeviceBoxReachesAGoogleSignIn() {
+			$db = new GoogleTestFixtureDB;
+
+			foreach([[TRUE, TRUE], [FALSE, FALSE], [NULL, FALSE], [TRUE, TRUE]] as [$ticked, $trusts]) {
+				$google = $this->signingInGoogle(['db'=>$db]);
+				$google->AuthenticateOrDisauthenticateWithGoogle(['token'=>$this->token([]), 'logout'=>NULL] + ($ticked === NULL ? [] : ['trustdevice'=>$ticked]));
+				$this->assertSame($trusts, GoogleTestFixtureDB::$trusts);
+			}
+		}
+
 		public function testAnInsertRefusedForAnotherReasonStillFails() {
 			$db = new GoogleTestFixtureDB;
 			$db->refuse_with = 1205;	# lock wait timeout: not a duplicate
@@ -101,6 +112,7 @@
 
 					public function Login_Successful($args) {
 						$this->signed_in_as = (int)$args['useraccount'][0]['id'];
+						GoogleTestFixtureDB::$trusts = $args['trustdevice'];
 					}
 
 					public function CheckCurrentAuthentication() {
@@ -181,6 +193,7 @@
 
 	class GoogleTestFixtureDB {
 		public $accounts = [];
+		public static $trusts = NULL;		# what the last sign-in was told about "Trust this device"
 		public $hide_accounts = FALSE;
 		public $refuse_with = 0;
 

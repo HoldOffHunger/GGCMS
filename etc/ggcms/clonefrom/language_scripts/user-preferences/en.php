@@ -42,5 +42,17 @@
 			'username_taken'=>'That username is already taken.',
 			'username_already_set'=>'Your username is already set.',
 			'username_failed'=>'The username could not be saved. Try again.',
+			'devices'=>'Trusted devices',
+			'devices_about'=>'A device you trust when you sign in stays signed in for %d days. Sign out any you don\'t recognise or no longer use.',
+			'devices_none'=>'You have no trusted devices. Tick “Trust this device” when you sign in to add one.',
+			'device_unknown'=>'Unknown device',
+			'device_this'=>'this device',
+			'device_dates'=>'Trusted on %1$s, last used %2$s, until %3$s',
+			'device_sign_out'=>'Sign out this device',
+			'device_sign_out_named'=>'Sign out %s',
+			'devices_sign_out_all'=>'Sign out everywhere',
+			'device_signed_out'=>'That device has been signed out.',
+			'devices_all_signed_out'=>'You\'ve been signed out on every device, including this one.',
+			'device_not_found'=>'That device is no longer in your list.',
 		];
 	}

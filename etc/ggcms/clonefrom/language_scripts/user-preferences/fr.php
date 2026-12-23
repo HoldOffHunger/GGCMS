@@ -42,5 +42,17 @@
 			'username_taken'=>'Ce nom d\'utilisateur est déjà pris.',
 			'username_already_set'=>'Votre nom d\'utilisateur est déjà défini.',
 			'username_failed'=>'Le nom d\'utilisateur n\'a pas pu être enregistré. Réessayez.',
+			'devices'=>'Appareils de confiance',
+			'devices_about'=>'Un appareil auquel vous faites confiance lors de la connexion reste connecté pendant %d jours. Déconnectez ceux que vous ne reconnaissez pas ou n\'utilisez plus.',
+			'devices_none'=>'Vous n\'avez aucun appareil de confiance. Cochez « Trust this device » en vous connectant pour en ajouter un.',
+			'device_unknown'=>'Appareil inconnu',
+			'device_this'=>'cet appareil',
+			'device_dates'=>'De confiance depuis le %1$s, dernière utilisation le %2$s, jusqu\'au %3$s',
+			'device_sign_out'=>'Déconnecter cet appareil',
+			'device_sign_out_named'=>'Déconnecter %s',
+			'devices_sign_out_all'=>'Déconnecter partout',
+			'device_signed_out'=>'Cet appareil a été déconnecté.',
+			'devices_all_signed_out'=>'Vous avez été déconnecté de tous les appareils, y compris celui-ci.',
+			'device_not_found'=>'Cet appareil n\'est plus dans votre liste.',
 		];
 	}

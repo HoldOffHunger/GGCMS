@@ -86,6 +86,17 @@
 			return 'prevent';
 		}
 		
+			/*
+				A "Trust this device" box at sign-in that keeps a browser signed
+				in for ninety days, and the list in Reader preferences where each
+				can be signed out (J-244).  Needs the UserTrustedDevice table, so
+				make that on the site before turning this on.
+			*/
+		
+		public function TrustedDevicesEnabled() {
+			return FALSE;
+		}
+		
 		public function NewRandomPasswordSeed() {
 			return 'aoeuia4y';
 		}

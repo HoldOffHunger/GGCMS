@@ -168,6 +168,14 @@
 	];
 	$table->DisplayComponent_SeparateCellsAndRows($separate_cells_and_rows_args);
 	
+		// J-244: where the site has it on.  It is in the same form as the Google button, so it counts for both.
+	if($this->handler->authentication->TrustedDevices()->Enabled()) {
+		print('<div class="horizontal-center margin-bottom-10px">');
+		print('<label for="trust_device"><input type="checkbox" name="trust_device" id="trust_device" value="1" aria-describedby="trust_device_note"> Trust this device</label>');
+		print('<br><small id="trust_device_note">Stay signed in here for ' . (int)TrustedDevices::LIFETIME_DAYS . ' days. Don\'t tick this on a computer other people use.</small>');
+		print('</div>');
+	}
+	
 	$divider_fields_args = [
 		'class'=>'horizontal-center',
 	];

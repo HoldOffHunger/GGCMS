@@ -226,6 +226,7 @@
 				'Comment'=>'Userid',
 				'Suggestion'=>'Userid',
 				'UserHiddenHouseAd'=>'Userid',
+				'UserTrustedDevice'=>'Userid',
 				'EntryPermission'=>'Userid',
 				'UserPermission'=>'Usernameid',
 			];

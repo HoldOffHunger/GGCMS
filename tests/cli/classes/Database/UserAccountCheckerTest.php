@@ -112,6 +112,11 @@
 			], $findings);
 		}
 
+			// J-244: a trusted device left behind by a merge would belong to nobody
+		public function testATrustedDeviceIsAnAccountsOwn() {
+			$this->assertSame('Userid', $this->newChecker()->ownerTables()['UserTrustedDevice']);
+		}
+
 		public function testMergeStatements() {
 			$checker = $this->newChecker();
 

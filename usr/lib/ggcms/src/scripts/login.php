@@ -76,6 +76,7 @@
 			$login_args = [
 				'username'=>$username,
 				'password'=>$password,
+				'trustdevice'=>$this->Param('trust_device') === '1',
 			];
 			
 			$this->login_results = $this->handler->authentication->Login($login_args);

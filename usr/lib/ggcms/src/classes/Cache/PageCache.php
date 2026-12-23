@@ -371,6 +371,7 @@
 			$session_cookies = [
 				'loggedin',
 				'AuthenticationToken',
+				'TrustedDeviceAuthenticationToken',	# a trusted browser whose session has lapsed (J-244)
 				'language',
 			];
 

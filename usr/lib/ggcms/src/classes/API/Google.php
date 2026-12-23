@@ -27,6 +27,7 @@
 		public function AuthenticateOrDisauthenticateWithGoogle($args) {
 			$google_token_id = $args['token'];
 			$logout = $args['logout'];
+			$trust_device = $args['trustdevice'] ?? FALSE;
 			
 			$results = [];
 
@@ -69,7 +70,7 @@
 					
 					if(!empty($user_account[0]['id'])) {
 						$this->handler->authentication->user_account = $user_account;
-						$this->handler->authentication->Login_Successful(['useraccount'=>$user_account]);
+						$this->handler->authentication->Login_Successful(['useraccount'=>$user_account, 'trustdevice'=>$trust_device]);
 						$results['newuser'] = 0;
 					} else {
 							// J-283: no new accounts on blocked domains, .xyz to begin with
@@ -127,7 +128,7 @@
 							}
 							
 							$this->handler->authentication->user_account = $user_account;
-							$this->handler->authentication->Login_Successful(['useraccount'=>$user_account]);
+							$this->handler->authentication->Login_Successful(['useraccount'=>$user_account, 'trustdevice'=>$trust_device]);
 							$results['newuser'] = 0;
 						} else {
 							if(!empty($user_creation_results['line']) || empty($user_creation_results['id'])) {
@@ -135,7 +136,7 @@
 							}
 							
 							$this->handler->authentication->user_account = [$user_creation_results];
-							$this->handler->authentication->Login_Successful(['useraccount'=>[$user_creation_results]]);
+							$this->handler->authentication->Login_Successful(['useraccount'=>[$user_creation_results], 'trustdevice'=>$trust_device]);
 							$results['newuser'] = 1;
 						}
 					}

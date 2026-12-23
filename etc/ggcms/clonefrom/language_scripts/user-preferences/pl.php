@@ -42,5 +42,17 @@
 			'username_taken'=>'Ta nazwa użytkownika jest już zajęta.',
 			'username_already_set'=>'Twoja nazwa użytkownika jest już ustawiona.',
 			'username_failed'=>'Nie udało się zapisać nazwy użytkownika. Spróbuj ponownie.',
+			'devices'=>'Zaufane urządzenia',
+			'devices_about'=>'Urządzenie, któremu zaufasz przy logowaniu, pozostaje zalogowane przez %d dni. Wyloguj te, których nie rozpoznajesz lub już nie używasz.',
+			'devices_none'=>'Nie masz zaufanych urządzeń. Aby je dodać, zaznacz „Trust this device” podczas logowania.',
+			'device_unknown'=>'Nieznane urządzenie',
+			'device_this'=>'to urządzenie',
+			'device_dates'=>'Zaufane od %1$s, ostatnio używane %2$s, ważne do %3$s',
+			'device_sign_out'=>'Wyloguj to urządzenie',
+			'device_sign_out_named'=>'Wyloguj %s',
+			'devices_sign_out_all'=>'Wyloguj wszędzie',
+			'device_signed_out'=>'Urządzenie zostało wylogowane.',
+			'devices_all_signed_out'=>'Wylogowano Cię na wszystkich urządzeniach, także na tym.',
+			'device_not_found'=>'Tego urządzenia nie ma już na Twojej liście.',
 		];
 	}

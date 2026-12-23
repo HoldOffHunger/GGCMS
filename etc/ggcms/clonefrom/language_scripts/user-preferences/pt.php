@@ -42,5 +42,17 @@
 			'username_taken'=>'Esse nome de utilizador já está a ser usado.',
 			'username_already_set'=>'O seu nome de utilizador já está definido.',
 			'username_failed'=>'Não foi possível guardar o nome de utilizador. Tente novamente.',
+			'devices'=>'Dispositivos de confiança',
+			'devices_about'=>'Um dispositivo em que confie ao iniciar sessão mantém a sessão iniciada durante %d dias. Termine a sessão nos que não reconhece ou já não usa.',
+			'devices_none'=>'Não tem dispositivos de confiança. Marque «Trust this device» ao iniciar sessão para adicionar um.',
+			'device_unknown'=>'Dispositivo desconhecido',
+			'device_this'=>'este dispositivo',
+			'device_dates'=>'De confiança desde %1$s, última utilização %2$s, até %3$s',
+			'device_sign_out'=>'Terminar sessão neste dispositivo',
+			'device_sign_out_named'=>'Terminar sessão em %s',
+			'devices_sign_out_all'=>'Terminar sessão em todo o lado',
+			'device_signed_out'=>'A sessão nesse dispositivo foi terminada.',
+			'devices_all_signed_out'=>'A sua sessão foi terminada em todos os dispositivos, incluindo este.',
+			'device_not_found'=>'Esse dispositivo já não está na sua lista.',
 		];
 	}
