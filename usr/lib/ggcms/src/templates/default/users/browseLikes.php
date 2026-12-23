@@ -590,17 +590,9 @@
 					
 					$text_body_count = count($text_bodies);
 					if($text_body_count) {
-						$text_display = $text_bodies[0]['FirstThousandCharacters'];
-						if(!$text_display) {
-							$text_display = $text_bodies[0]['Text'];
-						}
-						$text_display = strip_tags($text_display);
+						$text_display = $this->UserPageExcerpt(['textbody'=>$text_bodies[0]]);
 						
-						if(strlen($text_display) > 750) {
-							$text_display = mb_strcut($text_display, 0, 750) . '...';
-						}
-						
-						if($text_display) {
+						if($text_display !== '') {
 							$printed = 1;
 							print('<br>');
 							print($text_display);
@@ -631,23 +623,11 @@
 							
 								// The first child with text, named, so the excerpt isn't taken for the work's opening (J-255)
 							$grand_child_entry = $this->UserPageChildWithText(['entries'=>$grand_child_display]);
-							$grand_child = $grand_child_entry ? $grand_child_entry['textbody'][0] : NULL;
+							$text_display = $grand_child_entry ? $this->UserPageExcerpt(['textbody'=>$grand_child_entry['textbody'][0]]) : '';
 							
-							$text_display = $grand_child ? $grand_child['FirstThousandCharacters'] : '';
-							if(!$text_display && $grand_child)
-							{
-								$text_display = $grand_child['Text'];
-							}
-							$text_display = strip_tags((string)$text_display);
-							
-							if($text_display && ($grand_child_entry['Title'] ?? ''))
+							if($text_display !== '' && ($grand_child_entry['Title'] ?? ''))
 							{
 								print('<br>From <em>' . ggattr($grand_child_entry['Title']) . '</em> : ');
-							}
-							
-							if(strlen($text_display) > 750)
-							{
-								$text_display = mb_strcut($text_display, 0, 750) . '...';
 							}
 							print($text_display);
 						}

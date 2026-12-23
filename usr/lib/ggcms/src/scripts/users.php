@@ -265,17 +265,46 @@
 				first child, in display order, that has text; the old loop took the
 				first child whatever it held, so a child without text left the
 				entry blank.  Returns the child entry with its text body, or NULL.
+				Text that is only markup or blank space isn't text a visitor sees,
+				so UserPageExcerpt() decides.
+				The children are the five SetChildRecordsOfChildren() draws at random
+				for each load, not the whole book, so this is the first of those.
 			*/
 
 		public function UserPageChildWithText($args) {
 			foreach($args['entries'] ?? [] as $child) {
-				$textbody = $child['textbody'][0] ?? NULL;
-				if($textbody && (trim((string)($textbody['FirstThousandCharacters'] ?? '')) !== '' || trim((string)($textbody['Text'] ?? '')) !== '')) {
+				if($this->UserPageExcerpt(['textbody'=>$child['textbody'][0] ?? NULL]) !== '') {
 					return $child;
 				}
 			}
 
 			return NULL;
+		}
+
+			/*
+				What a visitor sees of a text body in the likes lists: its opening
+				with the tags off, up to 750 bytes, or its full text's if the opening
+				shows nothing.  '' when neither has anything but markup and blank
+				space (an empty paragraph, a &nbsp;).  Its entities stay as they
+				were written, since the templates print it as HTML.
+			*/
+
+		public function UserPageExcerpt($args) {
+			$textbody = $args['textbody'];
+
+			foreach(['FirstThousandCharacters', 'Text'] as $field) {
+				$text = strip_tags((string)($textbody[$field] ?? ''));
+				$text = preg_replace('/^(?:[\s\p{Z}\p{Cf}]|&nbsp;|&#160;|&#xA0;)+/iu', '', $text) ?? $text;
+				$decoded = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+				if((preg_replace('/[\s\p{Z}\p{Cf}]+/u', '', $decoded) ?? trim($decoded)) === '') {
+					continue;
+				}
+
+				return strlen($text) > 750 ? mb_strcut($text, 0, 750) . '...' : $text;
+			}
+
+			return '';
 		}
 		
 						// Export User Functionality

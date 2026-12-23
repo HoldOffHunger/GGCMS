@@ -261,6 +261,39 @@
 			$this->assertNull($users->UserPageChildWithText(['entries'=>[$no_text]]));
 			$this->assertNull($users->UserPageChildWithText(['entries'=>[]]));
 		}
+
+			// A child whose text is only markup or blank space shows a visitor nothing, so the next one is taken
+		public function testUserPageChildWithTextSkipsInvisibleText() {
+			$users = $this->Users();
+			$chapter = ['Title'=>'Chapter', 'textbody'=>[['Text'=>'Story']]];
+
+			foreach(['<p><br></p>', '<p>&nbsp;</p>', '&#160;&#xA0;', "\u{00A0}\u{200B}", '<img src="cover.jpg">', "<p>\n\t</p>"] as $invisible) {
+				foreach(['FirstThousandCharacters', 'Text'] as $field) {
+					$empty = ['Title'=>'Empty', 'textbody'=>[[$field=>$invisible]]];
+
+					$this->assertSame($chapter, $users->UserPageChildWithText(['entries'=>[$empty, $chapter]]), $field . ' : ' . $invisible);
+					$this->assertNull($users->UserPageChildWithText(['entries'=>[$empty]]), $field . ' : ' . $invisible);
+				}
+			}
+		}
+
+		public function testUserPageExcerpt() {
+			$users = $this->Users();
+
+				// The opening is only markup: the full text is read instead, as when the opening is missing
+			$this->assertSame('Story', $users->UserPageExcerpt(['textbody'=>['FirstThousandCharacters'=>'<p>&nbsp;</p>', 'Text'=>'<p>Story</p>']]));
+			$this->assertSame('Opening', $users->UserPageExcerpt(['textbody'=>['FirstThousandCharacters'=>'<b>Opening</b>', 'Text'=>'Story']]));
+			$this->assertSame('0', $users->UserPageExcerpt(['textbody'=>['Text'=>'<p>0</p>']]));
+
+				// Entities stay as they were written, since the templates print the excerpt as HTML
+			$this->assertSame('&lt;b&gt; &amp; so on', $users->UserPageExcerpt(['textbody'=>['Text'=>'<p>&nbsp; &lt;b&gt; &amp; so on</p>']]));
+
+			$long = $users->UserPageExcerpt(['textbody'=>['Text'=>str_repeat('&nbsp;', 200) . str_repeat('x', 800)]]);
+			$this->assertSame(str_repeat('x', 750) . '...', $long);
+
+			$this->assertSame('', $users->UserPageExcerpt(['textbody'=>NULL]));
+			$this->assertSame('', $users->UserPageExcerpt(['textbody'=>['FirstThousandCharacters'=>'<br>', 'Text'=>NULL]]));
+		}
 	}
 
 ?>
