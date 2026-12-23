@@ -136,11 +136,19 @@
 		return Array.prototype.slice.call(root.document.querySelectorAll('.resume-lessons'));
 	}
 
-	function draw() {
-		var store = storage();
-		panels().forEach(function(panel) {
+	var drawn = [];	// what each panel shows, as JSON
+
+		// Only reads storage. A panel whose places haven't changed is left alone, so a refresh never takes a link away
+		// from under a click or the keyboard's focus.
+	function draw(store) {
+		panels().forEach(function(panel, index) {
 			var list = panel.querySelector('.resume-lessons-list');
 			var places = store ? shown(load(store), panel.getAttribute('data-language') || '') : [];
+			var now = JSON.stringify(places);
+			if(drawn[index] === now) {
+				return;
+			}
+			drawn[index] = now;
 			list.textContent = '';
 			places.forEach(function(place) {
 				var item = root.document.createElement('li');
@@ -178,10 +186,27 @@
 				var all = load(store);
 				var codes = shown(all, panel.getAttribute('data-language') || '').map(function(place) { return place.code; });
 				save(store, forget(all, codes));
-				draw();
+				draw(store);
 			});
 		});
-		draw();
+		draw(store);
+		keepFresh(store);
+	}
+
+		// A panel left open while another tab moves the place on would keep the old lesson's link, and following it would
+		// open that lesson and take the place back to it. So the panels are drawn again when another tab changes the
+		// places, and when the reader comes back to this one, from the back button too. The lesson isn't opened() again:
+		// coming back to an old lesson's tab isn't opening it.
+	function keepFresh(store) {
+		var refresh = function() { draw(store); };
+		root.addEventListener('storage', function(event) {
+			if(event.key === STORE || event.key === null) {	// null: the whole storage was cleared
+				refresh();
+			}
+		});
+		root.addEventListener('pageshow', refresh);
+		root.addEventListener('focus', refresh);
+		root.document.addEventListener('visibilitychange', refresh);
 	}
 
 	api.finished = function() {

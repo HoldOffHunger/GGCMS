@@ -60,15 +60,20 @@ test('corrupt or hostile storage is dropped, never thrown on or linked to', () =
 });
 
 	// The page side, mounted in a bare VM: a mark, the panels, and a storage that starts with what's given
-function mounted(stored, markAttributes, panelLanguages) {
+	// ('shared' is another page's data, for two tabs of one site), and 'fire' to send the page a browser event
+function mounted(stored, markAttributes, panelLanguages, shared) {
 	const fs = require('node:fs');
 	const vm = require('node:vm');
-	const data = Object.assign({}, stored);
+	const data = shared || Object.assign({}, stored);
+	const writes = [];
 	const storage = {
 		getItem: (key) => (key in data ? data[key] : null),
-		setItem: (key, value) => { if(data.refuse) { throw new Error('refused'); } data[key] = String(value); },
-		removeItem: (key) => { delete data[key]; },
+		setItem: (key, value) => { if(data.refuse) { throw new Error('refused'); } writes.push(key); data[key] = String(value); },
+		removeItem: (key) => { writes.push(key); delete data[key]; },
 	};
+	const listeners = {};
+	const listen = (type, handler) => { (listeners[type] = listeners[type] || []).push(handler); };
+	const fire = (type, event) => (listeners[type] || []).forEach((handler) => handler(event || {}));
 	function element(tag) {
 		return {
 			tag, children: [], attributes: {}, hidden: true, className: '', href: '', listeners: {},
@@ -92,7 +97,10 @@ function mounted(stored, markAttributes, panelLanguages) {
 	});
 	const window = {
 		localStorage: storage,
+		addEventListener: listen,
 		document: {
+			addEventListener: listen,
+			visibilityState: 'visible',
 			readyState: 'complete',
 			getElementById: (id) => (id === 'resume-lesson-mark' ? markElement : null),
 			querySelectorAll: () => panels,
@@ -100,7 +108,7 @@ function mounted(stored, markAttributes, panelLanguages) {
 		},
 	};
 	vm.runInNewContext(fs.readFileSync(__dirname + '/../../var/www/html/javascript/resume-lesson.js', 'utf8'), {window});
-	return {window, data, panels};
+	return {window, data, panels, writes, fire};
 }
 
 const markOf = (lesson) => ({
@@ -138,4 +146,57 @@ test('with storage refused the panel stays hidden and nothing throws', () => {
 	assert.strictEqual(page.panels[0].hidden, true);
 	page.window.ResumeLesson.finished();
 	assert.deepStrictEqual(Object.keys(page.data), ['refuse']);
+});
+
+	// Lola's case: the front page left open in one tab while the lesson's quiz is finished in another
+const panelLink = (page) => page.panels[0].list.children[0].children[0];
+
+for(const [type, event] of [['storage', {key: 'earthfluent-resume'}], ['pageshow', {persisted: true}], ['focus', {}], ['visibilitychange', {}]]) {
+	test('a panel left open in another tab follows the place on ' + type, () => {
+		const lesson = mounted({}, markOf(lesson1), []);
+		const front = mounted({}, null, [''], lesson.data);
+		assert.strictEqual(panelLink(front).href, lesson1.url);
+		lesson.window.ResumeLesson.finished();
+		front.fire(type, event);
+		assert.strictEqual(panelLink(front).href, lesson1.nextUrl);
+		assert.strictEqual(front.panels[0].list.children.length, 1);
+	});
+}
+
+test('a panel left open hides when its last place goes, and shows when one comes', () => {
+	const lesson = mounted({}, markOf(Object.assign({}, lesson1, {nextUrl: '', nextTitle: ''})), []);
+	const front = mounted({}, null, [''], lesson.data);
+	lesson.window.ResumeLesson.finished();
+	front.fire('storage', {key: 'earthfluent-resume'});
+	assert.strictEqual(front.panels[0].hidden, true);
+	mounted({}, markOf(lesson1), [], lesson.data);
+	front.fire('storage', {key: 'earthfluent-resume'});
+	assert.strictEqual(front.panels[0].hidden, false);
+	delete lesson.data['earthfluent-resume'];
+	front.fire('storage', {key: null});
+	assert.strictEqual(front.panels[0].hidden, true, 'the browser clearing all of the site\'s storage');
+});
+
+test('refreshing writes nothing, so two tabs never set each other off', () => {
+	const front = mounted({}, null, [''], mounted({}, markOf(lesson1), []).data);
+	front.writes.length = 0;
+	['pageshow', 'focus', 'visibilitychange'].forEach((type) => front.fire(type));
+	front.fire('storage', {key: 'earthfluent-resume'});
+	front.fire('storage', {key: '__resume'});
+	assert.deepStrictEqual(front.writes, []);
+});
+
+test('coming back to an old lesson\'s tab does not make it the place again', () => {
+	const old = mounted({}, markOf(lesson1), []);
+	mounted({}, markOf(Object.assign({}, lesson1, {url: lesson1.nextUrl, title: lesson1.nextTitle})), [], old.data);
+	const before = old.data['earthfluent-resume'];
+	['pageshow', 'focus', 'visibilitychange'].forEach((type) => old.fire(type));
+	assert.strictEqual(old.data['earthfluent-resume'], before);
+});
+
+test('a refresh that changes nothing keeps the same link, so keyboard focus is not lost', () => {
+	const front = mounted({}, null, [''], mounted({}, markOf(lesson1), []).data);
+	const link = panelLink(front);
+	front.fire('focus');
+	assert.strictEqual(panelLink(front), link);
 });
