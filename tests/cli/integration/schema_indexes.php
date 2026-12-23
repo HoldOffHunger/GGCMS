@@ -76,15 +76,18 @@
 
 		$db->query('ALTER TABLE TextBody DROP INDEX Text, ADD INDEX (Entryid)');
 		$db->query('ALTER TABLE Bare MODIFY id INT, DROP PRIMARY KEY, DROP INDEX Code');
+		$db->query('ALTER TABLE User MODIFY id INT NOT NULL, DROP PRIMARY KEY, ADD UNIQUE KEY unique_id (id)');
 		$db->query('CREATE TABLE Extra (id INT PRIMARY KEY, Code INT, KEY Code (Code))');
 		$output = output($asked);
 
 		foreach([
 			'TextBody.Text | missing -- FULLTEXT (Text)',
 			'TextBody.Entryid_2 | duplicate -- BTREE (Entryid), the same as Entryid',
-			'Bare.PRIMARY | missing -- UNIQUE BTREE (id)',
+			'Bare.PRIMARY | missing -- PRIMARY KEY BTREE (id)',
+			'User.PRIMARY | missing -- PRIMARY KEY BTREE (id)',
+			'User.unique_id | unknown -- UNIQUE BTREE (id)',
 			'Bare.Code | missing -- BTREE (Code)',
-			'4 findings across 1 databases',
+			'6 findings across 1 databases',
 		] as $line) {
 			expect('reports ' . $line, str_contains(preg_replace('/ +/', ' ', $output), $line), $output);
 		}

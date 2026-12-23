@@ -11,6 +11,10 @@
 		An index is compared by what it does (its type, uniqueness, columns,
 		prefix lengths and order), and only then by its name.  A site whose
 		index does clonefrom's job under another name isn't missing anything.
+
+		A primary key is the exception: it is one by its name, which MySQL lets
+		no other index have, and a unique index on the same columns doesn't do
+		its job.  It may be NULL, and nothing takes it for the row's identity.
 	*/
 
 	trait IndexDrift {
@@ -57,13 +61,14 @@
 					ksort($index['columns']);
 
 					$columns = $index['type'] . ' (' . implode(', ', $index['columns']) . ')';
+					$kind = $key === 'primary' ? 'PRIMARY KEY ' : ($index['unique'] ? 'UNIQUE ' : '');
 
 					$parts[$table][$key] = [
 						'name'=>$index['name'],
 						'unique'=>$index['unique'],
 						'columns'=>$columns,
 							// An invisible index is kept up to date and never used, so it doesn't do its job
-						'definition'=>($index['unique'] ? 'UNIQUE ' : '') . $columns . ($index['visible'] ? '' : ' INVISIBLE'),
+						'definition'=>$kind . $columns . ($index['visible'] ? '' : ' INVISIBLE'),
 					];
 				}
 			}
@@ -72,7 +77,8 @@
 		}
 
 			// indexProblems()
-			// Tests: IndexDriftTest::testIndexProblems(), IndexDriftTest::testIndexProblemsReportsADuplicateOnce()
+			// Tests: IndexDriftTest::testIndexProblems(), IndexDriftTest::testIndexProblemsReportsADuplicateOnce(),
+			// IndexDriftTest::testIndexProblemsKeepsThePrimaryKeyApart(), IndexDriftTest::testIndexProblemsReportsANameUsedForSomethingElse()
 			// Test file: tests/cli/traits/IndexDriftTest.php
 			/*
 				What one table's indexes have wrong, as [index name => finding].
@@ -90,6 +96,11 @@
 			$present_definitions = array_column($present, 'definition');
 			$reference_definitions = array_column($reference, 'definition');
 
+				// A primary key does all that a unique index on its columns does, though not the other way about
+			if(isset($present['primary'])) {
+				$present_definitions[] = 'UNIQUE ' . $present['primary']['columns'];
+			}
+
 			foreach($reference as $key => $index) {
 				if(in_array($index['definition'], $present_definitions, TRUE)) {
 					continue;
@@ -105,12 +116,17 @@
 			$duplicates = $this->duplicateIndexes(['present'=>$present, 'reference'=>$reference]);
 
 			foreach($present as $key => $index) {
+					// Already reported, as differing
+				if(isset($reference[$key]) && isset($problems[$reference[$key]['name']])) {
+					continue;
+				}
+
 				if(isset($duplicates[$key])) {
 					$problems[$index['name']] = 'duplicate -- ' . $index['definition'] . ', the same as ' . $duplicates[$key];
 					continue;
 				}
 
-				if(!$reference || in_array($index['definition'], $reference_definitions, TRUE) || isset($problems[$index['name']]) || isset($reference[$key])) {
+				if(!$reference || in_array($index['definition'], $reference_definitions, TRUE)) {
 					continue;
 				}
 

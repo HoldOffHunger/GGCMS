@@ -47,6 +47,12 @@
 			]);
 		}
 
+		private function sorted($problems) {
+			ksort($problems);
+
+			return $problems;
+		}
+
 		public function testIndexesByTable() {
 			$indexes = $this->indexes([
 				['name'=>'Two', 'columns'=>['A', 'B']],
@@ -60,7 +66,7 @@
 
 			$this->assertSame([
 				'two'=>'BTREE (A, B)',
-				'primary'=>'UNIQUE BTREE (id)',
+				'primary'=>'PRIMARY KEY BTREE (id)',
 				'short'=>'BTREE (Body(255))',
 				'text'=>'FULLTEXT (Body)',
 				'newest'=>'BTREE (Day DESC)',
@@ -107,6 +113,72 @@
 			$this->assertSame(
 				['DisplayOrder'=>'unknown -- BTREE (DisplayOrder), absent from clonefrom'],
 				$this->problems(['reference'=>$reference, 'present'=>array_merge($reference, [['name'=>'DisplayOrder', 'columns'=>['DisplayOrder']]])])
+			);
+		}
+
+			// A unique index holds a table's rows apart, and still isn't its primary key
+		public function testIndexProblemsKeepsThePrimaryKeyApart() {
+			$primary = ['name'=>'PRIMARY', 'columns'=>['id'], 'non_unique'=>0];
+			$unique = ['name'=>'unique_id', 'columns'=>['id'], 'non_unique'=>0];
+			$code = ['name'=>'Code', 'columns'=>['Code'], 'non_unique'=>0];
+
+			$this->assertSame([
+				'PRIMARY'=>'missing -- PRIMARY KEY BTREE (id) in clonefrom',
+				'unique_id'=>'unknown -- UNIQUE BTREE (id), absent from clonefrom',
+			], $this->problems(['reference'=>[$primary], 'present'=>[$unique]]));
+
+			$this->assertSame(
+				['PRIMARY'=>'missing -- PRIMARY KEY BTREE (id) in clonefrom'],
+				$this->problems(['reference'=>[$primary, $unique], 'present'=>[$unique]])
+			);
+
+				// The primary key moved to another column, with a unique index left on the old one
+			$this->assertSame(
+				'differs -- PRIMARY KEY BTREE (Code) here, PRIMARY KEY BTREE (id) in clonefrom',
+				$this->problems(['reference'=>[$primary], 'present'=>[array_merge($primary, ['columns'=>['Code']]), $unique]])['PRIMARY'] ?? ''
+			);
+
+				// The other way about, a primary key does all a unique index does; what's reported is that clonefrom has none
+			$this->assertSame(
+				['PRIMARY'=>'unknown -- PRIMARY KEY BTREE (id), absent from clonefrom'],
+				$this->problems(['reference'=>[$unique], 'present'=>[$primary]])
+			);
+
+				// So dropping the index called a duplicate doesn't then make it missing
+			$both = ['reference'=>[$primary, $unique], 'present'=>[$primary, $unique]];
+			$this->assertSame(['unique_id'=>'duplicate -- UNIQUE BTREE (id), the same as PRIMARY'], $this->problems($both));
+			$this->assertSame([], $this->problems(['present'=>[$primary]] + $both));
+
+				// Two ordinary unique indexes are the same whatever they're called
+			$this->assertSame([], $this->problems(['reference'=>[$primary, $code], 'present'=>[$primary, ['name'=>'ByCode'] + $code]]));
+		}
+
+			// clonefrom's index under another name mustn't hide what its own name is used for here
+		public function testIndexProblemsReportsANameUsedForSomethingElse() {
+			$this->assertSame(
+				['rejected'=>'unknown -- BTREE (Approved), absent from clonefrom'],
+				$this->problems([
+					'reference'=>[['name'=>'Rejected', 'columns'=>['Rejected']]],
+					'present'=>[['name'=>'WasRejected', 'columns'=>['Rejected']], ['name'=>'rejected', 'columns'=>['Approved']]],
+				])
+			);
+
+				// Reported once as differing, whatever the case of its name
+			$this->assertSame(
+				['Rejected'=>'differs -- BTREE (Approved) here, BTREE (Rejected) in clonefrom'],
+				$this->problems([
+					'reference'=>[['name'=>'Rejected', 'columns'=>['Rejected']]],
+					'present'=>[['name'=>'rejected', 'columns'=>['Approved']]],
+				])
+			);
+
+				// Nor is it only a duplicate, when clonefrom's index of that name is missing
+			$this->assertSame(
+				['Code'=>'unknown -- UNIQUE BTREE (Approved), absent from clonefrom', 'Rejected'=>'differs -- BTREE (Approved) here, BTREE (Rejected) in clonefrom'],
+				$this->sorted($this->problems([
+					'reference'=>[['name'=>'Rejected', 'columns'=>['Rejected']]],
+					'present'=>[['name'=>'Rejected', 'columns'=>['Approved']], ['name'=>'Code', 'columns'=>['Approved'], 'non_unique'=>0]],
+				]))
 			);
 		}
 

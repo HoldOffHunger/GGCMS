@@ -392,12 +392,14 @@ on int outnumber the sites. A check or a database that doesn't exist is
 refused by name.
 
 `indexes` compares what an index does before what it's called, so the same
-index under another name is not missing. It reports four things:
+index under another name is not missing. A primary key is the exception: a
+unique index on the same columns doesn't stand in for one. It reports four
+things:
 
 | Finding | Means |
 |---|---|
 | `missing` | `clonefrom` has it and this table doesn't, so whatever it was for reads the whole table |
-| `differs` | the name is here with other columns, or it is switched off |
+| `differs` | the name is here with other columns, or it is switched off, and nothing else here does its job |
 | `duplicate` | the same columns as another index here; every write keeps both and no read needs the second |
 | `unknown` | `clonefrom` hasn't got it; it may be a site's own |
 
