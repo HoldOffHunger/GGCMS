@@ -183,6 +183,23 @@
 		}
 
 			// wordweight's InternalServerErrorOld, as it was on 22 Dec 2026
+		public function testIndexProblemsNeverKeepsAnInvisibleIndexInstead() {
+			$invisible = ['IS_VISIBLE'=>'NO'];
+			$working = ['name'=>'Zed', 'columns'=>['Code']];
+
+				// No read uses the invisible one, so it is the one too many, whatever sorts first
+			$this->assertEquals(['Again'=>'duplicate -- BTREE (Code) INVISIBLE, the same as Zed'], $this->problems([
+				'reference'=>[],
+				'present'=>[['name'=>'Again', 'columns'=>['Code'], 'change'=>$invisible], $working],
+			]));
+
+				// An invisible unique index still refuses a repeat, and the other still serves reads: both are needed
+			$this->assertSame([], $this->problems([
+				'reference'=>[],
+				'present'=>[['name'=>'Again', 'columns'=>['Code'], 'non_unique'=>0, 'change'=>$invisible], $working],
+			]));
+		}
+
 		public function testIndexProblemsReportsADuplicateOnce() {
 			$reference = [['name'=>'Resolved', 'columns'=>['Resolved']]];
 

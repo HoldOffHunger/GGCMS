@@ -66,6 +66,7 @@
 					$parts[$table][$key] = [
 						'name'=>$index['name'],
 						'unique'=>$index['unique'],
+						'visible'=>$index['visible'],
 						'columns'=>$columns,
 							// An invisible index is kept up to date and never used, so it doesn't do its job
 						'definition'=>$kind . $columns . ($index['visible'] ? '' : ' INVISIBLE'),
@@ -78,7 +79,8 @@
 
 			// indexProblems()
 			// Tests: IndexDriftTest::testIndexProblems(), IndexDriftTest::testIndexProblemsReportsADuplicateOnce(),
-			// IndexDriftTest::testIndexProblemsKeepsThePrimaryKeyApart(), IndexDriftTest::testIndexProblemsReportsANameUsedForSomethingElse()
+			// IndexDriftTest::testIndexProblemsKeepsThePrimaryKeyApart(), IndexDriftTest::testIndexProblemsReportsANameUsedForSomethingElse(),
+			// IndexDriftTest::testIndexProblemsNeverKeepsAnInvisibleIndexInstead()
 			// Test file: tests/cli/traits/IndexDriftTest.php
 			/*
 				What one table's indexes have wrong, as [index name => finding].
@@ -140,8 +142,9 @@
 				[index key => the name of the index it repeats].  ALTER TABLE
 				ADD INDEX with no name, run twice, leaves Resolved, Resolved_2
 				and Resolved_3, and every write then keeps all three.  The one
-				kept is the unique one, since it also enforces something; then
-				the one clonefrom names; then the first.
+				kept is one that reads can use, so not an invisible one; then
+				the unique one, since it also enforces something; then the one
+				clonefrom names; then the first.
 			*/
 
 		public function duplicateIndexes($args) {
@@ -156,13 +159,18 @@
 			foreach($groups as $keys) {
 				usort($keys, function($left, $right) use ($args) {
 					foreach([$right, $left] as $position => $key) {
-						$rank[$position] = [$key === 'primary', $args['present'][$key]['unique'], isset($args['reference'][$key])];
+						$rank[$position] = [$key === 'primary', $args['present'][$key]['visible'], $args['present'][$key]['unique'], isset($args['reference'][$key])];
 					}
 
 					return ($rank[0] <=> $rank[1]) ?: strnatcmp($left, $right);
 				});
 
 				foreach(array_slice($keys, 1) as $key) {
+						// An invisible unique index still refuses a repeat, which the visible one kept doesn't
+					if($args['present'][$key]['unique'] && !$args['present'][$keys[0]]['unique']) {
+						continue;
+					}
+
 						// Two unique indexes, or a primary key and a unique one, are still one too many
 					$duplicates[$key] = $args['present'][$keys[0]]['name'];
 				}
