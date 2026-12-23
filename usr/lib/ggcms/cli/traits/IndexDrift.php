@@ -35,6 +35,12 @@
 			foreach($args['rows'] as $row) {
 				$column = $row['COLUMN_NAME'] ?? NULL;
 
+					// These strings are compared, so a name that could be read as anything but one column is quoted:
+					// a column called "A, B" is not the columns A and B
+				if($column !== NULL && !preg_match('/^[\w$]+$/Du', $column)) {
+					$column = '`' . str_replace('`', '``', $column) . '`';
+				}
+
 				if($column === NULL) {
 					$column = '(' . ($row['EXPRESSION'] ?? '') . ')';		# an index on an expression names no column
 				}

@@ -247,6 +247,36 @@
 				],
 			]));
 		}
+
+			// Lola's third case (R-270.1): a comma, a bracket or a word in a column's name is not the index's own
+		public function testIndexProblemsReadsEachColumnApart() {
+			foreach([
+				[['A, B'], ['A', 'B']],
+				[['A DESC'], ['A']],
+				[['A(10)'], ['A']],
+				[['(A)'], ['A']],
+				[['A`, `B'], ['A', 'B']],
+				[['A, B', 'C'], ['A', 'B, C']],
+			] as list($one, $other)) {
+				$label = json_encode([$one, $other]);
+
+				$this->assertSame([], $this->problems([
+					'reference'=>[],
+					'present'=>[['name'=>'one', 'columns'=>$one], ['name'=>'other', 'columns'=>$other]],
+				]), $label);
+
+					// And a site whose index is on the other columns does not have clonefrom's
+				$this->assertStringStartsWith('differs', $this->problems([
+					'reference'=>[['name'=>'one', 'columns'=>$one]],
+					'present'=>[['name'=>'one', 'columns'=>$other]],
+				])['one'] ?? 'nothing', $label);
+			}
+
+			$this->assertEquals(['two'=>'duplicate -- BTREE (`A, B`), the same as one'], $this->problems([
+				'reference'=>[],
+				'present'=>[['name'=>'one', 'columns'=>['A, B']], ['name'=>'two', 'columns'=>['A, B']]],
+			]));
+		}
 	}
 
 ?>
