@@ -350,16 +350,15 @@
 
 			/*
 				A WebP says how long it is, then holds a chain of chunks padded
-				to an even length.  One must be a picture, or a frame of an
-				animation, that is longer than its own header and lies inside
-				the length the file gives.
+				to an even length.  One must be a picture that is longer than its
+				own header and lies inside the length the file gives.  An
+				animation keeps its pictures inside its frames, each a chain of
+				chunks again.
 			*/
 
 		public function isWholeWebP($args) {
 			$handle = $args['handle'];
 			$size = $args['size'];
-
-			$header_bytes = ['VP8 '=>10, 'VP8L'=>5, 'ANMF'=>16 + 8];
 
 			fseek($handle, 4);
 			$end = 8 + unpack('V', (string)fread($handle, 4))[1];
@@ -368,7 +367,16 @@
 				return FALSE;
 			}
 
-			$offset = 12;
+			return $this->webPHoldsPicture(['handle'=>$handle, 'offset'=>12, 'end'=>$end, 'framed'=>FALSE]);
+		}
+
+			// Whether the chunks between two offsets hold a picture.  FALSE for a chain that breaks before it reaches one.
+		public function webPHoldsPicture($args) {
+			$handle = $args['handle'];
+			$offset = $args['offset'];
+			$end = $args['end'];
+
+			$header_bytes = ['VP8 '=>10, 'VP8L'=>5];
 
 			while($offset + 8 <= $end) {
 				fseek($handle, $offset);
@@ -387,6 +395,13 @@
 
 				if($length > ($header_bytes[$type] ?? INF)) {
 					return TRUE;
+				}
+
+				if($type === 'ANMF' && !$args['framed'] && $length > 16) {
+						// The frame's own sixteen bytes give its place, size and time.
+					if($this->webPHoldsPicture(['handle'=>$handle, 'offset'=>$offset + 8 + 16, 'end'=>$offset + 8 + $length, 'framed'=>TRUE])) {
+						return TRUE;
+					}
 				}
 
 				$offset += 8 + $length + $length % 2;

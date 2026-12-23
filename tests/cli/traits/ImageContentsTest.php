@@ -217,6 +217,12 @@
 				'webp, whole, lossy'=>[$this->webp(['chunks'=>[$vp8]]), TRUE],
 				'webp, whole, lossless'=>[$this->webp(['chunks'=>[['VP8L', '/12345']]]), TRUE],
 				'webp, whole, after an odd-length profile'=>[$this->webp(['chunks'=>[$extended, ['ICCP', 'odd'], $vp8]]), TRUE],
+				'webp, animated, a frame of metadata'=>[$this->webp(['chunks'=>[$extended, ['ANIM', 'loops!'], ['ANMF', str_repeat('a', 16) . 'EXIF' . pack('V', 20) . str_repeat('c', 20)]]]), FALSE],
+				'webp, animated, a frame of transparency alone'=>[$this->webp(['chunks'=>[$extended, ['ANMF', str_repeat('a', 16) . 'ALPH' . pack('V', 20) . str_repeat('t', 20)]]]), FALSE],
+				'webp, animated, a frame with an empty picture'=>[$this->webp(['chunks'=>[$extended, ['ANMF', str_repeat('a', 16) . 'VP8 ' . pack('V', 0) . 'EXIF' . pack('V', 20) . str_repeat('c', 20)]]]), FALSE],
+				'webp, animated, a picture longer than its frame'=>[$this->webp(['chunks'=>[$extended, ['ANMF', str_repeat('a', 16) . 'VP8 ' . pack('V', 40) . str_repeat('w', 12)], ['EXIF', str_repeat('c', 60)]]]), FALSE],
+				'webp, a picture chunk outside any frame it names'=>[$this->webp(['chunks'=>[$extended, ['EXIF', 'VP8 ' . pack('V', 20) . str_repeat('w', 20)]]]), FALSE],
+				'webp, whole, animated, transparency first'=>[$this->webp(['chunks'=>[$extended, ['ANMF', str_repeat('a', 16) . 'ALPH' . pack('V', 3) . "ttt\0" . 'VP8 ' . pack('V', 12) . str_repeat('w', 12)]]]), TRUE],
 				'webp, whole, animated'=>[$this->webp(['chunks'=>[$extended, ['ANIM', 'loops!'], $animated]]), TRUE],
 			];
 
