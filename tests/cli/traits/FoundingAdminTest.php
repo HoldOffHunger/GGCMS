@@ -143,6 +143,30 @@
 			$this->assertSame('', $this->ask(['argv7'=>'taken', 'taken'=>['taken']])[0], 'an argument is not asked for again');
 		}
 
+			// Enter, a blank line, an empty argument and no input at all each
+			// take the default, so each must find it taken
+		public function testAskFoundingAdminNeverTakesATakenDefault() {
+			$args = ['config'=>$this->configText('emma'), 'taken'=>['emma']];
+
+			$this->assertSame('lucy', $this->ask($args + ['input'=>"emma\nlucy\n"])[0], 'typed');
+
+			[$answer, $printed] = $this->ask($args + ['input'=>"\nlucy\n"]);
+			$this->assertSame('lucy', $answer, 'Enter, then a free name');
+			$this->assertStringContainsString(Usernames::EnglishMessage('taken'), $printed);
+			$this->assertStringNotContainsString('[emma]', $printed, 'a taken default is not offered');
+
+			$this->assertSame('lucy', $this->ask($args + ['input'=>"  \nlucy\n"])[0], 'a blank line');
+			$this->assertSame('lucy', $this->ask($args + ['input'=>"\nlucy\n", 'argv7'=>''])[0], 'an empty argument');
+			$this->assertSame('lucy', $this->ask($args + ['argv7'=>'lucy'])[0], 'an argument needs no default');
+
+			foreach(['', "\n", "\n\n"] as $input) {
+				[$answer, $printed] = $this->ask($args + ['input'=>$input]);
+				$this->assertSame('', $answer, 'the input ends without a name');
+				$this->assertStringContainsString(Usernames::EnglishMessage('taken'), $printed);
+				$this->assertStringContainsString('The input ended', $printed);
+			}
+		}
+
 		public function testFoundingAdminArgumentProblem() {
 			$this->assertSame('', $this->newInstaller()->foundingAdminArgumentProblem(['argv_index'=>7]));
 			$this->assertSame('', $this->newInstaller(['argv7'=>''])->foundingAdminArgumentProblem(['argv_index'=>7]));

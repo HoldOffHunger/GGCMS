@@ -201,6 +201,12 @@
 		$db->query("INSERT INTO ggcms_j369_test.User (Username) VALUES ('lucy')");
 		$printed = $install(['argv'=>array_merge($scripted, ['Lucy'])]);
 		$expect(count($admins()) === 0 && $users() === 1 && strpos($printed, 'already taken') !== FALSE, 'a user is never made an admin by name');
+
+			// nor by the default, taken or typed; MySQL's comparison ignores case
+		$printed = $install(['argv'=>$scripted, 'default'=>'Lucy']);
+		$expect(count($admins()) === 0 && $users() === 1 && strpos($printed, 'already taken') !== FALSE && strpos($printed, 'No founding admin was made') !== FALSE, 'a taken default with no input makes nobody, and says why');
+		$install(['argv'=>$scripted, 'input'=>"\nemma\n", 'default'=>'Lucy']);
+		$expect(count($admins()) === 1 && $admins()[0]['Username'] === 'emma' && $users() === 2, 'Enter on a taken default is asked again');
 		$drop();
 
 			// A bad name as an argument stops it before anything is made

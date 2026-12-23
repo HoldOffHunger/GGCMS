@@ -330,7 +330,8 @@ question offers it, taken by pressing Enter:
 The file is optional and names a person, so it belongs in your private
 configuration repository; this one ignores it. The name follows the rules for
 any username: at most 60 characters, no quotes or brackets, and not starting
-with "User #".
+with "User #". A name another account on the site already has is refused, and
+a default that is taken isn't offered, so the question must be answered.
 
 At a terminal the password is asked for next, typed twice and never shown. For
 a scripted install, give the name as the seventh argument and the password in

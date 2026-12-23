@@ -105,12 +105,20 @@
 
 			// askFoundingAdmin()
 			// The name to use, or '' when none was given.  An empty answer
-			// takes the default.  A name that breaks the rules is asked for
-			// again, until an answer is good or the input ends.
+			// takes the default, unless a user already has that name: then it
+			// isn't offered, and the question must be answered.  A name that
+			// breaks the rules or is taken is asked for again, until an answer
+			// is good or the input ends.
 			// Tests: FoundingAdminTest::testAskFoundingAdmin()
+			// Tests: FoundingAdminTest::testAskFoundingAdminNeverTakesATakenDefault()
 		public function askFoundingAdmin($args) {
 			$default = $this->foundingAdminDefault();
 			$argument = trim($this->argv[$args['argv_index']] ?? '');
+
+			if($default !== '' && $this->usernameIsTaken(['username'=>$default])) {
+				print('The default founding admin\'s username, ' . $default . ', is not offered.  ' . Usernames::EnglishMessage('taken') . PHP_EOL . PHP_EOL);
+				$default = '';
+			}
 
 			while(TRUE) {
 				print('Founding admin\'s username' . ($default !== '' ? ' [' . $default . ']' : '') . ': ');
@@ -132,6 +140,8 @@
 				}
 
 				if($ended) {
+					print('The input ended before a username was given.' . PHP_EOL . PHP_EOL);
+
 					return '';
 				}
 
