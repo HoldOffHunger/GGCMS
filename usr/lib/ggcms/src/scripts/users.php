@@ -294,10 +294,9 @@
 
 			foreach(['FirstThousandCharacters', 'Text'] as $field) {
 				$text = strip_tags((string)($textbody[$field] ?? ''));
-				$text = preg_replace('/^(?:[\s\p{Z}\p{Cf}]|&nbsp;|&#160;|&#xA0;)+/iu', '', $text) ?? $text;
-				$decoded = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+				$text = substr($text, $this->LeadingBlankLength(['text'=>$text]));
 
-				if((preg_replace('/[\s\p{Z}\p{Cf}]+/u', '', $decoded) ?? trim($decoded)) === '') {
+				if($text === '') {
 					continue;
 				}
 
@@ -305,6 +304,46 @@
 			}
 
 			return '';
+		}
+
+			/*
+				How many bytes at the start of a text show nothing: spaces and
+				invisible characters, as themselves or as entities (&nbsp;,
+				&#32;).  A browser reads a number, &nbsp and &shy without their
+				semicolon too.  It draws &#128; to &#159; as Windows' quotes and
+				dashes, so those aren't blank.
+			*/
+
+		public function LeadingBlankLength($args) {
+			$blank = '[\s\p{Z}\p{Cc}\p{Cf}]';
+			$entity = '&(?:#[xX]([0-9a-fA-F]+)|#([0-9]+)|(nbsp|shy)|([a-zA-Z]+)(?=;));?';
+
+			if(preg_match_all('/\G(?:' . $blank . '++|' . $entity . ')/u', $args['text'], $matches, PREG_SET_ORDER) === FALSE) {
+				return strlen($args['text']) - strlen(ltrim($args['text']));	// not UTF-8
+			}
+
+			$length = 0;
+
+			foreach($matches as $match) {
+				if(isset($match[1])) {
+					$name = ($match[3] ?? '') . ($match[4] ?? '');
+
+					if($name !== '') {
+						$character = html_entity_decode('&' . $name . ';', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+					} else {
+						$number = $match[1] !== '' ? hexdec($match[1]) : (float)$match[2];
+						$character = $number > 0 && $number <= 0x10FFFF && ($number < 128 || $number > 159) ? (string)mb_chr((int)$number, 'UTF-8') : '';
+					}
+
+					if(!preg_match('/^' . $blank . '$/Du', $character)) {
+						break;
+					}
+				}
+
+				$length += strlen($match[0]);
+			}
+
+			return $length;
 		}
 		
 						// Export User Functionality

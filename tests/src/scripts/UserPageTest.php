@@ -294,6 +294,22 @@
 			$this->assertSame('', $users->UserPageExcerpt(['textbody'=>NULL]));
 			$this->assertSame('', $users->UserPageExcerpt(['textbody'=>['FirstThousandCharacters'=>'<br>', 'Text'=>NULL]]));
 		}
+
+			// A blank written as an entity takes up none of the excerpt, however it is spelt
+		public function testUserPageExcerptStripsEncodedBlanks() {
+			$users = $this->Users();
+
+			foreach(['&#32;', '&#032;', '&#x20;', '&#X20;', '&#9;', '&#10;', '&#13;', '&#160', '&nbsp', '&ensp;', '&emsp;', '&thinsp;', '&NewLine;', '&Tab;', '&shy;', '&ZeroWidthSpace;', '&#8203;', '&#65279;', "\u{200B}&#32; "] as $blank) {
+				$this->assertSame('Story', $users->UserPageExcerpt(['textbody'=>['Text'=>str_repeat($blank, 150) . 'Story']]), $blank);
+				$this->assertSame('', $users->UserPageExcerpt(['textbody'=>['Text'=>'<p>' . str_repeat($blank, 150) . '</p>']]), $blank);
+				$this->assertSame('Story', $users->UserPageExcerpt(['textbody'=>['FirstThousandCharacters'=>str_repeat($blank, 100), 'Text'=>'Story']]), $blank);
+			}
+
+				// What shows is kept as it was written
+			foreach(['&#320;', '&#48;', '&amp;nbsp;', '&eacute;tude', '&', '& more', '&nosuch;', '&#;'] as $shown) {
+				$this->assertSame($shown, $users->UserPageExcerpt(['textbody'=>['Text'=>'&#32;' . $shown]]), $shown);
+			}
+		}
 	}
 
 ?>
