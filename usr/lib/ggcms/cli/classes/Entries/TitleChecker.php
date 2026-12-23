@@ -394,7 +394,7 @@
 
 				// Nothing can move into a subtitle that is filled, so those are counted and not listed.
 			if($check === 'subtitle-in-title' && !$this->arguments['with_subtitle']) {
-				$movable = array_filter($findings, fn($id) => trim($entries[$id]['Subtitle']) === '', ARRAY_FILTER_USE_KEY);
+				$movable = array_filter($findings, fn($id) => $this->storedText(['text'=>$entries[$id]['Subtitle']]) === '', ARRAY_FILTER_USE_KEY);
 
 				if(count($movable) < count($findings)) {
 					$note = '; ' . number_format(count($findings) - count($movable)) . ' more have a subtitle already, --with-subtitle for those';

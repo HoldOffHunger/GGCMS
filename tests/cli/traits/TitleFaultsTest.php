@@ -103,6 +103,95 @@
 			$this->assertSame([], $subject->emptyListTitle(['entry'=>$this->entry(['ListTitle'=>'0'])]));
 		}
 
+			// A title is HTML, so a quote can be stored as the character, by name or by number, and reads the same.
+		public function testCurlyQuotesStoredAsEntities() {
+			$cases = [
+				'&ldquo;Harmony&rdquo;'=>'“ ”',
+				'&#8220;Harmony&#8221;'=>'“ ”',
+				'&#x201C;Harmony&#X201d;'=>'“ ”',
+				'&#0147;Harmony&#x94;'=>'“ ”',
+				'Labor&#146;s End'=>'’',
+				'&#8220Harmony&#8221'=>'“ ”',
+				'&ldquo;Harmony” and &#8220;Labor”'=>'“ ”',
+				'&bdquo;Harmony&OpenCurlyQuote;'=>'„ ‘',
+				'"Harmony" and Labor\'s End'=>'',
+				'&quot;Harmony&quot; and Labor&#39;s &apos;End&#x27;'=>'',
+				'Writing &amp;ldquo; and &#38;#8220; in HTML'=>'',
+				'&ldquo without its semicolon, &nosuchquote; and &#99999999999;'=>'',
+				'&laquo;Harmonie&raquo; &amp; Travail'=>'',
+			];
+
+			foreach($cases as $list_title=>$expected) {
+				$this->assertSame(
+					$expected ? ['the list title has ' . $expected] : [],
+					$this->newSubject()->curlyQuotes(['entry'=>$this->entry(['ListTitle'=>$list_title])]),
+					$list_title
+				);
+			}
+		}
+
+		public function testOtherChecksReadEntities() {
+			$this->assertTitles(['check'=>'trailingArticle', 'titles'=>[
+				'Conquest of Bread,&nbsp;The'=>'the title has its article after it: ", The"',
+				'Conquest of Bread&#44; The'=>'the title has its article after it: ", The"',
+				'Conquest of Bread&amp;#44; The'=>'the title ends in "The"',
+			]]);
+
+			$this->assertTitles(['check'=>'subtitleInTitle', 'titles'=>[
+				'Ethics:&nbsp;Origin and Development'=>'a colon splits it after "Ethics"',
+				'&Eacute;lan Vital. &Eacute;t&eacute;'=>'a full stop splits it after "Élan Vital"',
+				'Bread &amp; Roses'=>'',
+			]]);
+
+			$this->assertTitles(['check'=>'numberedChapter', 'titles'=>[
+				'Chapter&nbsp;01'=>'the title has "Chapter 01"',
+				'Chapter&nbsp;10'=>'',
+			]]);
+
+			foreach(['&#160;', '&#xA0; &nbsp;'] as $blank) {
+				$this->assertSame(['no list title'], $this->newSubject()->emptyListTitle(['entry'=>$this->entry(['ListTitle'=>$blank])]));
+			}
+
+			$this->assertSame(['names its author: Émile Henry'], $this->newSubject()->authorInTitle([
+				'entry'=>$this->entry(['Title'=>'The Trial of &Eacute;mile Henry']),
+				'authors'=>[['Title'=>'Émile Henry', 'ListTitle'=>'Henry, Émile']],
+			]));
+
+			$this->assertSame(['names its author by "Magón": Ricardo Flores Magón'], $this->newSubject()->authorInTitle([
+				'entry'=>$this->entry(['Title'=>'Magón in Prison']),
+				'authors'=>[['Title'=>'Ricardo Flores Mag&oacute;n', 'ListTitle'=>'Mag&oacute;n, Ricardo Flores']],
+			]));
+
+			foreach([
+				['title'=>'&Eacute;migr&eacute;s&rsquo; Lives', 'opening'=>'<h1>Émigrés’ Lives</h1><p>Text</p>'],
+				['title'=>'Leader', 'subtitle'=>'Of M&eacute;n', 'opening'=>'<b>Leader</b><br>of mén<p>Text</p>'],
+				['title'=>'Labor’s End', 'opening'=>'<h1>Labor&#146;s End</h1><p>Text</p>'],
+			] as $case) {
+				$this->assertCount(1, $this->titleInBody($case), $case['title']);
+			}
+
+				// The text is decoded once too: this one shows "R&D" with its entity spelled out.
+			$this->assertSame([], $this->titleInBody(['title'=>'Caf&eacute;', 'opening'=>'<h1>Caf&amp;eacute;</h1><p>Text</p>']));
+		}
+
+		public function testLostLettersReadsEntities() {
+			$this->assertSame(['the title is cut short: the list title has "Magón"'], $this->lostLetters([
+				'Title'=>'Ricardo Flores Mag', 'ListTitle'=>'Mag&oacute;n, Ricardo Flores', 'Code'=>'x',
+			]));
+
+			$this->assertSame(['a character lost in the title: "Le' . "\u{FFFD}" . 'n"'], $this->lostLetters([
+				'Title'=>'Le&#65533;n Dario', 'ListTitle'=>'Other', 'Code'=>'x',
+			]));
+
+			$this->assertSame(['a character lost in the title: "Béné?"'], $this->lostLetters([
+				'Title'=>'B&eacute;n&eacute;?', 'ListTitle'=>'Other', 'Code'=>'benet',
+			]));
+
+			foreach(['What&nbsp;Now?&nbsp;Notes'=>'what-now-notes', 'Qu&eacute;?'=>'que', '&iquest;Qu&eacute;?'=>'que'] as $title=>$code) {
+				$this->assertSame([], $this->lostLetters(['Title'=>$title, 'Code'=>$code]), $title);
+			}
+		}
+
 		public function testCodeLength() {
 			$cases = [
 				'bread-and-roses-1912'=>[],

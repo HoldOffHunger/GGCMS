@@ -24,6 +24,36 @@
 			return Normalizer::normalize($text, Normalizer::FORM_C) ?: $text;
 		}
 
+			/*
+				A title, list title or subtitle is HTML, and so is a text: "&rsquo;",
+				"&#8217;" and the character itself all read the same on the page.  It
+				is decoded once, as a browser does it, so "&amp;rsquo;" stays the
+				"&rsquo;" it shows.  A code is an address, and isn't decoded.
+
+				PHP's own decoder leaves two things a browser reads: a number with
+				no semicolon, and Windows' numbers for its quotes, "&#146;".
+			*/
+
+		public function decodedText($args) {
+			$pattern = '/&(?:#(?:[xX]0*([0-9a-fA-F]{1,6})(?![0-9a-fA-F])|0*([0-9]{1,7})(?![0-9]));?|[a-zA-Z][a-zA-Z0-9]*;)/';
+
+			return preg_replace_callback($pattern, function($match) {
+				if(!isset($match[1])) {
+					return html_entity_decode($match[0], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+				}
+
+				$number = $match[1] !== '' ? hexdec($match[1]) : (int)$match[2];
+				$character = $number >= 128 && $number <= 159 ? mb_convert_encoding(chr($number), 'UTF-8', 'Windows-1252') : mb_chr($number, 'UTF-8');
+
+					// Windows gave five of its numbers no character, and PHP makes those "?", which would pass for a lost letter.
+				return $number === 0 || $character === FALSE || ($character === '?' && $number !== 63) ? $match[0] : $character;
+			}, (string)$args['text']);
+		}
+
+		public function storedText($args) {
+			return $this->composedText(['text'=>$this->decodedText($args)]);
+		}
+
 		public function unaccentedText($args) {
 			$text = $this->composedText($args);
 			$text = preg_replace('/\p{Mn}+/u', '', Normalizer::normalize($text, Normalizer::FORM_D) ?: $text);
@@ -69,7 +99,7 @@
 			*/
 
 		public function trailingArticle($args) {
-			$title = $this->composedText(['text'=>$args['entry']['Title']]);
+			$title = $this->storedText(['text'=>$args['entry']['Title']]);
 			$articles = '(?:an?|the|el|la|los|las|les?|der|das|il)';
 
 			if(preg_match('/\S\s*,\s*(' . $articles . '|l[\'’])[.)\]]*\s*(?:$|:\s|\([^()]*\)$)/iu', $title, $match)) {
@@ -103,7 +133,7 @@
 			*/
 
 		public function subtitleInTitle($args) {
-			$title = $this->composedText(['text'=>$args['entry']['Title']]);
+			$title = $this->storedText(['text'=>$args['entry']['Title']]);
 			$title = trim(preg_replace('/\([^()]*(?:\)|$)|\[[^\[\]]*(?:\]|$)/u', ' ', $title));
 
 			if(preg_match('/^(.*?[\pL\pN].*?)\s*:(?:\s+|(?=\p{Lu}))(?=.*[\pL\pN])/u', $title, $match)
@@ -134,7 +164,7 @@
 		public function openingLines($args) {
 			$text = preg_replace('~<!--.*?(?:-->|$)|<(script|style)\b.*?(?:</\1\s*>|$)~is', '', mb_scrub($args['text'], 'UTF-8'));
 			$text = preg_replace('~<(?:br|hr|/?(?:p|div|li|ul|ol|center|blockquote|section|header|table|tr|td|h[1-6]))\b[^>]*>~i', "\n", $text);
-			$text = html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+			$text = $this->decodedText(['text'=>strip_tags($text)]);
 			$lines = [];
 
 			foreach(preg_split('/[\r\n]+/', $text) as $line) {
@@ -163,14 +193,14 @@
 
 		public function titleInBody($args) {
 			$entry = $args['entry'];
-			$title = $this->comparableWords(['text'=>$entry['Title']]);
+			$title = $this->comparableWords(['text'=>$this->storedText(['text'=>$entry['Title']])]);
 
 			if(!$title) {
 				return [];
 			}
 
 				// "[-editor, 2026]" is RevoltLib's mark on a subtitle it wrote itself.
-			$subtitle = $this->comparableWords(['text'=>preg_replace('/\[[^\]]*\]\s*$/', '', $entry['Subtitle'])]);
+			$subtitle = $this->comparableWords(['text'=>preg_replace('/\[[^\]]*\]\s*$/u', '', $this->storedText(['text'=>$entry['Subtitle']]))]);
 			$with_subtitle = array_merge($title, $subtitle);
 			$longest = count($with_subtitle);
 
@@ -213,7 +243,7 @@
 		public function numberedChapter($args) {
 			$ordinal = '/\b(?:chapter|section|part|volume|book|letter|article|number|appendix|memoir|study|subsection)\s+0[0-9]+(?![\pL\pN]|,[0-9])/iu';
 
-			if(preg_match($ordinal, $this->composedText(['text'=>$args['entry']['Title']]), $match)) {
+			if(preg_match($ordinal, $this->storedText(['text'=>$args['entry']['Title']]), $match)) {
 				return ['the title has "' . $match[0] . '"'];
 			}
 
@@ -224,7 +254,7 @@
 			// -----------------------------------------------
 
 		public function curlyQuotes($args) {
-			if(!preg_match_all('/[‘’‚‛“”„‟]/u', $this->composedText(['text'=>$args['entry']['ListTitle']]), $matches)) {
+			if(!preg_match_all('/[‘’‚‛“”„‟]/u', $this->storedText(['text'=>$args['entry']['ListTitle']]), $matches)) {
 				return [];
 			}
 
@@ -232,9 +262,7 @@
 		}
 
 		public function emptyListTitle($args) {
-			$list_title = html_entity_decode((string)$args['entry']['ListTitle'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
-
-			return $this->composedText(['text'=>$list_title]) === '' ? ['no list title'] : [];
+			return $this->storedText(['text'=>$args['entry']['ListTitle']]) === '' ? ['no list title'] : [];
 		}
 
 			// code-length
@@ -288,12 +316,12 @@
 			*/
 
 		public function authorInTitle($args) {
-			$title = $this->composedText(['text'=>$args['entry']['Title']]);
+			$title = $this->storedText(['text'=>$args['entry']['Title']]);
 			$reasons = [];
 
 			foreach($args['authors'] as $author) {
-				$name = $this->composedText(['text'=>$author['Title']]);
-				$filed = $this->composedText(['text'=>$author['ListTitle']]);
+				$name = $this->storedText(['text'=>$author['Title']]);
+				$filed = $this->storedText(['text'=>$author['ListTitle']]);
 				$part = str_contains($filed, ',') ? trim(explode(',', $filed)[0]) : '';
 
 				if($name !== '' && preg_match('/(?<![\pL\pN])' . preg_quote($name, '/') . '(?![\pL\pN])/iu', $title)) {
@@ -320,7 +348,7 @@
 			$reasons = [];
 
 			foreach(['Title'=>'title', 'Subtitle'=>'subtitle', 'ListTitle'=>'list title'] as $field=>$name) {
-				$text = $this->composedText(['text'=>$entry[$field]]);
+				$text = $this->storedText(['text'=>$entry[$field]]);
 
 				if($found = $this->lettersReplaced(['text'=>$text, 'code'=>$entry['Code']])) {
 					$reasons[] = 'a character lost in the ' . $name . ': "' . $found . '"';
@@ -408,14 +436,14 @@
 			*/
 
 		public function cutShort($args) {
-			$text = $this->composedText(['text'=>$args['text']]);
+			$text = $this->storedText(['text'=>$args['text']]);
 
 			if(!preg_match('/(?:^|[^\pL\pN?])([\pL\pN?]*\pL)$/u', $text, $match)) {
 				return '';
 			}
 
 			$last = $match[1];
-			$other = $this->composedText(['text'=>$args['other']]);
+			$other = $this->storedText(['text'=>$args['other']]);
 
 			if(!preg_match('/(?<![\pL\pN?])' . preg_quote($last, '/') . '(?![\pL\pN?])/u', $other)
 				&& preg_match('/(?<![\pL\pN?])' . preg_quote($last, '/') . '(?:(?![\x00-\x7F])\pL|\?\pL)[\pL\pN?]*/u', $other, $match)) {
@@ -429,7 +457,7 @@
 
 			if($stump !== FALSE && $before !== FALSE && !in_array($stump, explode('-', $code), TRUE)) {
 				$pattern = '/(?:^|-)' . $this->codeWordPattern(['word'=>$before]) . '-(' . $this->codeWordPattern(['word'=>$stump]) . '([a-z]{1,3}))(?=-|$)/';
-				$titled = $this->codeWords(['text'=>$args['entry']['Title'] . ' ' . $args['entry']['Subtitle'] . ' ' . $args['entry']['ListTitle']]);
+				$titled = $this->codeWords(['text'=>$this->storedText(['text'=>$args['entry']['Title'] . ' ' . $args['entry']['Subtitle'] . ' ' . $args['entry']['ListTitle']])]);
 
 					// "rojavaem" is "Rojava</em>", from codes made before tags were stripped.
 				if(preg_match($pattern, $code, $match) && $match[2] !== 'em' && !$this->startsAnyWord(['start'=>$match[1], 'words'=>$titled])) {

@@ -843,6 +843,11 @@ person decides; a fix goes in as an import file.
 | `author-in-title` | A title that holds its own author's name, or the part of it their list title files them under: "Kropotkin to Lenin" |
 | `lost-letters` | Letters an old character set conversion lost: "Le?n", or a title cut off at the letter, "Ricardo Flores Mag" |
 
+Titles, list titles, subtitles and texts are read as a page shows them, their
+HTML entities decoded once: `&ldquo;`, `&#8220;` and `&#147;` are curly quotes,
+`&quot;` is a straight one, and `&nbsp;` alone is blank. Codes are read as
+stored.
+
 `MaxEntryCodeLength()` is in `clonefrom.php`, 80, and a site's own globals can
 override it. 80 is the most the code generator writes: 70, and a birth and
 death year. `--max-code-length=N` tries another. Nothing refuses a longer code.

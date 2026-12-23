@@ -86,9 +86,9 @@
 			(2, 'Emma Goldman', '', 'Goldman, Emma', 'emma-goldman', 1),
 			(3, 'Letter from Emma Goldman', '', 'Letter from Emma Goldman', 'letter-from-emma-goldman', 1),
 			(4, 'Bread Book, The', '', '', 'bread-book-', 0),
-			(5, 'Ethics: Origins', '', 'Ethics: Origins', 'ethics-origins', 1),
+			(5, 'Ethics: Origins', '&nbsp;', 'Ethics: Origins', 'ethics-origins', 1),
 			(6, 'Power: A View', 'Filled', 'Power: View, A', 'power-a-view', 1),
-			(7, 'Chapter 01', '', 'The “First” Chapter', 'chapter-01', 1),
+			(7, 'Chapter 01', '', 'The &ldquo;First&#8221; Chapter', 'chapter-01', 1),
 			(8, 'Ricardo Flores Mag', '', 'Magón, Ricardo Flores', 'ricardo-flores-magon', 1),
 			(9, 'Emma\tGoldman, Translated', '', 'x', 'emma-goldman-translated', 1)");
 		$db->query("INSERT INTO Association (Entryid, ChosenEntryid, Type, SubType) VALUES
@@ -125,6 +125,7 @@
 			"7\tChapter 01\tthe text begins \"Chapter 01\"",
 			'numbered-chapter   1 ',
 			'curly-quotes       1 ',
+			"7\tChapter 01\tthe list title has “ ”",
 			"empty-list-title   1 ",
 			'code-length        1 codes too long or malformed, the longest allowed being 80',
 			"4\tBread Book, The (unpublished)\tbread-book-\tends with a hyphen",
