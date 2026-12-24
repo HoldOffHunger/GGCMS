@@ -307,6 +307,46 @@ faster than finding out later:
 php /usr/lib/ggcms/cli/scripts/internal/domain/check_domain.php example.com y
 ```
 
+### The founding admin
+
+The installer asks for the username of the site's founding admin: its first
+account, and the one that can administer it. The template database carries no
+account, so a site whose question goes unanswered has no admin until the
+installer is run again, which asks again.
+
+Put the name you usually want in `/etc/ggcms/install_defaults.php`, and the
+question offers it, taken by pressing Enter:
+
+```php
+<?php
+
+	return [
+		'founding_admin_username'=>'your-name',
+	];
+
+?>
+```
+
+The file is optional and names a person, so it belongs in your private
+configuration repository; this one ignores it. The name follows the rules for
+any username: at most 60 characters, no quotes or brackets, and not starting
+with "User #". A name another account on the site already has is refused, and
+a default that is taken isn't offered, so the question must be answered.
+
+At a terminal the password is asked for next, typed twice and never shown. For
+a scripted install, give the name as the seventh argument and the password in
+the environment, never as an argument, which every process on the host can read:
+
+```bash
+GGCMS_FOUNDING_ADMIN_PASSWORD="$(cat /root/founding-admin-password)" \
+  php /usr/lib/ggcms/cli/scripts/internal/domain/install_domain.php \
+  example.com y y "Example" "A subtitle" Example.com your-name
+```
+
+A name that breaks the rules stops a scripted install before anything is
+built. Without a password the account is made but can't sign in; run the
+installer again to set one. A site that already has an admin keeps it.
+
 ## DNS
 
 ```bash

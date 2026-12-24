@@ -12,6 +12,9 @@
 	ggreq('traits/ReverseDNSNotation.php');
 	clireq('traits/DigitalOceanDNSRecords.php');
 	clireq('traits/DomainValidation.php');
+	clireq('traits/FoundingAdmin.php');
+	ggreq('classes/Security/BreachedPasswords.php');
+	ggreq('classes/Security/Usernames.php');
 	
 	class DomainInstaller {
 		use Apache;
@@ -24,6 +27,7 @@
 		use ReverseDNSNotation;
 		use DigitalOceanDNSRecords;
 		use DomainValidation;
+		use FoundingAdmin;
 		
 		public $answer_type;
 		public $formatted_records;
@@ -53,6 +57,12 @@
 			
 			$this->ReverseThisDomainName();
 			
+			$founding_admin_problem = $this->foundingAdminArgumentProblem(['argv_index'=>7]);
+
+			if($founding_admin_problem) {
+				return $this->cancelAction(['message'=>'That founding admin\'s username can\'t be used.  ' . $founding_admin_problem . '  Nothing was changed.']);
+			}
+
 			if($this->userConfirm()) {
 				$this->userInputType();
 				$this->setGlobals();
@@ -85,6 +95,11 @@
 				}
 
 				$this->buildPrimaryEntry();
+
+				if($this->databaseExists()) {
+					$this->db_link->select_db($this->host);
+					$this->buildFoundingAdmin(['argv_index'=>7]);
+				}
 
 				if($this->userConfirmDirectories()) {
 					$this->buildDirectories();
@@ -1014,16 +1029,37 @@
 				unlink(GGCMS_CLI_DIR . $this->source_filename);
 			}
 			
-			$mysql_dump_args = '--default-character-set=utf8mb4 --no-tablespaces -N --routines --skip-triggers --set-gtid-purged=OFF';
-			$mysql_dump_command = 'mysqldump ' . $mysql_dump_args . ' clonefrom > ' . GGCMS_CLI_DIR . $this->source_filename;
-			
-			$output = shell_exec($mysql_dump_command);
+				/*
+					The accounts are dumped as empty tables: this file is
+					public, and clonefrom's accounts are clonefrom's.
+					buildFoundingAdmin() makes a new site's own.
+				*/
+
+			$database = $this->cloneFromDatabase();
+			$source_location = GGCMS_CLI_DIR . $this->source_filename;
+			$mysql_dump_args = '--default-character-set=utf8mb4 --no-tablespaces -N --skip-triggers --set-gtid-purged=OFF';
+			$ignored_tables = '';
+
+			foreach($this->accountTables() as $table) {
+				$ignored_tables .= ' --ignore-table=' . $database . '.' . $table;
+			}
+
+			shell_exec('mysqldump ' . $mysql_dump_args . ' --routines' . $ignored_tables . ' ' . $database . ' > ' . $source_location);
+			shell_exec('mysqldump ' . $mysql_dump_args . ' --no-data ' . $database . ' ' . implode(' ', $this->accountTables()) . ' | sed \'s/ AUTO_INCREMENT=[0-9]*//\' >> ' . $source_location);
 			
 			print(PHP_EOL . PHP_EOL);
 			print($this->source_filename . ' regenerated successfully.' . PHP_EOL . PHP_EOL);
 			
 			return TRUE;
 		#	print("BT: DUMP!|" . $mysql_dump_command . "|");
+		}
+
+		public function cloneFromDatabase() {
+			return 'clonefrom';
+		}
+
+		public function accountTables() {
+			return ['User', 'UserAdmin', 'UserPermission', 'UserSession'];
 		}
 		
 		public function userConfirm() {
