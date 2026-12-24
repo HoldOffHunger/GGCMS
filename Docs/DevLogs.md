@@ -25,6 +25,21 @@ live installation rather than estimated.
   the new one stayed good for 160 hours. For the same reason the first form
   sent from Reader preferences after an idle spell was refused with "Reload
   your preferences"; its forms now carry the new token (J-244).
+- Deleting an entry now clears it from the caches. The deletes write their own
+  SQL and never told the row cache, so the entry's cached path went on
+  answering at its old address. A changed username had the same fault from the
+  other side: accounts stopped being content on 8 December, to keep a sign-up
+  from flushing the page cache, and the row cache stopped hearing of them too.
+
+  Two requests that missed one record together each added it to the same cache
+  file, and two JSON arrays end to end can't be read. int held 4,322 such
+  files, each a miss for good; the file is now written once, by whoever makes
+  it, and one that can't be read is cleared. The cache of child counts is gone:
+  nothing could ever read it, and it was over a quarter of the files. A count
+  takes 0.23 ms where it took 0.5 to 1.1.
+
+  A refused query now says which query it was, and an update with no condition
+  is refused before it can touch every row (J-717).
 
 ## 2026, December 22
 

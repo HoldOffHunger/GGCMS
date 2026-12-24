@@ -2,7 +2,7 @@
 
 The schema, the constraints it runs under, and what to do when adding to it.
 
-The base schema for a new site is `usr/lib/ggcms/cli/sql/clonefrom.sql` — 39
+The base schema for a new site is `usr/lib/ggcms/cli/sql/clonefrom.sql` — 45
 tables, InnoDB, dumped from the live `clonefrom` database. Every live site is a
 clone of it, and
 `DomainChecker::checkClonefrom()` compares each host's field descriptions back
@@ -76,8 +76,8 @@ as a spine finding on every site that has them.
   last two columns. One field for date-and-time, never a date column plus a time
   column — a `datetime` indexes better for the range comparisons these actually
   get used for.
-* **`NOT NULL DEFAULT` on effectively everything.** 12 nullable columns exist in
-  the entire schema. The default is `''` for strings, `'0'` for flags, and
+* **`NOT NULL DEFAULT` on effectively everything.** No column in the schema is
+  nullable. The default is `''` for strings, `'0'` for flags, and
   `'0000-00-00 00:00:00'` for dates. This is deliberate and it interacts with
   the SQL mode below — read that before you add a nullable column.
 * **A `KEY` on every column joined or filtered on,** which in practice means
@@ -96,7 +96,7 @@ with the reasons:
 
 * **Never enable `STRICT_TRANS_TABLES`.** `TEXT` columns cannot carry a
   `DEFAULT`, so under strict mode every insert touching a `TEXT` column fails.
-  There are 12 such columns.
+  There are 18 such columns, counting `mediumtext` and `longtext`.
 * **Never enable `ONLY_FULL_GROUP_BY`.** The ORM's generated `GROUP BY` clauses
   do not name every selected column.
 
@@ -118,14 +118,15 @@ What the schema uses now:
 
 | | count | |
 |---|---|---|
-| `int` | 85 | ids, foreign keys, counts, anything summed |
-| `datetime` | 68 | all dates |
-| `varchar(255)` | 47 | the default string |
-| `varchar(32)` | 13 | language codes |
-| `tinyint(1)` | 10 | booleans |
-| `text` | 10 | body content |
+| `int` | 120 | ids, foreign keys, counts, anything summed |
+| `datetime` | 96 | all dates |
+| `varchar(255)` | 67 | the default string |
+| `varchar(32)` | 18 | language codes |
+| `tinyint(1)` | 13 | booleans |
+| `mediumtext` | 16 | body content; what `text` became when the tables went to utf8mb4 |
+| `text` | 1 | `InternalServerErrorInstance.UserReport` |
 | `varchar(39)` | 2 | IP addresses — exactly the IPv6 maximum |
-| `mediumtext` | 2 | |
+| `longtext` | 1 | `TextBody.Text` |
 | `binary(32)` | 1 | a token |
 | `enum(...)` | 3 | a short fixed list: `EntryPermission.Permission`, `Price.Currency`, `AcademicReference.Verdict` |
 | `decimal(10,2)` | 1 | money: `Price.PriceValue` |
@@ -265,8 +266,17 @@ This is also how `DomainChecker` compares a host against `clonefrom`.
 ## Errors
 
 `DBAccess::GetError()` and the `MySQLErrorCode` class exist to turn a bare error
-number into something readable. Note the open issue in
-[Triage.md](Triage.md) — *SQL execution failures are silently returned as
-ordinary empty results* — which means a failed query and an empty table are
-currently indistinguishable to calling code. Until that is fixed, check
-`GetError()` explicitly when a query returning nothing would be surprising.
+number into something readable.
+
+On PHP 8.1 and above mysqli throws. `FillArraysFromDB()` throws the same
+`mysqli_sql_exception` on, code kept, with the number and the query added to its
+message: `Unknown column 'Link' in 'where clause' (MySQL 1054, in: SELECT * FROM
+Link WHERE Link = ?)`. The error ticket is keyed by that message, so a list of
+ids is written `?...` and a page range `LIMIT ...`, and one faulty query stays
+one ticket. Bound values are never in it.
+
+Where a statement fails without throwing, the answer is `GetError()`'s array
+instead of rows: `errornumber`, `errorname` (`ER_DUP_ENTRY`, from
+`MySQLErrorCode`, whose list stops at MySQL 8.0.13), `error`, `query` and
+`line`. Rows never have a `line`, so `!empty($results['line'])` tells the two
+apart, and a caller that would be surprised by nothing should ask.

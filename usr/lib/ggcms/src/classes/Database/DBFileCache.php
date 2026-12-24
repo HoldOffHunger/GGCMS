@@ -40,7 +40,7 @@
 			// Test file: tests/src/classes/Database/DBFileCacheTest.php
 		public function CacheLocation($args) {
 			$type = $args['type'];
-			$subtype = $args['subtype'];
+			$subtype = $args['subtype'] ?? '';
 			
 			if($args['directory']) {
 				return $this->DBFileCacheLocation() . '/' . $args['directory'];
@@ -68,18 +68,7 @@
 			$blanks_file_location = $full_directory . '_blanks.txt';
 			$full_directory .= '/';
 			
-			$args['blanks'] = $blanks_data;
-			
 			$new_blanks = [];
-			$blanks_data_hash = [];
-			
-			if(!$blanks_data || !is_array($blanks_data)) {
-				$blanks_data = [];
-			}
-
-			foreach($blanks_data as $blank) {
-				$blanks_data_hash[$blank] = TRUE;
-			}
 			
 				/*
 					Create the directory rather than requiring it.  This test used
@@ -167,7 +156,7 @@
 						) {
 							$args['argument_data'] = $argument_cache[$argument];
 							$this->WriteCache_Item($args);
-						} elseif(!$blanks_data_hash[$args['argument']]) {
+						} elseif(!isset($blanks_data[$argument])) {
 							$new_blanks[$args['argument']] = TRUE;
 						}
 					}
@@ -186,7 +175,6 @@
 			// Tests: DBFileCacheTest::testWriteCache_Blank()
 			// Test file: tests/src/classes/Database/DBFileCacheTest.php
 		public function WriteCache_Blank($args) {
-			$blanks = $args['blanks'];
 			$new_blanks = $args['new_blanks'];
 			$blanks_file = $args['blanks_file'];
 			
@@ -195,36 +183,81 @@
 			}
 			
 			if($new_blanks) {
-				$new_blanks_count = count($new_blanks);
-				
-				if($new_blanks_count !== 0) {
-					$new_blanks_values = array_keys($new_blanks);
-					
-					/*
-					$newest_blanks = [];
-					if($blanks) {
-						$newest_blanks = array_merge($blanks, $new_blanks_values);
-					} else {
-						$newest_blanks = $new_blanks_values;
-					}
-					sort($newest_blanks);
-					*/
-					
-					if($blanks) {
-						$newest_blanks = $this->insertArrayIntoSortedArray([
-							'arr1'=>$blanks,
-							'arr2'=>$new_blanks_values,
-						]);
-					} else {
-						$newest_blanks = $new_blanks_values;
-					}
-					
-					$newest_blanks_writeable = implode("\n", $newest_blanks);
-					file_put_contents($blanks_file, $newest_blanks_writeable, LOCK_EX);
-				}
+				$this->ChangeBlanksFile([
+					'blanks_file'=>$blanks_file,
+					'adding'=>array_keys($new_blanks),
+				]);
 			}
 			
 			return TRUE;
+		}
+		
+		// ChangeBlanksFile()
+		// Tests: DBFileCacheTest::testWriteCache_BlankDoesNotBringBackAnEntryThatLeft()
+		// Test file: tests/src/classes/Database/DBFileCacheTest.php
+		/*
+			The one place a blanks file is rewritten: read, changed and written
+			under one lock.
+			
+			The writer used to add its blanks to the list this request had read
+			earlier, and write that.  So a page's second write dropped the
+			blanks of its first, and an entry given its first image while a page
+			was rendering was put back among the entries that have none, where
+			it stayed.
+		*/
+		
+		public function ChangeBlanksFile($args) {
+			$blanks_file = $args['blanks_file'];
+			$adding = $args['adding'] ?? [];
+			$removing = array_fill_keys($args['removing'] ?? [], TRUE);
+			
+			$file_handle = @fopen($blanks_file, 'r+');
+			
+			if(!$file_handle) {
+				return FALSE;
+			}
+			
+			flock($file_handle, LOCK_EX);
+			
+			$old_contents = $this->removeBomUtf8(stream_get_contents($file_handle));
+			$blanks = strlen($old_contents) ? explode("\n", $old_contents) : [];
+			
+			if($removing) {
+				$blanks = array_values(array_filter($blanks, function($blank) use ($removing) {
+					return !isset($removing[$blank]);
+				}));
+			}
+			
+			$blanks = $this->insertArrayIntoSortedArray([
+				'arr1'=>$blanks,
+				'arr2'=>$adding,
+			]);
+			
+			$new_contents = implode("\n", $blanks);
+			$changed = ($new_contents !== $old_contents);
+			
+			if($changed) {
+				rewind($file_handle);
+				ftruncate($file_handle, 0);
+				fwrite($file_handle, $new_contents);
+				fflush($file_handle);
+			}
+			
+			flock($file_handle, LOCK_UN);
+			fclose($file_handle);
+			
+				/*
+					ReadCache_blanks remembers its answer for the life of the
+					request, keyed by this same path.  A write that changes the
+					blanks and then reads them back within one request must not be
+					handed the memoised list it just invalidated.
+				*/
+			
+			if(is_array($this->blanks_already_read)) {
+				unset($this->blanks_already_read[$blanks_file]);
+			}
+			
+			return $changed;
 		}
 		
 			// WriteCache_Item()
@@ -245,19 +278,28 @@
 			if($this->IsCacheFileName(['filename'=>$file_name])) {
 				$file_location = $full_directory . $file_name;
 				
+					/*
+						Whoever creates the file writes it, and nobody else does.  It
+						used to be opened for appending: two requests that missed the
+						same entry together each added their copy, and two JSON arrays
+						end to end are not JSON.  The file existed, so nothing ever
+						wrote it again.
+					*/
+				
 				if(!is_file($file_location)) {
 					$json_data = json_encode($argument_data);
 					
-					$file_handle_for_writing = fopen($file_location, 'a+');
-					
-					if($file_handle_for_writing) {
-						while (!flock($file_handle_for_writing, LOCK_EX)) {
-							usleep(round(rand(0, 100)*1000)); //0-100 milliseconds
-						}
+					if($json_data !== FALSE) {		# FALSE is bytes that are not UTF-8, and would be an empty file
+						$file_handle_for_writing = @fopen($file_location, 'x');
 						
-						fwrite($file_handle_for_writing, $json_data);
-						flock($file_handle_for_writing, LOCK_UN);
-						fclose($file_handle_for_writing);
+						if($file_handle_for_writing) {
+							$written = fwrite($file_handle_for_writing, $json_data);
+							fclose($file_handle_for_writing);
+							
+							if($written !== strlen($json_data)) {
+								@unlink($file_location);		# a full disk, say: no file is better than half of one
+							}
+						}
 					}
 				}
 			}
@@ -360,46 +402,10 @@
 				return FALSE;
 			}
 
-			$blanks = $this->removeBomUtf8(file_get_contents($blanks_file));
-
-			if(strlen($blanks) === 0) {
-				return FALSE;
-			}
-
-			$blanks = explode("\n", $blanks);
-
-			$removing = [];
-
-			foreach($arguments as $argument) {
-				$removing[(string) $argument] = TRUE;
-			}
-
-			$kept = [];
-
-			foreach($blanks as $blank) {
-				if(!$removing[$blank]) {
-					$kept[] = $blank;
-				}
-			}
-
-			if(count($kept) === count($blanks)) {
-				return FALSE;
-			}
-
-			file_put_contents($blanks_file, implode("\n", $kept), LOCK_EX);
-
-				/*
-					ReadCache_blanks remembers its answer for the life of the
-					request, keyed by this same path.  A write that clears a
-					blank and then reads it back within one request must not be
-					handed the memoised list it just invalidated.
-				*/
-
-			if(is_array($this->blanks_already_read)) {
-				unset($this->blanks_already_read[$blanks_file]);
-			}
-
-			return TRUE;
+			return $this->ChangeBlanksFile([
+				'blanks_file'=>$blanks_file,
+				'removing'=>$arguments,
+			]);
 		}
 
 		// DeleteCache_PathSegment()
@@ -573,6 +579,10 @@
 			A file cannot appear or vanish part-way through a request, so the
 			answer is remembered for the life of the request.  Including the
 			answer "there is no such file", which is the expensive one.
+
+			The blanks come back as keys, so that asking whether an entry is
+			one of them is a lookup: in_array() walked the list for every entry
+			on the page, and compared loosely, taking "1e3" for 1000.
 		*/
 
 		public function ReadCache_blanks($args) {
@@ -591,10 +601,16 @@
 			$blanks_data = FALSE;
 
 			if(is_file($full_directory_blanks)) {
-				$blanks = $this->removeBomUtf8(file_get_contents($full_directory_blanks));
+				$file_handle = @fopen($full_directory_blanks, 'r');
 
-				if(strlen($blanks) !== 0) {
-					$blanks_data = explode("\n", $blanks);
+				if($file_handle) {
+					flock($file_handle, LOCK_SH);		# or a file half rewritten could end in half an id
+					$blanks = $this->removeBomUtf8(stream_get_contents($file_handle));
+					fclose($file_handle);
+
+					if(strlen($blanks) !== 0) {
+						$blanks_data = array_fill_keys(explode("\n", $blanks), TRUE);
+					}
 				}
 			}
 
@@ -686,11 +702,8 @@
 			$argument = $args['argument'];
 			$blanks = $args['blanks'];
 			
-			if($blanks) {
-				#if($this->findElementInSortedArray(['array'=>$blanks, 'element'=>$argument,])) {
-				if(in_array($argument, $blanks)) {
-					return [];
-				}
+			if($blanks && isset($blanks[$argument])) {
+				return [];
 			}
 			
 			$file_name = $argument;
@@ -711,12 +724,31 @@
 					if($read_valid) {
 						$data = json_decode(file_get_contents($file_location), TRUE);
 						
+						if($data === NULL) {
+								/*
+									Unreadable, and while it exists nothing would write it
+									again, so it goes -- unless it is so new that another
+									request may still be writing it.
+								*/
+							
+							if(time() - (int)@filemtime($file_location) > $this->UnreadableFileGrace()) {
+								@unlink($file_location);
+							}
+							
+							return FALSE;
+						}
+						
 						return $data;
 					}
 				}
 			}
 			
 			return FALSE;
+		}
+		
+			// Seconds an unreadable file is left alone, in case it is still being written
+		public function UnreadableFileGrace() {
+			return 60;
 		}
 		
 			// FileNameMax()
@@ -860,7 +892,7 @@
 			whose item is not less than it.  This used to track a shrinking
 			step by hand and put one element in four in the wrong place --
 			21 before 18 -- so the blanks file this keeps "sorted" was not.
-			Nothing yet relies on the order, since reads use in_array(), but
+			Nothing yet relies on the order, since reads ask by key, but
 			findElementInSortedArray() above was written to.
 			
 			Equality is == because the blanks file is read back as strings

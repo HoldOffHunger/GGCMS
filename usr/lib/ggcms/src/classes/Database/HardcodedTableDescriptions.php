@@ -634,8 +634,8 @@
 				],
 				
 				'Comment' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -728,8 +728,8 @@
 				],
 				
 				'Definition' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -1782,8 +1782,8 @@
 				],
 				
 				'ErrorMessage' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -1802,8 +1802,8 @@
 				],
 				
 				'ServerVariable' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -1812,8 +1812,8 @@
 				],
 				
 				'PostVariable' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -1822,8 +1822,8 @@
 				],
 				
 				'GetVariable' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -1832,8 +1832,8 @@
 				],
 				
 				'EnvironmentVariables' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -2010,8 +2010,8 @@
 				],
 				
 				'ServerVariable' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -2020,8 +2020,8 @@
 				],
 				
 				'PostVariable' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -2030,8 +2030,8 @@
 				],
 				
 				'GetVariable' => [
-					'Type' => 'text',
-					'TypeBase' => 'text',
+					'Type' => 'mediumtext',
+					'TypeBase' => 'mediumtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => '',
@@ -2811,8 +2811,8 @@
 				],
 				
 				'Text' => [
-					'Type' => 'mediumtext',
-					'TypeBase' => 'mediumtext',
+					'Type' => 'longtext',
+					'TypeBase' => 'longtext',
 					'TypeAttribute' => '',
 					'Null' => 'NO',
 					'Key' => 'MUL',
