@@ -1651,7 +1651,9 @@
 			}
 			
 			if($start_index && $end_index) {
-				if($order_by) {
+				if(!empty($args['orderbyraw'])) {
+					$sql .= ' ORDER BY ' . $args['orderbyraw'] . ' ';	# whole, and from code only: a browse page's order (J-257)
+				} elseif($order_by) {
 					$sql .= ' ORDER BY ';
 					if($order_by === 'RAND()') {	
 						$sql .= 'RAND() ';
@@ -1748,7 +1750,9 @@
 		#	print_r($sql_bind_values);
 		#	print_r($sql);
 			if($start_index && $end_index) {
-				if($order_by) {
+				if(!empty($args['orderbyraw'])) {
+					$sql .= ' ORDER BY ' . $args['orderbyraw'] . ' ';	# whole, and from code only: a browse page's order (J-257)
+				} elseif($order_by) {
 					$sql .= ' ORDER BY ';
 					if($order_by === 'RAND()') {	
 						$sql .= 'RAND() ';

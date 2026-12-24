@@ -15,6 +15,8 @@
 				public $perpage = 20;
 				public $desired_action = 'browseByTag';
 				public $tag = 'anarchism';
+				public $browse_sorts = ['title', 'newest'];
+				public $browse_sort = 'title';
 
 				public function Param($name) { return FALSE; }
 			};
@@ -33,6 +35,28 @@
 
 			$this->assertStringNotContainsString('&amp;amp;', $html);
 			$this->assertStringContainsString('href="view.php?action=browseByTag&amp;tag=anarchism&amp;page=3&amp;perpage=20&amp;list_author=1"', $html);
+		}
+
+			// The page's order goes with it to the next page, unless it's the first the site offers (J-257)
+		public function testPageURL() {
+			$that = new class {
+				public $desired_action = 'browse';
+				public $perpage = 30;
+				public $browse_sorts = ['title', 'newest'];
+				public $browse_sort = 'newest';
+
+				public function Param($name) { return FALSE; }
+			};
+
+			$navigation = new module_entrylistnavigation(['that'=>$that]);
+			$this->assertSame('view.php?action=browse&page=2&perpage=30&sort=newest', $navigation->PageURL(['page'=>2, 'list'=>[]]));
+
+			$that->browse_sort = 'title';
+			$this->assertSame('view.php?action=browse&page=2&perpage=30', $navigation->PageURL(['page'=>2, 'list'=>[]]));
+
+			$that->browse_sorts = NULL;
+			$that->browse_sort = NULL;
+			$this->assertSame('view.php?action=browse&page=2&perpage=30', $navigation->PageURL(['page'=>2, 'list'=>[]]), 'a page that never set an order');
 		}
 	}
 

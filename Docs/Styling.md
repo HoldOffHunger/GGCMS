@@ -106,9 +106,9 @@ New modules compose pages rather than duplicate them:
 | `reading-page.php` | a text on a paper sheet with a sidebar; a template's HTML branch becomes three lines |
 | `entry-record.php` | an entry's catalogue record and its citation |
 | `index-sections.php` | a collection index's random sections: pictures, tags, quotes, descriptions, texts, dates, likes |
-| `browse-bar.php` | over a page of results: which of them are shown, and how many a page |
+| `browse-bar.php` | over a page of results: which of them are shown, how many a page, and in what order where the site offers more than one |
 | `entry-list-navigation.php` | the pager: Previous, Next, the first and last pages and two either side of this one |
-| `tag-header.php` | a tag's page head, and its dictionary definitions on catalogue cards |
+| `tag-header.php` | a tag's page head, its dictionary definitions on catalogue cards, and, where the site turns them on, the tags found with it |
 
 `entry-child.php` extends `entry-child-legacy.php`, which is the module as it
 was, kept so the conversion proofs in the private repository's

@@ -374,12 +374,48 @@
 				}
 			}
 
+				// its chapters and works, where the page counted them (J-257)
+			if(!empty($this->that->card_counts[$child['id']])) {
+				$meta = array_merge($meta, $this->CardCounts(['child'=>$child, 'counts'=>$this->that->card_counts[$child['id']]]));
+			}
+
 			if($child['textbody'] && $child['textbody'][0] && $child['textbody'][0]['WordCount']) {
 				$meta[] = number_format($child['textbody'][0]['WordCount']) . ' words';
 			}
 
 			if($this->that->handler->authentication->user_session['UserAdmin.id']) {
 				$meta[] = '<a class="admin-link" target="_parent" href="' . ggurl($args['link']) . '/modify.php?action=Edit">Edit</a>';
+			}
+
+			return $meta;
+		}
+
+			/*
+				A card's children, named by its own ChildNoun where it has
+				one and as chapters where not (Ben's note: "list child count
+				(chapters)"), and the entries associated with it, as works.
+			*/
+
+		public function CardCounts($args) {
+			$child = $args['child'];
+			$counts = $args['counts'];
+			$meta = [];
+
+			$children = (int) ($counts['children'] ?? 0);
+			$associated = (int) ($counts['associated'] ?? 0);
+
+			if($children > 0) {
+				if($children === 1) {
+					$noun = !empty($child['ChildNoun']) ? strtolower($child['ChildNoun']) : 'chapter';
+				} else {
+					$noun = !empty($child['ChildNounPlural']) ? strtolower($child['ChildNounPlural']) : 'chapters';
+				}
+
+				$meta[] = '<span class="entry-card-count">' . number_format($children) . ' ' . ggattr($noun) . '</span>';
+			}
+
+			if($associated > 0) {
+				$meta[] = '<span class="entry-card-count">' . number_format($associated) . ' ' . ($associated === 1 ? 'work' : 'works') . '</span>';
 			}
 
 			return $meta;

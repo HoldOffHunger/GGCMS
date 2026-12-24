@@ -85,6 +85,34 @@
 
 			return $orm;
 		}
+
+			// A browse page's order is taken whole; without one, the old Entry1-prefixed order stands (J-257)
+		public function testGetRecordChildren() {
+			$orm = $this->newWithoutConstructor(['class'=>'ORM']);
+			$db = new class {
+				public $queries = [];
+
+				public function FillArraysFromDB($args) {
+					$this->queries[] = $args['query'];
+
+					return [];
+				}
+			};
+			$orm->handler = (object)['db_access'=>$db];
+
+				// every key the two read, so the test hears only this change
+			$base = ['entry'=>['id'=>3], 'startindex'=>31, 'endindex'=>30, 'orderby'=>'ListTitleSortKey,Entry1.ListTitle,Entry1.Title', 'where'=>[],
+				'publish'=>FALSE, 'noassignment'=>FALSE, 'extraselect'=>'', 'alltext'=>FALSE, 'ignore_parent'=>'', 'list'=>NULL, 'association'=>FALSE];
+
+			$this->assertSame([], $orm->GetRecordChildren($base));
+			$this->assertStringContainsString(' ORDER BY Entry1.ListTitleSortKey,Entry1.ListTitle,Entry1.Title LIMIT 30,30;', $db->queries[0]);
+
+			$orm->GetRecordChildren($base + ['orderbyraw'=>'Entry1.OriginalCreationDate DESC, Entry1.id DESC']);
+			$this->assertStringContainsString(' ORDER BY Entry1.OriginalCreationDate DESC, Entry1.id DESC LIMIT 30,30;', $db->queries[1]);
+
+			$orm->GetRecordAssociated($base + ['orderbyraw'=>'Entry1.OriginalCreationDate, Entry1.id']);
+			$this->assertStringContainsString(' ORDER BY Entry1.OriginalCreationDate, Entry1.id LIMIT 30,30;', $db->queries[2]);
+		}
 	}
 
 ?>

@@ -36,6 +36,49 @@
 		public function EntryPath_required($args) {
 			return TRUE;
 		}
+
+			/*
+				The browse pages (browse, browseByTag, browseAssociated).
+
+				A visitor's own per-page choice is kept in a cookie and used
+				on every browse page of the site until they choose again.  Off
+				until a site turns it on.
+			*/
+
+		public function Browse_remembersPerPage($args) {
+			return FALSE;
+		}
+
+			/*
+				The orders a browse page offers, the first being the one it
+				opens in.  Today's is title alone, and with one order there
+				is no menu.  A site that wants the others lists them, from:
+				title, newest, oldest (added first: "a blast from the past"),
+				likes and comments.
+			*/
+
+		public function Browse_sorts($args) {
+			return ['title'];
+		}
+
+			/*
+				A card's counts: how many children it has (a book's chapters,
+				in its ChildNounPlural) and how many entries are associated
+				with it (a person's works).  Off until a site turns it on.
+			*/
+
+		public function Browse_cardCounts($args) {
+			return FALSE;
+		}
+
+			/*
+				On a tag's page, the tags most often found with it, and three
+				others at random to wander to.  Off until a site turns it on.
+			*/
+
+		public function Browse_relatedTags($args) {
+			return FALSE;
+		}
 	}
 
 ?>

@@ -2,9 +2,10 @@
 
 		/*
 			The bar over a page of results: which of them this page shows,
-			and how many to show at a time.  The form posts back to the page
-			it is on, with the fields view.php already reads -- perpage,
-			CustomPerPage and page -- so nothing behind it changes.
+			and how many to show at a time, and in what order where the site
+			offers more than one.  The form posts back to the page it is on,
+			with the fields view.php reads -- perpage, CustomPerPage, page
+			and sort.
 
 				ggreq('modules/html/browse-bar.php');
 				$browse_bar = new module_browsebar(['that'=>$this]);
@@ -51,10 +52,17 @@
 				Only where it can change something: the smallest choice is
 				ten, so a list of ten or fewer on a single page has no use
 				for it.  The custom box shows only while Custom is chosen.
+
+				The order menu shows where the site offers more than one
+				order (J-257), on a list of more than one.
 			*/
 
 		public function DisplayPerPage() {
-			if((int) $this->that->entry_count <= 10 && (int) $this->that->total_pages < 2) {
+			$offers_sizes = !((int) $this->that->entry_count <= 10 && (int) $this->that->total_pages < 2);
+			$sorts = (array) ($this->that->browse_sorts ?? []);
+			$offers_sorts = count($sorts) > 1 && (int) $this->that->entry_count > 1;
+
+			if(!$offers_sizes && !$offers_sorts) {
 				return FALSE;
 			}
 
@@ -62,6 +70,20 @@
 			$custom = !empty($this->that->custom_per_page_selected);
 
 			print('<form class="browse-perpage" method="post">');
+
+			if($offers_sorts) {
+				$this->DisplaySort(['sorts'=>$sorts]);
+			}
+
+			if(!$offers_sizes) {
+				print('<input type="hidden" name="perpage" value="' . ggattr($perpage) . '">');
+				print('<input type="hidden" name="page" value="1">');
+				print('<button class="btn btn-line" type="submit">Update</button>');
+				print('</form>');
+
+				return TRUE;
+			}
+
 			print('<label for="perpage">Per page</label>');
 			print('<select id="perpage" name="perpage">');
 
@@ -77,6 +99,32 @@
 			print('</form>');
 
 			return TRUE;
+		}
+
+		public function DisplaySort($args) {
+			$labels = $this->SortLabels();
+			$current = $this->that->browse_sort ?? $args['sorts'][0];
+
+			print('<label for="browse-sort">Order</label>');
+			print('<select id="browse-sort" name="sort">');
+
+			foreach($args['sorts'] as $sort) {
+				print('<option value="' . ggattr($sort) . '"' . ($sort === $current ? ' selected' : '') . '>' . ggattr($labels[$sort] ?? $sort) . '</option>');
+			}
+
+			print('</select>');
+
+			return TRUE;
+		}
+
+		public function SortLabels() {
+			return [
+				'title'=>'By title',
+				'newest'=>'Newest',
+				'oldest'=>'Blast from the past',
+				'likes'=>'Most liked',
+				'comments'=>'Most discussed',
+			];
 		}
 	}
 

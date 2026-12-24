@@ -113,6 +113,11 @@
 			$query['page'] = $args['page'];
 			$query['perpage'] = $this->that->perpage;
 
+				// an order other than the page's first (J-257)
+			if(!empty($this->that->browse_sort) && $this->that->browse_sort !== ($this->that->browse_sorts[0] ?? 'title')) {
+				$query['sort'] = $this->that->browse_sort;
+			}
+
 			foreach(['ignore_parent', 'parents', 'item_title', 'list_author', 'stats_prefix'] as $key) {
 				if(!empty($args['list'][$key])) {
 					$query[$key] = $args['list'][$key];

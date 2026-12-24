@@ -61,6 +61,56 @@
 
 			return $definitions->Display();
 		}
+
+			/*
+				The tags most often on the same entries, with how many they
+				share, and three others at random to wander to (J-257).  The
+				page sets both only where the site turned them on.
+			*/
+
+		public function DisplayRelatedTags() {
+			$related = (array) $this->that->related_tags;
+			$wander = (array) $this->that->wander_tags;
+
+			if(!$related && !$wander) {
+				return FALSE;
+			}
+
+			print('<div class="block page-wide related-tags">');
+
+			if($related) {
+				print('<h2 class="related-tags-title">Found with it</h2>');
+				print('<ul class="chips chips-small">');
+
+				foreach($related as $row) {
+					print('<li><a href="' . ggurl($this->TagURL(['tag'=>$row['Tag']])) . '">' . ggattr($row['Tag']));
+					print(' <span class="chip-count" title="entries with both">' . number_format((int) $row['Shared']) . '</span>');
+					print('</a></li>');
+				}
+
+				print('</ul>');
+			}
+
+			if($wander) {
+				print('<p class="related-tags-wander">Or wander to ');
+
+				$links = [];
+
+				foreach($wander as $row) {
+					$links[] = '<a href="' . ggurl($this->TagURL(['tag'=>$row['Tag']])) . '">' . ggattr($row['Tag']) . '</a>';
+				}
+
+				print(implode(', ', $links) . '.</p>');
+			}
+
+			print('</div>');
+
+			return TRUE;
+		}
+
+		public function TagURL($args) {
+			return '/view.php?action=browseByTag&tag=' . urlencode($args['tag']);
+		}
 	}
 
 ?>

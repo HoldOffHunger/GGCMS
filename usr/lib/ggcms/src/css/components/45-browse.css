@@ -1,7 +1,8 @@
 /*
 	Lists a page at a time: the bar over them (how many, and how many a
-	page), the pager under them, the line of totals over a person's works,
-	and a tag's dictionary definition on a catalogue card.
+	page, and in what order), the pager under them, the line of totals over
+	a person's works, a tag's dictionary definition on a catalogue card,
+	and the tags found with it.
 */
 
 .browse-bar {
@@ -66,6 +67,26 @@
 
 .browse-note {
 	margin-block: 1.25rem 0;
+	font: 400 1rem/1.5 var(--serif);
+	color: var(--ink-2);
+}
+
+	/* A tag's neighbours: the tags found with it, and three to wander to */
+
+.related-tags {
+	margin-block: 1.25rem 0;
+}
+
+.related-tags-title {
+	margin: 0 0 .5rem;
+	font: 600 .75rem/1 var(--sans);
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+.related-tags-wander {
+	margin: .75rem 0 0;
 	font: 400 1rem/1.5 var(--serif);
 	color: var(--ink-2);
 }
