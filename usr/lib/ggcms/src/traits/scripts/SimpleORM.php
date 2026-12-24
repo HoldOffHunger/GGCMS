@@ -209,10 +209,10 @@
 							$like_dislike = $likes_dislikes[$i];
 							$like_dislike_entry = $like_dislike['entry'];
 							$like_dislike_tags = $like_dislike_entry['tag'];
-							$like_dislike_tags_count = count($like_dislike_tags);
+							$like_dislike_tags_count = count($like_dislike_tags ?? []);
 							
 							$like_dislike_parents = $like_dislike_entry['parents'];
-							$like_dislike_parents_count = count($like_dislike_parents);
+							$like_dislike_parents_count = count($like_dislike_parents ?? []);
 							
 							if($like_dislike_parents_count) {
 								$like_dislike_first_parent = $like_dislike_parents[$like_dislike_parents_count - 2];
@@ -362,10 +362,10 @@
 							for($i = 0; $i < $children_record_count; $i++) {
 								$child = $children_records[$i];
 								$child_tags = $child['tag'];
-								$child_tags_count = count($child_tags);
+								$child_tags_count = count($child_tags ?? []);
 								
 								$child_parents = $child['parents'];
-								$child_parents_count = count($child_parents);
+								$child_parents_count = count($child_parents ?? []);
 								
 								if($child_parents_count) {
 									$child_first_parent = $child_parents[$child_parents_count - 2];

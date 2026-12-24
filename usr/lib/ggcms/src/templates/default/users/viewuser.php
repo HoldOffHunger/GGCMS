@@ -142,15 +142,103 @@
 	print('<p class="margin-0px">');
 	print('<b>Joined the Community on :</b> ' . $full_date . '.');
 	print('</p>');
-	
+
 	print('</div>');
 	print('</div>');
 	print('</center>');
-	
-			// Comments Header
-		
+
+			// Activity (J-255; a per-site switch, see etc/ggcms/clonefrom/scripts/users.php)
+
 		// -------------------------------------------------------------
-		
+
+	if($this->activity) {
+		print('<a name="activity"></a>');
+
+		print('<center>');
+		print('<div class="horizontal-center width-95percent">');
+		print('<div class="border-2px background-color-gray15 margin-5px float-left">');
+		print('<h2 class="horizontal-left margin-5px font-family-arial">');
+		print('Activity');
+		print('</h2>');
+		print('</div>');
+		print('</div>');
+		print('</center>');
+
+		$divider->displaystart(['class'=>'clear-float']);
+		$divider->displayend([]);
+
+		print('<center>');
+		print('<div class="border-2px background-color-gray13 margin-5px horizontal-center width-90percent font-family-tahoma">');
+		print('<div class="horizontal-left margin-5px">');
+
+		print('<p class="margin-0px">');
+		print('<b>Comments :</b> ' . number_format((int)$this->comments_count));
+		print(' &nbsp; ');
+		print('<b>Likes :</b> ' . number_format((int)$this->likes_count));
+		print('</p>');
+
+		if($this->activity['first']) {
+			print('<p class="margin-0px">');
+			print('<b>First Active :</b> ' . date('F d, Y', strtotime($this->activity['first'])) . '.');
+			print(' &nbsp; ');
+			print('<b>Last Active :</b> ' . date('F d, Y', strtotime($this->activity['last'])) . '.');
+			print('</p>');
+		} else {
+			print('<p class="margin-0px">No activity yet.</p>');
+		}
+
+		if(count($this->activity['sections'])) {
+			print('<p class="margin-0px"><b>By Section :</b></p>');
+			print('<ul class="margin-0px">');
+
+			foreach($this->activity['sections'] as $activity_section) {
+				$section_entry = $activity_section['entry'];
+				$section_title = $section_entry['Title'] ?: $section_entry['ListTitle'];
+
+				$section_counts = [];
+				if($activity_section['comments']) {
+					$section_counts[] = number_format($activity_section['comments']) . ' ' . ($activity_section['comments'] === 1 ? 'comment' : 'comments');
+				}
+				if($activity_section['likes']) {
+					$section_counts[] = number_format($activity_section['likes']) . ' ' . ($activity_section['likes'] === 1 ? 'like' : 'likes');
+				}
+
+				print('<li>');
+				print('<a href="' . ggurl($section_entry['Code']) . '/view.php?action=index">');
+				print(ggattr($section_title));
+				print('</a>');
+				print(' : ' . implode(', ', $section_counts));
+				print('</li>');
+			}
+
+			print('</ul>');
+		}
+
+		print('</div>');
+		print('</div>');
+		print('</center>');
+	}
+
+			// Empty Panels (J-255; a per-site switch): left off the page, and listed at its end
+
+		// -------------------------------------------------------------
+
+	$hide_empty_panels = $this->UserPageSetting(['setting'=>'EmptyPanels_hidden']);
+	$has_comments = $this->comments && is_array($this->comments) && count($this->comments);
+	$has_likes = $this->likedislikes && is_array($this->likedislikes) && count($this->likedislikes);
+
+	if(!$this->Param('userid')) {
+		$user_url_parameter = 'user=' . urlencode($this->user['Username']);
+	} else {
+		$user_url_parameter = 'userid=' . $this->user['id'];
+	}
+
+	if(!$hide_empty_panels || $has_comments) {
+
+			// Comments Header
+
+		// -------------------------------------------------------------
+
 	print('<a name="comments"></a>');
 	
 	print('<center>');
@@ -263,7 +351,7 @@
 			print(implode('/', str_split($display_image['FileDirectory'])));
 			print('/');
 			print($display_image['IconFileName']);
-			print('">');
+			print('" alt="' . ggattr($this->UserPageImageText(['entry'=>$comment['entry'], 'alt'=>TRUE])) . '" title="' . ggattr($this->UserPageImageText(['entry'=>$comment['entry']])) . '">');
 			print('</a>');
 			print('</div>');
 			print('</div>');
@@ -430,12 +518,16 @@
 	{
 		print('<div class="border-2px background-color-gray13 margin-5px horizontal-center width-90percent font-family-tahoma">');
 		print('<div class="horizontal-left margin-5px">');
-		print('No comments posted.');
+		print(htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' hasn\'t posted any comments yet.');
 		print('</div>');
 		print('</div>');
 	}
 	
 	print('</center>');
+	
+	}
+	
+	if(!$hide_empty_panels || $has_likes) {
 	
 			// LikesDislikes Header
 		
@@ -566,7 +658,7 @@
 			print(implode('/', str_split($display_image['FileDirectory'])));
 			print('/');
 			print($display_image['IconFileName']);
-			print('">');
+			print('" alt="' . ggattr($this->UserPageImageText(['entry'=>$entry, 'alt'=>TRUE])) . '" title="' . ggattr($this->UserPageImageText(['entry'=>$entry])) . '">');
 			print('</a>');
 			print('</div>');
 			print('</div>');
@@ -684,6 +776,7 @@
 			
 			print('<div class="border-2px background-color-gray15 margin-5px float-right">');
 			print('<p class="horizontal-right margin-5px font-family-arial">');
+			print($this->UserPageLikeIcon());
 			print('Liked On : ');
 			$date_epoch_time = strtotime($likedislike['OriginalCreationDate']);
 			$full_date = date("F d, Y; H:i:s", $date_epoch_time);
@@ -880,19 +973,9 @@
 					$text_body_count = count($text_bodies);
 					if($text_body_count)
 					{
-						$text_display = $text_bodies[0]['FirstThousandCharacters'];
-						if(!$text_display)
-						{
-							$text_display = $text_bodies[0]['Text'];
-						}
-						$text_display = strip_tags($text_display);
+						$text_display = $this->UserPageExcerpt(['textbody'=>$text_bodies[0]]);
 						
-						if(strlen($text_display) > 750)
-						{
-							$text_display = mb_strcut($text_display, 0, 750) . '...';
-						}
-						
-						if($text_display)
+						if($text_display !== '')
 						{
 							$printed = 1;
 							print('<br>');
@@ -924,25 +1007,13 @@
 						{
 							$grand_child_display =  $entrysort->Sort(['entries'=>$grand_children]);
 							
-							$grand_child = NULL;
-							foreach($grand_child_display as $single_grand_child)
-							{
-								if(!$grand_child)
-								{
-									$grand_child = $single_grand_child['textbody'][0];
-								}
-							}
+								// The first child with text, named, so the excerpt isn't taken for the work's opening (J-255)
+							$grand_child_entry = $this->UserPageChildWithText(['entries'=>$grand_child_display]);
+							$text_display = $grand_child_entry ? $this->UserPageExcerpt(['textbody'=>$grand_child_entry['textbody'][0]]) : '';
 							
-							$text_display = $grand_child['FirstThousandCharacters'];
-							if(!$text_display)
+							if($text_display !== '' && ($grand_child_entry['Title'] ?? ''))
 							{
-								$text_display = $grand_child[0]['Text'];
-							}
-							$text_display = strip_tags($text_display);
-							
-							if(strlen($text_display) > 750)
-							{
-								$text_display = mb_strcut($text_display, 0, 750) . '...';
+								print('<br>From <em>' . ggattr($grand_child_entry['Title']) . '</em> : ');
 							}
 							print($text_display);
 						}
@@ -1050,12 +1121,36 @@
 	{
 		print('<div class="border-2px background-color-gray13 margin-5px horizontal-center width-90percent font-family-tahoma">');
 		print('<div class="horizontal-left margin-5px">');
-		print('No likes or dislikes.');
+		print(htmlspecialchars($this->user['Username'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . ' hasn\'t liked anything yet.');
 		print('</div>');
 		print('</div>');
 	}
 	
 	print('</center>');
+	
+	}
+	
+			// The Empty Panels, Listed (J-255)
+		
+		// -------------------------------------------------------------
+	
+	if($hide_empty_panels && (!$has_comments || !$has_likes)) {
+		print('<center>');
+		print('<div class="border-2px background-color-gray13 margin-5px horizontal-center width-90percent font-family-tahoma">');
+		print('<div class="horizontal-left margin-5px">');
+		
+		if(!$has_comments) {
+			print('<p class="margin-0px">No comments yet - <a href="users.php?action=browseComments&' . $user_url_parameter . '">view anyway</a></p>');
+		}
+		
+		if(!$has_likes) {
+			print('<p class="margin-0px">No likes yet - <a href="users.php?action=browseLikes&' . $user_url_parameter . '">view anyway</a></p>');
+		}
+		
+		print('</div>');
+		print('</div>');
+		print('</center>');
+	}
 	
 			// DEBUG
 		

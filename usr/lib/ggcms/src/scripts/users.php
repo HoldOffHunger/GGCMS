@@ -17,6 +17,7 @@
 		public $total_pages;
 		public $total_children_viewed;
 		public $total_children_left;
+		public $activity;
 		
 						// Security Data
 						// ---------------------------------------------
@@ -61,14 +62,294 @@
 			]);
 			$this->SetUserCommentsCount();
 			
+				// Likes only: dislikes are not public, and the list labels every row "Liked On" (J-255)
 			$this->SetUserLikesDislikes([
 				'limit'=>3,
+				'likesonly'=>TRUE,
 			]);
 			$this->SetUserLikesDislikesCount();
+			
+			if($this->UserPageSetting(['setting'=>'ActivitySection_enabled'])) {
+				$this->SetUserActivity();
+			}
 			
 			$this->SetTagCounts();
 			
 			return TRUE;
+		}
+		
+			/*
+				The user pages' per-site switches (J-255), from the users script's
+				AbstractGlobals (etc/ggcms/clonefrom/scripts/users.php, overridden
+				per domain).  A site with no such file, or a method it lacks, keeps
+				the page as it was before the switch existed.
+			*/
+
+		public function UserPageSetting($args) {
+			$script_globals = $this->handler->abstractglobals->script ?? NULL;
+			$setting = $args['setting'];
+
+			if(!is_object($script_globals) || !method_exists($script_globals, $setting)) {
+				return FALSE;
+			}
+
+			return (bool)$script_globals->$setting();
+		}
+
+			/*
+				The activity section: what a user has done on the site, counted by
+				section (the entry's top-level parent), with their first and last
+				dates.  Comments count when approved, likes when active; dislikes
+				are never counted here, because they are not public.
+			*/
+
+		public function SetUserActivity() {
+			$sql = 'SELECT Comment.Entryid AS Entryid, 1 AS IsComment, Comment.OriginalCreationDate AS ActivityDate FROM Comment JOIN Entry ON Entry.id = Comment.Entryid AND Entry.Publish = 1 WHERE Comment.Userid = ? AND Comment.Approved = 1 AND Comment.Rejected = 0 ';
+			$sql .= 'UNION ALL ';
+			$sql .= 'SELECT LikeDislike.Entryid AS Entryid, 0 AS IsComment, LikeDislike.OriginalCreationDate AS ActivityDate FROM LikeDislike JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE LikeDislike.Userid = ? AND LikeDislike.Active = 1 AND LikeDislike.LikeOrDislike = 1';
+
+			$rows = $this->handler->db_access->RunQuery([
+				'sql'=>$sql,
+				'args'=>[$this->user['id'], $this->user['id']],
+			]);
+
+			if(!empty($rows['line'])) {
+				throw new RuntimeException('Unable to load user activity.');
+			}
+
+			return $this->activity = $this->SummariseUserActivity([
+				'rows'=>$rows ?: [],
+			]);
+		}
+
+		public function SummariseUserActivity($args) {
+			$rows = $args['rows'];
+
+			$entries = [];
+			foreach($rows as $row) {
+				$entries[(int)$row['Entryid']] = ['id'=>(int)$row['Entryid']];
+			}
+
+			$section_by_entry = [];
+			foreach(array_chunk(array_values($entries), 500) as $entry_chunk) {
+				foreach($this->GetEntriesParents(['entries'=>$entry_chunk]) as $entry) {
+					$parents = $entry['parents'] ?? [];
+					if(count($parents) && !empty($parents[0]['id'])) {
+						$section_by_entry[(int)$entry['id']] = $parents[0];
+					}
+				}
+			}
+
+			$sections = [];
+			$first_date = '';
+			$last_date = '';
+
+			foreach($rows as $row) {
+				$date = (string)$row['ActivityDate'];
+				if($date !== '' && strpos($date, '0000-00-00') !== 0) {
+					if($first_date === '' || $date < $first_date) {
+						$first_date = $date;
+					}
+					if($date > $last_date) {
+						$last_date = $date;
+					}
+				}
+
+				$section = $section_by_entry[(int)$row['Entryid']] ?? NULL;
+				if(!$section) {
+					continue;
+				}
+
+				$section_id = (int)$section['id'];
+				if(!isset($sections[$section_id])) {
+					$sections[$section_id] = [
+						'entry'=>$section,
+						'comments'=>0,
+						'likes'=>0,
+					];
+				}
+
+				if((int)$row['IsComment']) {
+					$sections[$section_id]['comments']++;
+				} else {
+					$sections[$section_id]['likes']++;
+				}
+			}
+
+			usort($sections, function($a, $b) {
+				$by_total = ($b['comments'] + $b['likes']) <=> ($a['comments'] + $a['likes']);
+				if($by_total) {
+					return $by_total;
+				}
+				return strcmp((string)$a['entry']['Title'], (string)$b['entry']['Title']);
+			});
+
+			return [
+				'sections'=>$sections,
+				'first'=>$first_date,
+				'last'=>$last_date,
+			];
+		}
+
+			/*
+				The page's <title>: the generic site title on every user page told
+				a reader, a tab and a search engine nothing (J-255).  HTMLTitle()
+				prints this unescaped, so angle brackets are dropped; usernames
+				may not hold them (Usernames::Problem()) and none on any site does.
+			*/
+
+		public function GetHTMLFormatData_Title() {
+			if(!$this->user || empty($this->user['id'])) {
+				return parent::GetHTMLFormatData_Title();
+			}
+
+			$name = str_replace(['<', '>'], '', $this->user['Username']);
+			$site = trim((string)($this->master_record['Title'] ?? ''));
+
+			if($this->desired_action === 'browseComments') {
+				$title = 'Comments by ' . $name;
+			} elseif($this->desired_action === 'browseLikes') {
+				$title = 'Likes by ' . $name;
+			} else {
+				$title = $name . ' : User Page';
+			}
+
+			if($site !== '') {
+				$title .= ' : ' . $site;
+			}
+
+			return $title;
+		}
+
+			/*
+				The pictures beside listed entries: alt text for readers who can't
+				see them ('alt'=>TRUE: the entry's title alone), and a mouseover
+				naming the entry, with its description where it has one.  Plain
+				text: the template escapes it with ggattr() where it prints it.
+			*/
+
+		public function UserPageImageText($args) {
+			$entry = $args['entry'] ?? [];
+
+			$text = trim((string)($entry['Title'] ?: ($entry['ListTitle'] ?? '')));
+
+			if(!empty($args['alt'])) {
+				return $text;
+			}
+			
+			$description = trim(strip_tags((string)($entry['description'][0]['Description'] ?? '')));
+			if($description !== '') {
+				if(mb_strlen($description) > 150) {
+					$description = mb_substr($description, 0, 150) . '...';
+				}
+				$text .= ($text !== '' ? ' : ' : '') . $description;
+			}
+
+			return $text;
+		}
+
+			/*
+				A small upvote mark beside a liked entry, the arrow the sign-in
+				panel uses for upvotes (modules/html/auth.php), with a mouseover.
+			*/
+
+		public function UserPageLikeIcon() {
+			$label = 'Liked by ' . $this->user['Username'];
+
+			return '<span title="' . ggattr($label) . '"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" role="img" aria-label="' . ggattr($label) . '"><path d="M12 4l7 8h-4v8H9v-8H5z"/></svg></span> ';
+		}
+
+			/*
+				A liked entry with no text of its own (a book whose text is in its
+				chapters) shows an excerpt from one of its children instead.  The
+				first child, in display order, that has text; the old loop took the
+				first child whatever it held, so a child without text left the
+				entry blank.  Returns the child entry with its text body, or NULL.
+				Text that is only markup or blank space isn't text a visitor sees,
+				so UserPageExcerpt() decides.
+				The children are the five SetChildRecordsOfChildren() draws at random
+				for each load, not the whole book, so this is the first of those.
+			*/
+
+		public function UserPageChildWithText($args) {
+			foreach($args['entries'] ?? [] as $child) {
+				if($this->UserPageExcerpt(['textbody'=>$child['textbody'][0] ?? NULL]) !== '') {
+					return $child;
+				}
+			}
+
+			return NULL;
+		}
+
+			/*
+				What a visitor sees of a text body in the likes lists: its opening
+				with the tags off, up to 750 bytes, or its full text's if the opening
+				shows nothing.  '' when neither has anything but markup and blank
+				space (an empty paragraph, a &nbsp;).  Its entities stay as they
+				were written, since the templates print it as HTML.
+			*/
+
+		public function UserPageExcerpt($args) {
+			$textbody = $args['textbody'];
+
+			foreach(['FirstThousandCharacters', 'Text'] as $field) {
+				$text = strip_tags((string)($textbody[$field] ?? ''));
+				$text = substr($text, $this->LeadingBlankLength(['text'=>$text]));
+
+				if($text === '') {
+					continue;
+				}
+
+				if(strlen($text) <= 750) {
+					return $text;
+				}
+
+					// The limit can fall inside an entity, whose start would show as "&eacu"
+				return preg_replace('/&(?:#?[a-zA-Z0-9]*)$/D', '', mb_strcut($text, 0, 750)) . '...';
+			}
+
+			return '';
+		}
+
+			/*
+				How many bytes at the start of a text show nothing: spaces and
+				invisible characters, as themselves or as entities (&nbsp;,
+				&#32;).  A browser reads a number, &nbsp and &shy without their
+				semicolon too.  It draws &#128; to &#159; as Windows' quotes and
+				dashes, so those aren't blank.
+			*/
+
+		public function LeadingBlankLength($args) {
+				// Unicode calls the last few letters or marks, though they draw nothing: fillers, joiners, a blank braille cell
+			$blank = '[\s\p{Z}\p{Cc}\p{Cf}\x{34F}\x{115F}\x{1160}\x{17B4}\x{17B5}\x{2800}\x{3164}\x{FE00}-\x{FE0F}\x{FFA0}]';
+			$entity = '&(?:#[xX]([0-9a-fA-F]+)|#([0-9]+)|(nbsp|shy)|([a-zA-Z]+)(?=;));?';
+
+			if(preg_match_all('/\G(?:' . $blank . '++|' . $entity . ')/u', $args['text'], $matches, PREG_SET_ORDER) === FALSE) {
+				return strlen($args['text']) - strlen(ltrim($args['text']));	// not UTF-8
+			}
+
+			$length = 0;
+
+			foreach($matches as $match) {
+				if(isset($match[1])) {
+					$name = ($match[3] ?? '') . ($match[4] ?? '');
+
+					if($name !== '') {
+						$character = html_entity_decode('&' . $name . ';', ENT_QUOTES | ENT_HTML5, 'UTF-8');
+					} else {
+						$number = $match[1] !== '' ? hexdec($match[1]) : (float)$match[2];
+						$character = $number > 0 && $number <= 0x10FFFF && ($number < 128 || $number > 159) ? (string)mb_chr((int)$number, 'UTF-8') : '';
+					}
+
+					if(!preg_match('/^' . $blank . '+$/Du', $character)) {		# &ThickSpace; is two
+						break;
+					}
+				}
+
+				$length += strlen($match[0]);
+			}
+
+			return $length;
 		}
 		
 						// Export User Functionality
@@ -128,7 +409,8 @@
 				$user = $this->handler->db_access->GetRecords($user_get_args)[0] ?? NULL;
 				
 				if($user && $user['id']) {
-					$user['Username'] = 'User #' . $user['id'];
+						// The name if they have one: a named user reached by id was titled "User #7" (J-255)
+					$user['Username'] = ggusername($user);
 					return $this->user = $user;
 				}
 			}
@@ -163,7 +445,11 @@
 		
 		public function SetUserLikesDislikes($args) {
 			$sql = 'SELECT LikeDislike.* FROM LikeDislike JOIN Entry ON Entry.id = LikeDislike.Entryid AND Entry.Publish = 1 WHERE Userid = ? AND LikeDislike.Active = 1 ';
-			
+
+			if(!empty($args['likesonly'])) {
+				$sql .= 'AND LikeDislike.LikeOrDislike = 1 ';
+			}
+
 			if(isset($args['limit'])) {
 				$sql .= 'LIMIT ' . (int)$args['limit'];	# cast: LIMIT won't take a bound string (J-420)
 			}
