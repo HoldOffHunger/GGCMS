@@ -1174,6 +1174,7 @@ pages together, as the other importers here do.
 | `repair_image_filenames.php` | Corrects rows that name a file under the wrong name |
 | `check_orphan_images.php` | Classifies files no `Image` row names; reads only |
 | `check_image_references.php` | Checks `Image::N` markup against the images each entry has |
+| `check_image_files.php` | Opens the files: empty, not an image, cut short, GIFs, counts by type; and images without a title, description or tags; reads only |
 | `export_image_candidates.php` | Packages the files worth compressing, for another machine |
 | `compress_export_locally.php` | Compresses such a batch; runs anywhere with cores |
 | `import_compressed_images.php` | Re-checks returned files and installs the ones that pass |
@@ -1570,6 +1571,60 @@ twice and reports the second copy as a phantom. That is also the order
 because it is not a fault. Templates display an entry's images through the icon
 and standard blocks without any markup; placing one in the prose is the
 exception. It is reported when asked for, and labelled as information.
+
+#### `check_image_files.php`
+
+```bash
+check_image_files.php revoltlib.com
+check_image_files.php revoltlib.com --check=not-an-image,by-type
+check_image_files.php revoltlib.com --check=undescribed --missing=title --all
+check_image_files.php --all-sites                  # counts only, every site
+```
+
+`scan_images.php` reconciles names. The disk and the `Image` table can agree
+perfectly about a file that is empty, or that holds the error page a download
+returned in place of a picture. This one opens the files.
+
+| Check | Finds |
+|---|---|
+| `zero-bytes` | empty files, anywhere under `/srv/ggcms/<domain>/` |
+| `not-an-image` | files under `image/` whose contents aren't an image, whatever the name says, and images cut short |
+| `gifs` | animated GIFs, and GIFs with no JPEG beside them |
+| `by-type` | files by what they hold, for originals, standards, icons and files no row names; and files named as another type |
+| `undescribed` | `Image` rows with no title or description, or whose entry has no tags |
+
+All five run by default. Each prints one line of counts and up to `--limit`
+(25) lines of list; `--summary` prints the counts alone and `--all` every line.
+An argument it doesn't know stops it, because `--check=gif` ignored would print
+nothing, and nothing reads as good news. It exits 1 when a folder, a file or a
+database couldn't be read.
+
+**It reads and reports. It deletes nothing and changes nothing.**
+
+How each one decides:
+
+* **The type comes from the contents**, never the extension: the first 4 KB of
+  each file (64 KB for a file that opens with a tag, as an SVG does).
+* **Cut short** means the format's own ending is missing, or there is no
+  picture before it: a PNG of a signature and an end marker, say. JPEG, PNG, GIF
+  and WebP are checked, by stepping from block to block without decoding. A picture
+  with a whole structure and scrambled pixels passes; `scan_images.php
+  --check=dimensions` asks ImageMagick instead. The ending of a BMP, TIFF, ICO,
+  AVIF, HEIC or SVG isn't checked.
+* **Animated** means more than one frame. A GIF whose frames are all the same,
+  byte for byte, is counted and marked, since it is still to look at.
+* **Beside** means the same picture: the same folder and name, less the
+  extension and any `-icon` or `-standard`. The JPEG has to hold a JPEG.
+* **An image shared by two entries** counts once as a file, with both entries
+  named, and twice in `undescribed`, where each row has its own title.
+* **Images have no tags of their own.** `Tag` belongs to the entry, so an
+  untagged image is one on an untagged entry.
+* **SVG is an image here and isn't served** from `/image/`:
+  `Image::ServableImageTypes()` leaves it out because it can carry a script.
+
+Two neighbours answer the questions either side of this: a row whose file is
+gone is `scan_images.php --check=missing`, and markup pointing at an image the
+entry doesn't have is `check_image_references.php`.
 
 #### Compressing somewhere else — the export/import pipeline
 
