@@ -51,6 +51,18 @@ live installation rather than estimated.
   address, absolute. Found by J-165's crawl of int, whose findings on the
   sitemaps and styling are in `SitemapAndStyleAudit.md`.
 
+## 2026, December 21
+
+- `add_code_reservations.php` adds `EntryCodeReservation` rows from a file, so
+  an old address that never passed through the belt leads to its entry (J-249).
+  Of RevoltLib's 3,106 no-referrer 404s in J-249's week, most were old codes
+  that already had reservations but couldn't be found until J-554 looked up the
+  decoded path; those work now. Of the 303 still 404 on int, 53 were placed by
+  walking each old path piece by piece under the entry the pieces before it led
+  to, plus four busy ones matched by title by hand. The rest are scanners,
+  chapters that no longer exist under their book, and paths crawlers glued
+  onto unrelated pages.
+
 ## 2026, December 19
 
 - Every value now reaches its query bound, or cast to an integer on the line
@@ -147,6 +159,15 @@ live installation rather than estimated.
   password starting or ending with a space can now sign in, since it's no
   longer trimmed. The login page says when JavaScript is off, since the
   Google button needs it (J-294).
+- `show_common_404s.php` lists the 404s people hit, with scanners taken out
+  (J-249). A week of production's logs had 139,681 404s on our sites; 89,000
+  were scanners, bots and probes, and of the rest almost none came from other
+  sites' links: 31 addresses, 35 hits. So AI-written suggestions for old
+  inbound links weren't built. What's left is broken links on our own pages
+  (5,311 addresses), and RevoltLib addresses in an old URL style,
+  `/anarchism/notes-[feb-1887]/view.php`, whose entries still exist under new
+  codes. Those visitors come round the clock as generic desktop Chrome, one
+  hit each: crawlers re-checking old links more than readers.
 
 ## 2026, December 18
 
