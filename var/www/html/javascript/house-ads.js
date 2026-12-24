@@ -16,6 +16,9 @@
 		                  bookshop, but not the one-page tools.
 		one-page tool  -- everything, the other one-page tools least.
 
+	An ad may carry a "share" below 1 in the catalogue, its part of one
+	ad's turn, which keeps a family of many ads from crowding out the rest.
+
 	A site never advertises itself.  Everything is decided here rather
 	than on the server, so a cached page is the same page for everyone.
 
@@ -52,7 +55,19 @@
 	var READING_PARAGRAPHS = 4;		// fewer than this and the rectangle would crowd the text
 	var HIDDEN_KEY = 'ggcms-hidden-house-ads';
 
+		/*
+			An ad's turn by the funnel, times its share: ads of one family
+			(several works from one site, say) carry a share each, so the
+			family together takes one ad's turn rather than one each.
+		*/
+
 	function weight(ad) {
+		var share = (typeof ad.share === 'number' && ad.share > 0) ? ad.share : 1;
+
+		return funnel(ad) * share;
+	}
+
+	function funnel(ad) {
 		if(ad.host === host) {
 			return 0;
 		}
