@@ -2,12 +2,16 @@
 
 	depreq('arr2textTable/arr2textTable.php');
 
+	ggreq('traits/ReverseDNSNotation.php');
+
+	clireq('traits/Apache.php');
 	clireq('traits/CLIAccess.php');
 	clireq('traits/DBAccess.php');
 	clireq('traits/DBTest.php');
 	clireq('traits/Directories.php');
 	clireq('traits/FileSystem.php');
 	clireq('traits/GlobalsTrait.php');
+	clireq('traits/SiteDirectories.php');
 
 		/*
 			Preflight for a GGCMS host.  Every check here corresponds to a
@@ -23,14 +27,18 @@
 		*/
 
 	class InstallChecker {
+		use Apache;
 		use CLIAccess;
 		use DBAccess;
 		use DBTest;
 		use Directories;
 		use FileSystem;
 		use GlobalsTrait;
+		use ReverseDNSNotation;
+		use SiteDirectories;
 		
 		public $failures;
+		public $site;
 
 		public function checkInstall() {
 			$this->setHandle();
@@ -38,16 +46,54 @@
 
 			$this->failures = 0;
 
+			if(!$this->setSite()) {
+				return FALSE;
+			}
+
+			if($this->site !== '') {
+				return $this->checkSiteDirectories();
+			}
+
 			$this->checkPHPVersion();
 			$this->checkPHPExtensions();
 			$this->checkDirectoryLayout();
 			$this->checkDocumentRoot();
 			$this->checkDatabaseCredentials();
 			$this->checkGeneratedDocumentCache();
+			$this->checkSiteDirectories();
 			$this->checkApache();
 			$this->checkRemovedPackages();
 
 			$this->reportOutcome();
+
+			return TRUE;
+		}
+
+			/*
+				--site=example.com looks at that one site's folders and
+				nothing else, and prints the commands that would make them.
+				Any other option is refused, because a misspelt one would
+				otherwise run the whole check and look answered.
+			*/
+
+		public function setSite() {
+			$this->site = '';
+
+			foreach(array_slice($this->argv, 1) as $argument) {
+				if(strpos($argument, '--') !== 0) {
+					continue;		# install_ggcms.php's own yes
+				}
+
+				if(strpos($argument, '--site=') === 0 && strlen($argument) > strlen('--site=')) {
+					$this->site = strtolower(substr($argument, strlen('--site=')));
+					continue;
+				}
+
+				print('  check_install.php                      every check, on the host and every site' . PHP_EOL);
+				print('  check_install.php --site=example.com   that site\'s folders only' . PHP_EOL . PHP_EOL);
+
+				return FALSE;
+			}
 
 			return TRUE;
 		}
@@ -256,6 +302,87 @@
 				'heading'=>'Generated document cache',
 				'passed'=>$writable,
 			]);
+		}
+
+			/*
+				The folders above belong to the host; these belong to each
+				site, and until 22 December 2026 only check_domain.php looked at
+				them, one site at a time.  See SiteDirectories.
+			*/
+
+		public function checkSiteDirectories() {
+			$this->checkHeading(['heading'=>'Site directories']);
+
+			$sites = $this->configuredSites(['directory'=>GGCMS_CONFIG_DIR]);
+
+			if($this->site !== '') {
+				if(!in_array($this->site, $sites, TRUE)) {
+					$this->checkDetail(['detail'=>'No site called ' . $this->site . ' is configured in ' . GGCMS_CONFIG_DIR . '.']);
+
+					return $this->checkResult(['heading'=>'Site directories', 'passed'=>FALSE]);
+				}
+
+				$sites = [$this->site];
+			}
+
+			if(!$sites) {
+				$this->checkDetail(['detail'=>'No site is configured yet.  See Installation.md, "Installing a domain".']);
+			}
+
+			$faults = 0;
+
+			foreach($sites as $site) {
+				$directories = $this->siteDirectories(['domain'=>$site]);
+				$problems = $this->directoryProblems([
+					'directories'=>$directories,
+					'owner'=>$this->defaultWebServerUser(),
+				]);
+
+				if(!$problems) {
+					$this->checkDetail(['detail'=>str_pad($site, 26) . 'ok']);
+					continue;
+				}
+
+				$faults = $faults + 1;
+
+					// Every site at once is a line each; a host with no folders made yet was 130 of them
+
+				if($this->site === '') {
+					$first = array_key_first($problems);
+					$others = count($problems) - 1;
+					$this->checkDetail(['detail'=>str_pad($site, 26) . $first . '  ' . $problems[$first] . ($others ? ', and ' . $others . ' more' : '')]);
+					continue;
+				}
+
+				foreach($problems as $directory => $problem) {
+					$this->checkDetail(['detail'=>$directory . '  ' . $problem]);
+				}
+
+				$this->printSiteDirectoryCommands(['directories'=>$directories]);
+			}
+
+			if($faults && $this->site === '') {
+				$this->checkDetail(['detail'=>'']);
+				$this->checkDetail(['detail'=>'check_install.php --site=<domain> lists them all for one site, and the commands that fix them.']);
+			}
+
+			return $this->checkResult([
+				'heading'=>'Site directories',
+				'passed'=>!$faults,
+			]);
+		}
+
+			// mkdir -p leaves a folder that exists alone, so the whole list is safe to run again
+
+		public function printSiteDirectoryCommands($args) {
+			$directories = implode(' ', array_map('escapeshellarg', $args['directories']));
+
+			$this->checkDetail(['detail'=>'']);
+			$this->checkDetail(['detail'=>'mkdir --mode=755 -p ' . $directories]);
+			$this->checkDetail(['detail'=>'chown ' . $this->defaultWebServerUser() . ' ' . $directories]);
+			$this->checkDetail(['detail'=>'chmod u+rwx ' . $directories]);
+
+			return TRUE;
 		}
 
 			// Database

@@ -367,8 +367,25 @@
 			return TRUE;
 		}
 		
+			/*
+				No site says isProductionSite(), so this turned PHP's own error
+				display on for the live sites too.  A page that ran out of
+				memory there answered 200, with "Fatal error" and the file's
+				path above the apology: out of memory, PHP drops the output
+				buffer, so the message was sent before the 500 could be set.
+				The machine is asked as well now, and the live host never
+				displays errors (J-270, whose simulator found it).
+			*/
+			
+			// Construct_ProductionSite()
+			// Tests: HandlerTest::testConstruct_ProductionSite()
+			// Test file: tests/src/classes/Networking/HandlerTest.php
 		public function Construct_ProductionSite() {
-			if(!$this->globals->isProductionSite()) {
+			if(!class_exists('Environment', FALSE)) {
+				ggreq('classes/System/Environment.php');
+			}
+			
+			if(!$this->globals->isProductionSite() && Environment::IsInt()) {
 				ini_set('display_errors', 1);
 				ini_set('display_startup_errors', 1);
 			}

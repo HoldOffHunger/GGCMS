@@ -64,6 +64,21 @@ live installation rather than estimated.
   `etc/ggcms/clonefrom/scripts/users.php`: an Activity panel (first and last
   dates, comments and likes counted by section) and hiding empty panels behind
   a "No comments yet - view anyway" line (J-255).
+- `check_schema.php --check=indexes` compares every site's indexes with
+  `clonefrom`'s: missing, different, there twice, or unknown. Every site has
+  search's index on `TextBody.Text`, which was the old note; eight sites are
+  short of an index or carry one twice. A misspelt check, or a database that
+  isn't there, is now refused instead of passing (J-270).
+- `check_install.php` looks at every site's own content and log folders, and
+  `--site=` prints the commands that fix one site's (J-270).
+- `simulate_error.php` breaks a page eleven ways on purpose and says whether
+  the reader's page, the status and the error queue came out right. It
+  writes nothing unless told to, and refuses on production unless the site is
+  named twice (J-270).
+- The live host no longer displays PHP's own errors. No site says
+  `isProductionSite()`, so the engine switched the display on everywhere, and
+  a page out of memory showed "Fatal error" with a file's path and answered
+  200. The simulator found it (J-270).
 
 ## 2026, December 21
 
