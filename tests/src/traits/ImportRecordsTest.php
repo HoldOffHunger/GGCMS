@@ -129,6 +129,82 @@
 			$this->assertSame('A Fragment', $empty['post']['Subtitle']);
 		}
 
+			// J-829: a new record's CurrentBlank_ guard asks that the entry has no such record with that field filled, so a
+			// description is never added beside one already there; a new record has no current value for a Current_ guard
+		public function testABlankGuardOnANewRecordSkipsAnEntryThatAlreadyHasOne() {
+			$subject = $this->subject();
+			$rows = $this->rows($subject, 'Entry', ['Entry_id', 'CurrentBlank_Description_Description', 'Description_Description'], [['12', 'Y', 'Tells how it ends.']]);
+			$group = ['entryid'=>'12', 'rows'=>[0], 'entryguards'=>[]];
+			foreach([
+				[[['id'=>'5', 'Description'=>'Written by hand']], 'Skipped'],
+				[[], 'New record'],
+				[[['id'=>'5', 'Description'=>"  \n"]], 'New record'],
+			] as [$descriptions, $outcome]) {
+				$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>$descriptions]];
+				$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+				$this->assertSame($outcome, $result['rows'][0]['outcome']);
+			}
+
+			$rows = $this->rows($subject, 'Entry', ['Entry_id', 'Current_Description_Description', 'Description_Description'], [['12', 'Old', 'New']]);
+			$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>[]]];
+			$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+			$this->assertSame('Error', $result['rows'][0]['outcome']);
+		}
+
+			// R-829.1: the file's own earlier rows count, so two guarded descriptions for one entry, or one that fills a blank
+			// description beside a guarded addition, can't leave two
+		public function testABlankGuardOnANewRecordCountsTheFilesOwnRows() {
+			$subject = $this->subject();
+			$group = ['entryid'=>'12', 'rows'=>[0, 1], 'entryguards'=>[]];
+			$headers = ['Entry_id', 'CurrentBlank_Description_Description', 'Description_Description'];
+			$rows = $this->rows($subject, 'Entry', $headers, [['12', 'Y', 'First'], ['12', 'Y', 'Second']]);
+			$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>[]]];
+			$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+			$this->assertTrue($result['error']);
+			$this->assertSame(['Error', 'Error'], array_column($result['rows'], 'outcome'));
+
+			$headers = ['Entry_id', 'Description_id', 'CurrentBlank_Description_Description', 'Description_Description'];
+			$rows = $this->rows($subject, 'Entry', $headers, [['12', '5', '', 'Filled'], ['12', '', 'Y', 'Added']]);
+			$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>[['id'=>'5', 'Description'=>'']]]];
+			$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+			$this->assertTrue($result['error']);
+			$this->assertSame('Error', $result['rows'][1]['outcome']);
+
+			$rows = $this->rows($subject, 'Entry', $headers, [['12', '', 'Y', 'Only one']]);
+			$group = ['entryid'=>'12', 'rows'=>[0], 'entryguards'=>[]];
+			$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>[['id'=>'5', 'Description'=>'']]]];
+			$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+			$this->assertSame('New record', $result['rows'][0]['outcome']);
+			$this->assertCount(1, $result['newrecords']['description']);
+		}
+
+			// R-829.1: whichever row carries the guard, and whichever comes first
+		public function testABlankGuardOnANewRecordCountsEveryRowOfTheEntry() {
+			$subject = $this->subject();
+			$headers = ['Entry_id', 'Description_id', 'Delete', 'CurrentBlank_Description_Description', 'Description_Description', 'Description_Source'];
+			$blank = [['id'=>'5', 'Description'=>'', 'Source'=>'']];
+			$cases = [
+				'guarded, then plain'=>[[], [['12', '', '', 'Y', 'First', ''], ['12', '', '', '', 'Second', '']], 'Error'],
+				'plain, then guarded'=>[[], [['12', '', '', '', 'First', ''], ['12', '', '', 'Y', 'Second', '']], 'Error'],
+				'guarded between plain ones'=>[[], [['12', '', '', '', 'First', ''], ['12', '', '', 'Y', 'Second', ''], ['12', '', '', '', 'Third', '']], 'Error'],
+				'guarded, then a blank one filled'=>[$blank, [['12', '', '', 'Y', 'Added', ''], ['12', '5', '', '', 'Filled', '']], 'Error'],
+				'a blank one filled, then guarded'=>[$blank, [['12', '5', '', '', 'Filled', ''], ['12', '', '', 'Y', 'Added', '']], 'Error'],
+				'guarded, then a blank one deleted'=>[$blank, [['12', '', '', 'Y', 'Added', ''], ['12', '5', 'Y', '', '', '']], 'New record'],
+				'guarded, then one without the field'=>[[], [['12', '', '', 'Y', 'Added', ''], ['12', '', '', '', '', 'A book']], 'New record'],
+				'two plain ones'=>[[], [['12', '', '', '', 'First', ''], ['12', '', '', '', 'Second', '']], 'New record'],
+			];
+
+			foreach($cases as $name => [$descriptions, $lines, $outcome]) {
+				$rows = $this->rows($subject, 'Entry', $headers, $lines);
+				$this->assertSame([], array_merge(...array_column($rows, 'errors')), $name);
+				$group = ['entryid'=>'12', 'rows'=>array_keys($lines), 'entryguards'=>[]];
+				$current = ['entry'=>[], 'records'=>['image'=>[], 'description'=>$descriptions]];
+				$result = $subject->ImportLayChanges(['group'=>$group, 'rows'=>$rows, 'current'=>$current, 'post'=>[]]);
+				$this->assertSame($outcome, $result['rows'][0]['outcome'], $name);
+				$this->assertSame($outcome === 'Error', !empty($result['error']), $name);
+			}
+		}
+
 		public function testCurrentGuardsFollowTheFilesWhitespaceRules() {
 			$subject = $this->subject();
 			$headers = ['Entry_id', 'Current_Entry_Title', 'TextBody_id', 'Current_TextBody_Text', 'TextBody_Text'];

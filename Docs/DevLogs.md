@@ -110,6 +110,17 @@ live installation rather than estimated.
   to, plus four busy ones matched by title by hand. The rest are scanners,
   chapters that no longer exist under their book, and paths crawlers glued
   onto unrelated pages.
+- The importer's blank guard now protects a new child record. A row adding a
+  Description with `CurrentBlank_Description_Description` set was added
+  beside a description already there, because a new record's guards were
+  never read; such a row is now skipped when the entry has a record of that
+  kind with the field filled. Found preparing October's 4,853 RevoltLib
+  descriptions for the warm, where a dry run would have given entry 105 a
+  second one (J-829).
+- A second guarded Description in the same entry's rows, or one beside a row
+  filling that entry's blank description, is now an error for the whole
+  entry rather than two descriptions, whichever row carries the guard and
+  whichever comes first (J-829, Lola's retests).
 
 ## 2026, December 19
 
