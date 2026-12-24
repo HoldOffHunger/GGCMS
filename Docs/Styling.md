@@ -109,6 +109,7 @@ New modules compose pages rather than duplicate them:
 | `browse-bar.php` | over a page of results: which of them are shown, how many a page, and in what order where the site offers more than one |
 | `entry-list-navigation.php` | the pager: Previous, Next, the first and last pages and two either side of this one |
 | `tag-header.php` | a tag's page head, its dictionary definitions on catalogue cards, and, where the site turns them on, the tags found with it |
+| `entry-sections.php` | an entry page's "Back to top", and the script that folds sections and shortens long lists, each a site's `EntryPage_*` switch in its view globals (J-259) |
 
 `entry-child.php` extends `entry-child-legacy.php`, which is the module as it
 was, kept so the conversion proofs in the private repository's
@@ -118,7 +119,7 @@ is converted.
 
 Components live in `src/css/components/`, one file per area of the page,
 numbered so their order is explicit: `01-layout`, `02-elements`, `10-site-bar`,
-`20-page-head`, `30-reading`, `40-entries`, `45-browse`, `47-search`, `50-keep-reading`,
+`20-page-head`, `30-reading`, `32-entry-sections`, `40-entries`, `45-browse`, `47-search`, `50-keep-reading`,
 `60-discussion`, `70-catalogue`, `80-home`.
 
 ## Rules

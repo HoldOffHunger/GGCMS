@@ -2342,8 +2342,8 @@
 			/*
 				The ten siblings on one side of an entry, nearest first.
 
-				They are chosen by ListTitle, which passes over a sibling that
-				shares the entry's.  A site whose identity says
+				They are chosen by sort key, title and id (J-259).  A site
+				whose identity says
 				SiblingsByNumber() has its numbered entries chosen by the
 				number in ListTitleSortKey instead, compared as a number since
 				"00006" and "0000000019" are both in use, and by id where two
@@ -2369,7 +2369,22 @@
 				$types = 'iii';
 				$values = [$args['parent']['id'], (int)$entry['ListTitleSortKey'], $entry['id']];
 			} else {
-				$sql .= 'AND Entry1.ListTitle ' . $operator . ' ? ';
+					/*
+						Chosen in the same order they are sorted in: by the sort
+						key, then by ListTitle among entries whose keys are the
+						same.  Chosen by ListTitle alone, "Chapter 12" came
+						before "Chapter 5", so a book's chapter 5 named chapter
+						21 as the one before it and listed 12 to 21 above
+						itself (J-259).  An entry with no sort key keeps the
+						old answer, since its siblings' keys are empty too.
+
+						The id decides between two with the same key and the
+						same title (a book with two "Chapter 6"s), which would
+						otherwise be neither before nor after each other and
+						drop out of both lists.
+					*/
+
+				$sql .= 'AND (Entry1.ListTitleSortKey ' . $operator . ' ? OR (Entry1.ListTitleSortKey = ? AND (Entry1.ListTitle ' . $operator . ' ? OR (Entry1.ListTitle = ? AND Entry1.id ' . $operator . ' ?)))) ';
 
 					/*
 						The siblings are chosen by ListTitle, so they are ordered
@@ -2380,10 +2395,11 @@
 						lessons from elsewhere in the course.
 					*/
 
-				$sql .= 'ORDER BY Entry1.ListTitleSortKey' . $direction . ', Entry1.ListTitle' . $direction . ' ';
+				$sql .= 'ORDER BY Entry1.ListTitleSortKey' . $direction . ', Entry1.ListTitle' . $direction . ', Entry1.id' . $direction . ' ';
 
-				$types = 'is';
-				$values = [$args['parent']['id'], $entry['ListTitle']];
+				$key = (string)$entry['ListTitleSortKey'];
+				$types = 'issssi';
+				$values = [$args['parent']['id'], $key, $key, $entry['ListTitle'], $entry['ListTitle'], (int)$entry['id']];
 			}
 
 			return ['sql'=>$sql . 'LIMIT 10;', 'types'=>$types, 'values'=>$values];
@@ -2395,6 +2411,9 @@
 			return is_object($site) && method_exists($site, 'SiblingsByNumber') && $site->SiblingsByNumber() && ctype_digit((string)$args['entry']['ListTitleSortKey']);
 		}
 
+			// GetSiblings()
+			// Tests: ORMTest::testGetSiblings()
+			// Test file: tests/src/classes/Database/ORMTest.php
 		public function GetSiblings($args) {
 			$entry = $args['entry'];
 			$parent = $args['parent'];

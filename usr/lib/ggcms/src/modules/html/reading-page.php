@@ -45,6 +45,10 @@
 			  associated   the heading over the entries that associate to this
 			               one -- an artist's shows, a person's works -- or
 			               FALSE, the default, to leave them out
+
+			What a site adds for its readers -- "Back to top", sections that
+			fold away, long lists shortened -- is the site's choice in its
+			view globals rather than the template's: see entry-sections.php.
 		*/
 
 	class module_readingpage extends module_spacing {
@@ -73,7 +77,7 @@
 				'entry-association', 'entry-comments', 'entry-controls', 'entry-date', 'entry-description',
 				'entry-header', 'entry-image', 'entry-likes', 'entry-link', 'entry-navigation', 'entry-quote',
 				'entry-record', 'entry-share', 'entry-sort', 'entry-tag', 'entry-textbody', 'entry-children',
-				'alternateformats', 'breadcrumbs', 'divider', 'navigation',
+				'alternateformats', 'breadcrumbs', 'divider', 'navigation', 'entry-sections',
 			] as $module) {
 				require_once(GGCMS_DIR . 'modules/html/' . $module . '.php');
 			}
@@ -211,6 +215,9 @@
 				$links->Display([]);
 			}
 
+			$sections = new module_entrysections(['that'=>$that]);
+			$sections->DisplayBackToTop();
+
 			print('<div class="asterism" aria-hidden="true">&#x2042;</div>');
 
 			$this->DisplayInvitation();
@@ -268,6 +275,8 @@
 
 			print('</aside>');
 			print('</div>');
+
+			$sections->DisplayScript();
 
 			$footer = new module_navigation([
 				'globals'=>$that->handler->globals,
