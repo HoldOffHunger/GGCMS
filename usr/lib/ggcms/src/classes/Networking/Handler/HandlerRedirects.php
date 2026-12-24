@@ -916,6 +916,7 @@
 			$redirect_url = $this->BuildRedirect(['assignment'=>$assignment, 'permalink_id'=>$assignment['id'], 'legacy_code'=>TRUE]);
 			
 			if($redirect_url) {
+				$this->handler->redirect_is_move = TRUE;
 				return $this->handleRedirect();
 			}
 		#	print($redirect_url);
@@ -1008,6 +1009,19 @@
 			$target = $args['url'];
 
 			if(strlen($target) === 0) {
+				return FALSE;
+			}
+
+				/*
+					A moved entry is redirected, not repaired (Ben, 21 Dec 2026, J-554:
+					"Redirect moved pages").  Its old code is in EntryCodeReservation and
+					its new page is in the page cache, so the redirect costs one short PHP
+					boot and nginx serves the rest without PHP, where a repair renders the
+					whole page on every visit and caches nothing under the old address.
+					The reader's address bar, bookmarks and search engines follow it too.
+				*/
+
+			if(!empty($this->handler->redirect_is_move)) {
 				return FALSE;
 			}
 
@@ -1185,7 +1199,11 @@
 
 			if($this->handler->redirect_url) {
 				if($this->handler->globals->UseHeaderRedirects()) {
-					header('Location: ' . $this->handler->redirect_url);
+					if(!empty($this->handler->redirect_is_move)) {
+						header('Location: ' . $this->handler->redirect_url, TRUE, 301);	# moved for good
+					} else {
+						header('Location: ' . $this->handler->redirect_url);
+					}
 				} else {
 					http_response_code(200);	// "OK" (success)
 					

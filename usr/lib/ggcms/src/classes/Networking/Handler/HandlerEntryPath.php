@@ -189,6 +189,7 @@
 
 			$this->handler->collect_redirect = TRUE;
 			$this->handler->redirect_url = '';
+			$this->handler->redirect_is_move = FALSE;
 
 			$this->handler->redirects->handleReservedCodeRedirect();
 
