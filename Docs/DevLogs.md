@@ -7,6 +7,13 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 24
+
+- A section's head shows five pictures, one large and four small, and its own
+  pictures now come first. The site's logo used to take the first small place,
+  so every section showed the logo and a fifth picture of its own never
+  appeared. The logo fills the last place only when nothing else can (J-65).
+
 ## 2026, December 23
 
 - A box at sign-in, "Trust this device", keeps that browser signed in for 90

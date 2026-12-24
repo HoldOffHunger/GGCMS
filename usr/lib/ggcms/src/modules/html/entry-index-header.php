@@ -125,20 +125,7 @@
 					}
 				}
 				
-					# Parent Stuff
-				
-				if(count($header_cluster_images) < 4) {
-					if($this->that->master_record['id'] !== $entry['id'] && $this->that->master_record['image'] && $this->that->master_record['image'][0]) {
-						$image = $this->that->master_record['image'][0];
-						if($primary_image['id']) {
-							$header_cluster_images[] = $image;
-						} else {
-							$primary_image = $image;
-						}
-					}
-				}
-				
-					# Main Author Stuff
+					# The Page's Own Pictures
 				
 				if($images) {
 					$image_count = count($images);
@@ -256,6 +243,22 @@
 									}
 								}
 							}
+						}
+					}
+				}
+				
+					/*
+						The site's own picture, its logo, only when nothing
+						else is left to fill the box.  It once went in first,
+						so every section showed the logo and lost its own last
+						picture to it.
+					*/
+				
+				if(count($header_cluster_images) < 4) {
+					if($this->that->master_record['id'] !== $entry['id'] && $this->that->master_record['image'] && $this->that->master_record['image'][0]) {
+						$image = $this->that->master_record['image'][0];
+						if($primary_image['id'] !== $image['id']) {
+							$header_cluster_images[] = $image;
 						}
 					}
 				}
