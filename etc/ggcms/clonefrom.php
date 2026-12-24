@@ -207,6 +207,16 @@
 			return 100;
 		}
 		
+			/*
+				The longest entry code check_titles.php lets by.  80 is the most
+				the code generator writes: 70, and a birth and death year.  It
+				reports longer ones; it refuses nothing.
+			*/
+
+		public function MaxEntryCodeLength() {
+			return 80;
+		}
+		
 		public function buildRecordTreeForEntryid_MaxDepth() {
 			return 10;
 		}
