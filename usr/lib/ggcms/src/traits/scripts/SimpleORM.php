@@ -48,6 +48,7 @@
 		public $new_reservation_record;
 		public $primary_children;
 		public $common_words_hash;
+		public $index_section_counts;		# SetIndexSectionCounts(), when the site's globals ask for them (J-256)
 		
 		public function SetOrmBasics() {
 			$this->SetORM();
@@ -1938,6 +1939,10 @@
 			
 			#bt sort here
 			
+			if($this->IndexSetting(['name'=>'IndexRandomNewestFirst', 'default'=>FALSE])) {
+				$this->children_random = $this->SortNewestFirst(['entries'=>$this->children_random]);
+			}
+			
 				// Set Image Records
 				// ------------------------------------------------------------
 			
@@ -1973,7 +1978,97 @@
 			
 			$this->SetRandomLikeRecords();
 			
+				// How Many of Each There Are
+				// ------------------------------------------------------------
+			
+			if($this->IndexSetting(['name'=>'IndexSectionCounts', 'default'=>FALSE])) {
+				$this->SetIndexSectionCounts();
+			}
+			
 			return TRUE;
+		}
+		
+			// IndexSetting()
+			// Tests: SimpleORMIndexTest::testIndexSetting()
+			// Test file: tests/src/traits/SimpleORMIndexTest.php
+			/*
+				An index page's switch from the site's abstract globals (J-256),
+				or its default when the site's globals were written before the
+				switch was: the defaults are the page as it was.
+			*/
+		
+		public function IndexSetting($args) {
+			$globals = $this->handler->globals ?? NULL;
+			
+			if(!is_object($globals) || !method_exists($globals, $args['name'])) {
+				return $args['default'];
+			}
+			
+			return $globals->{$args['name']}();
+		}
+		
+			// SortNewestFirst()
+			// Tests: SimpleORMIndexTest::testSortNewestFirst()
+			// Test file: tests/src/traits/SimpleORMIndexTest.php
+			/*
+				Entries by when they were added, newest first: Ben's note 104,
+				so a few drawn at random show the newest of them at the top.
+				PHP's sort is stable, so equal dates keep their order.
+			*/
+		
+		public function SortNewestFirst($args) {
+			$entries = is_array($args['entries']) ? array_values($args['entries']) : [];
+			
+			usort($entries, function($a, $b) {
+				return strcmp((string)($b['OriginalCreationDate'] ?? ''), (string)($a['OriginalCreationDate'] ?? ''));
+			});
+			
+			return $entries;
+		}
+		
+			/*
+				How many pictures, tags, quotes, descriptions, texts, dates and
+				upvotes there are under this entry in all, for the headings of
+				an index page's random sections.  The same joins the random
+				draws use, so a count is of what could have been drawn.  On
+				revoltlib.com/anarchism/ on int (22 Dec 2026) each took under a
+				tenth of a second but the distinct tags, 0.45.
+			*/
+		
+		public function SetIndexSectionCounts() {
+			$entry_id = (int)$this->entry['id'];
+			
+			$counted = [
+				'images'=>['type'=>'Image', 'select'=>'COUNT(*) AS Total'],
+				'tags'=>['type'=>'Tag', 'select'=>'COUNT(DISTINCT Tag.Tag) AS Total'],
+				'quotes'=>['type'=>'Quote', 'select'=>'COUNT(*) AS Total'],
+				'descriptions'=>['type'=>'Description', 'select'=>'COUNT(*) AS Total'],
+				'textbodies'=>['type'=>'TextBody', 'select'=>'COUNT(*) AS Total'],
+				'eventdates'=>['type'=>'EventDate', 'select'=>'COUNT(*) AS Total'],
+				'likes'=>['type'=>'LikeDislike', 'select'=>'COUNT(*) AS Total', 'definition'=>['LikeOrDislike'=>1, 'Active'=>1]],
+			];
+			
+			$counts = [];
+			
+			foreach($counted as $key => $count) {
+				$type = $count['type'];
+				
+				$rows = $this->handler->db_access->GetRecords([
+					'type'=>$type,
+					'select'=>$count['select'],
+					'definition'=>$count['definition'] ?? [],
+					'joins'=>[
+						'JOIN'=>[
+							'Assignment'=>'Assignment.Parentid = ' . $entry_id . ' AND Assignment.Childid = ' . $type . '.Entryid',	# cast above: a join's ON is SQL text and can't carry a binding (J-420)
+							'Entry'=>'Entry.id = ' . $type . '.Entryid AND Entry.Publish = 1',
+						],
+					],
+				]);
+				
+				$counts[$key] = (is_array($rows) && is_array($rows[0] ?? NULL)) ? (int)$rows[0]['Total'] : 0;
+			}
+			
+			return $this->index_section_counts = $counts;
 		}
 		
 		public function SetRandomLikeRecords() {
@@ -2061,7 +2156,75 @@
 				'orderby'=>'RAND()',
 			];
 			$eventdates_random = $this->handler->db_access->GetRecords($get_record_where);
-			return $this->eventdates_random = $this->FilterValidChildren(['children'=>$eventdates_random]);
+			$eventdates_random = $this->FilterValidChildren(['children'=>$eventdates_random]);
+			
+			if($this->IndexSetting(['name'=>'IndexEventDateAuthors', 'default'=>FALSE])) {
+				$eventdates_random = $this->SetEventDateAuthors(['eventdates'=>$eventdates_random]);
+			}
+			
+			return $this->eventdates_random = $eventdates_random;
+		}
+		
+			/*
+				Each dated entry's author, as 'author', with their Title and
+				Code, so an index page's dates can name them (Ben's note 101).
+				Only a Role / Author association is an author, as on the
+				entry's own page: an editor, a translator or a recommended
+				writing is not, and an entry without an author gets none.  The
+				first by the association's id, if there are several.  One query
+				for all five.
+			*/
+		
+		public function SetEventDateAuthors($args) {
+			$eventdates = $args['eventdates'];
+			$entry_ids = [];
+			
+			foreach($eventdates as $eventdate) {
+				$entry_ids[] = (int)$eventdate['Entryid'];
+			}
+			
+			if(!count($entry_ids)) {
+				return $eventdates;
+			}
+			
+			$rows = $this->handler->db_access->GetRecords([
+				'type'=>'Association',
+				'select'=>'Association.Entryid, Association.Type, Association.SubType, Entry.Title, Entry.Code',
+				'definition'=>[
+					'RAW'=>[
+						'Association.Entryid'=>[
+							'IN',
+							'(' . implode(',', array_map('intval', $entry_ids)) . ')',	# cast: a RAW condition is SQL text and can't carry a binding (J-420)
+						],
+					],
+				],
+				'joins'=>[
+					'JOIN'=>[
+						'Entry'=>'Entry.id = Association.ChosenEntryid AND Entry.Publish = 1',
+					],
+				],
+				'orderby'=>'Association.id',
+			]);
+			
+			$authors = [];
+			
+			foreach((is_array($rows) ? $rows : []) as $row) {
+				if(!is_array($row) || ($row['Type'] ?? '') !== 'Role' || ($row['SubType'] ?? '') !== 'Author') {
+					continue;
+				}
+				
+				if((string)$row['Title'] !== '' && (string)$row['Code'] !== '' && !array_key_exists($row['Entryid'], $authors)) {
+					$authors[$row['Entryid']] = ['Title'=>$row['Title'], 'Code'=>$row['Code']];
+				}
+			}
+			
+			foreach($eventdates as $key => $eventdate) {
+				if(array_key_exists($eventdate['Entryid'], $authors)) {
+					$eventdates[$key]['author'] = $authors[$eventdate['Entryid']];
+				}
+			}
+			
+			return $eventdates;
 		}
 		
 		public function SetRandomTextBodyRecords() {

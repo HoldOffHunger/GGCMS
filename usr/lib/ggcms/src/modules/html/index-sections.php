@@ -23,6 +23,12 @@
 			              Anarchist Writer." from the person's subtitle
 			  children    the module_entrychild switches for the random
 			              entries, as the template passed them before
+
+			The site's abstract globals switch more, each off by default
+			(J-256): IndexSectionCounts() puts how many there are in all
+			beside each heading, IndexTagMinimumCount() leaves rarer tags out
+			of the cloud, and IndexEventDateAuthors() names a work's author
+			on its date.
 		*/
 
 	class module_indexsections extends module_spacing {
@@ -38,9 +44,70 @@
 
 		public function Open($args) {
 			print('<section class="block index-section ' . $args['class'] . '">');
-			print('<h2 class="block-title">' . $args['header'] . '</h2>');
+
+			$count_note = $this->CountNote(['key'=>$args['count'] ?? '']);
+
+			if(strlen($count_note)) {
+				print('<div class="block-head">');
+				print('<h2 class="block-title">' . $args['header'] . '</h2>');
+				print('<p class="block-note">' . $count_note . '</p>');
+				print('</div>');
+			} else {
+				print('<h2 class="block-title">' . $args['header'] . '</h2>');
+			}
 
 			return TRUE;
+		}
+
+			// CountNote()
+			// Tests: IndexSectionsTest::testCountNote()
+			// Test file: tests/src/modules/html/IndexSectionsTest.php
+			/*
+				"8,118 texts": how many of a section's kind there are under
+				this entry, when the site asks for counts and the script
+				counted them (SimpleORM::SetIndexSectionCounts()).  Empty
+				otherwise, and the heading prints as it always did.
+			*/
+
+		public function CountNote($args) {
+			$nouns = [
+				'images'=>['picture', 'pictures'],
+				'tags'=>['tag', 'tags'],
+				'quotes'=>['quote', 'quotes'],
+				'descriptions'=>['description', 'descriptions'],
+				'textbodies'=>['text', 'texts'],
+				'eventdates'=>['date', 'dates'],
+				'likes'=>['upvote', 'upvotes'],
+			];
+
+			$key = $args['key'];
+			$counts = $this->that->index_section_counts;
+
+			if(!array_key_exists($key, $nouns) || !is_array($counts) || !array_key_exists($key, $counts)) {
+				return '';
+			}
+
+			$count = (int)$counts[$key];
+
+			return number_format($count) . ' ' . $nouns[$key][$count === 1 ? 0 : 1];
+		}
+
+			// Setting()
+			// Tests: IndexSectionsTest::testSetting()
+			// Test file: tests/src/modules/html/IndexSectionsTest.php
+			/*
+				A switch from the site's abstract globals, or its default --
+				the page as it was -- for a site whose globals predate it.
+			*/
+
+		public function Setting($args) {
+			$globals = $this->that->handler->globals ?? NULL;
+
+			if(!is_object($globals) || !method_exists($globals, $args['name'])) {
+				return $args['default'];
+			}
+
+			return $globals->{$args['name']}();
 		}
 
 		public function Close() {
@@ -89,7 +156,7 @@
 				return FALSE;
 			}
 
-			$this->Open(['class'=>'gallery', 'header'=>$args['header']]);
+			$this->Open(['class'=>'gallery', 'header'=>$args['header'], 'count'=>'images']);
 			print('<ul class="gallery-grid">');
 
 			foreach($this->that->images_random as $image) {
@@ -110,14 +177,16 @@
 			// -------------------------------------------------------------
 
 		public function DisplayTags($args) {
-			if(!$this->that->tags_random || !count($this->that->tags_random)) {
+			$tags = $this->TagsToShow();
+
+			if(!count($tags)) {
 				return FALSE;
 			}
 
-			$this->Open(['class'=>'tags', 'header'=>$args['header']]);
+			$this->Open(['class'=>'tags', 'header'=>$args['header'], 'count'=>'tags']);
 			print('<ul class="chips">');
 
-			foreach($this->that->tags_random as $tag) {
+			foreach($tags as $tag) {
 				$count = (int) $this->that->tag_counts[$tag['Tag']];
 
 				print('<li><a href="/view.php?action=browseByTag&amp;tag=' . urlencode($tag['Tag']) . '">' . $tag['Tag']);
@@ -135,6 +204,34 @@
 			return TRUE;
 		}
 
+			// TagsToShow()
+			// Tests: IndexSectionsTest::testTagsToShow()
+			// Test file: tests/src/modules/html/IndexSectionsTest.php
+			/*
+				The random tags, less any on fewer entries than the site's
+				IndexTagMinimumCount() (Ben's notes: "index tags, count 5+
+				only", and 2+ in another).  0, the default, keeps them all.
+			*/
+
+		public function TagsToShow() {
+			$tags = is_array($this->that->tags_random) ? $this->that->tags_random : [];
+			$minimum = (int)$this->Setting(['name'=>'IndexTagMinimumCount', 'default'=>0]);
+
+			if($minimum < 1) {
+				return $tags;
+			}
+
+			$shown = [];
+
+			foreach($tags as $tag) {
+				if((int)($this->that->tag_counts[$tag['Tag']] ?? 0) >= $minimum) {
+					$shown[] = $tag;
+				}
+			}
+
+			return $shown;
+		}
+
 			// Quotes, descriptions and texts: a passage, linked to its entry
 			// -------------------------------------------------------------
 
@@ -143,7 +240,7 @@
 				return FALSE;
 			}
 
-			$this->Open(['class'=>'passages quotes', 'header'=>$args['header']]);
+			$this->Open(['class'=>'passages quotes', 'header'=>$args['header'], 'count'=>'quotes']);
 			print('<div class="passage-grid">');
 
 			foreach($this->that->quotes_random as $quote) {
@@ -165,7 +262,7 @@
 				return FALSE;
 			}
 
-			$this->Open(['class'=>'passages', 'header'=>$args['header']]);
+			$this->Open(['class'=>'passages', 'header'=>$args['header'], 'count'=>'descriptions']);
 			print('<div class="passage-grid">');
 
 			foreach($this->that->descriptions_random as $description) {
@@ -187,7 +284,7 @@
 				return FALSE;
 			}
 
-			$this->Open(['class'=>'passages', 'header'=>$args['header']]);
+			$this->Open(['class'=>'passages', 'header'=>$args['header'], 'count'=>'textbodies']);
 			print('<div class="passage-grid">');
 
 			foreach($this->that->textbodies_random as $textbody) {
@@ -224,7 +321,7 @@
 				return FALSE;
 			}
 
-			$this->Open(['class'=>'chronology', 'header'=>$args['header']]);
+			$this->Open(['class'=>'chronology', 'header'=>$args['header'], 'count'=>'eventdates']);
 			print('<ol class="timeline">');
 
 			foreach($this->that->eventdates_random as $eventdate) {
@@ -243,12 +340,44 @@
 				}
 
 				print('</time> ');
-				print('<a class="timeline-text" href="' . ggurl($url) . '">' . $eventdate['Title'] . ' of ' . $this->EventSubject(['eventdate'=>$eventdate]) . '.</a>');
+				$this->DisplayEventText(['eventdate'=>$eventdate, 'url'=>$url]);
 				print('</li>');
 			}
 
 			print('</ol>');
 			$this->Close();
+
+			return TRUE;
+		}
+
+			// DisplayEventText()
+			// Tests: IndexSectionsTest::testDisplayEventText()
+			// Test file: tests/src/modules/html/IndexSectionsTest.php
+			/*
+				"Publication of The Title." as one link; with the site's
+				IndexEventDateAuthors() on and the work's author found
+				(SimpleORM::SetEventDateAuthors()), ", by" and the author's
+				own link follow it (Ben's note 101).  A person's dates are
+				about that person, so they never get one.
+			*/
+
+		public function DisplayEventText($args) {
+			$eventdate = $args['eventdate'];
+			$text = $eventdate['Title'] . ' of ' . $this->EventSubject(['eventdate'=>$eventdate]);
+			$author = $eventdate['author'] ?? NULL;
+
+			if($this->event_style === 'people' || !is_array($author) || (string)$author['Code'] === '' || !$this->Setting(['name'=>'IndexEventDateAuthors', 'default'=>FALSE])) {
+				print('<a class="timeline-text" href="' . ggurl($args['url']) . '">' . $text . '.</a>');
+
+				return TRUE;
+			}
+
+			$author_url = $this->that->EntryAssociationURL(['section'=>$this->that->handler->globals->AssociationSectionCode(), 'code'=>$author['Code']]);
+
+			print('<span class="timeline-text">');
+			print('<a href="' . ggurl($args['url']) . '">' . $text . '</a>');
+			print(', by <a href="' . ggurl($author_url) . '">' . $author['Title'] . '</a>.');
+			print('</span>');
 
 			return TRUE;
 		}
@@ -280,7 +409,7 @@
 				return FALSE;
 			}
 
-			$this->Open(['class'=>'likes', 'header'=>$args['header']]);
+			$this->Open(['class'=>'likes', 'header'=>$args['header'], 'count'=>'likes']);
 			print('<ol class="ledger ledger-likes">');
 
 			foreach($this->that->likes_random as $like) {
