@@ -79,6 +79,11 @@ live installation rather than estimated.
   `isProductionSite()`, so the engine switched the display on everywhere, and
   a page out of memory showed "Fatal error" with a file's path and answered
   200. The simulator found it (J-270).
+- EarthFluent keeps the learner's place in each language on their own
+  device: the last lesson opened, moved on to the next once its quiz is
+  finished. The front page and each language's page offer "Carry on where
+  you left off" with a button to clear it, and follow the place when another
+  tab moves it on; the cached pages stay the same for everyone (J-274).
 
 ## 2026, December 21
 
