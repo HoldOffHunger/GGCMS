@@ -91,6 +91,10 @@ live installation rather than estimated.
   `/etc/ggcms/install_defaults.php`, which isn't in this repository, holds the
   name to the username rules, and takes the password unseen or from the
   environment (J-369).
+- EarthFluent's lesson quiz now offers the questions missed on the first try
+  once more at its end, and says how many were right first time and how many
+  the replay fixed; nothing is saved (J-633). Its logic is the first of
+  GGCMS's JavaScript with tests, run by `node --test`.
 
 ## 2026, December 21
 
