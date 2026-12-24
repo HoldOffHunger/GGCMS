@@ -84,6 +84,7 @@
 			if (matched === total) {
 				const seconds = Math.round((performance.now() - started) / 1000);
 				status.textContent = `Matched all ${total} in ${seconds} seconds. Attempts: ${attempts}.`;
+				window.LearningStreak?.practised();	// J-634: a finished game counts today
 				start.textContent = "Play again";
 				start.focus();
 			} else {

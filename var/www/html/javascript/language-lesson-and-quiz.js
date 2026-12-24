@@ -69,6 +69,9 @@ $(document).ready(function(event){
 		if(window.ResumeLesson && !replaying) {
 			window.ResumeLesson.finished();	// J-274: a finished quiz moves the learner's place on to the next lesson
 		}
+		if(window.LearningStreak && !replaying) {
+			window.LearningStreak.practised();	// J-634: a finished quiz counts today
+		}
 		var replay = window.QuizReplay;
 		if(replay && record) {
 			if(replaying) {

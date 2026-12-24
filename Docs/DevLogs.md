@@ -95,6 +95,9 @@ live installation rather than estimated.
   once more at its end, and says how many were right first time and how many
   the replay fixed; nothing is saved (J-633). Its logic is the first of
   GGCMS's JavaScript with tests, run by `node --test`.
+- EarthFluent lessons show the learner's streak and weekly goal above the
+  quiz, kept on their own device per language; one missed day in seven is a
+  rest day (J-634).
 
 ## 2026, December 21
 
