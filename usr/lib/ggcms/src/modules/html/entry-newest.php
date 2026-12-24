@@ -76,31 +76,58 @@
 				$last_parent = $this->that->master_record;
 			}
 
-			$parent_codes = $this->Display_GetParentCodes(['entry'=>$newest_entry]);
 			$date_epoch_time = strtotime($newest_entry['OriginalCreationDate']);
 
 			print('<li>');
 			print('<time class="ledger-date" datetime="' . ggattr(date('Y-m-d', $date_epoch_time)) . '">' . date('j M Y', $date_epoch_time) . '</time>');
 			print('<span class="ledger-tag">' . ($last_parent ? $last_parent['Title'] : '') . '</span>');
-			print('<a class="ledger-title" href="' . ggurl(implode('/', $parent_codes)) . '/' . $newest_entry['Code'] . '/">' . $newest_entry['Title'] . '</a>');
+			print('<a class="ledger-title" href="' . ggurl($this->that->domain_object->GetPrimaryDomain(['lowercase'=>1, 'www'=>1]) . '/' . $this->EntryPath(['entry'=>$newest_entry])) . '">' . $newest_entry['Title'] . '</a>');
 			print('</li>');
 
 			return TRUE;
 		}
 
-		public function Display_GetParentCodes($args) {
+			/*
+				An entry's address, from the top: "feminism/a-dolls-house/act-3/".
+				Its parents run from the top down and already end with the entry
+				itself, and the old loop also ran one past the end, so every link
+				came out as "feminism/a-dolls-house/act-3//act-3/" -- and relative,
+				so from any page but the home page it pointed somewhere else again
+				(J-165, found crawling int, 22 Dec 2026).
+			*/
+
+		public function EntryPath($args) {
 			$entry = $args['entry'];
 
-			$parent_count = $entry['parents'] ? count($entry['parents']) : 0;
+			$codes = [];
+			$last_parent = NULL;
 
-			$parent_codes = [];
-
-			for($j = 0; $j - 1 < $parent_count; $j++) {
-				$parent = $entry['parents'][$j];
-				$parent_codes[] = $parent['Code'];
+			foreach(($entry['parents'] ?? NULL) ?: [] as $parent) {
+				if(isset($parent['Code']) && $parent['Code'] !== '') {
+					$codes[] = $parent['Code'];
+					$last_parent = $parent;
+				}
 			}
 
-			return $parent_codes;
+				/*
+					Whether the parents already end with the entry is a question of
+					identity, not of code: a child may share its parent's code
+					("history/history/"), and when the parents leave the child out,
+					comparing codes alone linked it to its parent.  The code is only
+					the fallback for a record with no id.
+				*/
+
+			if(isset($last_parent['id'], $entry['id'])) {
+				$ends_with_entry = (string)$last_parent['id'] === (string)$entry['id'];
+			} else {
+				$ends_with_entry = $last_parent && $last_parent['Code'] === $entry['Code'];
+			}
+
+			if(!$ends_with_entry) {
+				$codes[] = $entry['Code'];
+			}
+
+			return implode('/', $codes) . '/';
 		}
 	}
 
