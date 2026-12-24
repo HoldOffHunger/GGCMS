@@ -148,6 +148,16 @@
 		}
 
 			/*
+				Whether an entry whose ListTitleSortKey is a number has its
+				"Next" and "Previous" chosen by that number.  FALSE chooses
+				them by ListTitle.  For a site where siblings share a title.
+			*/
+
+		public function SiblingsByNumber() {
+			return FALSE;
+		}
+
+			/*
 				Other domains answering for this site, named in robots.txt.  An
 				array, sorted by the caller.
 			*/

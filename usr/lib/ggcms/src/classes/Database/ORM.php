@@ -2335,6 +2335,62 @@
 			return $entries_by_id;
 		}
 
+			/*
+				The ten siblings on one side of an entry, nearest first.
+
+				They are chosen by ListTitle, which passes over a sibling that
+				shares the entry's.  A site whose identity says
+				SiblingsByNumber() has its numbered entries chosen by the
+				number in ListTitleSortKey instead, compared as a number since
+				"00006" and "0000000019" are both in use, and by id where two
+				share a number (J-938).
+			*/
+
+		public function SiblingsQuery($args) {
+			$entry = $args['entry'];
+			$operator = $args['operator'];
+			$direction = ($operator === '<') ? ' DESC' : '';
+
+			$sql = 'SELECT ' . implode(', ', $args['selects']) . ' ';
+			$sql .= 'FROM Entry AS Entry1 ';
+			$sql .= 'JOIN Assignment AS Assignment1 ON Assignment1.Childid = Entry1.id AND Assignment1.Parentid = ? ';
+			$sql .= 'WHERE Entry1.Publish = 1 ';
+
+			if($this->SiblingsGoByNumber(['entry'=>$entry])) {
+				$number = 'CAST(Entry1.ListTitleSortKey AS UNSIGNED)';
+
+				$sql .= 'AND (' . $number . ', Entry1.id) ' . $operator . ' (?, ?) ';
+				$sql .= 'ORDER BY ' . $number . $direction . ', Entry1.id' . $direction . ' ';
+
+				$types = 'iii';
+				$values = [$args['parent']['id'], (int)$entry['ListTitleSortKey'], $entry['id']];
+			} else {
+				$sql .= 'AND Entry1.ListTitle ' . $operator . ' ? ';
+
+					/*
+						The siblings are chosen by ListTitle, so they are ordered
+						by it too once the sort key has had its say.  Most entries
+						leave ListTitleSortKey empty -- every EarthFluent lesson
+						does -- and ordering by that alone handed back ten
+						lessons in no order, so "previous" and "next" named
+						lessons from elsewhere in the course.
+					*/
+
+				$sql .= 'ORDER BY Entry1.ListTitleSortKey' . $direction . ', Entry1.ListTitle' . $direction . ' ';
+
+				$types = 'is';
+				$values = [$args['parent']['id'], $entry['ListTitle']];
+			}
+
+			return ['sql'=>$sql . 'LIMIT 10;', 'types'=>$types, 'values'=>$values];
+		}
+
+		public function SiblingsGoByNumber($args) {
+			$site = $this->handler->abstractglobals->site ?? NULL;
+
+			return is_object($site) && method_exists($site, 'SiblingsByNumber') && $site->SiblingsByNumber() && ctype_digit((string)$args['entry']['ListTitleSortKey']);
+		}
+
 		public function GetSiblings($args) {
 			$entry = $args['entry'];
 			$parent = $args['parent'];
@@ -2348,40 +2404,12 @@
 			];
 			
 			foreach($types as $type_key => $type_operator) {
-				$sql = 'SELECT ';
-				$sql .= implode(', ', $selects) . ' ';
-				$sql .= 'FROM ';
-				$sql .= 'Entry AS Entry1 ';
-				
-				$sql .= 'JOIN Assignment AS Assignment1 ON Assignment1.Childid = Entry1.id AND Assignment1.Parentid = ? ';
-				
-				$sql .= 'WHERE Entry1.Publish = 1 AND Entry1.ListTitle ' . $type_operator . ' ? ';
-				
-					/*
-						The siblings are chosen by ListTitle, so they are ordered
-						by it too once the sort key has had its say.  Most entries
-						leave ListTitleSortKey empty -- every EarthFluent lesson
-						does -- and ordering by that alone handed back ten
-						lessons in no order, so "previous" and "next" named
-						lessons from elsewhere in the course.
-					*/
-
-				$direction = ($type_operator == '<') ? ' DESC' : '';
-
-				$sql .= 'ORDER BY Entry1.ListTitleSortKey' . $direction . ', Entry1.ListTitle' . $direction . ' ';
-				
-				$sql .= 'LIMIT 10;';
-				
-				$sql_bind_string = 'is';
-				$sql_bind_values = [
-					$parent['id'],
-					$entry['ListTitle'],
-				];
+				$query = $this->SiblingsQuery(['entry'=>$entry, 'parent'=>$parent, 'operator'=>$type_operator, 'selects'=>$selects]);
 				
 				$fill_arrays_from_db_args = [
-					'query'=>$sql,
-					'sqlbindstring'=>$sql_bind_string,
-					'recordvalues'=>$sql_bind_values,
+					'query'=>$query['sql'],
+					'sqlbindstring'=>$query['types'],
+					'recordvalues'=>$query['values'],
 				];
 				
 				$type_siblings = $this->handler->db_access->FillArraysFromDB($fill_arrays_from_db_args);
