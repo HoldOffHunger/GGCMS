@@ -157,3 +157,29 @@
 	gap: .3rem;
 	font: 500 .9rem/1.35 var(--sans);
 }
+
+/*
+	Read next (read-next.php): what a finished text recommends, on the same
+	cards as its authors.  A cover or a plate is square, where a portrait is
+	round, and the cards stand two abreast where there is room, an odd one
+	last across the whole.
+*/
+
+.read-next > .block-title {
+	margin-bottom: .25rem;
+}
+
+.read-next .author-card-image img {
+	border-radius: 0;
+}
+
+@media (min-width: 720px) {
+	.read-next {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.read-next > .block-title,
+	.read-next > .author-card:last-child:nth-child(even) {
+		grid-column: 1 / -1;
+	}
+}

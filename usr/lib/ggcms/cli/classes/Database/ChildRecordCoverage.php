@@ -25,6 +25,10 @@
 		clireq('traits/ChildTypeSwitches.php');
 	}
 
+	if(!class_exists('AssociationTypes')) {
+		ggreq('classes/Database/AssociationTypes.php');
+	}
+
 	/*
 		How much of each site its child records actually cover, against
 		what child_types/enabled.php switches on.
@@ -393,10 +397,14 @@
 			$escaped_database = $this->escape(['value'=>$database]);
 			$escaped_table = $this->escape(['value'=>$table]);
 
+				//  An association covers an entry by saying who it is by, which a recommendation does not (J-46).
+
+			$credits_only = $table === 'Association' ? ' WHERE ' . AssociationTypes::CreditsSQL(['table'=>'Child']) : '';
+
 			$counts = $this->runQuery([
 				'query'=>'SELECT ' .
-					'(SELECT COUNT(*) FROM `' . $escaped_database . '`.`' . $escaped_table . '`) AS RowTotal, ' .
-					'(SELECT COUNT(DISTINCT Child.Entryid) FROM `' . $escaped_database . '`.`' . $escaped_table . '` Child JOIN (' . $this->candidateQuery(['database'=>$database]) . ') Covered ON Covered.id = Child.Entryid) AS CoveredTotal',
+					'(SELECT COUNT(*) FROM `' . $escaped_database . '`.`' . $escaped_table . '` Child' . $credits_only . ') AS RowTotal, ' .
+					'(SELECT COUNT(DISTINCT Child.Entryid) FROM `' . $escaped_database . '`.`' . $escaped_table . '` Child JOIN (' . $this->candidateQuery(['database'=>$database]) . ') Covered ON Covered.id = Child.Entryid' . $credits_only . ') AS CoveredTotal',
 			]);
 
 			$rows = (int) $counts[0]['RowTotal'];

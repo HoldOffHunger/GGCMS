@@ -2007,13 +2007,14 @@
 			}
 			
 			$missing_type = $args['missingtype'];
+			$credits_only = $missing_type === 'Association' ? ' AND ' . AssociationTypes::CreditsSQL(['table'=>'Association']) : '';	# a text that recommends another still lacks its author
 			
 			$this->SetOrmBasics();
 			
 			$left_join = '';
 			
 			if($entry_level == 1) {
-				$left_join = 'LEFT JOIN ' . $missing_type . ' ON ' . $missing_type . '.Entryid = Entry.id WHERE ISNULL(' . $missing_type . '.id)';
+				$left_join = 'LEFT JOIN ' . $missing_type . ' ON ' . $missing_type . '.Entryid = Entry.id' . $credits_only . ' WHERE ISNULL(' . $missing_type . '.id)';
 			}
 			
 			$entries = $this->getPrimaryEntries(['extrawhere'=>$left_join]);
@@ -2032,7 +2033,7 @@
 				$left_join = '';
 				
 				if($i + 1 == $entry_level) {
-					$left_join = 'LEFT JOIN ' . $missing_type . ' ON ' . $missing_type . '.Entryid = Entry.id WHERE ISNULL(' . $missing_type . '.id)';
+					$left_join = 'LEFT JOIN ' . $missing_type . ' ON ' . $missing_type . '.Entryid = Entry.id' . $credits_only . ' WHERE ISNULL(' . $missing_type . '.id)';
 				}
 				
 				$entries = $this->db_access_object->RunQuery([

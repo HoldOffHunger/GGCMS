@@ -642,9 +642,23 @@
 					return FALSE;
 				}
 				
+					/*
+						A row found under two arguments counts once, by its id.
+						Rows without one are all kept: ggcms_EntryRecords calls
+						it Entry_1_id, and keyed by the id they had not, each
+						took the place of the last.  Until December 2026
+						GetRecordsAndChildren() gave one entry of however many
+						were asked for once they were all cached, so a list
+						lost all but one of its authors (J-46).
+					*/
+
 				foreach($datum as $datum_piece) {
 					if(is_array($datum_piece)) {
-						$all_data[$datum_piece['id']] = $datum_piece;
+						if(isset($datum_piece['id'])) {
+							$all_data['id ' . $datum_piece['id']] = $datum_piece;
+						} else {
+							$all_data[] = $datum_piece;
+						}
 					}
 				}
 			}

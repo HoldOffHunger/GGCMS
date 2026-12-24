@@ -101,6 +101,17 @@
 
 			$this->assertSame([['id'=>1, 'Term'=>'APPLE']], $cache->ReadCache(['directory'=>'dictionaries', 'arguments'=>['APPLE', 'APPLE']]));
 			$this->assertFalse($cache->ReadCache(['directory'=>'dictionaries', 'arguments'=>['APPLE', 'KIWI']]), 'one missing argument is a miss for all');
+
+				// Two entries cached are two entries read, though their rows have no 'id' but Entry_1_id
+			$entries = [['Entry_1_id'=>88, 'Entry_1_Code'=>'towards-anarchism'], ['Entry_1_id'=>89, 'Entry_1_Code'=>'anarchy']];
+			$cache->WriteCache(['directory'=>'entries', 'field'=>'Entry_1_id', 'arguments'=>[88, 89], 'data'=>$entries]);
+			$this->assertSame($entries, $cache->ReadCache(['directory'=>'entries', 'arguments'=>[89, 88]]));
+
+				// A row with an id, found under two arguments, is still one row
+			$shared = ['id'=>7, 'Term'=>'SHARED'];
+			$cache->WriteCache(['directory'=>'shared', 'field'=>'Term', 'arguments'=>['SHARED'], 'data'=>[$shared]]);
+			$cache->WriteCache(['directory'=>'shared', 'field'=>'Alias', 'arguments'=>['ALIAS'], 'data'=>[$shared + ['Alias'=>'ALIAS']]]);
+			$this->assertCount(1, $cache->ReadCache(['directory'=>'shared', 'arguments'=>['SHARED', 'ALIAS']]));
 		}
 
 			/*

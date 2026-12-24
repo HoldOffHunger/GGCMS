@@ -279,7 +279,7 @@ WHERE Assignment1.Parentid = 4
 			}
 				
 			$sql .=
-				'WHERE Association1.ChosenEntryid = ? ';
+				'WHERE Association1.ChosenEntryid = ? AND ' . AssociationTypes::CreditsSQL(['table'=>'Association1']) . ' ';
 			
 			$sql .=
 				'AND (Entry0.id IS NULL || Entry0.Publish = 1) ' .

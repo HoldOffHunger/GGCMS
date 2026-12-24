@@ -333,6 +333,7 @@
 		public $ride_results;
 		public $import_removes = [];
 		public $import_touched;
+		public $import_unmade_recommendations = 0;
 
 			// The form posts all children back, but an in-place import saves only
 			// the child types it changes. Even a no-op UPDATE stamps their dates.

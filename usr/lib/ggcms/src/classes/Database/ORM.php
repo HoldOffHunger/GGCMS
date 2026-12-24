@@ -1,5 +1,7 @@
 <?php
 
+	require_once(GGCMS_DIR . 'classes/Database/AssociationTypes.php');
+
 	class ORM {
 		public $handler;
 		
@@ -1259,7 +1261,7 @@
 			$sql = 'SELECT COUNT(Entry1.id) AS ChildRecordCount ';
 			$sql .= 'FROM ';
 			$sql .= 'Entry AS Entry1 ';
-			$sql .= 'JOIN Association as Association1 ON Association1.ChosenEntryid = ? AND Association1.Entryid = Entry1.id ';
+			$sql .= 'JOIN Association as Association1 ON Association1.ChosenEntryid = ? AND Association1.Entryid = Entry1.id AND ' . AssociationTypes::CreditsSQL(['table'=>'Association1']) . ' ';
 			
 			if($ignore_parent) {
 				$sql .= 'LEFT JOIN Assignment Assignment1 ON Assignment1.Childid = Entry1.id ';
@@ -1612,7 +1614,7 @@
 			$sql .= 'FROM ';
 			$sql .= 'Entry AS Entry1 ';
 			
-			$sql .= 'JOIN Association AS Association1 ON Association1.ChosenEntryid = ? AND Association1.Entryid = Entry1.id ';
+			$sql .= 'JOIN Association AS Association1 ON Association1.ChosenEntryid = ? AND Association1.Entryid = Entry1.id AND ' . AssociationTypes::CreditsSQL(['table'=>'Association1']) . ' ';
 			
 			$sql_bind_string = 'i';
 			$sql_bind_values = [$entry['id']];
@@ -2025,6 +2027,11 @@
 			}
 			
 			$sql = 'SELECT * FROM ' . $record_type . ' WHERE Entryid IN(' . implode(', ', array_fill(0, count($parent_ids_array), '?')) . ')';
+
+			if($record_type === 'Association') {
+				$sql .= ' AND ' . AssociationTypes::CreditsSQL(['table'=>'Association']);	# a chapter takes its book's author, not what its book recommends
+			}
+
 			$sql_bind_string = str_repeat('i', count($parent_ids_array));
 			
 			$fill_arrays_from_db_args = [
@@ -2565,7 +2572,7 @@
 					}
 				}
 				
-				$queries['Associated'] = 'SELECT * FROM Association JOIN Entry ON Entry.id = Association.Entryid AND Entry.Publish = 1 WHERE ChosenEntryid IN(' . $question_mark_string . ')';
+				$queries['Associated'] = 'SELECT * FROM Association JOIN Entry ON Entry.id = Association.Entryid AND Entry.Publish = 1 WHERE ChosenEntryid IN(' . $question_mark_string . ') AND ' . AssociationTypes::CreditsSQL(['table'=>'Association']);
 				$tables[] = 'Associated';
 				
 				$query_results = [];
@@ -2645,6 +2652,15 @@
 					foreach($tables as $table) {
 						$entry[strtolower($table)] = $query_results_by_entryid_and_table[$table][$entry['id']];
 					}
+
+						//  What to read next is kept apart from who wrote it, and named only when there is some (J-46).
+
+					$recommendations = AssociationTypes::Recommendations(['associations'=>$entry['association'] ?? []]);
+
+					if(count($recommendations)) {
+						$entry['recommendation'] = $recommendations;
+						$entry['association'] = AssociationTypes::Credits(['associations'=>$entry['association']]);
+					}
 					
 					$new_entries_list[] = $entry;
 				}
@@ -2701,6 +2717,42 @@
 			return $selects;
 		}
 		
+			// GetExistingEntryids()
+			// Tests: ORMTest::testGetExistingEntryids()
+			// Test file: tests/src/classes/Database/ORMTest.php
+			// Which of these ids are entries on this site, published or not.
+
+		public function GetExistingEntryids($args) {
+			$ids = array_values(array_unique(array_map('intval', $args['ids'])));
+
+			if(!count($ids)) {
+				return [];
+			}
+
+			$entries = $this->handler->db_access->FillArraysFromDB([
+				'query'=>'SELECT id FROM Entry WHERE id IN(' . implode(', ', array_fill(0, count($ids), '?')) . ')',
+				'sqlbindstring'=>str_repeat('i', count($ids)),
+				'recordvalues'=>$ids,
+			]);
+
+			return is_array($entries) ? array_map('intval', array_column($entries, 'id')) : [];
+		}
+
+			// GetLastChildid()
+			// Tests: ORMTest::testGetLastChildid()
+			// Test file: tests/src/classes/Database/ORMTest.php
+			// The entry a parent's published children end with, in the order its page lists them; 0 for none.
+
+		public function GetLastChildid($args) {
+			$entries = $this->handler->db_access->FillArraysFromDB([
+				'query'=>'SELECT Entry.id FROM Entry JOIN Assignment ON Assignment.Childid = Entry.id WHERE Assignment.Parentid = ? AND Entry.Publish = 1 ORDER BY Entry.ListTitleSortKey DESC, Entry.ListTitle DESC, Entry.Title DESC, Entry.id DESC LIMIT 1',
+				'sqlbindstring'=>'i',
+				'recordvalues'=>[(int)$args['parentid']],
+			]);
+
+			return (is_array($entries) && count($entries)) ? (int)$entries[0]['id'] : 0;
+		}
+
 			/*
 				The importer's three questions of the database: which entries
 				beneath a parent already carry a title, which entry a child

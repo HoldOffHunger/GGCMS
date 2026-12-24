@@ -99,6 +99,48 @@
 			$this->assertSame([], $orm->GetRecordTree(['codelist'=>["people\u{1F600}"]]));
 		}
 
+			// An ORM whose database gives these rows and keeps what it was asked
+		public function ormAnswering($rows) {
+			$orm = $this->newWithoutConstructor(['class'=>'ORM']);
+			$orm->handler = (object)['db_access'=>new class($rows) {
+				public $rows;
+				public $asked = [];
+
+				public function __construct($rows) {
+					$this->rows = $rows;
+				}
+
+				public function FillArraysFromDB($args) {
+					$this->asked[] = $args;
+
+					return $this->rows;
+				}
+			}];
+
+			return $orm;
+		}
+
+		public function testGetExistingEntryids() {
+			$orm = $this->ormAnswering([['id'=>'5'], ['id'=>'7']]);
+
+			$this->assertSame([5, 7], $orm->GetExistingEntryids(['ids'=>['5', 7, '7', 9]]));
+			$this->assertSame([5, 7, 9], $orm->handler->db_access->asked[0]['recordvalues']);
+			$this->assertSame('iii', $orm->handler->db_access->asked[0]['sqlbindstring']);
+
+			$this->assertSame([], $orm->GetExistingEntryids(['ids'=>[]]));
+			$this->assertCount(1, $orm->handler->db_access->asked, 'no ids, no query');
+			$this->assertSame([], $this->ormAnswering(FALSE)->GetExistingEntryids(['ids'=>[5]]));
+		}
+
+		public function testGetLastChildid() {
+			$orm = $this->ormAnswering([['id'=>'809']]);
+
+			$this->assertSame(809, $orm->GetLastChildid(['parentid'=>'802']));
+			$this->assertSame([802], $orm->handler->db_access->asked[0]['recordvalues']);
+			$this->assertSame(0, $this->ormAnswering([])->GetLastChildid(['parentid'=>802]));
+			$this->assertSame(0, $this->ormAnswering(FALSE)->GetLastChildid(['parentid'=>802]));
+		}
+
 		public function newSiblingsORM($args) {
 			$database = new ORMTest_SiblingsDatabase();
 			$database->rows = $args['rows'];

@@ -200,7 +200,7 @@
 				}
 			}
 			
-			$this->entry_unset['association'] = $this->association;
+			$this->entry_unset['association'] = AssociationTypes::Credits(['associations'=>$this->association]);		# for the author's name in a code and the header's picture
 			$this->entry_unset = $this->SetAssociationRecordsForEntries(['entries'=>[$this->entry_unset]])[0];
 			
 			if($this->Param('title-smart-title-case')) {

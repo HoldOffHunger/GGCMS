@@ -740,8 +740,71 @@
 				}
 			}
 			
+			if(!$this->ValidateRecordForSaving_Association_Recommendations()) {
+				$validation_results = FALSE;
+			}
+			
 			if(!$this->ValidateRecordForSaving_Association_ConfigValidation()) {
 				return FALSE;
+			}
+			
+			return $validation_results;
+		}
+		
+			// ValidateRecordForSaving_Association_Recommendations()
+			// Tests: ChangeRecordsTest::testARecommendationNamesAnotherEntryOfTheSite()
+			// Test file: tests/src/scripts/ChangeRecordsTest.php
+			/*
+				What an entry recommends must be another entry of the same site,
+				from the form and from an import alike.  An import's preview may
+				name an entry the same file has yet to make, which reads as 0:
+				the importer says how many of those there are, and no more zeros
+				than that are let by.
+			*/
+		
+		public function ValidateRecordForSaving_Association_Recommendations() {
+			$recommendations = AssociationTypes::Recommendations(['associations'=>$this->association]);
+			
+			if(!count($recommendations)) {
+				return TRUE;
+			}
+			
+			$validation_results = TRUE;
+			
+			$entryid = $this->handler->desired_action === 'Update' ? (int)$this->entry_unset['id'] : 0;		# a new entry's entry_unset is its parent
+			$unmade = $this->import_unmade_recommendations ?? 0;
+			$chosen_ids = [];
+			
+			foreach($recommendations as $recommendation) {
+				$chosen_id = trim((string)$recommendation['ChosenEntryid']);
+				
+				if($chosen_id === '') {
+					continue;		# a row emptied to remove it, which is not saved
+				}
+				
+				if(ctype_digit($chosen_id) && (int)$chosen_id === 0 && $unmade > 0) {
+					$unmade--;
+					continue;
+				}
+				
+				if(!ctype_digit($chosen_id) || (int)$chosen_id === 0) {
+					$this->errors[] = ['A Recommendation must name the entry it recommends, by its id, not "' . $this->EscapeHTML($chosen_id) . '".'];
+					$validation_results = FALSE;
+					continue;
+				}
+				
+				if((int)$chosen_id === $entryid) {
+					$this->errors[] = ['An entry may not recommend itself (Entry ' . $entryid . ').'];
+					$validation_results = FALSE;
+					continue;
+				}
+				
+				$chosen_ids[] = (int)$chosen_id;
+			}
+			
+			foreach(array_diff(array_unique($chosen_ids), $this->orm->GetExistingEntryids(['ids'=>$chosen_ids])) as $missing_id) {
+				$this->errors[] = ['There is no Entry ' . $missing_id . ' on this site to recommend.'];
+				$validation_results = FALSE;
 			}
 			
 			return $validation_results;
@@ -773,7 +836,7 @@
 					$limit = $association_depths[$current_depth];
 					
 					if($limit !== 0) {
-						$chosen_entry_ids = array_column($this->association, 'ChosenEntryid');
+						$chosen_entry_ids = array_column(AssociationTypes::Credits(['associations'=>$this->association]), 'ChosenEntryid');	# a recommendation is not the author a text must have
 						$valid_entry_ids = array_filter($chosen_entry_ids, function($k) {
 							if($k !== '') {
 								return $k;

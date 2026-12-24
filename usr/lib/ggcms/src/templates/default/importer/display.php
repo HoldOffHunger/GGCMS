@@ -263,6 +263,12 @@
 	print('<p>A translation corrected, guarded by what it says now (a Translation import):</p>');
 	print('<pre><code>EntryTranslation_id&#9;Current_EntryTranslation_Title&#9;EntryTranslation_Title' . "\n" . '90211&#9;Corea&#9;coreano</code></pre>');
 
+	print('<p>What to read next at the end of a text, in order, by the entries\' ids. An entry can\'t recommend itself, and what it recommends must be on this site:</p>');
+	print('<pre><code>Entry_id&#9;Association_ChosenEntryid&#9;Association_Type&#9;Association_SubType' . "\n" . '1201&#9;1317&#9;Recommendation&#9;1' . "\n" . '1201&#9;1359&#9;Recommendation&#9;2</code></pre>');
+
+	print('<p>A recommendation taken away again (an Association import):</p>');
+	print('<pre><code>Association_id&#9;Current_Association_Type&#9;Delete' . "\n" . '9120&#9;Recommendation&#9;Y</code></pre>');
+
 	print('<p>A mass delete:</p>');
 	print('<pre><code>Entry_id&#9;Delete' . "\n" . '1201&#9;Y' . "\n" . '1202&#9;Y</code></pre>');
 

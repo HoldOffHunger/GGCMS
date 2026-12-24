@@ -104,6 +104,7 @@ New modules compose pages rather than duplicate them:
 | `site-bar.php` | the dark bar on every page, once, from the page headers |
 | `masthead.php` | a front page's head, from the master record |
 | `reading-page.php` | a text on a paper sheet with a sidebar; a template's HTML branch becomes three lines |
+| `read-next.php` | up to three entries a finished text recommends, on author cards; nothing when it recommends none |
 | `entry-record.php` | an entry's catalogue record and its citation |
 | `index-sections.php` | a collection index's random sections: pictures, tags, quotes, descriptions, texts, dates, likes |
 | `browse-bar.php` | over a page of results: which of them are shown, how many a page, and in what order where the site offers more than one |

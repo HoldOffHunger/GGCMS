@@ -98,6 +98,34 @@ live installation rather than estimated.
 - EarthFluent lessons show the learner's streak and weekly goal above the
   quiz, kept on their own device per language; one missed day in seven is a
   rest day (J-634).
+- An entry can recommend others to read next. A recommendation is an
+  `Association` row of Type `Recommendation`: `ChosenEntryid` is what to read
+  and `SubType` its place in the list, 1 first. No new table. A "Read next"
+  block (`read-next.php`) shows up to three at the end of a text: at the foot
+  of a text on one page, after a work's chapters, and on its last chapter,
+  which shows its own or else the work's. Other chapters show none, and with
+  nothing to recommend nothing is printed. A card says "by" only for a person
+  credited as the author, or as the artist where there is no author, never
+  an editor or a translator. No site has any yet (J-46).
+- Every reader of `Association` now says which rows it wants. All of them took
+  whatever an entry had, and the first for its author, so a recommendation
+  would have been shown as one. `AssociationTypes` has the rule: a credit is
+  every type but `Recommendation`, rather than only `Role`, because
+  RevoltSource's 4,106 `Writing` rows and a few with a blank type are shown
+  today. The ORM divides them, so `association` is credits everywhere and
+  `recommendation` is there when there are some. 31 pages of five sites came
+  out byte for byte the same (J-46).
+- The form and the importer refuse a recommendation of the entry itself, or of
+  an id that isn't an entry on the site. An import's preview still lets one
+  name an entry the same file is about to make (J-46).
+- Lists lost their authors once they were cached. `GetRecordsAndChildren()`
+  got back one entry of however many it asked for, as soon as all of them were
+  in the row cache, because `ReadCache()` keyed rows by an `id` that
+  `ggcms_EntryRecords` calls `Entry_1_id`. All of them are read now (J-46).
+- A changed or deleted association is filed in `RecordChange`, as other child
+  records are. The comparison was with the rows just posted, so it never found
+  a difference, and the importer's check for strays had the same fault
+  (J-46).
 
 ## 2026, December 21
 

@@ -70,6 +70,7 @@
 			$rider->import_removes = isset($args['removes']) ? $args['removes'] : [];
 			$rider->import_touched = $args['touched'] ?? NULL;
 			$rider->import_exact_text = $args['exacttext'] ?? [];
+			$rider->import_unmade_recommendations = $args['unmaderecommendations'] ?? 0;
 			if($rider->import_exact_text && !$rider->entry_modification_stop_before_save) {
 				$rider->import_exact_side_effects = function($rider) {
 					return $this->ImportStrayChanges(['rider'=>$rider, 'touched'=>[]]);
@@ -333,6 +334,7 @@
 				'files'=>$files['files'],
 				'verb'=>'SaveEntry',
 				'stop'=>!$apply,
+				'unmaderecommendations'=>$this->ImportUnmadeRecommendations(['records'=>$records]),
 			]);
 
 			$failure = $this->ImportRiderFailure(['rider'=>$rider]);
@@ -476,6 +478,7 @@
 				'files'=>$files['files'],
 				'verb'=>'UpdateEntry',
 				'stop'=>TRUE,
+				'unmaderecommendations'=>$this->ImportUnmadeRecommendations(['records'=>$changes['newrecords']]),
 				'removes'=>$changes['removedtypes'],
 				'touched'=>$changes['touched'],
 				'exacttext'=>$changes['exacttext'],
@@ -1036,6 +1039,10 @@
 
 				$old_records = ($variable_name === 'entry') ? [$rider->entry_unset] : $rider->entry_unset[$variable_name];
 
+				if($variable_name === 'association') {
+					$old_records = $rider->association_unset;		# entry_unset has the posted ones: BackupOldRecord()
+				}
+
 				$changes = $rider->DetectChangedRecords([
 					'recordtype'=>$variable_name,
 					'records'=>$old_records,
@@ -1182,6 +1189,31 @@
 			$identifier = substr($value, strlen('identifier:'));
 
 			return isset($this->import_registry[$identifier]) ? (string)(int)$this->import_registry[$identifier]['id'] : '0';
+		}
+
+			// ImportUnmadeRecommendations()
+			// Tests: ImportRecordsTest::testImportUnmadeRecommendations()
+			// Test file: tests/src/traits/ImportRecordsTest.php
+			// How many new recommendations name an entry this file makes and a preview has not: ImportResolvedValue() gives those as 0.
+
+		public function ImportUnmadeRecommendations($args) {
+			$unmade = 0;
+
+			foreach($args['records']['association'] ?? [] as $record) {
+				$value = (string)($record['fields']['ChosenEntryid'] ?? '');
+				$identifier = strpos($value, 'identifier:') === 0 ? substr($value, strlen('identifier:')) : NULL;
+
+				if(
+					$identifier !== NULL &&
+					isset($this->import_registry[$identifier]) &&
+					!(int)$this->import_registry[$identifier]['id'] &&
+					AssociationTypes::IsRecommendation(['association'=>['Type'=>$record['fields']['association_Type'] ?? '']])
+				) {
+					$unmade++;
+				}
+			}
+
+			return $unmade;
 		}
 
 			//  Every new child record a create group's rows carry, in row order.
