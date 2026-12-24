@@ -42,5 +42,17 @@
 			'username_taken'=>'该用户名已被使用。',
 			'username_already_set'=>'你的用户名已经设置。',
 			'username_failed'=>'无法保存用户名，请重试。',
+			'devices'=>'受信任的设备',
+			'devices_about'=>'登录时选择信任的设备会保持登录%d天。请退出您不认识或不再使用的设备。',
+			'devices_none'=>'您没有受信任的设备。登录时勾选“Trust this device”即可添加。',
+			'device_unknown'=>'未知设备',
+			'device_this'=>'此设备',
+			'device_dates'=>'信任日期：%1$s，上次使用：%2$s，有效期至：%3$s',
+			'device_sign_out'=>'退出此设备',
+			'device_sign_out_named'=>'退出%s',
+			'devices_sign_out_all'=>'在所有设备上退出',
+			'device_signed_out'=>'该设备已退出登录。',
+			'devices_all_signed_out'=>'您已在所有设备上退出登录，包括此设备。',
+			'device_not_found'=>'该设备已不在您的列表中。',
 		];
 	}

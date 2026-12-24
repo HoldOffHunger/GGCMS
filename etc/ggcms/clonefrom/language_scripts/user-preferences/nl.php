@@ -42,5 +42,17 @@
 			'username_taken'=>'Die gebruikersnaam is al in gebruik.',
 			'username_already_set'=>'Je gebruikersnaam is al ingesteld.',
 			'username_failed'=>'De gebruikersnaam kon niet worden opgeslagen. Probeer het opnieuw.',
+			'devices'=>'Vertrouwde apparaten',
+			'devices_about'=>'Een apparaat dat u bij het inloggen vertrouwt, blijft %d dagen ingelogd. Log apparaten uit die u niet herkent of niet meer gebruikt.',
+			'devices_none'=>'U hebt geen vertrouwde apparaten. Vink bij het inloggen ‘Trust this device’ aan om er een toe te voegen.',
+			'device_unknown'=>'Onbekend apparaat',
+			'device_this'=>'dit apparaat',
+			'device_dates'=>'Vertrouwd sinds %1$s, laatst gebruikt op %2$s, tot %3$s',
+			'device_sign_out'=>'Dit apparaat uitloggen',
+			'device_sign_out_named'=>'%s uitloggen',
+			'devices_sign_out_all'=>'Overal uitloggen',
+			'device_signed_out'=>'Dat apparaat is uitgelogd.',
+			'devices_all_signed_out'=>'U bent op alle apparaten uitgelogd, ook op dit.',
+			'device_not_found'=>'Dat apparaat staat niet meer in uw lijst.',
 		];
 	}

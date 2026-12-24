@@ -42,5 +42,17 @@
 			'username_taken'=>'Bu kullanıcı adı zaten alınmış.',
 			'username_already_set'=>'Kullanıcı adınız zaten belirlenmiş.',
 			'username_failed'=>'Kullanıcı adı kaydedilemedi. Yeniden deneyin.',
+			'devices'=>'Güvenilen cihazlar',
+			'devices_about'=>'Giriş yaparken güvendiğiniz bir cihazda oturumunuz %d gün açık kalır. Tanımadığınız veya artık kullanmadığınız cihazlarda oturumu kapatın.',
+			'devices_none'=>'Güvenilen cihazınız yok. Eklemek için giriş yaparken “Trust this device” kutusunu işaretleyin.',
+			'device_unknown'=>'Bilinmeyen cihaz',
+			'device_this'=>'bu cihaz',
+			'device_dates'=>'Güvenilme: %1$s, son kullanım: %2$s, bitiş: %3$s',
+			'device_sign_out'=>'Bu cihazda oturumu kapat',
+			'device_sign_out_named'=>'Oturumu kapat: %s',
+			'devices_sign_out_all'=>'Her yerde oturumu kapat',
+			'device_signed_out'=>'O cihazda oturum kapatıldı.',
+			'devices_all_signed_out'=>'Bu cihaz dahil tüm cihazlarda oturumunuz kapatıldı.',
+			'device_not_found'=>'Bu cihaz artık listenizde değil.',
 		];
 	}

@@ -1379,6 +1379,34 @@ LOCK TABLES `UserSession` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `UserTrustedDevice`
+--
+
+DROP TABLE IF EXISTS `UserTrustedDevice`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `UserTrustedDevice` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `Userid` int NOT NULL DEFAULT '0',
+  `UserSessionid` int NOT NULL DEFAULT '0',
+  `Selector` varchar(32) NOT NULL DEFAULT '',
+  `ValidatorHash` binary(32) NOT NULL DEFAULT '\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0',
+  `PreviousValidatorHash` binary(32) NOT NULL DEFAULT '\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0',
+  `PasswordMark` binary(32) NOT NULL DEFAULT '\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0',
+  `Label` varchar(255) NOT NULL DEFAULT '',
+  `RotationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `LastUsed` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `ExpirationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `Selector` (`Selector`),
+  KEY `Userid` (`Userid`),
+  KEY `UserSessionid` (`UserSessionid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
 -- Table structure for table `WordForm`
 --
 

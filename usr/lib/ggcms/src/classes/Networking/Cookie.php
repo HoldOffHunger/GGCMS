@@ -15,9 +15,12 @@
 			$secure = $args['secure'] ?? FALSE;
 			$permanent = $args['permanent'] ?? FALSE;
 			$http_only = $args['httponly'] ?? $this->CookieHTTPOnlyOption();
+			$same_site = $args['samesite'] ?? '';
 			
 			if(isset($cookie_value)) {
-				if(!$secure && !$permanent) {
+				if(isset($args['expires'])) {
+					$cookie_time = $args['expires'];
+				} elseif(!$secure && !$permanent) {
 					$cookie_time = $this->TemporaryCookieExpirationTime();
 				} else {
 					$cookie_time = $this->PermanentCookieExpirationTime();
@@ -26,15 +29,28 @@
 				$cookie_time = $this->DeleteCookieExpirationTime();
 			}
 			
-			return setcookie(
-				$cookie_key,
-				$cookie_value ?? '',
-				$cookie_time,
-				$this->CookiePath(),
-				$this->handler->domain->primary_domain_lowercased,
-				$secure,
-				$http_only
-			);
+			$cookie_options = [
+				'expires'=>$cookie_time,
+				'path'=>$this->CookiePath(),
+				'domain'=>$this->handler->domain->primary_domain_lowercased,
+				'secure'=>$secure,
+				'httponly'=>$http_only,
+			];
+			
+			if($same_site) {
+				$cookie_options['samesite'] = $same_site;
+			}
+			
+			return $this->SendCookie([
+				'key'=>$cookie_key,
+				'value'=>$cookie_value ?? '',
+				'options'=>$cookie_options,
+			]);
+		}
+		
+			// Apart from SetCookie() so that a test can see what would be sent
+		public function SendCookie($args) {
+			return setcookie($args['key'], $args['value'], $args['options']);
 		}
 		
 			// GetCookie()

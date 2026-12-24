@@ -61,6 +61,30 @@
 		<?php } ?>
 	<?php } ?>
 
+	<?php if($this->devices_token !== '') { // J-244: where this account stays signed in ?>
+		<h2 id="trusted-devices"><?= $escape($text('devices')) ?></h2>
+		<p><?= $escape(sprintf($text('devices_about'), TrustedDevices::LIFETIME_DAYS)) ?></p>
+		<form method="post" action="/user-preferences.php">
+			<input type="hidden" name="devices_token" value="<?= $escape($this->devices_token) ?>">
+			<?php if($this->trusted_devices) { ?>
+				<ul>
+					<?php foreach($this->trusted_devices as $device) {
+						$device_name = $device['Label'] !== '' ? $device['Label'] : $text('device_unknown'); ?>
+						<li>
+							<strong><?= $escape($device_name) ?></strong><?= (int)$device['id'] === $this->current_device_id ? ' (' . $escape($text('device_this')) . ')' : '' ?><br>
+							<?= $escape(sprintf($text('device_dates'), substr($device['OriginalCreationDate'], 0, 10), substr($device['LastSeen'], 0, 10), substr($device['ExpirationDate'], 0, 10))) ?><br>
+							<button type="submit" name="sign_out_device" value="<?= (int)$device['id'] ?>"
+								aria-label="<?= $escape(sprintf($text('device_sign_out_named'), $device_name)) ?>"><?= $escape($text('device_sign_out')) ?></button>
+						</li>
+					<?php } ?>
+				</ul>
+			<?php } else { ?>
+				<p><?= $escape($text('devices_none')) ?></p>
+			<?php } ?>
+			<p><button type="submit" name="sign_out_everywhere" value="1"><?= $escape($text('devices_sign_out_all')) ?></button></p>
+		</form>
+	<?php } ?>
+
 	<h2><?= $escape($text('hidden_ads')) ?></h2>
 	<?php if($this->form_token !== '') { ?>
 		<h3><?= $escape($text('hidden_account')) ?></h3>

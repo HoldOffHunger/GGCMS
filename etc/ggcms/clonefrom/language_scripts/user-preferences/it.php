@@ -42,5 +42,17 @@
 			'username_taken'=>'Questo nome utente è già in uso.',
 			'username_already_set'=>'Il tuo nome utente è già impostato.',
 			'username_failed'=>'Non è stato possibile salvare il nome utente. Riprova.',
+			'devices'=>'Dispositivi attendibili',
+			'devices_about'=>'Un dispositivo considerato attendibile all\'accesso resta connesso per %d giorni. Disconnetti quelli che non riconosci o non usi più.',
+			'devices_none'=>'Non hai dispositivi attendibili. Seleziona «Trust this device» quando accedi per aggiungerne uno.',
+			'device_unknown'=>'Dispositivo sconosciuto',
+			'device_this'=>'questo dispositivo',
+			'device_dates'=>'Attendibile dal %1$s, ultimo uso %2$s, fino al %3$s',
+			'device_sign_out'=>'Disconnetti questo dispositivo',
+			'device_sign_out_named'=>'Disconnetti %s',
+			'devices_sign_out_all'=>'Disconnetti ovunque',
+			'device_signed_out'=>'Il dispositivo è stato disconnesso.',
+			'devices_all_signed_out'=>'Sei stato disconnesso da tutti i dispositivi, compreso questo.',
+			'device_not_found'=>'Quel dispositivo non è più nel tuo elenco.',
 		];
 	}

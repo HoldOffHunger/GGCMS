@@ -12,6 +12,7 @@
 		public $protocol;
 		public $user_account;
 		public $user_session;
+		public $trusted_devices;
 		
 		public function __construct($args) {
 			$this->handler = $args['handler'];
@@ -19,6 +20,16 @@
 			$this->access_granted = 0;
 			$this->redirect = 0;
 			$this->protocol = '';
+		}
+		
+			// The devices a reader has chosen to stay signed in on (J-244)
+		
+		public function TrustedDevices() {
+			if(!$this->trusted_devices) {
+				$this->trusted_devices = new TrustedDevices(['handler'=>$this->handler]);
+			}
+			
+			return $this->trusted_devices;
 		}
 		
 			// Authenticate()
@@ -30,7 +41,9 @@
 			if($this->script->script) {
 				$this->DetectHTTPS();
 				if($this->protocol === 'ssl') {
-					$this->CheckCurrentAuthentication();
+					if(!$this->CheckCurrentAuthentication()) {
+						$this->TrustedDevices()->SignIn();
+					}
 				}
 				if($this->script->script->IsSecure()) {
 					$this->DetectHTTPS();
@@ -177,7 +190,7 @@
 					
 					return 0;
 				}
-				if(!empty($user_session[0]['User.id'])) {
+				if(!empty($user_session[0]['User.id']) && $this->TrustedDevices()->SessionStands(['sessionid'=>$user_session[0]['id'] ?? 0])) {
 					$this->user_session = $user_session[0];
 					$this->user_account = [];
 					$this->user_account['id'] = $this->user_session['User.id'];
@@ -274,6 +287,7 @@
 				$this->user_account = $user_account;
 				$login_successful_args = [
 					'useraccount'=>$user_account,
+					'trustdevice'=>$args['trustdevice'] ?? FALSE,
 				];
 				return $this->Login_Successful($login_successful_args);
 			} else {
@@ -389,6 +403,12 @@
 				return FALSE;
 			}
 			
+			$this->TrustedDevices()->FollowPasswordUpgrade([
+				'userid'=>$user_account['id'],
+				'oldpasswordhash'=>$password_hash,
+				'oldpassword'=>(string)($user_account['Password'] ?? ''),
+			]);
+			
 			return TRUE;
 		}
 			
@@ -404,6 +424,14 @@
 		public function Logout() {
 			$user_session = $this->user_session;
 			
+				// First, while the session it is linked to can still be found; a fault waits until the session itself is ended
+			$forget_failure = NULL;
+			try {
+				$this->TrustedDevices()->ForgetThisDevice(['cookietoken'=>$this->SessionToken()]);
+			} catch(Throwable $exception) {
+				$forget_failure = $exception;
+			}
+			
 			$cookie_result = $this->Logout_ResetCookie();
 			$logout_result = $this->Logout_ResetDatabase();
 			if(!empty($logout_result['line'])) {
@@ -415,12 +443,97 @@
 			if($cookie_result === FALSE) {
 				throw new RuntimeException('Unable to clear authentication cookie.');
 			}
+			if($forget_failure) {
+				throw new RuntimeException('Unable to forget this trusted device.', 0, $forget_failure);
+			}
 			
 			return $user_session;
 		}
+			
+			/*
+				Every session and every trusted device the account has, this one
+				included.  Changing a password calls it, and so does the button in
+				Reader preferences.
+			*/
+			
+			// SignOutEverywhere()
+			// Tests: TrustedDevicesTest::testSigningOutEverywhereEndsEverySession()
+			// Test file: tests/src/classes/Security/TrustedDevicesTest.php
+		public function SignOutEverywhere($args) {
+			$user_id = (int)$args['userid'];
+			
+			$this->TrustedDevices()->ForgetAll(['userid'=>$user_id]);
+			
+			$end_results = $this->handler->db_access->RunQuery([
+				'sql'=>'UPDATE UserSession SET CookieToken = \'\', LastModificationDate = NOW() WHERE Userid = ?',
+				'args'=>[$user_id],
+			]);
+			if(!is_array($end_results) || !empty($end_results['line'])) {
+				throw new RuntimeException('Unable to sign out every device.');
+			}
+			
+			if((int)($this->user_session['User.id'] ?? 0) === $user_id) {
+				$this->Logout_ResetCookie();
+				$this->user_session = NULL;
+				$this->user_account = NULL;
+			}
+			
+			return TRUE;
+		}
+			
+			/*
+				A new password, and every device signed out.  No page changes a
+				password yet; the one that does must store it through here.  The
+				caller checks the old password and what the new one may be.  A
+				password bcrypt would cut short is refused, not stored in part.
+			*/
+			
+			// ChangePassword()
+			// Tests: TrustedDevicesTest::testChangePasswordSignsOutEveryDevice()
+			// Test file: tests/src/classes/Security/TrustedDevicesTest.php
+		public function ChangePassword($args) {
+			$user_id = (int)$args['userid'];
+			$password = $args['password'];
+			
+			if(!$user_id || !is_string($password) || $password === '' || strlen($password) > 72 || str_contains($password, "\0")) {
+				return FALSE;
+			}
+			
+			$user_update_results = $this->handler->db_access->UpdateRecord([
+				'type'=>'User',
+				'update'=>[
+					'PasswordHash'=>password_hash($password, PASSWORD_DEFAULT),
+					'RAW'=>[
+						'Password'=>[
+							'=',
+							'DEFAULT(Password)',
+						],
+					],
+				],
+				'where'=>[
+					'id'=>$user_id,
+				],
+			]);
+			if(!$user_update_results || !empty($user_update_results['line'])) {
+				return FALSE;
+			}
+			
+			return $this->SignOutEverywhere(['userid'=>$user_id]);
+		}
+			
+			/*
+				This request's session token.  ReAuthenticate() and a trusted
+				device both replace the one the browser sent, so signing out by
+				the cookie alone ended a session that was already gone and left
+				the new one open.
+			*/
+		
+		public function SessionToken() {
+			return $this->handler->cookie_token ?: $this->handler->cookie->GetCookie(['cookie'=>'AuthenticationToken']);
+		}
 		
 		public function Logout_ResetDatabase() {
-			$authentication_token = $this->handler->cookie->GetCookie(['cookie'=>'AuthenticationToken']);
+			$authentication_token = $this->SessionToken();
 			
 			if(!is_string($authentication_token) || $authentication_token === '') {
 				return [];
@@ -554,45 +667,67 @@
 			}
 			
 			if(!$user_session_returnable) {
-				$user_session_insert_args = [
-					'type'=>'UserSession',
-					'definition'=>[
-						'Userid'=>$first_user_account['id'],
-						'CookieToken'=>$cookie_token,
-						'RAW'=>[
-							'LastAccess'=>[
-								'=',
-								'NOW()',
-							],
-						],
-					],
-				];
-				
-				$user_session_creation_results = $this->handler->db_access->CreateRecord($user_session_insert_args);
-				if(!empty($user_session_creation_results['line'])) {
-					throw new RuntimeException('Unable to save authentication session.');
-				}
-				
-				$user_session_returnable = $user_session_creation_results;
+				$user_session_returnable = $this->Login_CreateSession([
+					'userid'=>$first_user_account['id'],
+					'cookietoken'=>$cookie_token,
+				]);
 			}
 			
-			$set_authentication_cookie_args = [
-				'secure'=>TRUE,
-				'httponly'=>TRUE,		# no script reads it, so no script injected into a page can take it
-				'key'=>'AuthenticationToken',
-				'value'=>$cookie_token,
-			];
-			
-			if($this->handler->cookie->SetCookie($set_authentication_cookie_args) === FALSE) {
-				throw new RuntimeException('Unable to set authentication cookie.');
+			if(empty($args['refresh'])) {
+				$this->TrustedDevices()->AfterLogin([
+					'userid'=>$first_user_account['id'],
+					'sessionid'=>$user_session_returnable['id'] ?? 0,
+					'trust'=>!empty($args['trustdevice']),
+				]);
 			}
-			$this->handler->cookie_token = $cookie_token;
+			
+			$this->Login_SetCookie(['cookietoken'=>$cookie_token]);
 			
 			return [
 				'status'=>'Success',
 				'useraccount'=>$first_user_account,
 				'usersession'=>$user_session_returnable,
 			];
+		}
+		
+		public function Login_CreateSession($args) {
+			$user_session_insert_args = [
+				'type'=>'UserSession',
+				'definition'=>[
+					'Userid'=>$args['userid'],
+					'CookieToken'=>$args['cookietoken'],
+					'RAW'=>[
+						'LastAccess'=>[
+							'=',
+							'NOW()',
+						],
+					],
+				],
+			];
+			
+			$user_session_creation_results = $this->handler->db_access->CreateRecord($user_session_insert_args);
+			if(!empty($user_session_creation_results['line'])) {
+				throw new RuntimeException('Unable to save authentication session.');
+			}
+			
+			return $user_session_creation_results;
+		}
+		
+		public function Login_SetCookie($args) {
+			$set_authentication_cookie_args = [
+				'secure'=>TRUE,
+				'httponly'=>TRUE,		# no script reads it, so no script injected into a page can take it
+				'key'=>'AuthenticationToken',
+				'value'=>$args['cookietoken'],
+			];
+			
+			if($this->handler->cookie->SetCookie($set_authentication_cookie_args) === FALSE) {
+				throw new RuntimeException('Unable to set authentication cookie.');
+			}
+			
+			$this->handler->cookie_token = $args['cookietoken'];
+			
+			return TRUE;
 		}
 		
 		public function Login_Failure($args) {

@@ -232,7 +232,7 @@
 		public function testIsCacheable_Anonymous() {
 			$this->assertTrue($this->newPageCache([])->IsCacheable_Anonymous());
 
-			foreach(['loggedin', 'AuthenticationToken', 'language'] as $cookie) {
+			foreach(['loggedin', 'AuthenticationToken', 'TrustedDeviceAuthenticationToken', 'language'] as $cookie) {
 				$_COOKIE = [$cookie=>''];
 
 				$this->assertFalse($this->newPageCache([])->IsCacheable_Anonymous(), 'even an empty ' . $cookie . ' cookie refuses');

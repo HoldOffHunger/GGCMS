@@ -42,5 +42,17 @@
 			'username_taken'=>'そのユーザー名はすでに使われています。',
 			'username_already_set'=>'ユーザー名はすでに設定されています。',
 			'username_failed'=>'ユーザー名を保存できませんでした。もう一度お試しください。',
+			'devices'=>'信頼できる端末',
+			'devices_about'=>'サインイン時に信頼した端末は、%d日間サインインしたままになります。見覚えのない端末や使わなくなった端末はサインアウトしてください。',
+			'devices_none'=>'信頼できる端末はありません。追加するには、サインイン時に「Trust this device」にチェックを入れてください。',
+			'device_unknown'=>'不明な端末',
+			'device_this'=>'この端末',
+			'device_dates'=>'信頼した日：%1$s、最終使用：%2$s、有効期限：%3$s',
+			'device_sign_out'=>'この端末をサインアウト',
+			'device_sign_out_named'=>'%sをサインアウト',
+			'devices_sign_out_all'=>'すべての端末でサインアウト',
+			'device_signed_out'=>'その端末をサインアウトしました。',
+			'devices_all_signed_out'=>'この端末を含むすべての端末でサインアウトしました。',
+			'device_not_found'=>'その端末はもう一覧にありません。',
 		];
 	}

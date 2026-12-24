@@ -558,6 +558,7 @@
 			$google_log_results = $this->google_api->AuthenticateOrDisauthenticateWithGoogle([
 				'token'=>$google_token_id,
 				'logout'=>$this->query->Parameter(['parameter'=>'logout']),
+				'trustdevice'=>$this->query->Parameter(['parameter'=>'trust_device']) === '1',
 			]);
 			
 			$this->signup_refused = $google_log_results['refused'] ?? NULL;

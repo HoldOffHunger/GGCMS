@@ -89,6 +89,7 @@
 			'Security/BreachedPasswords',
 			'Security/HandleInput',
 			'Security/PhishingCharacters',
+			'Security/TrustedDevices',
 			'Security/BlockedDomains',
 			'Security/Usernames',
 		

@@ -42,5 +42,17 @@
 			'username_taken'=>'Dieser Benutzername ist bereits vergeben.',
 			'username_already_set'=>'Dein Benutzername ist bereits festgelegt.',
 			'username_failed'=>'Der Benutzername konnte nicht gespeichert werden. Versuche es noch einmal.',
+			'devices'=>'Vertrauenswürdige Geräte',
+			'devices_about'=>'Ein Gerät, dem Sie beim Anmelden vertrauen, bleibt %d Tage lang angemeldet. Melden Sie jedes Gerät ab, das Sie nicht erkennen oder nicht mehr benutzen.',
+			'devices_none'=>'Sie haben keine vertrauenswürdigen Geräte. Setzen Sie beim Anmelden das Häkchen bei „Trust this device“, um eines hinzuzufügen.',
+			'device_unknown'=>'Unbekanntes Gerät',
+			'device_this'=>'dieses Gerät',
+			'device_dates'=>'Vertraut seit %1$s, zuletzt benutzt am %2$s, gültig bis %3$s',
+			'device_sign_out'=>'Dieses Gerät abmelden',
+			'device_sign_out_named'=>'%s abmelden',
+			'devices_sign_out_all'=>'Überall abmelden',
+			'device_signed_out'=>'Das Gerät wurde abgemeldet.',
+			'devices_all_signed_out'=>'Sie wurden auf allen Geräten abgemeldet, auch auf diesem.',
+			'device_not_found'=>'Dieses Gerät steht nicht mehr in Ihrer Liste.',
 		];
 	}
