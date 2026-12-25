@@ -67,7 +67,8 @@
 			$this->assertSame([], $page->WithoutTagSuggestions(['records'=>[]]));
 		}
 
-			// Loaded by userstatus.php after view.php has brought half its traits
+			// Loaded by userstatus.php after view.php has brought half its traits.  In a process of its own, since other tests load parts of the belt one by one
+		#[PHPUnit\Framework\Attributes\RunInSeparateProcess]
 		public function testTheImporterCanBeLoadedBesideAnotherScript() {
 			$this->page();
 
