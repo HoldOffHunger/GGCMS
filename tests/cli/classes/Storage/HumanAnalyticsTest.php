@@ -10,7 +10,7 @@
 				'timezone'=>'America/New_York',
 				'event'=>'mousemove',
 				'referrer'=>'',
-				'agent'=>'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/153.0.0.0Safari/537.36',
+				'agent'=>'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/158.0.0.0Safari/537.36',
 			], $args);
 		}
 
@@ -30,6 +30,8 @@
 			$windows_151 = 'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/151.0.0.0Safari/537.36';
 			$edge_151 = 'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/151.0.0.0Safari/537.36Edg/151.0.0.0';
 			$windows_154 = 'Mozilla/5.0(WindowsNT10.0;Win64;x64)AppleWebKit/537.36(KHTML,likeGecko)Chrome/154.0.0.0Safari/537.36';
+			$windows_145 = str_replace('151', '145', $windows_151);
+			$windows_153 = str_replace('151', '153', $windows_151);
 			$mac_148 = 'Mozilla/5.0(Macintosh;IntelMacOSX10_15_7)AppleWebKit/537.36(KHTML,likeGecko)Chrome/148.0.0.0Safari/537.36';
 			$mac_153 = 'Mozilla/5.0(Macintosh;IntelMacOSX10_15_7)AppleWebKit/537.36(KHTML,likeGecko)Chrome/153.0.0.0Safari/537.36';
 			$mac = ['screen'=>'1800x1125', 'agent'=>$mac_148, 'timezone'=>'Asia/Shanghai'];
@@ -44,6 +46,8 @@
 				'Windows Chrome 151, en-US, Sao Paulo, from nowhere' => ['agent'=>$windows_151, 'timezone'=>'America/Sao_Paulo'],
 				'Windows Chrome 154, en-US, New York, from nowhere' => ['agent'=>$windows_154],
 				'Windows Chrome 154, en-US, Berlin, from nowhere' => ['agent'=>$windows_154, 'timezone'=>'Europe/Berlin'],
+				'Windows Chrome 145, en-US, Paris, from nowhere' => ['agent'=>$windows_145, 'timezone'=>'Europe/Paris'],
+				'Windows Chrome 153, en-US, New York, wheel first' => ['agent'=>$windows_153, 'event'=>'wheel'],
 			];
 
 			$readers = [
@@ -64,6 +68,10 @@
 				'Windows Chrome 154, from Wikipedia' => ['agent'=>$windows_154, 'referrer'=>'https://en.wikipedia.org/'],
 				'Windows Chrome 154, en-GB' => ['agent'=>$windows_154, 'language'=>'en-GB', 'timezone'=>'Europe/London'],
 				'Windows Chrome 154 on another screen' => ['agent'=>$windows_154, 'screen'=>'2560x1440'],
+				'Windows Chrome 153, from Wikipedia' => ['agent'=>$windows_153, 'referrer'=>'https://en.wikipedia.org/'],
+				'Windows Chrome 153 on another screen' => ['agent'=>$windows_153, 'screen'=>'2560x1440'],
+				'Windows Chrome 144' => ['agent'=>str_replace('151', '144', $windows_151)],
+				'Windows Chrome 153, a full build number' => ['agent'=>str_replace('151.0.0.0', '153.0.8010.42', $windows_151)],
 				'Mac Chrome 148 in Shanghai, from Baidu' => array_merge($mac, ['referrer'=>'https://www.baidu.com/']),
 				'Mac Chrome 148 in Shanghai, zh-CN' => array_merge($mac, ['language'=>'zh-CN']),
 				'Mac Chrome 148 in New York' => array_merge($mac, ['timezone'=>'America/New_York']),
@@ -100,12 +108,38 @@
 				'linux-chrome-us' => ['agent'=>$linux],
 				'windows-chrome-151' => ['agent'=>$windows_151],
 				'windows-chrome-154' => ['agent'=>$windows_154],
+				'windows-chrome-self-referred' => ['referrer'=>'https://revoltsource.com/people/', 'lone_self_referral'=>TRUE],
+				'windows-chrome-145-153' => ['agent'=>str_replace('151', '150', $windows_151)],
 				'' => [],
 			];
 
 			foreach($names as $name => $fields) {
 				$this->assertSame($name, $analytics->farmName(['view'=>$this->view($fields)]), $name === '' ? 'a reader' : $name);
 			}
+		}
+
+			/*
+				Only an address's one view can be a forged step inside the site.
+			*/
+
+		public function testIsLoneSelfReferral() {
+			$analytics = $this->newWithoutConstructor(['class'=>'HumanAnalytics']);
+
+			$cases = [
+				[TRUE, 'https://revoltsource.com/people/', 1],
+				[TRUE, 'https://www.revoltsource.com/', 1],
+				[FALSE, 'https://revoltsource.com/people/', 2],
+				[FALSE, 'https://en.wikipedia.org/', 1],
+				[FALSE, 'https://notrevoltsource.com/', 1],
+				[FALSE, '', 1],
+			];
+
+			foreach($cases as [$expected, $referrer, $count]) {
+				$this->assertSame($expected, $analytics->isLoneSelfReferral(['view'=>$this->view(['referrer'=>$referrer]), 'address_views'=>$count, 'domain'=>'www.revoltsource.com']), $referrer . ' ' . $count);
+			}
+
+			$phone = $this->view(['agent'=>'Mozilla/5.0(Linux;Android10;K)AppleWebKit/537.36(KHTML,likeGecko)Chrome/158.0.0.0MobileSafari/537.36', 'screen'=>'412x915', 'lone_self_referral'=>TRUE]);
+			$this->assertFalse($analytics->isFarm(['view'=>$phone]), 'a phone is kept');
 		}
 	}
 

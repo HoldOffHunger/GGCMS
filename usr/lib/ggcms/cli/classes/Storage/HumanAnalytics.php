@@ -383,6 +383,7 @@
 			$latest = $this->period['end'];
 
 			$views = [];
+			$address_views = [];
 
 			foreach(scandir($stats_directory) as $file) {
 				if(!preg_match('/^[0-9]{4}-[A-Za-z]{3}_humans\.txt$/', $file)) {
@@ -398,7 +399,14 @@
 				while(($line = fgets($handle)) !== FALSE) {
 					$view = $this->parseLine(['line'=>$line]);
 
-					if(!$view || $view['time'] < $earliest || $view['time'] >= $latest) {
+					if(!$view) {
+						continue;
+					}
+
+						// counted over the whole log, whatever the period
+					$address_views[$view['address']] = ($address_views[$view['address']] ?? 0) + 1;
+
+					if($view['time'] < $earliest || $view['time'] >= $latest) {
 						continue;
 					}
 
@@ -409,19 +417,39 @@
 						continue;
 					}
 
-					if(!$this->arguments['farm'] && $this->isFarm(['view'=>$view])) {
-						$this->farm_excluded++;
-
-						continue;
-					}
-
 					$views[] = $view;
 				}
 
 				fclose($handle);
 			}
 
-			return $views;
+				// after the whole log is read, since one farm shows only in how often its address was seen
+			foreach($views as $index => $view) {
+				$views[$index]['lone_self_referral'] = $this->isLoneSelfReferral(['view'=>$view, 'address_views'=>$address_views[$view['address']], 'domain'=>$args['domain']]);
+
+				if(!$this->arguments['farm'] && $this->isFarm(['view'=>$views[$index]])) {
+					$this->farm_excluded++;
+					unset($views[$index]);
+				}
+			}
+
+			return array_values($views);
+		}
+
+			/*
+				Says it came from another page of this site, on the only view
+				its address ever sent.  A reader inside the site has a view
+				before this one.
+			*/
+
+		public function isLoneSelfReferral($args) {
+			if($args['address_views'] !== 1 || $args['view']['referrer'] === '') {
+				return FALSE;
+			}
+
+			$host = preg_replace('/^www\./', '', strtolower((string)parse_url($args['view']['referrer'], PHP_URL_HOST)));
+
+			return $host === preg_replace('/^www\./', '', strtolower($args['domain']));
 		}
 
 		public function parseLine($args) {
@@ -643,6 +671,25 @@
 				7 to EarthFluent.  No view on that screen and build came any
 				other way, on any site.
 
+				A seventh, from 13 November 2026, measured on 25 December: the
+				Windows farm again, spread over Chrome builds 145 to 153, all out
+				of date by then, in every timezone.  In those six weeks it sent
+				473 views with no referrer, mouse or wheel first, each from an
+				address almost never seen again, across RevoltLib, EarthFluent and
+				RevoltSource.  Not one view on those builds and that screen came
+				from another site, where the newer builds' readers often do.  In
+				the six weeks before, about 13 such views came.  Views on these
+				builds that do carry a referrer are kept.
+
+				An eighth, measured the same day: 1080p Windows Chrome in en-US
+				that says it came from another page of the same site, on the
+				only view its address ever sent.  365 views since the beacon
+				began, nearly all from 13 November on, 191 of them RevoltSource's
+				and 116 RevoltLib's, mostly Chrome 154 and 146: the Windows farm
+				with a forged referrer, which the rules above take for a reader.
+				No other kind of browser did it more than about ten times.  This
+				needs the whole log, so loadViews marks it.
+
 				Each farm has an identifier, which farmName() returns, so the
 				stats can count each one by name instead of as one heap.
 			*/
@@ -680,6 +727,10 @@
 				return 'linux-chrome-us';
 			}
 
+			if($desktop_chrome && strpos($agent, 'WindowsNT') !== FALSE && $view['language'] === 'en-US' && !empty($view['lone_self_referral'])) {
+				return 'windows-chrome-self-referred';
+			}
+
 			if($view['language'] === 'en-US' && $view['referrer'] === '') {
 				if($desktop_chrome && strpos($agent, 'WindowsNT') !== FALSE && strpos($agent, 'Chrome/151.0.0.0') !== FALSE) {
 					return 'windows-chrome-151';
@@ -687,6 +738,10 @@
 
 				if($desktop_chrome && strpos($agent, 'WindowsNT') !== FALSE && strpos($agent, 'Chrome/154.0.0.0') !== FALSE) {
 					return 'windows-chrome-154';
+				}
+
+				if($desktop_chrome && strpos($agent, 'WindowsNT') !== FALSE && preg_match('/Chrome\/(14[5-9]|15[0-3])\.0\.0\.0/', $agent)) {
+					return 'windows-chrome-145-153';
 				}
 			}
 
