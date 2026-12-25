@@ -19,16 +19,12 @@
 			Import    the file run for real: a report of what each row did
 	*/
 
-	ggreq('traits/scripts/DBFunctions.php');
-	ggreq('traits/scripts/SimpleErrors.php');
-	ggreq('traits/scripts/SimpleForms.php');
-	ggreq('traits/scripts/SimpleImages.php');
-	ggreq('traits/scripts/SimpleLanguages.php');
-	ggreq('traits/scripts/SimpleLookupLists.php');
-	ggreq('traits/scripts/SimpleORM.php');
-	ggreq('traits/scripts/UserAccounts.php');
-	ggreq('traits/scripts/ChangeRecords.php');
-	ggreq('traits/scripts/ImportRecords.php');
+		// Guarded so that userstatus.php, already wearing some of these, can load the belt too (J-313)
+	foreach(['DBFunctions', 'SimpleErrors', 'SimpleForms', 'SimpleImages', 'SimpleLanguages', 'SimpleLookupLists', 'SimpleORM', 'UserAccounts', 'ChangeRecords', 'ImportRecords'] as $trait) {
+		if(!trait_exists($trait, FALSE)) {
+			ggreq('traits/scripts/' . $trait . '.php');
+		}
+	}
 
 	class importer extends basicscript {
 						// Traits

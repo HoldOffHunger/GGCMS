@@ -7,6 +7,18 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 24
+
+- Readers may suggest tags, where a site's globals say `UserTagsEnabled()`
+  (off everywhere). They wait in `Suggestion`, a table every site has, and
+  nothing public reads them: a tag reaches a page only when an administrator
+  adds it, and that goes through the importer, so it is checked and saved as an
+  edit is. The site's own spelling wins, so `Anarchism`, `anarchism ` and an
+  accented twin are one tag. A reader's daily limit is counted and written
+  under a lock: thirty requests at once kept five of five (J-313).
+- The war room's page was a 500 whenever any site had a comment or suggestion
+  waiting: its template called `html_entities()`, which is no function (J-313).
+
 ## 2026, December 23
 
 - A box at sign-in, "Trust this device", keeps that browser signed in for 90

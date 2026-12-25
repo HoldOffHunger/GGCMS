@@ -97,6 +97,22 @@
 			return FALSE;
 		}
 		
+			/*
+				Readers may suggest tags for a text, from user-tags.php and a
+				link beside the text's own tags (J-313).  Nobody else sees one
+				until an administrator approves it, in userstatus.php's Review
+				Suggested Tags.  UserTagsPerDay() is how many one reader may
+				suggest in twenty-four hours.
+			*/
+		
+		public function UserTagsEnabled() {
+			return FALSE;
+		}
+		
+		public function UserTagsPerDay() {
+			return 10;
+		}
+		
 		public function NewRandomPasswordSeed() {
 			return 'aoeuia4y';
 		}

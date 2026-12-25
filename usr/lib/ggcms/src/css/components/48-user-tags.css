@@ -1,0 +1,105 @@
+/*
+	Tags readers suggest: the link beside a text's tags, the reader's own
+	page (user-tags.php) and the administrator's (userstatus.php).
+*/
+
+.tags-suggest {
+	margin: .75rem 0 0;
+	font: 400 .875rem/1.4 var(--sans);
+}
+
+.user-tags p {
+	margin: .75rem 0;
+}
+
+.user-tags-heading {
+	margin: 1.75rem 0 .6rem;
+	font: 600 1rem/1.3 var(--sans);
+	color: var(--ink);
+}
+
+.user-tags-back {
+	font: 400 .9375rem/1.4 var(--sans);
+}
+
+.user-tags-form {
+	max-width: 34rem;
+	margin-top: 1.25rem;
+}
+
+.user-tags-form input[type="text"] {
+	width: 100%;
+	min-height: 2.75rem;
+}
+
+.user-tags fieldset {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.user-tags legend {
+	padding: 0;
+	font: 400 1rem/1.4 var(--sans);
+	color: var(--ink);
+	overflow-wrap: anywhere;
+}
+
+.user-tags .btn {
+	max-width: 100%;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.user-tags-picks {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem 1.25rem;
+}
+
+.user-tags-picks label {
+	display: inline-flex;
+	align-items: center;
+	gap: .4rem;
+	min-height: 2rem;
+	font: 400 .9375rem/1.3 var(--sans);
+	color: var(--ink);
+}
+
+.user-tags-list {
+	display: grid;
+	gap: .6rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+.user-tags-list > li {
+	padding: .75rem .9rem;
+	border: 1px solid var(--rule);
+	background: var(--paper);
+	font: 400 .9375rem/1.45 var(--sans);
+	color: var(--ink);
+	overflow-wrap: anywhere;
+}
+
+.user-tags .user-tags-state {
+	display: block;
+	margin: .25rem 0 0;
+	font-size: .8125rem;
+	color: var(--muted);
+}
+
+.user-tags .user-tags-known {
+	margin: .25rem 0;
+}
+
+.user-tags .chips a[aria-current="page"] {
+	border-color: var(--accent);
+	color: var(--accent-ink);
+}
+
+.user-tags nav {
+	margin-bottom: 1rem;
+}
