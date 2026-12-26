@@ -47,6 +47,7 @@
 		public $verdicts;
 		public $limit;
 		public $apply;
+		public $keep_cache;
 		public $books;
 		public $counts;
 		public $skipped;
@@ -92,7 +93,8 @@
 			$this->importCitations();
 			$this->reportResults();
 
-			if($this->apply && ($this->counts['inserted'] || $this->counts['updated'])) {
+				// --keep-cache leaves the site's page cache and Cloudflare's alone, as import_entries.php's does
+			if($this->apply && !$this->keep_cache && ($this->counts['inserted'] || $this->counts['updated'])) {
 				$this->flushPageCache();
 			}
 
@@ -112,6 +114,7 @@
 			$this->verdicts = array_filter(array_map('trim', explode(',', $this->option(['name'=>'verdicts', 'default'=>'supports']))));
 			$this->limit = (int)$this->option(['name'=>'limit', 'default'=>'20']);
 			$this->apply = $this->flag(['name'=>'apply']);
+			$this->keep_cache = $this->flag(['name'=>'keep-cache']);
 
 			if($this->limit < 1) {
 				$this->limit = 1;

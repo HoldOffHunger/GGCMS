@@ -1094,6 +1094,7 @@ import_academic_references.php revoltlib.com --citations=batch-1.jsonl --verdict
 | `--verdicts=` | `supports` | Which verdicts to take, comma-separated; a book that disagrees is review material |
 | `--limit=` | `20` | How many citations to attempt |
 | `--apply` | off | Actually write, then flush the site's page cache and purge Cloudflare's |
+| `--keep-cache` | off | With `--apply`, leave the page cache and Cloudflare's alone |
 
 Applying flushes the whole site's page cache, as `apply_translation_review.php`
 does. On a big site that is a cold cache, so on production import on Fumiko,
