@@ -77,7 +77,7 @@
 				'entry-association', 'entry-comments', 'entry-controls', 'entry-date', 'entry-description',
 				'entry-header', 'entry-image', 'entry-likes', 'entry-link', 'entry-navigation', 'entry-quote',
 				'entry-record', 'entry-share', 'entry-sort', 'entry-tag', 'entry-textbody', 'entry-children',
-				'alternateformats', 'breadcrumbs', 'divider', 'navigation', 'entry-sections',
+				'alternateformats', 'breadcrumbs', 'divider', 'navigation', 'entry-sections', 'entry-historical-citations',
 			] as $module) {
 				require_once(GGCMS_DIR . 'modules/html/' . $module . '.php');
 			}
@@ -214,6 +214,10 @@
 			if(!$this->directory) {
 				$links->Display([]);
 			}
+
+				// What other writers said of it (J-952); nothing where the site has it off or the entry has none
+			$historical_citations = new module_entryhistoricalcitations(['that'=>$that]);
+			$historical_citations->Display([]);
 
 			$sections = new module_entrysections(['that'=>$that]);
 			$sections->DisplayBackToTop();

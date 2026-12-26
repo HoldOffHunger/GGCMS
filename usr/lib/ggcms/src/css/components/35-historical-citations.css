@@ -1,0 +1,29 @@
+/*
+	What others have said (entry-historical-citations.php): for each writer a
+	heading, a short write-up and a pull quote with its source under it.  The
+	first three show; the rest open from the Show more line.
+*/
+
+.historical-citation + .historical-citation,
+.historical-citations-more,
+.historical-citations-more > summary + .historical-citation {
+	margin-top: 1.75rem;
+}
+
+.historical-citation-heading {
+	margin: 0 0 .4rem;
+	font: 700 1.05rem/1.3 var(--sans);
+	color: var(--ink);
+}
+
+.historical-citation-writeup {
+	margin: 0 0 .75rem;
+	line-height: 1.6;
+	color: var(--ink-2);
+}
+
+.historical-citations-more > summary {
+	font: 600 .875rem/1.2 var(--sans);
+	color: var(--accent-ink);
+	cursor: pointer;
+}

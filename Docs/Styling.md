@@ -120,7 +120,7 @@ is converted.
 
 Components live in `src/css/components/`, one file per area of the page,
 numbered so their order is explicit: `01-layout`, `02-elements`, `10-site-bar`,
-`20-page-head`, `30-reading`, `32-entry-sections`, `40-entries`, `45-browse`, `47-search`, `50-keep-reading`,
+`20-page-head`, `30-reading`, `32-entry-sections`, `35-historical-citations`, `40-entries`, `45-browse`, `47-search`, `50-keep-reading`,
 `60-discussion`, `70-catalogue`, `80-home`.
 
 ## Rules

@@ -14,8 +14,12 @@ live installation rather than estimated.
   that kind says how another author discussed a work, in that author's own
   words. The importer takes a source by entry id as well as by a reference
   book's code, since the text that discusses a work is an entry in the site's
-  own library, and the Edit form shows the three fields. Nothing shows them on
-  a page yet (J-952).
+  own library, and the Edit form shows the three fields. On a page they are
+  "What others have said" (`entry-historical-citations.php`): a heading, the
+  write-up and a pull quote with its source line linked to the text, the first
+  three shown and the rest behind a Show more line. The reading page draws it
+  wherever a site has `AcademicReference` switched on; a row with no heading
+  is still a reference book's, and `entry-academic-references.php`'s (J-952).
 
 ## 2026, December 24
 
