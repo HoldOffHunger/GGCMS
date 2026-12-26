@@ -1076,6 +1076,17 @@ coded `reference` of the site's root. It makes citations, never books: the book
 entries are made first, through `modify.php`. A citation whose entry or book is
 not on the site is skipped and listed.
 
+A historical citation (J-952) is the same record with a `Heading`, a `WriteUp`
+and a `Quote`, and it names its source by entry id: `"ReferenceEntryid": 1560`
+in place of `ReferenceCode`, because the text that discusses a work is an entry
+anywhere in the site's own library. That entry must be on the site already and
+can't be the entry the citation is about. A site with no Reference branch can
+take only these.
+
+```bash
+import_academic_references.php revoltlib.com --citations=batch-1.jsonl --verdicts=mentions --limit=100
+```
+
 | Argument | Default | Does |
 |---|---|---|
 | *(first)* | asked for | The domain |

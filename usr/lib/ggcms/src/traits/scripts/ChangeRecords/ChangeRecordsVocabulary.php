@@ -81,6 +81,9 @@
 						'academicreference_Page',
 						'academicreference_Verdict',
 						'academicreference_Note',
+						'academicreference_Heading',
+						'academicreference_WriteUp',
+						'academicreference_Quote',
 					],
 				],
 				'publication'=>[

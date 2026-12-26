@@ -7,6 +7,16 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 26
+
+- `AcademicReference` holds a historical citation: a `Heading`, a `WriteUp` and
+  a `Quote` beside the old note, on `clonefrom` and every site. A citation of
+  that kind says how another author discussed a work, in that author's own
+  words. The importer takes a source by entry id as well as by a reference
+  book's code, since the text that discusses a work is an entry in the site's
+  own library, and the Edit form shows the three fields. Nothing shows them on
+  a page yet (J-952).
+
 ## 2026, December 24
 
 - A section's head shows five pictures, one large and four small, and its own

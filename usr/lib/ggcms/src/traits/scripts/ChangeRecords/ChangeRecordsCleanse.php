@@ -250,6 +250,9 @@
 					'Page',
 					'Verdict',
 					'Note',
+					'Heading',
+					'WriteUp',
+					'Quote',
 				],
 			];
 			return $this->CleanseRecordFromQuery($cleanse_record_from_query_args);

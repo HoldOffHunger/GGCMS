@@ -35,7 +35,7 @@
 		public function reference($fields = []) {
 			return $fields + [
 				'ReferenceEntryid'=>'75901', 'Headword'=>'turkey', 'VolumeNumber'=>'', 'VolumeTitle'=>'', 'ChapterNumber'=>'',
-				'ChapterTitle'=>'', 'Page'=>'343', 'Verdict'=>'supports', 'Note'=>'',
+				'ChapterTitle'=>'', 'Page'=>'343', 'Verdict'=>'supports', 'Note'=>'', 'Heading'=>'', 'WriteUp'=>'', 'Quote'=>'',
 			];
 		}
 

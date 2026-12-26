@@ -5,6 +5,8 @@
 	clireq('traits/DomainValidation.php');
 	clireq('traits/ErrorCLI.php');
 
+	clireq('classes/Entries/AcademicReferenceCitation.php');
+
 	/*
 		Imports academic references -- which published book backs which
 		entry, and where in it -- from a citations file into AcademicReference.
@@ -18,6 +20,12 @@
 		The book is named by its entry's code under the site's Reference
 		branch -- the child coded "reference" of the site's root -- and the
 		book entry must exist already: this tool makes citations, never books.
+
+		A historical citation (J-952) names its source by entry id instead,
+		"ReferenceEntryid": 1560, because the text that discusses a work is
+		an entry anywhere in the site's own library and not a book under the
+		Reference branch.  It carries a Heading, a WriteUp and a Quote, and
+		that entry must exist already as well.
 
 		Dry by default.  Each citation is one row per entry and book: a new one
 		is inserted, a changed one updated, an identical one left alone, so
@@ -77,7 +85,8 @@
 			$this->books = $this->referenceBooks();
 
 			if(!count($this->books)) {
-				return $this->cancelAction(['message'=>'This site has no Reference branch with books under it: an entry coded `reference` under the root, its books beneath.']);
+					// Not a reason to stop since J-952: a citation may name its source by entry id
+				print('This site has no Reference branch with books under it (an entry coded `reference` under the root, its books beneath), so only citations that give a ReferenceEntryid can be taken.' . PHP_EOL . PHP_EOL);
 			}
 
 			$this->importCitations();
@@ -202,18 +211,18 @@
 		public function importCitation($args) {
 			$citation = $args['citation'];
 			$entry_id = (int)($citation['Entryid'] ?? 0);
-			$code = (string)($citation['ReferenceCode'] ?? '');
+			$source = $this->sourceOf(['citation'=>$citation]);
 
-			if(!isset($this->books[$code])) {
-				return $this->skip(['citation'=>$citation, 'reason'=>'no book coded "' . $code . '" under the Reference branch']);
+			if(!$source['id']) {
+				return $this->skip(['citation'=>$citation, 'reason'=>$source['reason']]);
 			}
 
 			if(!$entry_id || !$this->entryExists(['id'=>$entry_id])) {
 				return $this->skip(['citation'=>$citation, 'reason'=>'no entry ' . $entry_id]);
 			}
 
-			$row = $this->citationRow(['citation'=>$citation, 'book'=>$this->books[$code]]);
-			$live = $this->liveCitation(['entryid'=>$entry_id, 'book'=>$this->books[$code]]);
+			$row = $this->citationRow(['citation'=>$citation, 'book'=>$source['id']]);
+			$live = $this->liveCitation(['entryid'=>$entry_id, 'book'=>$source['id']]);
 
 			if($live) {
 				$changed = FALSE;
@@ -247,35 +256,23 @@
 		}
 
 			/*
-				The row as AcademicReference holds it.  Every text is cut to
-				its column, as MySQL would refuse the insert otherwise; the
-				lengths are the table description's.
+				The entry a citation gives as its source, and the row as
+				AcademicReference holds it.  Both are AcademicReferenceCitation's
+				to decide; this only answers whether the source entry is on the site.
 			*/
 
+		public function sourceOf($args) {
+			$source_id = (int)($args['citation']['ReferenceEntryid'] ?? 0);
+
+			return (new AcademicReferenceCitation([]))->Source([
+				'citation'=>$args['citation'],
+				'books'=>$this->books,
+				'source_exists'=>$source_id ? $this->entryExists(['id'=>$source_id]) : FALSE,
+			]);
+		}
+
 		public function citationRow($args) {
-			$citation = $args['citation'];
-
-			$lengths = [
-				'Headword'=>255,
-				'VolumeNumber'=>32,
-				'VolumeTitle'=>255,
-				'ChapterNumber'=>32,
-				'ChapterTitle'=>255,
-				'Page'=>32,
-				'Note'=>512,
-			];
-
-			$row = [
-				'Entryid'=>(int)$citation['Entryid'],
-				'ReferenceEntryid'=>$args['book'],
-				'Verdict'=>$citation['Verdict'],
-			];
-
-			foreach($lengths as $field => $length) {
-				$row[$field] = mb_substr(trim((string)($citation[$field] ?? '')), 0, $length);
-			}
-
-			return $row;
+			return (new AcademicReferenceCitation([]))->Row($args);
 		}
 
 		public function entryExists($args) {
