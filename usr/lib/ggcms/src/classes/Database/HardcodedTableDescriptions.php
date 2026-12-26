@@ -180,6 +180,36 @@
 					'Extra' => '',
 				],
 				
+				'Heading' => [
+					'Type' => 'varchar(255)',
+					'TypeBase' => 'varchar',
+					'TypeAttribute' => 255,
+					'Null' => 'NO',
+					'Key' => '',
+					'Default' => '',
+					'Extra' => '',
+				],
+				
+				'WriteUp' => [
+					'Type' => 'varchar(1024)',
+					'TypeBase' => 'varchar',
+					'TypeAttribute' => 1024,
+					'Null' => 'NO',
+					'Key' => '',
+					'Default' => '',
+					'Extra' => '',
+				],
+				
+				'Quote' => [
+					'Type' => 'varchar(1024)',
+					'TypeBase' => 'varchar',
+					'TypeAttribute' => 1024,
+					'Null' => 'NO',
+					'Key' => '',
+					'Default' => '',
+					'Extra' => '',
+				],
+				
 				'OriginalCreationDate' => [
 					'Type' => 'datetime',
 					'TypeBase' => 'datetime',
