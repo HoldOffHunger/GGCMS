@@ -265,7 +265,7 @@
 				$primary_host_comment['Approved'],
 				$primary_host_comment['Rejected'],
 				$primary_host_comment['IPAddress'],
-				html_entities($primary_host_comment['Comment']),
+				ggattr($primary_host_comment['Comment']),
 				'<a href="warroom.php?action=viewComment&client=' . $primary_host . '&id=' . $primary_host_comment['id'] . '">View</a>' . ' | ' .
 				'<a href="warroom.php?action=acceptComment&client=' . $primary_host . '&id=' . $primary_host_comment['id'] . '">Accept</a>' . ' | ' .
 				'<a href="warroom.php?action=rejectComment&client=' . $primary_host . '&id=' . $primary_host_comment['id'] . '">Reject</a>',
@@ -359,9 +359,9 @@
 			
 			$suggestion = [
 				$primary_host_suggestion['id'],
-				html_entities($primary_host_suggestion['SuggestionType']),
-				html_entities($primary_host_suggestion['Suggestion']),
-				html_entities($primary_host_suggestion['Explanation']),
+				ggattr($primary_host_suggestion['SuggestionType']),
+				ggattr($primary_host_suggestion['Suggestion']),
+				ggattr($primary_host_suggestion['Explanation']),
 				$primary_host_suggestion['Approved'],
 				$primary_host_suggestion['Rejected'],
 				$primary_host_suggestion['IPAddress'],
@@ -369,6 +369,11 @@
 				'<a href="warroom.php?action=acceptSuggestion&client=' . $primary_host . '&id=' . $primary_host_suggestion['id'] . '">Accept</a>' . ' | ' .
 				'<a href="warroom.php?action=rejectSuggestion&client=' . $primary_host . '&id=' . $primary_host_suggestion['id'] . '">Reject</a>',
 			];
+			
+				// J-313: a tag is decided on its own site, where approving it adds it
+			if($primary_host_suggestion['SuggestionType'] === 'Tag') {
+				$suggestion[7] = '<a href="https://www.' . ggattr($primary_host) . '/userstatus.php?action=ReviewTagSuggestions">Decide on ' . ggattr($primary_host) . '</a>';
+			}
 			
 			$client_suggestions[] = $suggestion;
 		}

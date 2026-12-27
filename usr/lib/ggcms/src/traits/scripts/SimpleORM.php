@@ -2996,7 +2996,8 @@
 						
 						if(!count($comment_records)) {
 							$comment_definition['Approved'] = 0;
-							$comment_definition['IPAddress'] = $_SERVER['REMOTE_ADDR'];
+								// Not REMOTE_ADDR: behind nginx that is the server itself, whoever wrote it (J-1014)
+							$comment_definition['IPAddress'] = $this->authentication_object->LoginAttempt_ClientAddress();
 							
 							if(!$this->authentication_object->user_session['User.Username']) {
 									// Checked before strip_tags(), so '<b>' is refused rather than quietly emptied (J-294)

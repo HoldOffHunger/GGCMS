@@ -59,6 +59,11 @@
 				'link'=>'userstatus.php?action=ReviewAcceptedSuggestions',
 				'mouseover'=>'Review Accepted Suggestions',
 			],
+			[
+				'text'=>'Review Suggested Tags',
+				'link'=>'userstatus.php?action=ReviewTagSuggestions',
+				'mouseover'=>'Tags readers suggest: waiting, refused and added',
+			],
 		],
 		[
 			'text'=>'Site Statistics',

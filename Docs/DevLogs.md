@@ -14,14 +14,26 @@ live installation rather than estimated.
   2027 under `2026-Jan`, and left the archiver finding nothing to do on those
   days and all through April. The writer, the statistics page and the archiver
   changed together. No file already written is renamed (J-1010).
+- A comment is saved with its writer's address. It took `REMOTE_ADDR`, which
+  behind nginx is always 127.0.0.1, so the review pages said the same for every
+  comment. It now reads the address as the login limits do, from the entry
+  nginx itself adds. Comments already saved keep what they have (J-1014).
 - A signed-out visitor to any page that needs a login is sent to log in. The
   redirect returned what `header()` returns, nothing, so the handler went on
   looking for a page and stamped 404 on it: "Page not found", on every such
   page of every site, since 404s began to say 404 on 31 August (J-1011).
+- A suggestion is saved with its writer's address, read as the login limits
+  read it. It was saved with none, though the table has the column and the
+  review pages print it. Suggestions already saved stay blank (J-1015).
 - `userstatus.php` lists its pages; with no action it came out blank. Its Page
   Statistics offers every site, where the Hostname box had never been given
   the list, and reads the logs from where they are written, a line at a time
   (J-1011).
+- The request log names the visitor. It wrote `REMOTE_ADDR`, which behind
+  nginx is always 127.0.0.1, so Page Statistics counted one unique a day on
+  every site. It now takes the address the same way the human beacon does. The
+  lines already written cannot be mended: a day with only those shows a dash
+  (J-1013).
 
 ## 2026, December 26
 
@@ -56,6 +68,17 @@ live installation rather than estimated.
   pictures now come first. The site's logo used to take the first small place,
   so every section showed the logo and a fifth picture of its own never
   appeared. The logo fills the last place only when nothing else can (J-65).
+- Readers may suggest tags, where a site's globals say `UserTagsEnabled()`
+  (off everywhere). They wait in `Suggestion`, a table every site has, and
+  nothing public reads them: a tag reaches a page only when an administrator
+  adds it, and that goes through the importer, so it is checked and saved as an
+  edit is. The site's own spelling wins, so `Anarchism`, `anarchism ` and an
+  accented twin are one tag. A reader's daily limit is counted and written
+  under a lock: thirty requests at once kept five of five (J-313).
+- The war room's page was a 500 whenever any site had a comment or suggestion
+  waiting: its template called `html_entities()`, which is no function (J-313).
+- A suggested tag is saved with its reader's address, read as the login limits
+  read it, and the review page shows it to the administrator (J-1016).
 
 ## 2026, December 23
 

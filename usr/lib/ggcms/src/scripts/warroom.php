@@ -435,7 +435,7 @@
 			
 			$client_db = $this->getClientDB(['client'=>$client]);
 			
-			$suggestion_sql = 'UPDATE Suggestion SET Approved = TRUE WHERE id = ?';
+			$suggestion_sql = 'UPDATE Suggestion SET Approved = TRUE WHERE id = ? AND SuggestionType <> \'Tag\'';		# J-313: approving a tag adds it, which only the site's own userstatus.php can do
 
 			$client_db->RunQuery([
 				'sql'=>$suggestion_sql,
@@ -470,7 +470,7 @@
 			
 			$client_db = $this->getClientDB(['client'=>$client]);
 			
-			$suggestion_sql = 'UPDATE Suggestion SET Rejected = TRUE WHERE id = ?';
+			$suggestion_sql = 'UPDATE Suggestion SET Rejected = TRUE WHERE id = ? AND SuggestionType <> \'Tag\'';		# J-313: approving a tag adds it, which only the site's own userstatus.php can do
 
 			$client_db->RunQuery([
 				'sql'=>$suggestion_sql,

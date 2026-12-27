@@ -18,6 +18,20 @@
 		public $stats_retrieved;
 		public $pages;
 		public $primary_hosts;
+		public $constructor_args;
+		public $tag_suggestions = [];
+		public $tag_suggestions_total = 0;
+		public $tag_suggestions_list = 'waiting';
+		public $tag_suggestions_token = '';
+		public $tag_suggestions_messages = [];
+		public $tag_suggestions_enabled = FALSE;
+		
+			// Kept for the importer, which builds the scripts of its belt from a copy of them (J-313)
+		public function __construct($args) {
+			$this->constructor_args = $args;
+			
+			parent::__construct($args);
+		}
 		
 		public function IsSecure() {
 			return TRUE;
@@ -247,7 +261,7 @@
 			
 			$unapproved_suggestion_records = $this->db_access_object->GetRecords($suggestion_get_args);
 			
-			return $unapproved_suggestion_records;
+			return $this->WithoutTagSuggestions(['records'=>$unapproved_suggestion_records]);
 		}
 		
 		public function SaveSuggestionChanges() {
@@ -322,7 +336,7 @@
 			
 			$rejected_suggestion_records = $this->db_access_object->GetRecords($suggestion_get_args);
 			
-			return $rejected_suggestion_records;
+			return $this->WithoutTagSuggestions(['records'=>$rejected_suggestion_records]);
 		}
 	
 					// Review Accepted Suggestions
@@ -356,7 +370,142 @@
 			
 			$accepted_suggestion_records = $this->db_access_object->GetRecords($suggestion_get_args);
 			
-			return $accepted_suggestion_records;
+			return $this->WithoutTagSuggestions(['records'=>$accepted_suggestion_records]);
+		}
+		
+						// Suggested Tags (J-313)
+						// ---------------------------------------------
+						// ---------------------------------------------
+						// ---------------------------------------------
+		
+			/*
+				Tags have a page of their own: approving one adds it to its
+				text, where the lists above only mark a suggestion as seen.
+			*/
+		
+			// WithoutTagSuggestions()
+			// Tests: UserStatusTagSuggestionsTest::testTheOtherListsLeaveTagsAlone()
+			// Test file: tests/src/scripts/UserStatusTagSuggestionsTest.php
+		public function WithoutTagSuggestions($args) {
+			$records = $args['records'];
+			
+			if(!is_array($records) || !empty($records['line'])) {
+				return $records;
+			}
+			
+			return array_values(array_filter($records, fn($record) => ($record['SuggestionType'] ?? '') !== 'Tag'));
+		}
+		
+		public function TagSuggestionLists() {
+			return [
+				'waiting'=>['title'=>'Waiting', 'state'=>['Approved'=>0, 'Rejected'=>0]],
+				'refused'=>['title'=>'Refused', 'state'=>['Approved'=>0, 'Rejected'=>1]],
+				'added'=>['title'=>'Added', 'state'=>['Approved'=>1, 'Rejected'=>0]],
+			];
+		}
+		
+			// ReviewTagSuggestions()
+			// Tests: UserStatusTagSuggestionsTest::testDecisionsNeedAPostAndItsToken()
+			// Test file: tests/src/scripts/UserStatusTagSuggestionsTest.php
+		public function ReviewTagSuggestions() {
+			$this->SetOrmBasics();
+			
+			if(!class_exists('TagSuggestionApproval', FALSE)) {
+				ggreq('classes/Database/TagSuggestionApproval.php');
+			}
+			
+			$tags = new TagSuggestions(['handler'=>$this->handler]);
+			$user_id = (int)($this->handler->authentication->user_session['User.id'] ?? 0);
+			$this->tag_suggestions_enabled = $tags->Enabled();
+			
+			$list = $this->Param('list');
+			$this->tag_suggestions_list = is_string($list) && isset($this->TagSuggestionLists()[$list]) ? $list : 'waiting';
+			
+			if(($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+				$this->SaveTagDecisions([
+					'userid'=>$user_id,
+						// What this browser was given last time, which is what the form it posts was made with
+					'token'=>TagSuggestions::FormToken(['purpose'=>'review-tags', 'userid'=>$user_id, 'sessiontoken'=>$this->handler->cookie->GetCookie(['cookie'=>'AuthenticationToken'])]),
+				]);
+			}
+			
+			$this->SetTagSuggestions(['tags'=>$tags]);
+			$this->tag_suggestions_token = TagSuggestions::FormToken(['purpose'=>'review-tags', 'userid'=>$user_id, 'sessiontoken'=>$this->handler->authentication->SessionToken()]);
+			
+			return TRUE;
+		}
+		
+		public function SaveTagDecisions($args) {
+			if(!TagSuggestions::TokenMatches(['token'=>$args['token'], 'sent'=>$_POST['review_token'] ?? NULL])) {
+				http_response_code(403);
+				$this->tag_suggestions_messages[] = 'Nothing was saved: this form had expired. Choose again and save.';
+				
+				return FALSE;
+			}
+			
+			$approval = $this->TagSuggestionApproval();
+			$decided = 0;
+			
+			foreach((array)($_POST['decision'] ?? []) as $suggestion_id => $decision) {
+				if($decision === '') {		# left waiting
+					continue;
+				}
+				
+				if(!$approval->Decide(['suggestionid'=>$suggestion_id, 'decision'=>$decision])) {
+					$this->tag_suggestions_messages[] = 'Suggestion ' . (int)$suggestion_id . ': ' . $approval->reason;
+				} elseif($approval->changed) {
+					$decided++;
+				}
+			}
+			
+			array_unshift($this->tag_suggestions_messages, $decided . ' decision' . ($decided === 1 ? '' : 's') . ' saved.');
+			
+			return TRUE;
+		}
+		
+		public function TagSuggestionApproval() {
+			return new TagSuggestionApproval([
+				'handler'=>$this->handler,
+				'orm'=>$this->orm,
+				'importer'=>function() {
+					if(!class_exists('importer', FALSE)) {
+						ggreq('scripts/importer.php');
+					}
+					
+					$importer = new importer($this->constructor_args);
+					$importer->SetOrmBasics();
+					
+					return $importer;
+				},
+			]);
+		}
+		
+		public function SetTagSuggestions($args) {
+			$tags = $args['tags'];
+			$state = $this->TagSuggestionLists()[$this->tag_suggestions_list]['state'];
+			$where = 'WHERE Suggestion.SuggestionType = ? AND Suggestion.Approved = ? AND Suggestion.Rejected = ?';
+			$where_values = [TagSuggestions::TYPE, $state['Approved'], $state['Rejected']];
+			
+			$this->tag_suggestions_total = (int)$tags->Rows(['sql'=>'SELECT COUNT(*) AS Total FROM Suggestion ' . $where, 'args'=>$where_values])[0]['Total'];
+			
+			$rows = $tags->Rows([
+				'sql'=>'SELECT Suggestion.id, Suggestion.Entryid, Suggestion.Userid, Suggestion.Suggestion, Suggestion.IPAddress, Suggestion.OriginalCreationDate, User.Username, Entry.Title AS EntryTitle, Entry.Publish AS EntryPublish, '
+					. '(SELECT MIN(Assignment.id) FROM Assignment WHERE Assignment.Childid = Entry.id) AS Permalinkid '
+					. 'FROM Suggestion LEFT JOIN User ON User.id = Suggestion.Userid LEFT JOIN Entry ON Entry.id = Suggestion.Entryid '
+					. $where . ' ORDER BY Suggestion.id' . ($this->tag_suggestions_list === 'waiting' ? '' : ' DESC') . ' LIMIT ' . TagSuggestions::LISTED,
+				'args'=>$where_values,
+			]);
+			
+			if($this->tag_suggestions_list !== 'added' && count($rows)) {		# what approving it would do
+				$known = $tags->KnownTags(['all'=>TRUE]);
+				
+				foreach($rows as $index => $row) {
+					$rows[$index]['known'] = $known[TagSuggestions::Key((string)$row['Suggestion'])] ?? NULL;
+					$rows[$index]['similar'] = $rows[$index]['known'] ? [] : $tags->Similar(['tag'=>(string)$row['Suggestion']]);
+				}
+			}
+			
+			return $this->tag_suggestions = $rows;
 		}
 		
 						// Statistics
@@ -369,7 +518,10 @@
 		
 		const STATISTICS_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 		
+			// A month of a busy site is some hundreds of thousands of addresses, past PHP's usual 128 MB
+		
 		public function PageStatistics() {
+			ini_set('memory_limit', '400M');
 			$this->SetDBAdmin();
 			$this->SetPrimaryHostList();
 			$this->primary_host_options = $this->GetPrimaryHostSelectList();
@@ -493,6 +645,10 @@
 				is the line's Unix time, never its printed date: lines from
 				before J-1010 can print the wrong year.
 
+				Lines from before J-1013 hold the server's own address in the
+				visitor's place, which counts nobody: a day with only those
+				has a dash for its uniques, not a 1.
+
 				Read a line at a time: a month can be 139 MB, and file() on one
 				passes the memory limit.
 			*/
@@ -500,6 +656,8 @@
 		public function StatisticsRows($args) {
 			$hits = [];
 			$addresses = [];
+			$ipv4_inside_ipv6 = str_repeat("\0", 10) . "\xff\xff";
+			$own_addresses = [inet_pton('127.0.0.1'), inet_pton('::1')];
 			
 			foreach($args['files'] as $file) {
 				$handle = fopen($file, 'r');
@@ -523,7 +681,17 @@
 					}
 					
 					$hits[$day] = ($hits[$day] ?? 0) + 1;
-					$addresses[$day][$pieces[3]] = TRUE;
+					
+						// By its bytes, since an IPv6 address can be spelt several ways, and an IPv4 one inside it
+					$address = filter_var($pieces[3], FILTER_VALIDATE_IP) ? inet_pton($pieces[3]) : $pieces[3];
+					
+					if(strlen($address) === 16 && str_starts_with($address, $ipv4_inside_ipv6)) {
+						$address = substr($address, 12);
+					}
+					
+					if(!in_array($address, $own_addresses, TRUE)) {
+						$addresses[$day][$address] = TRUE;
+					}
 				}
 				
 				fclose($handle);
@@ -533,7 +701,7 @@
 			$rows = [];
 			
 			foreach($hits as $day => $count) {
-				$rows[] = [date('Y-M-d', strtotime($day)), $count, count($addresses[$day])];
+				$rows[] = [date('Y-M-d', strtotime($day)), $count, isset($addresses[$day]) ? count($addresses[$day]) : '-'];
 			}
 			
 			return $rows;

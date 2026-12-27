@@ -56,7 +56,10 @@
 	ggreq('traits/scripts/ChangeRecords/ChangeRecordsSave.php');
 	ggreq('traits/scripts/ChangeRecords/ChangeRecordsFormat.php');
 	ggreq('traits/scripts/ChangeRecords/ChangeRecordsRemove.php');
-	ggreq('traits/scripts/ChangeRecords/ChangeRecordsPageCache.php');
+
+	if(!trait_exists('ChangeRecordsPageCache', FALSE)) {		# approving a reader's tag plans its pages with this one, then loads the belt (J-313)
+		ggreq('traits/scripts/ChangeRecords/ChangeRecordsPageCache.php');
+	}
 
 	trait ChangeRecords {
 		use ChangeRecordsVerbs;
