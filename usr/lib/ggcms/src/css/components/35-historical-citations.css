@@ -36,3 +36,11 @@
 	width: min(100% - 2 * var(--gutter), var(--content-width));
 	margin: 1rem auto 3rem;
 }
+
+/* A Reference book's page (J-952): its card, then what it is cited for */
+.reference-book-card { display: grid; grid-template-columns: max-content 1fr; gap: 0.25em 1em; margin: 0 0 1.5em; }
+.reference-book-card dt { font-weight: bold; }
+.reference-book-card dd { margin: 0; }
+.reference-book-cited { padding-left: 1.2em; }
+.reference-book-cited li { margin-bottom: 0.4em; }
+.reference-book-place { opacity: 0.75; }
