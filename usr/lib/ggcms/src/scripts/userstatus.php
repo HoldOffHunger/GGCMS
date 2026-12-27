@@ -388,7 +388,10 @@
 			$page_statistics = [];
 			
 			foreach($hosts as $host) {
-				$rows = $this->StatisticsRows(['files'=>$this->StatisticsFiles(['host'=>$host, 'daterange'=>$this->date_range])]);
+				$rows = $this->StatisticsRows([
+					'files'=>$this->StatisticsFiles(['host'=>$host, 'daterange'=>$this->date_range]),
+					'within'=>$this->StatisticsWithin(['daterange'=>$this->date_range]),
+				]);
 				
 				if($rows) {
 					$page_statistics[$host] = array_merge([['Date', 'Hits', 'Uniques']], $rows);
@@ -410,6 +413,12 @@
 				The site's request logs for the range, oldest first.  They are
 				where UserTracking writes them, under GGCMS_LOG_DIR; this page
 				looked in the engine's own folder, which has none (J-1011).
+
+				A file's name is not proof of its year.  Until J-1010 the first
+				days of some Januaries went into the last year's January, and
+				the last days of some Decembers into the next year's December,
+				so those two are read as well, and StatisticsRows() keeps the
+				lines whose own time is in the range.
 			*/
 		
 		public function StatisticsFiles($args) {
@@ -418,11 +427,11 @@
 			
 			switch($args['daterange']) {
 				case 'lastmonth':
-					$names = [date('Y-M', $this->time->time)];
+					$names = [date('Y-M', $this->time->time), ($year - 1) . '-Jan', ($year + 1) . '-Dec'];
 					break;
 					
 				case 'lastyear':
-					$names = $this->StatisticsMonthsOfYear(['year'=>$year]);
+					$names = array_merge($this->StatisticsMonthsOfYear(['year'=>$year]), [($year - 1) . '-Jan', ($year + 1) . '-Dec']);
 					break;
 					
 				case 'alltime':
@@ -468,12 +477,24 @@
 			return $months;
 		}
 		
+			// What a day's Y-m-d begins with to be in the range: nothing for all time
+		
+		public function StatisticsWithin($args) {
+			$formats = ['lastmonth'=>'Y-m-', 'lastyear'=>'Y-'];
+			
+			return isset($formats[$args['daterange']]) ? date($formats[$args['daterange']], $this->time->time) : '';
+		}
+		
 			// StatisticsRows()
-			// Tests: UserStatusTest::testStatisticsRows()
+			// Tests: UserStatusTest::testStatisticsRows(), UserStatusTest::testDaysComeFromTheTimeAndNotThePrintedDate()
 			// Test file: tests/src/scripts/UserStatusTest.php
 			/*
-				Each day's hits and different addresses.  Read a line at a time:
-				a month can be 139 MB, and file() on one passes the memory limit.
+				Each day's hits and different addresses, oldest first.  The day
+				is the line's Unix time, never its printed date: lines from
+				before J-1010 can print the wrong year.
+
+				Read a line at a time: a month can be 139 MB, and file() on one
+				passes the memory limit.
 			*/
 		
 		public function StatisticsRows($args) {
@@ -491,21 +512,28 @@
 						// 2016-Sep-05 17:57:00 [1473123420] 68.228.147.96 / (en:English)
 					$pieces = explode(' ', $line, 5);
 					
-					if(count($pieces) < 5) {
+					if(count($pieces) < 5 || !preg_match('/^\[(\d+)\]$/', $pieces[2], $time)) {
 						continue;
 					}
 					
-					$hits[$pieces[0]] = ($hits[$pieces[0]] ?? 0) + 1;
-					$addresses[$pieces[0]][$pieces[3]] = TRUE;
+					$day = date('Y-m-d', (int)$time[1]);
+					
+					if($args['within'] !== '' && strpos($day, $args['within']) !== 0) {
+						continue;
+					}
+					
+					$hits[$day] = ($hits[$day] ?? 0) + 1;
+					$addresses[$day][$pieces[3]] = TRUE;
 				}
 				
 				fclose($handle);
 			}
 			
+			ksort($hits);
 			$rows = [];
 			
 			foreach($hits as $day => $count) {
-				$rows[] = [$day, $count, count($addresses[$day])];
+				$rows[] = [date('Y-M-d', strtotime($day)), $count, count($addresses[$day])];
 			}
 			
 			return $rows;

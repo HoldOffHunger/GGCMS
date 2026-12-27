@@ -82,8 +82,11 @@
 		public function writeLog($args) {
 			$lines = '';
 
-			foreach($args['visits'] as [$day, $address]) {
-				$lines .= $day . ' 10:00:00 [1] ' . $address . ' /view.php (en:English)' . PHP_EOL;
+				// A visit may print another date than its time's, as old lines do
+
+			foreach($args['visits'] as $visit) {
+				$time = strtotime($visit[0] . ' 10:00:00');
+				$lines .= ($visit[2] ?? date('Y-M-d', $time)) . ' 10:00:00 [' . $time . '] ' . $visit[1] . ' /view.php (en:English)' . PHP_EOL;
 			}
 
 			return file_put_contents($this->logDirectory() . $args['month'] . '.txt', $lines);
@@ -117,7 +120,7 @@
 		}
 
 		public function testStatisticsFiles() {
-			foreach(['2025-Dec', '2026-Feb', '2026-Jan', '2027-Jan'] as $month) {
+			foreach(['2025-Dec', '2026-Feb', '2026-Jan', '2027-Jan', '2028-Dec'] as $month) {
 				$this->writeLog(['month'=>$month, 'visits'=>[]]);
 			}
 
@@ -125,26 +128,47 @@
 
 			$files = fn($range) => array_map('basename', $this->page([])->StatisticsFiles(['host'=>self::HOST, 'daterange'=>$range]));
 
-			$this->assertSame(['2027-Jan.txt'], $files('lastmonth'));
-			$this->assertSame(['2027-Jan.txt'], $files('lastyear'));
-			$this->assertSame(['2025-Dec.txt', '2026-Jan.txt', '2026-Feb.txt', '2027-Jan.txt'], $files('alltime'));
+			$this->assertSame(['2027-Jan.txt', '2026-Jan.txt', '2028-Dec.txt'], $files('lastmonth'), 'and the two an ISO year could have misfiled into');
+			$this->assertSame(['2027-Jan.txt', '2026-Jan.txt', '2028-Dec.txt'], $files('lastyear'));
+			$this->assertSame(['2025-Dec.txt', '2026-Jan.txt', '2026-Feb.txt', '2027-Jan.txt', '2028-Dec.txt'], $files('alltime'));
 			$this->assertSame([], $files('nonsense'));
 			$this->assertSame([], $this->page([])->StatisticsFiles(['host'=>'other.example', 'daterange'=>'alltime']));
 		}
 
 		public function testStatisticsRows() {
 			$this->writeLog(['month'=>'2027-Jan', 'visits'=>[
-				['2027-Jan-01', '192.0.2.1'], ['2027-Jan-01', '192.0.2.1'], ['2027-Jan-01', '192.0.2.2'], ['2027-Jan-02', '192.0.2.1'],
+				['2027-01-01', '192.0.2.1'], ['2027-01-01', '192.0.2.1'], ['2027-01-01', '192.0.2.2'], ['2027-01-02', '192.0.2.1'],
 			]]);
 			file_put_contents($this->logDirectory() . '2027-Jan.txt', PHP_EOL . 'broken line' . PHP_EOL, FILE_APPEND);
 
-			$this->assertSame([['2027-Jan-01', 3, 2], ['2027-Jan-02', 1, 1]], $this->page([])->StatisticsRows(['files'=>[$this->logDirectory() . '2027-Jan.txt']]));
+			$this->assertSame([['2027-Jan-01', 3, 2], ['2027-Jan-02', 1, 1]], $this->page([])->StatisticsRows(['files'=>[$this->logDirectory() . '2027-Jan.txt'], 'within'=>'']));
+		}
+
+			/*
+				Lola's case on R-1011.1.  2026-Dec holds 29 December 2025 under
+				a 2026 date, and 2026-Jan holds 1 January 2027 the same way.
+			*/
+
+		#[\PHPUnit\Framework\Attributes\TestWith(['2026-12-27', 'lastmonth', [['2026-Dec-02', 1, 1]]])]
+		#[\PHPUnit\Framework\Attributes\TestWith(['2026-12-27', 'lastyear', [['2026-Jan-05', 1, 1], ['2026-Dec-02', 1, 1]]])]
+		#[\PHPUnit\Framework\Attributes\TestWith(['2026-12-27', 'alltime', [['2025-Dec-29', 1, 1], ['2026-Jan-05', 1, 1], ['2026-Dec-02', 1, 1], ['2027-Jan-01', 1, 1]]])]
+		#[\PHPUnit\Framework\Attributes\TestWith(['2027-01-04', 'lastmonth', [['2027-Jan-01', 1, 1]]])]
+		#[\PHPUnit\Framework\Attributes\TestWith(['2025-12-31', 'lastmonth', [['2025-Dec-29', 1, 1]]])]
+		public function testDaysComeFromTheTimeAndNotThePrintedDate($today, $range, $expected) {
+			$this->writeLog(['month'=>'2026-Dec', 'visits'=>[['2025-12-29', '192.0.2.1', '2026-Dec-29'], ['2026-12-02', '192.0.2.1']]]);
+			$this->writeLog(['month'=>'2026-Jan', 'visits'=>[['2026-01-05', '192.0.2.1'], ['2027-01-01', '192.0.2.1', '2026-Jan-01']]]);
+
+			$page = $this->page(['params'=>['view-statistics'=>'View Statistics', 'hostname'=>self::HOST, 'daterange'=>$range]]);
+			$page->time->time = strtotime($today . ' 12:00:00');
+			$page->PageStatistics();
+
+			$this->assertSame($expected, array_slice($page->page_statistics, 1));
 		}
 
 		#[\PHPUnit\Framework\Attributes\TestWith([self::HOST])]
 		#[\PHPUnit\Framework\Attributes\TestWith(['allhosts'])]
 		public function testAskingForStatisticsShowsThem($host) {
-			$this->writeLog(['month'=>'2027-Jan', 'visits'=>[['2027-Jan-01', '192.0.2.1'], ['2027-Jan-01', '192.0.2.2']]]);
+			$this->writeLog(['month'=>'2027-Jan', 'visits'=>[['2027-01-01', '192.0.2.1'], ['2027-01-01', '192.0.2.2']]]);
 
 			$page = $this->page(['params'=>['view-statistics'=>'View Statistics', 'hostname'=>$host, 'daterange'=>'lastmonth']]);
 			$page->PageStatistics();
@@ -154,7 +178,7 @@
 		}
 
 		public function testASiteThatIsNotOnTheListReadsNothingAndSaysSo() {
-			$this->writeLog(['month'=>'2027-Jan', 'visits'=>[['2027-Jan-01', '192.0.2.1']]]);
+			$this->writeLog(['month'=>'2027-Jan', 'visits'=>[['2027-01-01', '192.0.2.1']]]);
 
 			$page = $this->page(['params'=>['view-statistics'=>'View Statistics', 'hostname'=>'other.example/../' . self::HOST, 'daterange'=>'alltime']]);
 			$page->PageStatistics();
