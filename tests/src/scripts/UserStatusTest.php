@@ -153,6 +153,18 @@
 			$this->assertSame([['2027-Jan-01', 2, '-'], ['2027-Jan-02', 3, 2]], $this->page([])->StatisticsRows(['files'=>[$this->logDirectory() . '2027-Jan.txt'], 'within'=>'']));
 		}
 
+			// Lola's case on R-1013.1: one address spelt two ways was two visitors
+
+		public function testOneAddressSpeltTwoWaysIsOneVisitor() {
+			$this->writeLog(['month'=>'2027-Jan', 'visits'=>[
+				['2027-01-02', '192.0.2.9'], ['2027-01-02', '::ffff:192.0.2.9'],
+				['2027-01-02', '2001:db8::4'], ['2027-01-02', '2001:0db8:0:0:0:0:0:4'], ['2027-01-02', '2001:DB8::4'],
+				['2027-01-02', '0:0:0:0:0:0:0:1'], ['2027-01-02', '::ffff:127.0.0.1'],
+			]]);
+
+			$this->assertSame([['2027-Jan-02', 7, 2]], $this->page([])->StatisticsRows(['files'=>[$this->logDirectory() . '2027-Jan.txt'], 'within'=>'']));
+		}
+
 			/*
 				Lola's case on R-1011.1.  2026-Dec holds 29 December 2025 under
 				a 2026 date, and 2026-Jan holds 1 January 2027 the same way.

@@ -507,6 +507,8 @@
 		public function StatisticsRows($args) {
 			$hits = [];
 			$addresses = [];
+			$ipv4_inside_ipv6 = str_repeat("\0", 10) . "\xff\xff";
+			$own_addresses = [inet_pton('127.0.0.1'), inet_pton('::1')];
 			
 			foreach($args['files'] as $file) {
 				$handle = fopen($file, 'r');
@@ -531,8 +533,15 @@
 					
 					$hits[$day] = ($hits[$day] ?? 0) + 1;
 					
-					if($pieces[3] !== '127.0.0.1' && $pieces[3] !== '::1') {
-						$addresses[$day][$pieces[3]] = TRUE;
+						// By its bytes, since an IPv6 address can be spelt several ways, and an IPv4 one inside it
+					$address = filter_var($pieces[3], FILTER_VALIDATE_IP) ? inet_pton($pieces[3]) : $pieces[3];
+					
+					if(strlen($address) === 16 && str_starts_with($address, $ipv4_inside_ipv6)) {
+						$address = substr($address, 12);
+					}
+					
+					if(!in_array($address, $own_addresses, TRUE)) {
+						$addresses[$day][$address] = TRUE;
 					}
 				}
 				
