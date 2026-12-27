@@ -260,24 +260,30 @@
 				clamping. From the 1st it cannot.
 			*/
 
-			// The one clock the month logic reads, so a test can set it
+			/*
+				The one clock the month logic reads, so a test can set it.
+				selectEligible() reads it once and hands it on: read again as
+				the year turns, December and the new year make a December that
+				is a year away, and every month kept on disk would be archived.
+			*/
 
 		public function now() {
 			return time();
 		}
 
-		public function firstOfCurrentMonth() {
-			return mktime(0, 0, 0, (int)date('n', $this->now()), 1, (int)date('Y', $this->now()));
+		public function firstOfCurrentMonth($args) {
+			return mktime(0, 0, 0, (int)date('n', $args['now']), 1, (int)date('Y', $args['now']));
 		}
 
-		public function currentMonth() {
-			return date('Y-M', $this->now());
+		public function currentMonth($args) {
+			return date('Y-M', $args['now']);
 		}
 
 		public function selectEligible($args) {
 			$months = $args['months'];
 
-			$current = $this->currentMonth();
+			$now = $this->now();
+			$current = $this->currentMonth(['now'=>$now]);
 			$current_key = $this->monthKey(['month'=>$current]);
 
 			$completed = [];
@@ -314,7 +320,7 @@
 			}
 
 			$cutoff = $this->monthKey([
-				'month'=>date('Y-M', strtotime('-' . $keep . ' months', $this->firstOfCurrentMonth())),
+				'month'=>date('Y-M', strtotime('-' . $keep . ' months', $this->firstOfCurrentMonth(['now'=>$now]))),
 			]);
 
 			$eligible = [];
@@ -361,7 +367,7 @@
 
 			print('Statistics on disk: ' . count($months) . ' months, ');
 			print($this->formatBytes(['number'=>$total]) . PHP_EOL);
-			print('Current month:      ' . $this->currentMonth() . ' (never touched)' . PHP_EOL);
+			print('Current month:      ' . $this->currentMonth(['now'=>$this->now()]) . ' (never touched)' . PHP_EOL);
 			print('Keeping:            ' . $this->arguments['keep'] . ' completed months on disk' . PHP_EOL);
 			print('To archive:         ' . count($eligible) . ' months, ');
 			print($this->formatBytes(['number'=>$eligible_bytes]) . PHP_EOL . PHP_EOL);

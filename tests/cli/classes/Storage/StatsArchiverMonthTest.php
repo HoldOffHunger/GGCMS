@@ -15,6 +15,16 @@
 		}
 	}
 
+		// The year turns after the clock has been read some number of times
+
+	class StatsArchiverAtMidnight extends StatsArchiver {
+		public $reads_before_midnight;
+
+		public function now() {
+			return mktime(0, 0, 0, 1, 1, 2027) - ($this->reads_before_midnight-- > 0 ? 1 : 0);
+		}
+	}
+
 	class StatsArchiverMonthTest extends GGCMSTestCase {
 		public function eligible($args) {
 			$archiver = new StatsArchiverOnADay(['argv'=>['archive_stats.php', '--keep=' . $args['keep']]]);
@@ -51,5 +61,30 @@
 					'months'=>['2026-Nov', '2026-Dec', '2027-Jan', '2027-Feb', '2027-Mar', '2027-Apr'],
 				]), $day . ' April');
 			}
+		}
+
+			// GPT's case on R-1010.1: October and November are kept on either side of midnight
+
+		public function testTheYearTurningMidwayKeepsTheMonthsThatAreKept() {
+			for($reads = 0; $reads <= 4; $reads++) {
+				$archiver = new StatsArchiverAtMidnight(['argv'=>['archive_stats.php', '--keep=3']]);
+				$archiver->setArguments();
+				$archiver->reads_before_midnight = $reads;
+
+				$months = array_fill_keys(['2026-Aug', '2026-Oct', '2026-Nov', '2026-Dec'], ['bytes'=>1]);
+
+				$this->assertSame(['2026-Aug'], array_keys($archiver->selectEligible(['months'=>$months])), $reads . ' reads before midnight');
+			}
+		}
+
+		public function testTheReportNamesTheCalendarsMonth() {
+			$archiver = new StatsArchiverOnADay(['argv'=>['archive_stats.php']]);
+			$archiver->setArguments();
+			$archiver->today = mktime(12, 0, 0, 1, 2, 2027);
+
+			ob_start();
+			$archiver->reportMonths(['months'=>[], 'eligible'=>[]]);
+
+			$this->assertStringContainsString('2027-Jan (never touched)', ob_get_clean());
 		}
 	}
