@@ -81,6 +81,10 @@
 			print('<br>Quote : ');
 			$this->DisplayTextArea(['field'=>'Quote', 'rows'=>3, 'maxlength'=>1024, 'record'=>$record, 'mode'=>$mode]);
 
+				// 1 shows first on the entry's page, 2 next; 0 is no priority, shown after those that have one
+			print('<br>Priority : ');
+			$this->DisplayText(['field'=>'Priority', 'size'=>4, 'maxlength'=>6, 'record'=>$record, 'mode'=>$mode]);
+
 			return TRUE;
 		}
 

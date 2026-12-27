@@ -208,7 +208,7 @@
 		public function FormatSavedRecordFromQuery_AcademicReference() {
 			$format_args = [
 				'recordtype'=>'academicreference',
-				'recordfields'=>['ReferenceEntryid', 'Headword', 'VolumeNumber', 'VolumeTitle', 'ChapterNumber', 'ChapterTitle', 'Page', 'Verdict', 'Note', 'Heading', 'WriteUp', 'Quote'],
+				'recordfields'=>['ReferenceEntryid', 'Headword', 'VolumeNumber', 'VolumeTitle', 'ChapterNumber', 'ChapterTitle', 'Page', 'Verdict', 'Note', 'Heading', 'WriteUp', 'Quote', 'Priority'],
 			];
 			
 			return $this->FormatSavedRecordFromQuery_Base($format_args);

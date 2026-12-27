@@ -5,8 +5,13 @@
 			heading with the point, a short write-up of how that author
 			discussed the work or the person, the author's own words as a
 			quote, and under it who said it and where, linked to the text it
-			comes from.  The first three show; the rest open from a Show more
-			line, which works without JavaScript.
+			comes from.
+
+			An entry may have any number.  Its own page shows the first
+			eight, and where there are more a line under them links to
+			citations.php, the page that lists them all.  First means by
+			Priority: 1 before 2, and every row with a priority before those
+			with none (0), which keep the order they were saved in.
 
 			A historical citation (J-952) is an AcademicReference row with a
 			Heading, a WriteUp and a Quote, its ReferenceEntryid the text in
@@ -22,7 +27,7 @@
 
 	class module_entryhistoricalcitations extends module_spacing {
 		public $that;
-		public $first = 3;
+		public $first = 8;
 
 		public function __construct($args) {
 			$this->that = $args['that'];
@@ -35,9 +40,8 @@
 				return TRUE;
 			}
 
-			$sources = $this->Sources(['citations'=>$citations]);
 			$shown = array_slice($citations, 0, $this->first);
-			$more = array_slice($citations, $this->first);
+			$sources = $this->Sources(['citations'=>$shown]);
 
 			print('<section class="block historical-citations" id="citations">');
 			print('<h2 class="block-title">' . htmlspecialchars($args['header'] ?? 'What others have said', ENT_QUOTES, 'UTF-8') . '</h2>');
@@ -46,20 +50,42 @@
 				print($this->Citation(['citation'=>$citation, 'source'=>$sources[(int)$citation['ReferenceEntryid']] ?? NULL]));
 			}
 
-			if(count($more)) {
-				print('<details class="historical-citations-more">');
-				print('<summary>Show ' . count($more) . ' more</summary>');
-
-				foreach($more as $citation) {
-					print($this->Citation(['citation'=>$citation, 'source'=>$sources[(int)$citation['ReferenceEntryid']] ?? NULL]));
-				}
-
-				print('</details>');
+				// Only where there are more than the page shows: citations.php answers for any entry, and is linked from none that it would only repeat
+			if(count($citations) > count($shown)) {
+				print('<p class="historical-citations-all"><a href="citations.php">See all ' . count($citations) . '</a></p>');
 			}
 
 			print('</section>');
 
 			return TRUE;
+		}
+
+			// Every citation the entry has, for citations.php.  FALSE where there is none, which that script answers with a 404.
+
+		public function DisplayAll($args) {
+			$citations = $this->Citations();
+
+			if(!count($citations)) {
+				return FALSE;
+			}
+
+			$sources = $this->Sources(['citations'=>$citations]);
+
+			print('<section class="block historical-citations" id="citations">');
+
+			foreach($citations as $citation) {
+				print($this->Citation(['citation'=>$citation, 'source'=>$sources[(int)$citation['ReferenceEntryid']] ?? NULL]));
+			}
+
+			print('</section>');
+
+			return TRUE;
+		}
+
+			// Whether the entry has more than its own page shows, so that citations.php has something of its own to say.
+
+		public function HasMoreThanShown() {
+			return count($this->Citations()) > $this->first;
 		}
 
 			// The entry's rows that are historical citations and may be shown to a reader.
@@ -83,7 +109,28 @@
 				$citations[] = $citation;
 			}
 
-			return $citations;
+			return $this->Ordered(['citations'=>$citations]);
+		}
+
+			/*
+				By priority: 1 first, then 2, and those with none (0) after
+				every one that has it.  Rows that tie keep the order they
+				came in, which is the order they were saved.
+			*/
+
+		public function Ordered($args) {
+			$keyed = [];
+
+			foreach(array_values($args['citations']) as $position => $citation) {
+				$priority = max(0, (int)($citation['Priority'] ?? 0));
+				$keyed[] = ['rank'=>$priority ? $priority : PHP_INT_MAX, 'position'=>$position, 'citation'=>$citation];
+			}
+
+			usort($keyed, function($one, $other) {
+				return [$one['rank'], $one['position']] <=> [$other['rank'], $other['position']];
+			});
+
+			return array_column($keyed, 'citation');
 		}
 
 			// The texts the citations are drawn from, by id, each with its permalink's assignment.  One that is not published has no page to link to.

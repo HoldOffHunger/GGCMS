@@ -210,6 +210,16 @@
 					'Extra' => '',
 				],
 				
+				'Priority' => [
+					'Type' => 'int',
+					'TypeBase' => 'int',
+					'TypeAttribute' => '',
+					'Null' => 'NO',
+					'Key' => '',
+					'Default' => 0,
+					'Extra' => '',
+				],
+				
 				'OriginalCreationDate' => [
 					'Type' => 'datetime',
 					'TypeBase' => 'datetime',

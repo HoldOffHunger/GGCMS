@@ -11,7 +11,7 @@
 
 		public function subject($entry, $enabled = TRUE) {
 			$module = $this->newWithoutConstructor(['class'=>'module_entryhistoricalcitations']);
-			$module->first = 3;
+			$module->first = 8;
 			$module->that = (object)[
 				'entry'=>$entry,
 				'handler'=>(object)[
@@ -85,29 +85,70 @@
 			$this->assertSame([], $this->subject([])->Citations());
 		}
 
-		public function testTheFirstThreeShowAndTheRestOpenFromShowMore() {
+		public function many($count) {
 			$entry = ['academicreference'=>[]];
 
-			foreach(['One', 'Two', 'Three', 'Four', 'Five'] as $heading) {
-				$entry['academicreference'][] = $this->citation(['Heading'=>$heading]);
+			for($number = 1; $number <= $count; $number++) {
+				$entry['academicreference'][] = $this->citation(['Heading'=>'Voice ' . $number]);
 			}
 
+			return $entry;
+		}
+
+		public function testTheFirstEightShowAndALinkLeadsToTheRest() {
 			ob_start();
-			$this->subject($entry)->Display([]);
+			$this->subject($this->many(11))->Display([]);
 			$html = ob_get_clean();
 
 			$this->assertStringContainsString('<h2 class="block-title">What others have said</h2>', $html);
-			$this->assertSame(5, substr_count($html, '<article class="historical-citation">'));
-			$this->assertStringContainsString('<summary>Show 2 more</summary>', $html);
-			$this->assertLessThan(strpos($html, '<details'), strpos($html, '>Three<'));
-			$this->assertGreaterThan(strpos($html, '<details'), strpos($html, '>Four<'));
+			$this->assertSame(8, substr_count($html, '<article class="historical-citation">'));
+			$this->assertStringContainsString('>Voice 8<', $html);
+			$this->assertStringNotContainsString('>Voice 9<', $html);
+				// A real link, to the script that runs at the entry's own address
+			$this->assertStringContainsString('<p class="historical-citations-all"><a href="citations.php">See all 11</a></p>', $html);
+			$this->assertStringNotContainsString('<details', $html);
+		}
 
+		public function testEightOrFewerShowWholeWithNoLink() {
 			ob_start();
-			$this->subject(['academicreference'=>array_slice($entry['academicreference'], 0, 3)])->Display([]);
-			$this->assertStringNotContainsString('<details', ob_get_clean());
+			$this->subject($this->many(8))->Display([]);
+			$html = ob_get_clean();
+
+			$this->assertSame(8, substr_count($html, '<article class="historical-citation">'));
+			$this->assertStringNotContainsString('citations.php', $html);
+			$this->assertFalse($this->subject($this->many(8))->HasMoreThanShown());
+			$this->assertTrue($this->subject($this->many(9))->HasMoreThanShown());
 
 			ob_start();
 			$this->subject([])->Display([]);
+			$this->assertSame('', ob_get_clean());
+		}
+
+		public function testPriorityOneIsFirstAndThoseWithNoneComeAfterInSavedOrder() {
+			$entry = ['academicreference'=>[
+				$this->citation(['Heading'=>'Saved first']),
+				$this->citation(['Heading'=>'Third', 'Priority'=>'3']),
+				$this->citation(['Heading'=>'Saved third', 'Priority'=>'0']),
+				$this->citation(['Heading'=>'Top', 'Priority'=>'1']),
+				$this->citation(['Heading'=>'Also third', 'Priority'=>'3']),
+			]];
+
+			$this->assertSame(
+				['Top', 'Third', 'Also third', 'Saved first', 'Saved third'],
+				array_column($this->subject($entry)->Citations(), 'Heading')
+			);
+		}
+
+		public function testTheWholeListIsEveryCitationAndNothingIsFalse() {
+			ob_start();
+			$this->assertTrue($this->subject($this->many(11))->DisplayAll([]));
+			$html = ob_get_clean();
+
+			$this->assertSame(11, substr_count($html, '<article class="historical-citation">'));
+			$this->assertStringNotContainsString('citations.php', $html);
+
+			ob_start();
+			$this->assertFalse($this->subject([])->DisplayAll([]));
 			$this->assertSame('', ob_get_clean());
 		}
 	}

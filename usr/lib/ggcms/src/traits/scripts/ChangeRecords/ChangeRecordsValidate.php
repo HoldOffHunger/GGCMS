@@ -587,6 +587,11 @@
 					$validation_results = FALSE;
 				}
 				
+				if(isset($reference['Priority']) && !preg_match('/^\d{1,6}$/', trim((string)$reference['Priority']))) {
+					$this->errors[] = ['An academic reference\'s priority must be a whole number: 1 shows first, 0 is none.'];
+					$validation_results = FALSE;
+				}
+				
 				if(!in_array($reference['Verdict'], $verdicts, TRUE)) {
 					$this->errors[] = ['An academic reference\'s verdict must be one of: ' . implode(', ', $verdicts) . '.'];
 					$validation_results = FALSE;

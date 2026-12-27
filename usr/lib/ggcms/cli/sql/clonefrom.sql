@@ -37,6 +37,7 @@ CREATE TABLE `AcademicReference` (
   `Heading` varchar(255) NOT NULL DEFAULT '',
   `WriteUp` varchar(1024) NOT NULL DEFAULT '',
   `Quote` varchar(1024) NOT NULL DEFAULT '',
+  `Priority` int NOT NULL DEFAULT '0',
   `OriginalCreationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `LastModificationDate` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   PRIMARY KEY (`id`),

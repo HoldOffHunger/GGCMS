@@ -1083,6 +1083,10 @@ anywhere in the site's own library. That entry must be on the site already and
 can't be the entry the citation is about. A site with no Reference branch can
 take only these.
 
+It may also give a `Priority`: 1 shows first on the entry's page, 2 next, and
+0 or none given is no priority, shown after those that have one. The page
+shows eight and `citations.php` the rest, so the priorities choose the eight.
+
 ```bash
 import_academic_references.php revoltlib.com --citations=batch-1.jsonl --verdicts=mentions --limit=100
 ```

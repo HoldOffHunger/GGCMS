@@ -16,10 +16,23 @@ live installation rather than estimated.
   book's code, since the text that discusses a work is an entry in the site's
   own library, and the Edit form shows the three fields. On a page they are
   "What others have said" (`entry-historical-citations.php`): a heading, the
-  write-up and a pull quote with its source line linked to the text, the first
-  three shown and the rest behind a Show more line. The reading page draws it
-  wherever a site has `AcademicReference` switched on; a row with no heading
-  is still a reference book's, and `entry-academic-references.php`'s (J-952).
+  write-up and a pull quote with its source line linked to the text. The
+  reading page draws it wherever a site has `AcademicReference` switched on; a
+  row with no heading is still a reference book's, and
+  `entry-academic-references.php`'s (J-952).
+
+- An entry may have any number of historical citations, and its page shows
+  eight. Where there are more, a line under them links to `citations.php`, a
+  new script that lists them all: one sheet, the same citation markup, a
+  heading that links back. Like every script it runs at any entry's address,
+  so no site needs anything for it. An entry with none is a 404; one with
+  eight or fewer is answered but linked from nowhere and marked
+  `noindex, follow`, since its own page already says all of it. Which eight is
+  a new field, `AcademicReference.Priority`: 1 shows first, then 2, and rows
+  with 0 follow in the order they were saved. It is on `clonefrom` and every
+  site, the importer carries it, and the Edit form has a box for it. The page
+  used to fold everything past three behind a Show more line, which put all
+  21 of *God and the State*'s into its reading page; the fold is gone (J-952).
 
 ## 2026, December 24
 

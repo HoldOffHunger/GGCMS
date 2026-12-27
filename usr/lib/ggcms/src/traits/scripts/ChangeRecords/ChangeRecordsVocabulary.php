@@ -84,6 +84,7 @@
 						'academicreference_Heading',
 						'academicreference_WriteUp',
 						'academicreference_Quote',
+						'academicreference_Priority',
 					],
 				],
 				'publication'=>[

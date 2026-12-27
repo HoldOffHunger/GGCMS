@@ -83,6 +83,9 @@
 				$row[$field] = mb_substr(trim((string)($citation[$field] ?? '')), 0, $length);
 			}
 
+				// 1 shows first on the entry's page, 2 next; 0, or none given, is no priority
+			$row['Priority'] = max(0, (int)($citation['Priority'] ?? 0));
+
 			return $row;
 		}
 	}

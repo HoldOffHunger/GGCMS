@@ -35,7 +35,7 @@
 		public function reference($fields = []) {
 			return $fields + [
 				'ReferenceEntryid'=>'75901', 'Headword'=>'turkey', 'VolumeNumber'=>'', 'VolumeTitle'=>'', 'ChapterNumber'=>'',
-				'ChapterTitle'=>'', 'Page'=>'343', 'Verdict'=>'supports', 'Note'=>'', 'Heading'=>'', 'WriteUp'=>'', 'Quote'=>'',
+				'ChapterTitle'=>'', 'Page'=>'343', 'Verdict'=>'supports', 'Note'=>'', 'Heading'=>'', 'WriteUp'=>'', 'Quote'=>'', 'Priority'=>'0',
 			];
 		}
 
@@ -76,7 +76,7 @@
 				// The blank row every form posts: no book, its verdict already chosen
 			$this->assertTrue($this->subject([$this->reference(['ReferenceEntryid'=>''])])->ValidateRecordForSaving_AcademicReference());
 
-			foreach([['ReferenceEntryid'=>'oxford'], ['ReferenceEntryid'=>'-4'], ['Verdict'=>'agrees'], ['Verdict'=>''], ['Page'=>str_repeat('9', 33)]] as $bad) {
+			foreach([['ReferenceEntryid'=>'oxford'], ['ReferenceEntryid'=>'-4'], ['Verdict'=>'agrees'], ['Verdict'=>''], ['Page'=>str_repeat('9', 33)], ['Priority'=>'first'], ['Priority'=>'-1'], ['Priority'=>'']] as $bad) {
 				$modify = $this->subject([$this->reference($bad)]);
 
 				$this->assertFalse($modify->ValidateRecordForSaving_AcademicReference(), json_encode($bad));
@@ -121,6 +121,22 @@
 			$this->assertSame('supports', $modify->academicreference[0]['Verdict']);
 			$this->assertSame('', $modify->academicreference[1]['ReferenceEntryid']);
 			$this->assertSame('', $modify->academicreference[1]['Verdict']);
+		}
+
+			// An empty priority on a real row is none; on the blank row it stays empty, so the row still passes as blank
+
+		public function testPrepareRecordForSaving_AcademicReference_Priority() {
+			$modify = $this->subject([
+				$this->reference(['Priority'=>' ']),
+				$this->reference(['Priority'=>' 2 ']),
+				$this->reference(['ReferenceEntryid'=>'', 'Priority'=>'']),
+			]);
+
+			$this->assertTrue($modify->PrepareRecordForSaving_AcademicReference());
+			$this->assertSame('0', $modify->academicreference[0]['Priority']);
+			$this->assertSame('2', $modify->academicreference[1]['Priority']);
+			$this->assertSame('', $modify->academicreference[2]['Priority']);
+			$this->assertTrue($modify->ValidateRecordForSaving_AcademicReference());
 		}
 	}
 

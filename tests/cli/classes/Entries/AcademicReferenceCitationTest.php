@@ -45,6 +45,19 @@
 			$this->assertSame(1024, mb_strlen($row['WriteUp']));
 			$this->assertSame('In this work he represents belief in God.', $row['Quote']);
 			$this->assertSame('', $row['Note']);
+					// None given is no priority
+			$this->assertSame(0, $row['Priority']);
+		}
+
+		public function testTheRowCarriesAPriorityAndNeverANegativeOne() {
+			$this->requireCLI(['file'=>'classes/Entries/AcademicReferenceCitation.php']);
+
+			$citation = ['Entryid'=>657, 'Verdict'=>'mentions', 'Heading'=>'h', 'Quote'=>'q'];
+			$importer = new AcademicReferenceCitation([]);
+
+			$this->assertSame(2, $importer->Row(['book'=>1560, 'citation'=>$citation + ['Priority'=>'2']])['Priority']);
+			$this->assertSame(0, $importer->Row(['book'=>1560, 'citation'=>$citation + ['Priority'=>-5]])['Priority']);
+			$this->assertSame(0, $importer->Row(['book'=>1560, 'citation'=>$citation + ['Priority'=>'first']])['Priority']);
 		}
 	}
 

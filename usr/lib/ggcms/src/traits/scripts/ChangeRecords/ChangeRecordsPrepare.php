@@ -559,6 +559,9 @@
 				
 				if(!strlen($reference['ReferenceEntryid'])) {
 					$reference['Verdict'] = '';
+				} elseif(isset($reference['Priority']) && !strlen($reference['Priority'])) {
+						// a priority left empty is no priority; MySQL would refuse an empty string for the number
+					$reference['Priority'] = '0';
 				}
 				
 				$references[] = $reference;
