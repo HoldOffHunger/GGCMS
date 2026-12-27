@@ -357,7 +357,7 @@
 						$statistics_location = GGCMS_DIR . 'stats/';
 						switch($this->date_range) {
 							case 'lastmonth':
-								$time_formatted = date('o-M', $this->time->time);
+								$time_formatted = date('Y-M', $this->time->time);
 								
 								foreach($this->primary_hosts as $primary_host) {
 									$folder_location = $statistics_location . $primary_host;
@@ -370,7 +370,7 @@
 								break;
 								
 							case 'lastyear':
-								$time_formatted = date('o', $this->time->time);
+								$time_formatted = date('Y', $this->time->time);
 								
 								foreach($this->primary_hosts as $primary_host) {
 									$statistics_logs[$primary_host] = [];
@@ -420,14 +420,14 @@
 						
 						switch($this->date_range) {
 							case 'lastmonth':
-								$time_formatted = date('o-M', $this->time->time);
+								$time_formatted = date('Y-M', $this->time->time);
 								$file_location = $statistics_location . $time_formatted . '.txt';
 								$statistics_logs = file($file_location);
 								
 								break;
 								
 							case 'lastyear':
-								$time_formatted = date('o', $this->time->time);
+								$time_formatted = date('Y', $this->time->time);
 								
 								foreach(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as $month) {
 									$file_location = $statistics_location . $time_formatted . '-' . $month . '.txt';

@@ -29,10 +29,10 @@
 		**It never touches the current month.**  That file is open and being
 		appended to by every request; archiving it would tar a snapshot of
 		something still being written and then delete the live file out from
-		under Apache.  The current month is computed with date('o-M'), the same
+		under Apache.  The current month is computed with date('Y-M'), the same
 		expression UserTracking uses to name it, rather than something merely
-		equivalent -- note the 'o', which is the ISO week-numbering year and
-		differs from 'Y' for a few days each January.
+		equivalent.  Never 'o' for the year: that is the ISO week's, and it
+		calls 1 to 3 January 2027 2026.
 
 		**It keeps recent months on disk.**  Statistics are read by looking at
 		them, and a month that has to be untarred first will not be looked at.
@@ -249,9 +249,8 @@
 
 			/*
 				The current month is named exactly as UserTracking names it.
-				'o' is the ISO week-numbering year and is not 'Y': for the first
-				days of some Januaries they differ, and a tool that assumed 'Y'
-				would archive a file that was still being written.
+				Change one and change the other, or this archives a file that
+				is still being written.
 			*/
 
 			/*
@@ -261,12 +260,18 @@
 				clamping. From the 1st it cannot.
 			*/
 
+			// The one clock the month logic reads, so a test can set it
+
+		public function now() {
+			return time();
+		}
+
 		public function firstOfCurrentMonth() {
-			return mktime(0, 0, 0, (int)date('n'), 1, (int)date('Y'));
+			return mktime(0, 0, 0, (int)date('n', $this->now()), 1, (int)date('Y', $this->now()));
 		}
 
 		public function currentMonth() {
-			return date('o-M');
+			return date('Y-M', $this->now());
 		}
 
 		public function selectEligible($args) {
@@ -309,7 +314,7 @@
 			}
 
 			$cutoff = $this->monthKey([
-				'month'=>date('o-M', strtotime('-' . $keep . ' months', $this->firstOfCurrentMonth())),
+				'month'=>date('Y-M', strtotime('-' . $keep . ' months', $this->firstOfCurrentMonth())),
 			]);
 
 			$eligible = [];

@@ -7,6 +7,14 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 27
+
+- The visitor statistics are named and stamped by the calendar's year. They
+  used PHP's `o`, the ISO week's year, which would have filed 1 to 3 January
+  2027 under `2026-Jan`, and left the archiver finding nothing to do on those
+  days and all through April. The writer, the statistics page and the archiver
+  changed together. No file already written is renamed (J-1010).
+
 ## 2026, December 24
 
 - A section's head shows five pictures, one large and four small, and its own

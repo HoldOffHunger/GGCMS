@@ -36,10 +36,10 @@
 		they started in, so a visit is never cut in half at the boundary.
 
 		Every _humans.txt file in the stats directory is read and filtered by
-		timestamp rather than chosen by filename.  Files are named with
-		date('o-M'), whose ISO year is the previous year for the first days of
-		some Januaries, so a filename is not a reliable date -- and the archiver
-		keeps only a few months on disk, so reading them all costs nothing.
+		timestamp rather than chosen by filename.  Until J-1010 files were
+		named by the ISO week's year, so 2026-Dec can hold the last days of
+		December 2025 -- and the archiver keeps only a few months on disk, so
+		reading them all costs nothing.
 	*/
 
 	class HumanAnalytics {
