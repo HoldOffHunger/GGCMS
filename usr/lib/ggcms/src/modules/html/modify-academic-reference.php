@@ -149,19 +149,7 @@
 				return TRUE;
 			}
 
-			$options = [[
-				'optionvalue'=>'',
-				'optiontitle'=>'(none)',
-				'optionmouseover'=>'No book',
-			]];
-
-			foreach($books as $book) {
-				$options[] = [
-					'optionvalue'=>$book['id'],
-					'optiontitle'=>mb_strlen($book['Title']) > 50 ? mb_substr($book['Title'], 0, 50) . '...' : $book['Title'],
-					'optionmouseover'=>'[' . $book['id'] . '] ' . $book['Title'],
-				];
-			}
+			$options = $this->BookOptions(['books'=>$books, 'chosen'=>$chosen]);
 
 			$this->form->DisplayFormField([
 				'type'=>'select',
@@ -171,6 +159,49 @@
 			]);
 
 			return TRUE;
+		}
+
+			/*
+				The choices for a row's book: none, then the Reference branch's
+				books.  A historical citation's source is more often a text in
+				the site's own library than a book of that branch, and a select
+				that left it out would post the row back with no source: the
+				save then took the row for a blank one and emptied its verdict,
+				so every citation of an entry lost its source at the entry's
+				next save, the form's or modify_entry.php's (27 December 2026).
+				A source that is not one of the books is therefore offered too,
+				by its entry id, and stays chosen.
+			*/
+
+		public function BookOptions($args) {
+			$chosen = (string)$args['chosen'];
+			$listed = FALSE;
+
+			$options = [[
+				'optionvalue'=>'',
+				'optiontitle'=>'(none)',
+				'optionmouseover'=>'No book',
+			]];
+
+			foreach($args['books'] as $book) {
+				$listed = $listed || (string)$book['id'] === $chosen;
+
+				$options[] = [
+					'optionvalue'=>$book['id'],
+					'optiontitle'=>mb_strlen($book['Title']) > 50 ? mb_substr($book['Title'], 0, 50) . '...' : $book['Title'],
+					'optionmouseover'=>'[' . $book['id'] . '] ' . $book['Title'],
+				];
+			}
+
+			if(!$listed && (int)$chosen) {
+				$options[] = [
+					'optionvalue'=>$chosen,
+					'optiontitle'=>'Entry ' . $chosen . ' (not a Reference book)',
+					'optionmouseover'=>'[' . $chosen . '] An entry outside the Reference branch, such as a text in the library',
+				];
+			}
+
+			return $options;
 		}
 
 		public function VerdictOptions() {
