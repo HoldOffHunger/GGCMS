@@ -87,6 +87,9 @@
 				[
 					'<nobr>' . $dates_or_clients . ' Accounted For</nobr>', count($this->page_statistics) - ($this->host_name == 'allhosts' ? 0 : 1),
 				],
+				[
+					'<nobr>Uniques</nobr>', 'Different addresses that day. A dash means the log did not record them.',
+				],
 			],
 		];
 		$generic_list->Display($version_list_display_args);

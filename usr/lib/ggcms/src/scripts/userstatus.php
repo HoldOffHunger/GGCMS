@@ -369,7 +369,10 @@
 		
 		const STATISTICS_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 		
+			// A month of a busy site is some hundreds of thousands of addresses, past PHP's usual 128 MB
+		
 		public function PageStatistics() {
+			ini_set('memory_limit', '400M');
 			$this->SetDBAdmin();
 			$this->SetPrimaryHostList();
 			$this->primary_host_options = $this->GetPrimaryHostSelectList();
@@ -493,6 +496,10 @@
 				is the line's Unix time, never its printed date: lines from
 				before J-1010 can print the wrong year.
 
+				Lines from before J-1013 hold the server's own address in the
+				visitor's place, which counts nobody: a day with only those
+				has a dash for its uniques, not a 1.
+
 				Read a line at a time: a month can be 139 MB, and file() on one
 				passes the memory limit.
 			*/
@@ -500,6 +507,8 @@
 		public function StatisticsRows($args) {
 			$hits = [];
 			$addresses = [];
+			$ipv4_inside_ipv6 = str_repeat("\0", 10) . "\xff\xff";
+			$own_addresses = [inet_pton('127.0.0.1'), inet_pton('::1')];
 			
 			foreach($args['files'] as $file) {
 				$handle = fopen($file, 'r');
@@ -523,7 +532,17 @@
 					}
 					
 					$hits[$day] = ($hits[$day] ?? 0) + 1;
-					$addresses[$day][$pieces[3]] = TRUE;
+					
+						// By its bytes, since an IPv6 address can be spelt several ways, and an IPv4 one inside it
+					$address = filter_var($pieces[3], FILTER_VALIDATE_IP) ? inet_pton($pieces[3]) : $pieces[3];
+					
+					if(strlen($address) === 16 && str_starts_with($address, $ipv4_inside_ipv6)) {
+						$address = substr($address, 12);
+					}
+					
+					if(!in_array($address, $own_addresses, TRUE)) {
+						$addresses[$day][$address] = TRUE;
+					}
 				}
 				
 				fclose($handle);
@@ -533,7 +552,7 @@
 			$rows = [];
 			
 			foreach($hits as $day => $count) {
-				$rows[] = [date('Y-M-d', strtotime($day)), $count, count($addresses[$day])];
+				$rows[] = [date('Y-M-d', strtotime($day)), $count, isset($addresses[$day]) ? count($addresses[$day]) : '-'];
 			}
 			
 			return $rows;

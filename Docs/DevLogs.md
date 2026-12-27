@@ -22,6 +22,11 @@ live installation rather than estimated.
   Statistics offers every site, where the Hostname box had never been given
   the list, and reads the logs from where they are written, a line at a time
   (J-1011).
+- The request log names the visitor. It wrote `REMOTE_ADDR`, which behind
+  nginx is always 127.0.0.1, so Page Statistics counted one unique a day on
+  every site. It now takes the address the same way the human beacon does. The
+  lines already written cannot be mended: a day with only those shows a dash
+  (J-1013).
 
 ## 2026, December 24
 
