@@ -157,6 +157,29 @@
 		}
 
 			/*
+				Where in a book the words are, as the source line ends: the
+				chapter by its title, then the page.  A text in the site's own
+				library has neither, and its line ends at its title.
+			*/
+
+		public function Place($args) {
+			$citation = $args['citation'];
+			$chapter = trim((string)($citation['ChapterTitle'] ?? ''));
+			$page = trim((string)($citation['Page'] ?? ''));
+			$place = '';
+
+			if(strlen($chapter)) {
+				$place .= ', “' . $chapter . '”';
+			}
+
+			if(strlen($page)) {
+				$place .= (preg_match('/[-–,]/u', $page) ? ', pp. ' : ', p. ') . $page;
+			}
+
+			return $place;
+		}
+
+			/*
 				One citation.  Every field is typed by hand or written by a
 				worker, so every one is escaped.  The pull quote's own styles
 				put the quotation marks round the words.
@@ -184,7 +207,7 @@
 					$line = '<a href="/?id=' . (int)$source['Assignmentid'] . '">' . $line . '</a>';
 				}
 
-				$html .= '<figcaption>' . $line . '</figcaption>';
+				$html .= '<figcaption>' . $line . $text($this->Place(['citation'=>$citation])) . '</figcaption>';
 			}
 
 			$html .= '</figure></article>';

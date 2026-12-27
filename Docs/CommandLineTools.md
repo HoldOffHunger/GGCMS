@@ -1104,6 +1104,23 @@ Applying flushes the whole site's page cache, as `apply_translation_review.php`
 does. On a big site that is a cold cache, so on production import on Fumiko,
 warm there, and ship the tables and pages together (see `E:\AIWorkers\ship\`).
 
+#### `import_reference_books.php`
+
+```
+import_reference_books.php revoltlib.com --books=books.jsonl
+import_reference_books.php revoltlib.com --books=books.jsonl --limit=200 --apply
+```
+
+Dry by default. Makes the books of the Reference branch, the child coded
+`reference` of the site's root, from a file of JSON lines: `Code`, `Title`,
+`Subtitle`, `Authors`, `Editors`, `Translators`, `Publisher`, `Edition`, `Year`
+and `ISBN`. Each book is one entry and one `Publication` row, a catalog card for
+a book the site cites and does not hold; it never carries the book's text. A
+site with no Reference branch gets one on the first applied run. A book is known
+by its code under the branch: new ones are inserted, changed ones updated,
+identical ones left alone. `import_academic_references.php` then cites a book by
+that code, as `"ReferenceCode"`.
+
 #### `modify_entry.php`
 
 ```bash

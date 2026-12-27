@@ -151,6 +151,17 @@
 			$this->assertFalse($this->subject([])->DisplayAll([]));
 			$this->assertSame('', ob_get_clean());
 		}
+
+		public function testABookCitationEndsItsSourceLineWithTheChapterAndThePage() {
+			$html = $this->subject([])->Citation(['source'=>['id'=>20001, 'Assignmentid'=>30001], 'citation'=>$this->citation([
+				'Note'=>'Paul Avrich, Anarchist Portraits (1988)', 'ChapterTitle'=>'Kropotkin in <America>', 'Page'=>'88',
+			])]);
+
+			$this->assertStringContainsString('<a href="/?id=30001">Paul Avrich, Anarchist Portraits (1988)</a>, “Kropotkin in &lt;America&gt;”, p. 88</figcaption>', $html);
+			$this->assertSame(', pp. 88–90', $this->subject([])->Place(['citation'=>['Page'=>'88–90']]));
+				// A text of the site's own library has no chapter and no page
+			$this->assertSame('', $this->subject([])->Place(['citation'=>$this->citation()]));
+		}
 	}
 
 ?>
