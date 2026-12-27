@@ -144,6 +144,15 @@
 			$this->assertSame([['2027-Jan-01', 3, 2], ['2027-Jan-02', 1, 1]], $this->page([])->StatisticsRows(['files'=>[$this->logDirectory() . '2027-Jan.txt'], 'within'=>'']));
 		}
 
+		public function testTheServersOwnAddressIsNobody() {
+			$this->writeLog(['month'=>'2027-Jan', 'visits'=>[
+				['2027-01-01', '127.0.0.1'], ['2027-01-01', '127.0.0.1'],
+				['2027-01-02', '127.0.0.1'], ['2027-01-02', '192.0.2.1'], ['2027-01-02', '2001:db8::5'],
+			]]);
+
+			$this->assertSame([['2027-Jan-01', 2, '-'], ['2027-Jan-02', 3, 2]], $this->page([])->StatisticsRows(['files'=>[$this->logDirectory() . '2027-Jan.txt'], 'within'=>'']));
+		}
+
 			/*
 				Lola's case on R-1011.1.  2026-Dec holds 29 December 2025 under
 				a 2026 date, and 2026-Jan holds 1 January 2027 the same way.

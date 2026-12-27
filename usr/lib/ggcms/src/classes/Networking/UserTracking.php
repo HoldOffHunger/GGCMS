@@ -103,7 +103,7 @@
 			$information_pieces = [
 				date('Y-M-d H:i:s', $this->handler->time->time),
 				'[' . $this->handler->time->time . ']',
-				$this->RecordHumanBeacon_getClientAddress(),
+				$this->getClientAddress(),
 			];
 
 			$fields = [
@@ -179,16 +179,19 @@
 				accepted.  Earlier entries are whatever the client claimed, so
 				they are never read.  Each is taken only when it is a
 				well-formed address, and a statistic is all it decides.
+
+				Both logs use it.  The request log wrote REMOTE_ADDR until
+				J-1013, so every visitor in it before then is 127.0.0.1.
 			*/
 
-		public function RecordHumanBeacon_getClientAddress() {
-			$cloudflare_address = $_SERVER['HTTP_CF_CONNECTING_IP'];
+		public function getClientAddress() {
+			$cloudflare_address = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '';
 
 			if($cloudflare_address && filter_var($cloudflare_address, FILTER_VALIDATE_IP)) {
 				return $cloudflare_address;
 			}
 
-			$forwarded = explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR']);
+			$forwarded = explode(',', (string)($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''));
 			$nginx_address = trim(end($forwarded));
 
 			if($nginx_address && filter_var($nginx_address, FILTER_VALIDATE_IP)) {
@@ -206,7 +209,7 @@
 			$information_pieces = [
 				date('Y-M-d H:i:s', $this->handler->time->time),
 				'[' . $this->handler->time->time . ']',
-				$_SERVER['REMOTE_ADDR'],
+				$this->getClientAddress(),
 				$_SERVER['REQUEST_URI'],
 				'(' . $this->handler->language->GetLanguageCode() . ':' . $this->handler->language->GetLanguage() . ')',
 			];

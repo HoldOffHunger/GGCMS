@@ -369,7 +369,10 @@
 		
 		const STATISTICS_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 		
+			// A month of a busy site is some hundreds of thousands of addresses, past PHP's usual 128 MB
+		
 		public function PageStatistics() {
+			ini_set('memory_limit', '400M');
 			$this->SetDBAdmin();
 			$this->SetPrimaryHostList();
 			$this->primary_host_options = $this->GetPrimaryHostSelectList();
@@ -493,6 +496,10 @@
 				is the line's Unix time, never its printed date: lines from
 				before J-1010 can print the wrong year.
 
+				Lines from before J-1013 hold the server's own address in the
+				visitor's place, which counts nobody: a day with only those
+				has a dash for its uniques, not a 1.
+
 				Read a line at a time: a month can be 139 MB, and file() on one
 				passes the memory limit.
 			*/
@@ -523,7 +530,10 @@
 					}
 					
 					$hits[$day] = ($hits[$day] ?? 0) + 1;
-					$addresses[$day][$pieces[3]] = TRUE;
+					
+					if($pieces[3] !== '127.0.0.1' && $pieces[3] !== '::1') {
+						$addresses[$day][$pieces[3]] = TRUE;
+					}
 				}
 				
 				fclose($handle);
@@ -533,7 +543,7 @@
 			$rows = [];
 			
 			foreach($hits as $day => $count) {
-				$rows[] = [date('Y-M-d', strtotime($day)), $count, count($addresses[$day])];
+				$rows[] = [date('Y-M-d', strtotime($day)), $count, isset($addresses[$day]) ? count($addresses[$day]) : '-'];
 			}
 			
 			return $rows;

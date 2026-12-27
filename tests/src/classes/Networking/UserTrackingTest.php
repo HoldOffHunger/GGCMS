@@ -10,7 +10,8 @@
 		public function newTracking($args) {
 			$this->requireEngine(['file'=>'classes/Networking/UserTracking.php']);
 
-			$_SERVER['REMOTE_ADDR'] = '192.0.2.1';
+			$_SERVER['REMOTE_ADDR'] = '127.0.0.1';
+			unset($_SERVER['HTTP_CF_CONNECTING_IP'], $_SERVER['HTTP_X_FORWARDED_FOR']);
 			$_SERVER['REQUEST_URI'] = '/view.php';
 
 			$handler = new stdClass();
@@ -49,6 +50,26 @@
 			$stamp = sprintf('%s-%02d 12:00:00 [%d] ', $expected, $day, $time);
 
 			$this->assertStringStartsWith($stamp, $tracking->RecordUserTracking_getLogString(['show_memory'=>TRUE]));
+		}
+
+			// The request log named nginx's address, and so one visitor for everybody (J-1013)
+
+		public function testTheRequestLogNamesTheVisitor() {
+			$tracking = $this->newTracking(['time'=>1000000000]);
+			$address = fn() => explode(' ', $tracking->RecordUserTracking_getLogString(['show_memory'=>TRUE]))[3];
+
+			$this->assertSame('127.0.0.1', $address(), 'nothing better to go on');
+
+			$_SERVER['HTTP_X_FORWARDED_FOR'] = '198.51.100.7, 203.0.113.9';
+			$this->assertSame('203.0.113.9', $address(), 'the one nginx appended, never what the client claimed before it');
+
+			$_SERVER['HTTP_X_FORWARDED_FOR'] = '203.0.113.9, not an address';
+			$this->assertSame('127.0.0.1', $address());
+
+			$_SERVER['HTTP_CF_CONNECTING_IP'] = '2001:db8::5';
+			$this->assertSame('2001:db8::5', $address());
+
+			unset($_SERVER['HTTP_CF_CONNECTING_IP'], $_SERVER['HTTP_X_FORWARDED_FOR']);
 		}
 
 			/*
