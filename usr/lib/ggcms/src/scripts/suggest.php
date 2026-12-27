@@ -57,6 +57,7 @@
 							'Suggestion'=>$this->suggestion,
 							'Explanation'=>$this->suggestionexplanation,
 							'SuggestionType'=>$this->suggestiontype,
+							'IPAddress'=>$this->handler->authentication->LoginAttempt_ClientAddress(),
 						],
 					];
 					
