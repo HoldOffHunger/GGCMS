@@ -46,6 +46,24 @@ Google sign-ups naming a link, host or email address on a blocked domain are
 refused with a message. `xyz.com` is a `.com` and is fine. Admins' own edits
 in `modify.php` aren't checked. The check is `classes/Security/BlockedDomains.php`.
 
+### Tags readers suggest
+
+Off until a site's globals say `UserTagsEnabled()`; `UserTagsPerDay()` (10)
+is how many one reader may suggest in twenty-four hours. A text's tags then
+carry a "Suggest a tag" link to its own `user-tags.php`.
+
+What a reader types is matched against the site's tags without regard to
+capitals, accents on Latin and Greek letters, hyphens or spacing, and kept in
+the site's spelling. A tag the site lacks is suggested only after the reader
+has seen the nearest ones. It is a `Suggestion` row with `SuggestionType`
+`Tag`, shown to that reader and to administrators and to nobody else.
+
+An administrator decides in `userstatus.php?action=ReviewTagSuggestions`
+(Master C, Users, Review Suggested Tags). Adding one runs the importer, so it
+is saved as any edit is, and clears the text's page and the sections above it.
+The war room only links there. The rules are `classes/Database/TagSuggestions.php`
+and `TagSuggestionApproval.php`.
+
 ## Accounts
 
 | Script | Purpose | Access | HTML cache | Actions |
@@ -56,6 +74,7 @@ in `modify.php` aren't checked. The check is `classes/Security/BlockedDomains.ph
 | `register.php` | Redirects the legacy registration route to login. | Anyone | — | Display |
 | `signup.php` | Redirects the legacy signup route to login. | Anyone | — | Display |
 | `user-panel.php` | Shows the signed-in user’s submissions and their status. | Logged in | — | display |
+| `user-tags.php` | Takes a reader's suggested tag for a text, and lists what they have suggested, where `UserTagsEnabled()` is on. | Anyone; suggesting needs a sign-in | — | display |
 | `user.php` | Displays the user entry point and handles its login action. | Anyone | — | Display, login |
 | `users.php` | Lists users and supports viewing or exporting user information. | Anyone | — | browseComments, browseLikes, display, exportuser, viewuser |
 | `wp-login.php` | Redirects the WordPress-style login route to GGCMS login. | Anyone | — | Display |

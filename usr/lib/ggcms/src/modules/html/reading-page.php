@@ -266,9 +266,10 @@
 				print('</div>');
 			}
 
-			if($that->entry['tag'] && $that->counts['tag']) {
+			$tags = new module_entrytag(['that'=>$that]);
+
+			if(($that->entry['tag'] && $that->counts['tag']) || $tags->TakesSuggestions()) {
 				print('<div class="panel">');
-				$tags = new module_entrytag(['that'=>$that]);
 				$tags->Display([]);
 				print('</div>');
 			}

@@ -41,6 +41,15 @@ live installation rather than estimated.
   pictures now come first. The site's logo used to take the first small place,
   so every section showed the logo and a fifth picture of its own never
   appeared. The logo fills the last place only when nothing else can (J-65).
+- Readers may suggest tags, where a site's globals say `UserTagsEnabled()`
+  (off everywhere). They wait in `Suggestion`, a table every site has, and
+  nothing public reads them: a tag reaches a page only when an administrator
+  adds it, and that goes through the importer, so it is checked and saved as an
+  edit is. The site's own spelling wins, so `Anarchism`, `anarchism ` and an
+  accented twin are one tag. A reader's daily limit is counted and written
+  under a lock: thirty requests at once kept five of five (J-313).
+- The war room's page was a 500 whenever any site had a comment or suggestion
+  waiting: its template called `html_entities()`, which is no function (J-313).
 
 ## 2026, December 23
 

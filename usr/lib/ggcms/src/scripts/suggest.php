@@ -3,6 +3,8 @@
 	ggreq('scripts/view.php');
 	
 	class suggest extends view {
+		const SUGGESTION_TYPES = ['URL'];
+		
 		public $suggestion_definition;
 		public $suggestion_record;
 		public $suggestion;
@@ -73,6 +75,11 @@
 			$this->suggestion = $this->Param('suggestion');
 			$this->suggestionexplanation = $this->Param('suggestionexplanation');
 			$this->suggestiontype = $this->Param('suggestiontype');
+			
+				// J-313: only what this page's form offers.  A suggested tag has rules and a daily limit of its own, in user-tags.php
+			if(!in_array($this->suggestiontype, self::SUGGESTION_TYPES, TRUE)) {
+				$this->suggestiontype = '';
+			}
 			
 			return TRUE;
 		}
