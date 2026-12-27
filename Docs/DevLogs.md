@@ -14,6 +14,10 @@ live installation rather than estimated.
   2027 under `2026-Jan`, and left the archiver finding nothing to do on those
   days and all through April. The writer, the statistics page and the archiver
   changed together. No file already written is renamed (J-1010).
+- A comment is saved with its writer's address. It took `REMOTE_ADDR`, which
+  behind nginx is always 127.0.0.1, so the review pages said the same for every
+  comment. It now reads the address as the login limits do, from the entry
+  nginx itself adds. Comments already saved keep what they have (J-1014).
 - A signed-out visitor to any page that needs a login is sent to log in. The
   redirect returned what `header()` returns, nothing, so the handler went on
   looking for a page and stamped 404 on it: "Page not found", on every such
