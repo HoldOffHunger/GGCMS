@@ -70,7 +70,7 @@
 									<?php } ?>
 								</p>
 							<?php } ?>
-							<p class="user-tags-state">From <?= $text(ggusername(['id'=>$suggestion['Userid'], 'Username'=>$suggestion['Username']])) ?>, <?= ggattr($suggestion['OriginalCreationDate']) ?></p>
+							<p class="user-tags-state">From <?= $text(ggusername(['id'=>$suggestion['Userid'], 'Username'=>$suggestion['Username']])) ?>, <?= ggattr($suggestion['OriginalCreationDate']) ?><?= empty($suggestion['IPAddress']) ? '' : ', IP address ' . ggattr($suggestion['IPAddress']) ?></p>
 							<?php if(count($choices)) { ?>
 								<p class="user-tags-picks">
 									<?php foreach($choices as $value => $label) { ?>

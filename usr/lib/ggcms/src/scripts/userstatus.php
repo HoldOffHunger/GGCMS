@@ -489,7 +489,7 @@
 			$this->tag_suggestions_total = (int)$tags->Rows(['sql'=>'SELECT COUNT(*) AS Total FROM Suggestion ' . $where, 'args'=>$where_values])[0]['Total'];
 			
 			$rows = $tags->Rows([
-				'sql'=>'SELECT Suggestion.id, Suggestion.Entryid, Suggestion.Userid, Suggestion.Suggestion, Suggestion.OriginalCreationDate, User.Username, Entry.Title AS EntryTitle, Entry.Publish AS EntryPublish, '
+				'sql'=>'SELECT Suggestion.id, Suggestion.Entryid, Suggestion.Userid, Suggestion.Suggestion, Suggestion.IPAddress, Suggestion.OriginalCreationDate, User.Username, Entry.Title AS EntryTitle, Entry.Publish AS EntryPublish, '
 					. '(SELECT MIN(Assignment.id) FROM Assignment WHERE Assignment.Childid = Entry.id) AS Permalinkid '
 					. 'FROM Suggestion LEFT JOIN User ON User.id = Suggestion.Userid LEFT JOIN Entry ON Entry.id = Suggestion.Entryid '
 					. $where . ' ORDER BY Suggestion.id' . ($this->tag_suggestions_list === 'waiting' ? '' : ' DESC') . ' LIMIT ' . TagSuggestions::LISTED,

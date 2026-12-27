@@ -84,6 +84,7 @@
 
 			return new TagSuggestions(['handler'=>(object)[
 				'db_access'=>$db_access,
+				'authentication'=>(new ReflectionClass('Authentication'))->newInstanceWithoutConstructor(),		# for the reader's address
 				'globals'=>new class($per_day, $enabled) {
 					public function __construct(public $per_day, public $enabled) {}
 					public function UserTagsEnabled() { return $this->enabled; }
@@ -194,11 +195,15 @@
 		}
 
 		public function testSuggest() {
+			$_SERVER['REMOTE_ADDR'] = '127.0.0.1';
+			$_SERVER['HTTP_X_FORWARDED_FOR'] = '198.51.100.7, 203.0.113.9';		# the last is nginx's own, and the reader (J-1016)
+
 			$suggestions = $this->suggestions();
 			$database = $suggestions->handler->db_access;
 
 			$this->assertSame(['status'=>'suggested', 'tag'=>'anarchism'], $suggestions->Suggest(['userid'=>5, 'entryid'=>20, 'tag'=>'Anarchism ']));
-			$this->assertSame(['Userid'=>5, 'Entryid'=>20, 'Suggestion'=>'anarchism', 'SuggestionType'=>'Tag', 'recent'=>TRUE], $database->suggestions[0]);
+			$this->assertSame(['Userid'=>5, 'Entryid'=>20, 'Suggestion'=>'anarchism', 'SuggestionType'=>'Tag', 'IPAddress'=>'203.0.113.9', 'recent'=>TRUE], $database->suggestions[0]);
+			unset($_SERVER['HTTP_X_FORWARDED_FOR']);
 			$this->assertSame(['held tag-suggest-5', 'freed tag-suggest-5'], $database->locks, 'counted and written as one step');
 
 			$this->assertSame('already_suggested', $suggestions->Suggest(['userid'=>5, 'entryid'=>20, 'tag'=>"\u{00C1}narchism"])['status']);

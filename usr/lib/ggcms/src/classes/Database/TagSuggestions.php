@@ -335,6 +335,7 @@
 					'Entryid'=>$args['entryid'],
 					'Suggestion'=>$args['tag'],
 					'SuggestionType'=>self::TYPE,
+					'IPAddress'=>$this->handler->authentication->LoginAttempt_ClientAddress(),
 				],
 			]);
 

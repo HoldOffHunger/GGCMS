@@ -67,6 +67,19 @@
 			$this->assertSame([], $page->WithoutTagSuggestions(['records'=>[]]));
 		}
 
+		public function testTheReviewListReadsTheAddress() {
+			$page = $this->page();
+			$page->tag_suggestions_list = 'added';
+
+			$tags = new class {
+				public $asked = [];
+				public function Rows($args) { $this->asked[] = $args['sql']; return [['Total'=>1, 'IPAddress'=>'203.0.113.9']]; }
+			};
+
+			$this->assertSame('203.0.113.9', $page->SetTagSuggestions(['tags'=>$tags])[0]['IPAddress']);
+			$this->assertStringContainsString('Suggestion.IPAddress', $tags->asked[1]);
+		}
+
 			// Loaded by userstatus.php after view.php has brought half its traits.  In a process of its own, since other tests load parts of the belt one by one
 		#[PHPUnit\Framework\Attributes\RunInSeparateProcess]
 		public function testTheImporterCanBeLoadedBesideAnotherScript() {

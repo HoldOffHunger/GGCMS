@@ -50,6 +50,8 @@ live installation rather than estimated.
   under a lock: thirty requests at once kept five of five (J-313).
 - The war room's page was a 500 whenever any site had a comment or suggestion
   waiting: its template called `html_entities()`, which is no function (J-313).
+- A suggested tag is saved with its reader's address, read as the login limits
+  read it, and the review page shows it to the administrator (J-1016).
 
 ## 2026, December 23
 
