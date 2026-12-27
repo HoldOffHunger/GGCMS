@@ -1,0 +1,46 @@
+/*
+	What others have said (entry-historical-citations.php): for each writer a
+	heading, a short write-up and a pull quote with its source under it.  An
+	entry's page shows the first eight, with a line to citations.php where
+	there are more; that page is one sheet holding all of them.
+*/
+
+.historical-citation + .historical-citation,
+.historical-citations-all {
+	margin-top: 1.75rem;
+}
+
+.historical-citation-heading {
+	margin: 0 0 .4rem;
+	font: 700 1.05rem/1.3 var(--sans);
+	color: var(--ink);
+}
+
+.historical-citation-writeup {
+	margin: 0 0 .75rem;
+	line-height: 1.6;
+	color: var(--ink-2);
+}
+
+.historical-citations-all {
+	font: 600 .875rem/1.2 var(--sans);
+}
+
+.historical-citations-all a {
+	color: var(--accent-ink);
+}
+
+	/* citations.php: the sheet alone, with no sidebar beside it */
+
+.citations-sheet {
+	width: min(100% - 2 * var(--gutter), var(--content-width));
+	margin: 1rem auto 3rem;
+}
+
+/* A Reference book's page (J-952): its card, then what it is cited for */
+.reference-book-card { display: grid; grid-template-columns: max-content 1fr; gap: 0.25em 1em; margin: 0 0 1.5em; }
+.reference-book-card dt { font-weight: bold; }
+.reference-book-card dd { margin: 0; }
+.reference-book-cited { padding-left: 1.2em; }
+.reference-book-cited li { margin-bottom: 0.4em; }
+.reference-book-place { opacity: 0.75; }

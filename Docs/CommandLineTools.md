@@ -1077,6 +1077,21 @@ coded `reference` of the site's root. It makes citations, never books: the book
 entries are made first, through `modify.php`. A citation whose entry or book is
 not on the site is skipped and listed.
 
+A historical citation (J-952) is the same record with a `Heading`, a `WriteUp`
+and a `Quote`, and it names its source by entry id: `"ReferenceEntryid": 1560`
+in place of `ReferenceCode`, because the text that discusses a work is an entry
+anywhere in the site's own library. That entry must be on the site already and
+can't be the entry the citation is about. A site with no Reference branch can
+take only these.
+
+It may also give a `Priority`: 1 shows first on the entry's page, 2 next, and
+0 or none given is no priority, shown after those that have one. The page
+shows eight and `citations.php` the rest, so the priorities choose the eight.
+
+```bash
+import_academic_references.php revoltlib.com --citations=batch-1.jsonl --verdicts=mentions --limit=100
+```
+
 | Argument | Default | Does |
 |---|---|---|
 | *(first)* | asked for | The domain |
@@ -1084,10 +1099,28 @@ not on the site is skipped and listed.
 | `--verdicts=` | `supports` | Which verdicts to take, comma-separated; a book that disagrees is review material |
 | `--limit=` | `20` | How many citations to attempt |
 | `--apply` | off | Actually write, then flush the site's page cache and purge Cloudflare's |
+| `--keep-cache` | off | With `--apply`, leave the page cache and Cloudflare's alone |
 
 Applying flushes the whole site's page cache, as `apply_translation_review.php`
 does. On a big site that is a cold cache, so on production import on Fumiko,
 warm there, and ship the tables and pages together (see `E:\AIWorkers\ship\`).
+
+#### `import_reference_books.php`
+
+```
+import_reference_books.php revoltlib.com --books=books.jsonl
+import_reference_books.php revoltlib.com --books=books.jsonl --limit=200 --apply
+```
+
+Dry by default. Makes the books of the Reference branch, the child coded
+`reference` of the site's root, from a file of JSON lines: `Code`, `Title`,
+`Subtitle`, `Authors`, `Editors`, `Translators`, `Publisher`, `Edition`, `Year`
+and `ISBN`. Each book is one entry and one `Publication` row, a catalog card for
+a book the site cites and does not hold; it never carries the book's text. A
+site with no Reference branch gets one on the first applied run. A book is known
+by its code under the branch: new ones are inserted, changed ones updated,
+identical ones left alone. `import_academic_references.php` then cites a book by
+that code, as `"ReferenceCode"`.
 
 #### `modify_entry.php`
 

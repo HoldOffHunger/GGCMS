@@ -16,6 +16,7 @@ HTML cache indicates membership in the engine allowlist. Request and response ch
 | --- | --- | --- | --- | --- |
 | `Homepage.php` | Redirects an entry’s legacy Homepage route to its view. | Anyone | — | Display |
 | `chapterify.php` | Prepares an entry and its children for chapter-oriented presentation. | Logged in | — | Display |
+| `citations.php` | Lists everything other writers said of an entry, past the eight its own page shows. | Anyone | — | Display |
 | `image_src.php` | Redirects the legacy image source route to the image browser. | Anyone | — | Display |
 | `image.php` | Browses and paginates an entry’s images. | Anyone | — | Display |
 | `images.php` | Redirects the plural legacy route to the image browser. | Anyone | — | Display |

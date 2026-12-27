@@ -3,6 +3,7 @@
     "Reading pages": {
       "Homepage.php": "Redirects an entry’s legacy Homepage route to its view.",
       "chapterify.php": "Prepares an entry and its children for chapter-oriented presentation.",
+      "citations.php": "Lists everything other writers said of an entry, past the eight its own page shows.",
       "image_src.php": "Redirects the legacy image source route to the image browser.",
       "image.php": "Browses and paginates an entry’s images.",
       "images.php": "Redirects the plural legacy route to the image browser.",

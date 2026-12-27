@@ -7,6 +7,10 @@
 			that backs it, where in the book -- headword, volume, chapter,
 			page -- and whether the book supports what the entry says.
 
+			A historical citation (J-952) is the same record with three more
+			fields filled: a heading, a write-up of how the author discussed
+			the entry, and the author's own words as a quote.
+
 			The book is chosen from the entries under the site's Reference
 			branch, by way of modify.php's ReferenceChoices().  A site with
 			no Reference branch yet gets the raw entry id instead, as
@@ -68,6 +72,19 @@
 			print('<br>Note : ');
 			$this->DisplayText(['field'=>'Note', 'size'=>60, 'maxlength'=>512, 'record'=>$record, 'mode'=>$mode]);
 
+			print('<br>Heading : ');
+			$this->DisplayText(['field'=>'Heading', 'size'=>60, 'maxlength'=>255, 'record'=>$record, 'mode'=>$mode]);
+
+			print('<br>Write-up : ');
+			$this->DisplayTextArea(['field'=>'WriteUp', 'rows'=>5, 'maxlength'=>1024, 'record'=>$record, 'mode'=>$mode]);
+
+			print('<br>Quote : ');
+			$this->DisplayTextArea(['field'=>'Quote', 'rows'=>3, 'maxlength'=>1024, 'record'=>$record, 'mode'=>$mode]);
+
+				// 1 shows first on the entry's page, 2 next; 0 is no priority, shown after those that have one
+			print('<br>Priority : ');
+			$this->DisplayText(['field'=>'Priority', 'size'=>4, 'maxlength'=>6, 'record'=>$record, 'mode'=>$mode]);
+
 			return TRUE;
 		}
 
@@ -80,6 +97,28 @@
 				'type'=>'text',
 				'name'=>$this->Name(['name'=>'academicreference_' . $field, 'mode'=>$args['mode']]),
 				'size'=>$args['size'],
+				'maxlength'=>$args['maxlength'],
+			];
+
+			if($args['mode'] === 'row') {
+				$text_args['value'] = $args['record'][$field];
+			}
+
+			$this->form->DisplayFormField($text_args);
+
+			return TRUE;
+		}
+
+			// A text area for one of the longer columns, filled from the record in a row.
+
+		public function DisplayTextArea($args) {
+			$field = $args['field'];
+
+			$text_args = [
+				'type'=>'textarea',
+				'name'=>$this->Name(['name'=>'academicreference_' . $field, 'mode'=>$args['mode']]),
+				'cols'=>60,
+				'rows'=>$args['rows'],
 				'maxlength'=>$args['maxlength'],
 			];
 
