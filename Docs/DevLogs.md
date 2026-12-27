@@ -18,6 +18,9 @@ live installation rather than estimated.
   redirect returned what `header()` returns, nothing, so the handler went on
   looking for a page and stamped 404 on it: "Page not found", on every such
   page of every site, since 404s began to say 404 on 31 August (J-1011).
+- A suggestion is saved with its writer's address, read as the login limits
+  read it. It was saved with none, though the table has the column and the
+  review pages print it. Suggestions already saved stay blank (J-1015).
 - `userstatus.php` lists its pages; with no action it came out blank. Its Page
   Statistics offers every site, where the Hostname box had never been given
   the list, and reads the logs from where they are written, a line at a time
