@@ -85,7 +85,7 @@
 			],
 			'list'=>[
 				[
-					'<nobr>' . $dates_or_clients . ' Accounted For</nobr>', count($this->page_statistics) - 1,
+					'<nobr>' . $dates_or_clients . ' Accounted For</nobr>', count($this->page_statistics) - ($this->host_name == 'allhosts' ? 0 : 1),
 				],
 			],
 		];
@@ -114,7 +114,7 @@
 			],
 			'list'=>[
 				[
-					'Enter the domain and the date-range of statistics you would like to see.',
+					$this->submission ? 'There are no statistics on this server for that site and date range.' : 'Enter the domain and the date-range of statistics you would like to see.',
 				],
 			],
 		];
@@ -295,7 +295,7 @@ print('<nobr>Date Range</nobr>');
 		];
 		$table->DisplayComponent_SeparateCells($separate_cells_args);
 		
-print($this->date_range);
+print(['lastmonth'=>'This Month', 'lastyear'=>'This Year', 'alltime'=>'All Time'][$this->date_range]);
 		
 		
 				// Display Results : End
@@ -433,6 +433,8 @@ print('<nobr>Hostname</nobr>');
 		$type_args = [
 			'type'=>'select',
 			'name'=>'hostname',
+			'options'=>$this->primary_host_options,
+			'selected'=>$this->host_name,
 		];
 		
 		$form->DisplayFormField($type_args);
@@ -461,10 +463,10 @@ print('<nobr>Date Range</nobr>');
 			'options'=>[
 				[
 					'optionvalue'=>'lastmonth',
-					'optiontitle'=>'Last Month',
+					'optiontitle'=>'This Month',
 				],
 				[	'optionvalue'=>'lastyear',
-					'optiontitle'=>'Last Year',
+					'optiontitle'=>'This Year',
 				],
 				[
 					'optionvalue'=>'alltime',

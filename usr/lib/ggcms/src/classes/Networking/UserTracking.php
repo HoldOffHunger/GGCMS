@@ -101,7 +101,7 @@
 			}
 
 			$information_pieces = [
-				date('o-M-d H:i:s', $this->handler->time->time),
+				date('Y-M-d H:i:s', $this->handler->time->time),
 				'[' . $this->handler->time->time . ']',
 				$this->RecordHumanBeacon_getClientAddress(),
 			];
@@ -199,12 +199,12 @@
 		}
 
 		public function RecordHumanBeacon_getLogFilename() {
-			return $this->handler->domain->primary_domain_lowercased . '/stats/' . date('o-M', $this->handler->time->time) . '_humans.txt';
+			return $this->handler->domain->primary_domain_lowercased . '/stats/' . date('Y-M', $this->handler->time->time) . '_humans.txt';
 		}
 
 		public function RecordUserTracking_getLogString($args) {
 			$information_pieces = [
-				date('o-M-d H:i:s', $this->handler->time->time),
+				date('Y-M-d H:i:s', $this->handler->time->time),
 				'[' . $this->handler->time->time . ']',
 				$_SERVER['REMOTE_ADDR'],
 				$_SERVER['REQUEST_URI'],
@@ -219,11 +219,11 @@
 		}
 		
 		public function RecordUserTracking_getLogFilename() {
-			return $this->handler->domain->primary_domain_lowercased . '/stats/' . date('o-M', $this->handler->time->time) . '.txt';
+			return $this->handler->domain->primary_domain_lowercased . '/stats/' . date('Y-M', $this->handler->time->time) . '.txt';
 		}
 		
 		public function RecordUserTracking_getLogFilename_Memory() {
-			return $this->handler->domain->primary_domain_lowercased . '/stats/' . date('o-M', $this->handler->time->time) . '_memory.txt';
+			return $this->handler->domain->primary_domain_lowercased . '/stats/' . date('Y-M', $this->handler->time->time) . '_memory.txt';
 		}
 		
 		public function RecordUserTracking_saveLog ($args) {

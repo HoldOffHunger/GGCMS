@@ -16,6 +16,8 @@
 		public $date_range;
 		public $page_statistics;
 		public $stats_retrieved;
+		public $pages;
+		public $primary_hosts;
 		
 		public function IsSecure() {
 			return TRUE;
@@ -26,6 +28,38 @@
 		}
 		
 		public function AdminOnly() {
+			return TRUE;
+		}
+		
+						// The List Of This Script's Pages
+						// ---------------------------------------------
+		
+			// display()
+			// Tests: UserStatusTest::testDisplayListsThePagesThatExist()
+			// Test file: tests/src/scripts/UserStatusTest.php
+			/*
+				userstatus.php with no action.  It had no page of its own and
+				came out blank.  The links are the control panel's, less any
+				whose action this script does not have.
+			*/
+		
+		public function display() {
+			$this->pages = [];
+			
+			foreach(require(GGCMS_DIR . 'modules/html/data/master-c-users.php') as $group) {
+				foreach($group as $key => $page) {
+					if(!is_int($key)) {
+						continue;
+					}
+					
+					parse_str((string)parse_url($page['link'], PHP_URL_QUERY), $query);
+					
+					if(method_exists($this, $query['action'] ?? '')) {
+						$this->pages[$group['text']][] = $page;
+					}
+				}
+			}
+			
 			return TRUE;
 		}
 		
@@ -333,247 +367,176 @@
 					// Page Statistics
 					// ---------------------------------------------
 		
+		const STATISTICS_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+		
 		public function PageStatistics() {
 			$this->SetDBAdmin();
-			ini_set('memory_limit','400M');
-			
 			$this->SetPrimaryHostList();
 			$this->primary_host_options = $this->GetPrimaryHostSelectList();
 			
-			$submission = $this->Param('view-statistics');
+			if(!$this->Param('view-statistics')) {
+				return TRUE;
+			}
 			
-			if($submission) {
-				$this->submission = $submission;
-				$host_name = $this->Param('hostname');
-				$date_range = $this->Param('daterange');
+			$this->submission = TRUE;
+			$this->host_name = $this->Param('hostname');
+			$this->date_range = $this->Param('daterange');
+			
+				// Only a site on the list: the name goes into a file's path
+			
+			$hosts = $this->host_name === 'allhosts' ? $this->primary_hosts : array_intersect($this->primary_hosts, [$this->host_name]);
+			$page_statistics = [];
+			
+			foreach($hosts as $host) {
+				$rows = $this->StatisticsRows([
+					'files'=>$this->StatisticsFiles(['host'=>$host, 'daterange'=>$this->date_range]),
+					'within'=>$this->StatisticsWithin(['daterange'=>$this->date_range]),
+				]);
 				
-				if($host_name && $date_range) {
-					$this->host_name = $host_name;
-					$this->date_range = $date_range;
-					
-					$statistics_logs = [];
-					
-					if($host_name == 'allhosts') {
-						$statistics_location = GGCMS_DIR . 'stats/';
-						switch($this->date_range) {
-							case 'lastmonth':
-								$time_formatted = date('o-M', $this->time->time);
-								
-								foreach($this->primary_hosts as $primary_host) {
-									$folder_location = $statistics_location . $primary_host;
-									if(is_dir($folder_location)) {
-										$file_location = $folder_location . '/' . $time_formatted . '.txt';
-										$statistics_logs[$primary_host] = file($file_location);
-									}
-								}
-								
-								break;
-								
-							case 'lastyear':
-								$time_formatted = date('o', $this->time->time);
-								
-								foreach($this->primary_hosts as $primary_host) {
-									$statistics_logs[$primary_host] = [];
-									foreach(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as $month) {
-										$file_location = $statistics_location . $primary_host . '/' . $time_formatted . '-' . $month . '.txt';
-										if(is_file($file_location)) {
-											$statistics_logs[$primary_host] = array_merge($statistics_logs[$primary_host], file($file_location));
-										}
-									}
-								}
-								
-								break;
-								
-							case 'alltime':
-								foreach($this->primary_hosts as $primary_host) {
-									$statistics_logs[$primary_host] = [];
-									
-									$primary_host_statistics_location = $statistics_location . $primary_host . '/';
-									
-									if(is_dir($primary_host_statistics_location)) {
-										$files = scandir($primary_host_statistics_location);
-										$checked_years = [];
-										
-										foreach($files as $file) {
-											if($file != '.' && $file != '..') {
-												$file_pieces = explode('-', $file);
-												$file_year = $file_pieces[0];
-												
-												if(!$checked_years[$file_year]) {
-													foreach(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as $month) {
-														$file_location = $primary_host_statistics_location . $file_year . '-' . $month . '.txt';											
-														if(is_file($file_location)) {
-															$statistics_logs[$primary_host] = array_merge($statistics_logs[$primary_host], file($file_location));
-														}
-													}
-													$checked_years[$file_year] = TRUE;
-												}
-											}
-										}
-									}
-								}
-								
-								break;
-						}
-					} else {
-						$statistics_location = GGCMS_DIR . 'stats/' . $this->host_name . '/';
-						
-						switch($this->date_range) {
-							case 'lastmonth':
-								$time_formatted = date('o-M', $this->time->time);
-								$file_location = $statistics_location . $time_formatted . '.txt';
-								$statistics_logs = file($file_location);
-								
-								break;
-								
-							case 'lastyear':
-								$time_formatted = date('o', $this->time->time);
-								
-								foreach(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as $month) {
-									$file_location = $statistics_location . $time_formatted . '-' . $month . '.txt';
-									if(is_file($file_location)) {
-										$statistics_logs = array_merge($statistics_logs, file($file_location));
-									}
-								}
-								
-								break;
-								
-							case 'alltime':
-								$files = scandir($statistics_location);
-								$checked_years = [];
-								
-								foreach($files as $file) {
-									if($file != '.' && $file != '..') {
-										$file_pieces = explode('-', $file);
-										$file_year = $file_pieces[0];
-										
-										if(!$checked_years[$file_year]) {
-											foreach(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as $month) {
-												$file_location = $statistics_location . $file_year . '-' . $month . '.txt';											
-												if(is_file($file_location)) {
-													$statistics_logs = array_merge($statistics_logs, file($file_location));
-												}
-											}
-											$checked_years[$file_year] = TRUE;
-										}
-									}
-								}
-								
-								break;
-						}
-					}
-					
-					if($statistics_logs && count($statistics_logs)) {
-						$page_statistics = [];
-						
-						if($host_name == 'allhosts') {
-							foreach($this->primary_hosts as $primary_host) {
-								if($statistics_logs[$primary_host]) {
-									$page_statistics[$primary_host] = [];
-									
-									$date_hits = [];
-									$date_uniques = [];
-									
-									foreach($statistics_logs[$primary_host] as $statistics_log) {
-										#  2016-Sep-05 17:57:00 [1473123420] 68.228.147.96 / (en:English)
-										$statistics_log_pieces = explode(' ', $statistics_log);
-										
-										$statistics_log_date = $statistics_log_pieces[0];
-										$statistics_log_time = $statistics_log_pieces[1];
-										$statistics_log_epoch = $statistics_log_pieces[2];
-										$statistics_log_ip = $statistics_log_pieces[3];
-										$statistics_log_location = $statistics_log_pieces[4];
-										$statistics_log_language = $statistics_log_pieces[5];
-										
-										if($date_hits[$statistics_log_date]) {
-											$date_hits[$statistics_log_date]++;
-										} else {
-											$date_hits[$statistics_log_date] = 1;
-										}
-										
-										if($date_uniques[$statistics_log_date][$statistics_log_ip]) {
-											$date_uniques[$statistics_log_date][$statistics_log_ip]++;
-										} else {
-											if(!$date_uniques[$statistics_log_date]) {
-												$date_uniques[$statistics_log_date] = [];
-											}
-											$date_uniques[$statistics_log_date][$statistics_log_ip] = 1;
-										}
-									}
-									
-									if(count($date_hits)) {
-										$page_statistics[$primary_host][] = [
-											'Date',
-											'Hits',
-											'Uniques',
-										];
-									}
-									
-									foreach($date_hits as $date_hit_day => $date_hit_count) {
-										$unique_count = count($date_uniques[$date_hit_day]);
-										$page_statistics[$primary_host][] = [
-											$date_hit_day,
-											$date_hit_count,
-											$unique_count,
-										];
-									}
-								}
-							}
-						} else {
-							$page_statistics[] = [
-								'Date',
-								'Hits',
-								'Uniques',
-							];
-							
-							$date_hits = [];
-							$date_uniques = [];
-							
-							foreach($statistics_logs as $statistics_log) {
-								#  2016-Sep-05 17:57:00 [1473123420] 68.228.147.96 / (en:English)
-								$statistics_log_pieces = explode(' ', $statistics_log);
-								
-								$statistics_log_date = $statistics_log_pieces[0];
-								$statistics_log_time = $statistics_log_pieces[1];
-								$statistics_log_epoch = $statistics_log_pieces[2];
-								$statistics_log_ip = $statistics_log_pieces[3];
-								$statistics_log_location = $statistics_log_pieces[4];
-								$statistics_log_language = $statistics_log_pieces[5];
-								
-								if($date_hits[$statistics_log_date]) {
-									$date_hits[$statistics_log_date]++;
-								} else {
-									$date_hits[$statistics_log_date] = 1;
-								}
-								
-								if($date_uniques[$statistics_log_date][$statistics_log_ip]) {
-									$date_uniques[$statistics_log_date][$statistics_log_ip]++;
-								} else {
-									if(!$date_uniques[$statistics_log_date]) {
-										$date_uniques[$statistics_log_date] = [];
-									}
-									$date_uniques[$statistics_log_date][$statistics_log_ip] = 1;
-								}
-							}
-							
-							foreach($date_hits as $date_hit_day => $date_hit_count) {
-								$unique_count = count($date_uniques[$date_hit_day]);
-								$page_statistics[] = [
-									$date_hit_day,
-									$date_hit_count,
-									$unique_count,
-								];
-							}
-						}
-						
-						$this->page_statistics = $page_statistics;
-						
-						$this->stats_retrieved = TRUE;
-					}
+				if($rows) {
+					$page_statistics[$host] = array_merge([['Date', 'Hits', 'Uniques']], $rows);
 				}
 			}
 			
+			if($page_statistics) {
+				$this->page_statistics = $this->host_name === 'allhosts' ? $page_statistics : reset($page_statistics);
+				$this->stats_retrieved = TRUE;
+			}
+			
 			return TRUE;
+		}
+		
+			// StatisticsFiles()
+			// Tests: UserStatusTest::testStatisticsFiles()
+			// Test file: tests/src/scripts/UserStatusTest.php
+			/*
+				The site's request logs for the range, oldest first.  They are
+				where UserTracking writes them, under GGCMS_LOG_DIR; this page
+				looked in the engine's own folder, which has none (J-1011).
+
+				A file's name is not proof of its year.  Until J-1010 the first
+				days of some Januaries went into the last year's January, and
+				the last days of some Decembers into the next year's December,
+				so those two are read as well, and StatisticsRows() keeps the
+				lines whose own time is in the range.
+			*/
+		
+		public function StatisticsFiles($args) {
+			$directory = GGCMS_LOG_DIR . $args['host'] . '/stats/';
+			$year = date('Y', $this->time->time);
+			
+			switch($args['daterange']) {
+				case 'lastmonth':
+					$names = [date('Y-M', $this->time->time), ($year - 1) . '-Jan', ($year + 1) . '-Dec'];
+					break;
+					
+				case 'lastyear':
+					$names = array_merge($this->StatisticsMonthsOfYear(['year'=>$year]), [($year - 1) . '-Jan', ($year + 1) . '-Dec']);
+					break;
+					
+				case 'alltime':
+					$years = [];
+					
+					foreach(is_dir($directory) ? scandir($directory) : [] as $file) {
+						if(preg_match('/^(\d{4})-[A-Z][a-z]{2}\.txt$/', $file, $matches)) {
+							$years[$matches[1]] = $matches[1];
+						}
+					}
+					
+					ksort($years);
+					$names = [];
+					
+					foreach($years as $year) {
+						$names = array_merge($names, $this->StatisticsMonthsOfYear(['year'=>$year]));
+					}
+					
+					break;
+					
+				default:
+					return [];
+			}
+			
+			$files = [];
+			
+			foreach($names as $name) {
+				if(is_file($directory . $name . '.txt')) {
+					$files[] = $directory . $name . '.txt';
+				}
+			}
+			
+			return $files;
+		}
+		
+		public function StatisticsMonthsOfYear($args) {
+			$months = [];
+			
+			foreach(self::STATISTICS_MONTHS as $month) {
+				$months[] = $args['year'] . '-' . $month;
+			}
+			
+			return $months;
+		}
+		
+			// What a day's Y-m-d begins with to be in the range: nothing for all time
+		
+		public function StatisticsWithin($args) {
+			$formats = ['lastmonth'=>'Y-m-', 'lastyear'=>'Y-'];
+			
+			return isset($formats[$args['daterange']]) ? date($formats[$args['daterange']], $this->time->time) : '';
+		}
+		
+			// StatisticsRows()
+			// Tests: UserStatusTest::testStatisticsRows(), UserStatusTest::testDaysComeFromTheTimeAndNotThePrintedDate()
+			// Test file: tests/src/scripts/UserStatusTest.php
+			/*
+				Each day's hits and different addresses, oldest first.  The day
+				is the line's Unix time, never its printed date: lines from
+				before J-1010 can print the wrong year.
+
+				Read a line at a time: a month can be 139 MB, and file() on one
+				passes the memory limit.
+			*/
+		
+		public function StatisticsRows($args) {
+			$hits = [];
+			$addresses = [];
+			
+			foreach($args['files'] as $file) {
+				$handle = fopen($file, 'r');
+				
+				if(!$handle) {
+					continue;
+				}
+				
+				while(($line = fgets($handle)) !== FALSE) {
+						// 2016-Sep-05 17:57:00 [1473123420] 68.228.147.96 / (en:English)
+					$pieces = explode(' ', $line, 5);
+					
+					if(count($pieces) < 5 || !preg_match('/^\[(\d+)\]$/', $pieces[2], $time)) {
+						continue;
+					}
+					
+					$day = date('Y-m-d', (int)$time[1]);
+					
+					if($args['within'] !== '' && strpos($day, $args['within']) !== 0) {
+						continue;
+					}
+					
+					$hits[$day] = ($hits[$day] ?? 0) + 1;
+					$addresses[$day][$pieces[3]] = TRUE;
+				}
+				
+				fclose($handle);
+			}
+			
+			ksort($hits);
+			$rows = [];
+			
+			foreach($hits as $day => $count) {
+				$rows[] = [date('Y-M-d', strtotime($day)), $count, count($addresses[$day])];
+			}
+			
+			return $rows;
 		}
 	}
 	

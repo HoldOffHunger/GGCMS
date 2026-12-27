@@ -184,7 +184,9 @@
 		}
 		
 		public function RedirectToSecuredConnection($args) {
-			return header('Location:' . $this->RedirectToSecuredConnection_RedirectURL(), TRUE, 307);
+			header('Location:' . $this->RedirectToSecuredConnection_RedirectURL(), TRUE, 307);
+
+			return TRUE;
 		}
 		
 		public function Redirect_SetArgs($args) {
@@ -210,8 +212,17 @@
 			return $full_redirect_url;
 		}
 		
+			/*
+				TRUE says the request is answered.  header() returns nothing,
+				and these returned that, so the handler went on looking for a
+				page and stamped 404 on the redirect: a signed-out visitor to
+				any page that needs a login read "Page not found" (J-1011).
+			*/
+		
 		public function RedirectToLogin($args) {
-			return header('Location:' . $this->RedirectToLogin_RedirectURL(), TRUE, 307);
+			header('Location:' . $this->RedirectToLogin_RedirectURL(), TRUE, 307);
+
+			return TRUE;
 		}
 		
 		public function RedirectToLogin_RedirectURL() {

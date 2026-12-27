@@ -78,6 +78,36 @@
 			$this->assertCount(1, $content->handler->authentication->sent);
 			$this->assertSame($format->redirect_object, $content->handler->authentication->sent[0]['redirect']);
 		}
+
+			/*
+				The stand-in above always answers TRUE, and hid that the real
+				redirect answered nothing: the login page went out as a 404,
+				which no browser follows (J-1011).  So this one uses the engine's.
+			*/
+
+		public function testTheEnginesOwnRedirectAnswersTheRequest() {
+			$this->requireEngine(['file'=>'classes/Format/HTML/Redirect.php']);
+			$this->requireEngine(['file'=>'classes/Security/Authentication.php']);
+
+			$redirect = $this->newWithoutConstructor(['class'=>'HTML_Redirect']);
+			$redirect->domain_object = new class {
+				public function GetPrimaryDomain($args) { return 'https://example.com'; }
+			};
+
+			$_SERVER['REQUEST_URI'] = '/user-panel.php';
+
+			foreach(['login', 'ssl'] as $type) {
+				$format = new HandlerContentTestHTMLFormat();
+				$format->redirect_object = $redirect;
+
+				$content = $this->content(['format'=>$format]);
+				$content->handler->authentication = $this->newWithoutConstructor(['class'=>'Authentication']);
+				$content->handler->authentication->redirect = 1;
+				$content->handler->authentication->redirect_type = $type;
+
+				$this->assertTrue($content->HandleRequest_Content_Format(), $type);
+			}
+		}
 	}
 
 ?>

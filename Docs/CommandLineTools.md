@@ -134,10 +134,10 @@ only then removes the originals.
 **Three refusals.**
 
 *It never touches the current month.* That file is being appended to by every
-request. The current month is computed with `date('o-M')` -- the same
+request. The current month is computed with `date('Y-M')` -- the same
 expression `UserTracking` names it with, rather than something merely
-equivalent. Note the `o`: that is the ISO week-numbering year, and it differs
-from `Y` for a few days each January.
+equivalent. Never `o` for the year: that is the ISO week's, and it calls
+1 to 3 January 2027 2026.
 
 *It keeps recent months.* Statistics get read by looking at them, and a month
 that must be untarred first will not be looked at.
@@ -244,8 +244,9 @@ direct: the reader was here more than thirty minutes earlier and came back
 through an open tab.
 
 Every `_humans.txt` file on disk is read and filtered by timestamp, not chosen
-by filename, because `date('o-M')` names the first days of some Januaries with
-the previous year. Read-only, so there is nothing to schedule.
+by filename, because until J-1010 files were named by the ISO week's year, and
+`2026-Dec` can hold the last days of December 2025. Read-only, so there is
+nothing to schedule.
 
 #### `traffic_stats.php`
 
