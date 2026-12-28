@@ -9,6 +9,21 @@ live installation rather than estimated.
 
 ## 2026, December 27
 
+- A site may cite a book it does not hold. `import_reference_books.php` makes
+  the catalog card: an entry under the site's `reference` branch (made on the
+  first applied run) with one `Publication` row, never the book's text. A
+  citation then names the book by its code, and its source line gives the
+  chapter and page. The book has a page of its own, the card and the entries
+  it is cited for (`entry-reference-book.php`). Live on RevoltLib with twelve
+  books and 192 citations on 80 entries (J-952).
+- Saving an entry no longer strips its citations of their source. The Edit
+  form's Book select listed only the Reference branch's books, so once a site
+  had such a branch, a citation whose source is a text in its own library came
+  back from any save, the form's or `modify_entry.php`'s, with no source, and
+  the save emptied its verdict. Saving a quote on The Conquest of Bread on int
+  hid all eleven of its citations. A source outside the branch is offered by
+  its entry id and stays chosen. Found before the ship, by comparing drawn
+  pages with live ones (J-952).
 - The visitor statistics are named and stamped by the calendar's year. They
   used PHP's `o`, the ISO week's year, which would have filed 1 to 3 January
   2027 under `2026-Jan`, and left the archiver finding nothing to do on those
