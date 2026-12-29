@@ -63,6 +63,37 @@
 			return $module;
 		}
 
+			// The citation gives the page's permalink, the address a move or a rename leaves true, and never its path
+
+		public function testTheCitationCarriesThePermalink() {
+			$domain = new class {
+				public $primary_domain = 'example.com';
+
+				public function GetPrimaryDomain($args) {
+					return 'https://example.com';
+				}
+			};
+
+			$module = $this->module(['class'=>'module_entryrecord', 'page'=>[
+				'entry'=>['id'=>7, 'Title'=>'A book', 'OriginalCreationDate'=>'2026-12-28 00:00:00', 'textbody'=>[], 'association'=>[], 'assignment'=>[['id'=>431]]],
+				'object_list'=>['seo'],
+				'master_record'=>['Title'=>'A library'],
+				'handler'=>(object)['domain'=>$domain],
+			]]);
+
+			$this->assertSame('https://example.com/?id=431', $module->PermalinkURL());
+
+			ob_start();
+			$module->DisplayCitation();
+			$html = ob_get_clean();
+
+			$this->assertStringContainsString('https://example.com/?id=431', $html);
+			$this->assertStringNotContainsString('view.php', $html, 'the path address is not a citation');
+
+			$module->that->entry['assignment'] = [];
+			$this->assertSame('https://example.com/', $module->PermalinkURL(), 'the front page is its own permalink');
+		}
+
 		public function testAPageCountsItsOwnWordsWhenItsTemplateSaysNothing() {
 			foreach(['module_entryrecord', 'module_entryheader'] as $class) {
 				$this->assertSame(1488, $this->module(['class'=>$class, 'page'=>[]])->WordCount(), $class);

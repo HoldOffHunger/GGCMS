@@ -102,7 +102,9 @@
 				$citation .= ', catalogued ' . $catalogued;
 			}
 
-			$citation .= '. ' . htmlspecialchars($this->CanonicalURL(), ENT_QUOTES, 'UTF-8');
+				// The permalink, never the path: a citation outlives the day the page is moved or renamed.
+
+			$citation .= '. ' . htmlspecialchars($this->PermalinkURL(), ENT_QUOTES, 'UTF-8');
 
 			print('<section class="panel cite-panel" id="cite" aria-labelledby="cite-title">');
 			print('<h2 class="panel-title" id="cite-title">Cite this text</h2>');
@@ -239,6 +241,24 @@
 			}
 
 			return $this->that->handler->domain->primary_domain;
+		}
+
+			/*
+				The same address the Permalink button gives (entry-share.php):
+				the site and the page's assignment number, which no rename or
+				move changes.  A site's own front page has no assignment; its
+				permalink is the site itself.
+			*/
+
+		public function PermalinkURL() {
+			$site = $this->that->handler->domain->GetPrimaryDomain(['insecure'=>1, 'lowercase'=>1, 'www'=>1]);
+			$id = $this->that->entry['assignment'][0]['id'] ?? '';
+
+			if(!$id) {
+				return $site . '/';
+			}
+
+			return $site . '/?id=' . $id;
 		}
 
 		public function CanonicalURL() {
