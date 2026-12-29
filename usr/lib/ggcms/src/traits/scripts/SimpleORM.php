@@ -19,6 +19,7 @@
 		public $dislikes_count;
 		public $total_likes_count;
 		public $child_record_stats;
+		public $whole_work;		// ['words'=>, 'chapters'=>]: set by the template of a page that stands for a whole work
 		public $associated_record_stats;
 		public $ormstats;
 		public $likes_random;

@@ -180,6 +180,16 @@
 		}
 
 		public function WordCount() {
+				/*
+					A page that stands for a whole work, such as a book's
+					contents page, holds few words of its own.  Its template
+					says how long the work is: $that->whole_work['words'].
+				*/
+
+			if(!empty($this->that->whole_work['words'])) {
+				return (int) $this->that->whole_work['words'];
+			}
+
 			if(empty($this->that->entry['textbody']) || empty($this->that->counts['textbody'])) {
 				return 0;
 			}

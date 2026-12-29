@@ -55,7 +55,12 @@
 				$fields['Reading time'] = $this->ReadingTime(['words'=>$words]);
 			}
 
-			if($this->that->children_count) {
+				// A whole work's template counts its chapters itself: the
+				// pages right under a book are its parts and its front matter.
+
+			if(!empty($this->that->whole_work['chapters'])) {
+				$fields['Chapters'] = number_format((int) $this->that->whole_work['chapters']);
+			} elseif($this->that->children_count) {
 				$fields['Chapters'] = number_format($this->that->children_count);
 			}
 
@@ -169,6 +174,16 @@
 		}
 
 		public function WordCount() {
+				/*
+					A page that stands for a whole work, such as a book's
+					contents page, holds few words of its own.  Its template
+					says how long the work is: $that->whole_work['words'].
+				*/
+
+			if(!empty($this->that->whole_work['words'])) {
+				return (int) $this->that->whole_work['words'];
+			}
+
 			if(empty($this->that->entry['textbody']) || empty($this->that->counts['textbody'])) {
 				return 0;
 			}
