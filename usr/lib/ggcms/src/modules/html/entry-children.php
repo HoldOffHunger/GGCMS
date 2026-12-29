@@ -56,9 +56,11 @@
 
 						// a directory's links carry no text of their own to count
 
-					if((int) $this->that->child_record_stats['ChildWordCount'] > 0) {
+					$words = $this->WordCount();
+
+					if($words > 0) {
 						print('<span class="dot" aria-hidden="true"> &middot; </span>');
-						print(number_format($this->that->child_record_stats['ChildWordCount']) . ' words');
+						print(number_format($words) . ' words');
 					}
 					print('</p>');
 				}
@@ -116,6 +118,20 @@
 			print('</section>');
 
 			return TRUE;
+		}
+
+			/*
+				The words under this page.  A whole work's template has said
+				how long the work is, and its title block and catalogue record
+				say so; the list of its parts must not give a second figure.
+			*/
+
+		public function WordCount() {
+			if(!empty($this->that->whole_work['words'])) {
+				return (int) $this->that->whole_work['words'];
+			}
+
+			return (int) $this->that->child_record_stats['ChildWordCount'];
 		}
 
 		public function Display_Entry($args) {

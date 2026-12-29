@@ -8,6 +8,33 @@
 			page whose template says nothing reads as it always did.
 		*/
 
+		// Stands in for the page script, which the list asks how many children it may show
+	class EntryWholeWorkTestPage {
+		public $entry;
+		public $counts;
+		public $children_count;
+		public $record_list;
+		public $object_list;
+		public $whole_work;
+		public $child_record_stats;
+
+		public function __construct($args) {
+			foreach($args as $property => $value) {
+				$this->$property = $value;
+			}
+		}
+
+		public function maxChildren() {
+			return 100;
+		}
+	}
+
+	class EntryWholeWorkTestSort {
+		public function Sort($args) {
+			return $args['entries'];
+		}
+	}
+
 	class EntryWholeWorkTest extends GGCMSTestCase {
 		protected function setUp(): void {
 			parent::setUp();
@@ -15,6 +42,7 @@
 			$this->requireEngine(['file'=>'modules/spacing.php']);
 			$this->requireEngine(['file'=>'modules/html/entry-record.php']);
 			$this->requireEngine(['file'=>'modules/html/entry-header.php']);
+			$this->requireEngine(['file'=>'modules/html/entry-children.php']);
 		}
 
 		private function page($args) {
@@ -75,6 +103,43 @@
 			$fields = $this->module(['class'=>'module_entryrecord', 'page'=>['whole_work'=>['words'=>422612]]])->RecordFields();
 
 			$this->assertSame('9', $fields['Chapters']);
+		}
+
+			// The head of the list of parts, as it is printed: no child is listed under it
+		private function childrenHead($args) {
+			$module = $this->module(['class'=>'module_entrychildren', 'page'=>$args['page'] + [
+				'child_record_stats'=>['ChildRecordCount'=>'194', 'ChildWordCount'=>'598724', 'LastModificationDate'=>'2026-12-28 00:00:00'],
+			]]);
+			$module->that = new EntryWholeWorkTestPage((array) $module->that);
+			$module->header = 'In this book';
+			$module->counted = 'pages';
+			$module->entrysort = new EntryWholeWorkTestSort();
+
+			ob_start();
+			$module->Display_Entries(['entries'=>[], 'count'=>9, 'stats'=>TRUE, 'alts'=>FALSE, 'datefield'=>NULL, 'url_prefix'=>NULL, 'url_action'=>NULL]);
+
+			return trim(html_entity_decode(strip_tags(ob_get_clean())));
+		}
+
+			/*
+				All three places that print a length: the title block, the
+				catalogue record and the head of the list of parts.  The list
+				gave the children's own total, 598,724, beside 422,612.
+			*/
+
+		public function testEveryPlaceThatGivesTheLengthGivesTheSameOne() {
+			$page = ['whole_work'=>['words'=>422612, 'chapters'=>23]];
+
+			$this->assertSame(422612, $this->module(['class'=>'module_entryheader', 'page'=>$page])->WordCount());
+			$this->assertSame('422,612 words', $this->module(['class'=>'module_entryrecord', 'page'=>$page])->RecordFields()['Length']);
+			$this->assertStringEndsWith("194 pages \u{b7} 422,612 words", $this->childrenHead(['page'=>$page]));
+		}
+
+		public function testTheListOfPartsGivesItsOwnTotalWhenTheTemplateSaysNothing() {
+			$this->assertStringEndsWith("194 pages \u{b7} 598,724 words", $this->childrenHead(['page'=>[]]));
+
+				// chapters given, words not
+			$this->assertStringEndsWith("194 pages \u{b7} 598,724 words", $this->childrenHead(['page'=>['whole_work'=>['chapters'=>23]]]));
 		}
 	}
 
