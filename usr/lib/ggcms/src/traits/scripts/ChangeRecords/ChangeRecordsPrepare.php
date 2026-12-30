@@ -64,10 +64,19 @@
 		}
 
 		public function AmericanizeText($args) {
-			if(!$this->american_british_spellings) {
-				ggreq('classes/Language/AmericanBritishSpellings.php');
-				$this->american_british_spellings = new AmericanBritishSpellings([]);
+				// Shared by every record saved in one run: the importer makes a new
+				// object for each entry, and a class can only be declared once.
+			static $american_british_spellings = NULL;
+
+			if(!$american_british_spellings) {
+				if(!class_exists('AmericanBritishSpellings', FALSE)) {
+					ggreq('classes/Language/AmericanBritishSpellings.php');
+				}
+
+				$american_british_spellings = new AmericanBritishSpellings([]);
 			}
+
+			$this->american_british_spellings = $american_british_spellings;
 
 			return $this->american_british_spellings->SwapBritishSpellingsForAmericanSpellings(['text'=>$args['text']]);
 		}

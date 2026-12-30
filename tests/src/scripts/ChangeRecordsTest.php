@@ -304,6 +304,13 @@
 			$this->assertSame('Fred Brent and Poe favor theater.', $row->description[0]['Description']);
 			$this->assertSame([['Title'=>'LABOR', 'URL'=>'https://example.com/labour/']], $row->link);
 			$this->assertSame('Défense du travail, labour', $row->eventdate[0]['Title']);
+
+				// The importer saves each entry through an object of its own
+			$next_row = $this->newWithoutConstructor(['class'=>'importerrow']);
+			$next_row->entry = ['Title'=>'The Labour Leader'];
+			$next_row->AmericanizeEveryField();
+
+			$this->assertSame('The Labor Leader', $next_row->entry['Title']);
 		}
 
 			// The importer is an administrator's page

@@ -23,7 +23,10 @@
 			*/
 		
 		public function __construct($args) {
-			ggreq('classes/Language/AmericanBritishSpellings_Words.php');
+			if(!class_exists('AmericanBritishSpellings_Words', FALSE)) {
+				ggreq('classes/Language/AmericanBritishSpellings_Words.php');
+			}
+
 			$this->words = new AmericanBritishSpellings_Words([]);
 		}
 		
