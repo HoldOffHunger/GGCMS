@@ -76,7 +76,7 @@ His standing instructions are in `C:\Users\Makhno\.claude\CLAUDE.md` and apply i
 - **Own a mistake in one clause and fix it.** Three of mine in this work: an importer option that did not do what its
   report said, a worker that swamped the graphics card, and a mangled character in a stylesheet. Each is in
   `ConjugationSystem.md` as a rule so it need not happen twice.
-- Commit to `main`; push only when he says. British spelling, imperative subject, a body that says why.
+- Commit to `main`; push only when he says. American spelling, imperative subject, a body that says why.
 
 ## Things that are not what they seem
 
