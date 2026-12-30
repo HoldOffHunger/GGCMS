@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// Guarded as user-preferences.php does, so a test can load this script beside others
 	if(!trait_exists('DBFunctions', FALSE)) {

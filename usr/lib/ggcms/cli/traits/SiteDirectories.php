@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Whether each site's own folders are there and usable: its content and

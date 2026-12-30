@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 error_reporting(E_ALL);
 $source=file_get_contents(dirname(__DIR__,6).'/var/www/html/index.php');
 $start=strpos($source,'$handler = NULL;');$end=strpos($source,'$page_output =',$start);

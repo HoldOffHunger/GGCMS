@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -55,7 +57,7 @@
 				'labialized'=>'labialised',
 				'labializes'=>'labialises',
 				'labializing'=>'labialising',
-				'labiate'=>'labiatae',
+				#'labiate'=>'labiatae',		# not to be used: "labiatae" is a word of its own, and this turns it into "labiate"
 				'labilization\'s'=>'labilisation\'s',
 				'labilization'=>'labilisation',
 				'labilizations'=>'labilisations',
@@ -154,8 +156,8 @@
 				'laminarized'=>'laminarised',
 				'laminarizes'=>'laminarises',
 				'laminarizing'=>'laminarising',
-				'Lander\'s'=>'Landre\'s',
-				'Lander'=>'Landre',
+				#'Lander\'s'=>'Landre\'s',		# not to be used: "Landre's" is a word of its own, and this turns it into "Lander's"
+				#'Lander'=>'Landre',		# not to be used: "Landre" is a word of its own, and this turns it into "Lander"
 				'lantsovov'=>['lantsovov', 'lantsovoff',],
 				'Laothoe\'s'=>'Laothoae\'s',
 				'Laothoe'=>'Laothoae',
@@ -237,7 +239,7 @@
 				'legitimizer'=>'legitimiser',
 				'legitimizes'=>'legitimises',
 				'legitimizing'=>'legitimising',
-				'leguminose'=>'leguminosae',
+				#'leguminose'=>'leguminosae',		# not to be used: "leguminosae" is a word of its own, and this turns it into "leguminose"
 				'Leipzig'=>['Leipzig', 'Leipsic',],
 				'lemmatization'=>'lemmatisation',
 				'lemmatize'=>'lemmatise',
@@ -594,10 +596,10 @@
 				'loskutovov'=>['loskutovov', 'loskutovoff',],
 				'loud-colored'=>'loud-coloured',
 				'louter'=>'loutre',
-				'louver\'s'=>'louvre\'s',
-				'louver'=>'louvre',
+				#'louver\'s'=>'louvre\'s',		# not to be used: "louvre's" is a word of its own, and this turns it into "louver's"
+				#'louver'=>'louvre',		# not to be used: "louvre" is a word of its own, and this turns it into "louver"
 				'louvered'=>'louvred',
-				'louvers'=>'louvres',
+				#'louvers'=>'louvres',		# not to be used: "louvres" is a word of its own, and this turns it into "louvers"
 				'lovability'=>'lovaebility',
 				'lovable'=>'loveable',
 				'lovableness'=>'loveableness',
@@ -619,8 +621,8 @@
 				'lunatize'=>'lunatise',
 				'lunatizes'=>'lunatises',
 				'lunule'=>'lunulae',
-				'lupine\'s'=>'lupin\'s',
-				'lupine'=>'lupin',
+				#'lupine\'s'=>'lupin\'s',		# not to be used: "lupin's" is a word of its own, and this turns it into "lupine's"
+				#'lupine'=>'lupin',		# not to be used: "lupin" is a word of its own, and this turns it into "lupine"
 				'lupines'=>'lupins',
 				'luster\'s'=>'lustre\'s',
 				'luster'=>'lustre',

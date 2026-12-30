@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Builds each site's one stylesheet from the engine's layers and the

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		J-244's rules, with UserTrustedDevice, UserSession and User kept in

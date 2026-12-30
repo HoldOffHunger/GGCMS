@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 $name='rounded-mgenplus-1cp-regular';
 $type='TTF';
 $desc=array (

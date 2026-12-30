@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		GGCMSTestCase saves the request globals in setUp() and puts them back

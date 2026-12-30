@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		The judgements UserAccountChecker makes once the rows are in: which

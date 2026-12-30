@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -141,11 +143,11 @@
 				'kickoffs'=>'kick-offs',
 				'kiddie\'s'=>'kiddy\'s',
 				'kiddie'=>'kiddy',
-				'kiddy'=>'kiddie',
-				'kidnaped'=>'kidnapped',
-				'kidnaper'=>'kidnapper',
-				'kidnapers'=>'kidnappers',
-				'kidnaping'=>'kidnapping',
+				#'kiddy'=>'kiddie',		# not to be used: "kiddie" is a word of its own, and this turns it into "kiddy"
+				#'kidnaped'=>'kidnapped',		# not to be used: "kidnapped" is a word of its own, and this turns it into "kidnaped"
+				#'kidnaper'=>'kidnapper',		# not to be used: "kidnapper" is a word of its own, and this turns it into "kidnaper"
+				#'kidnapers'=>'kidnappers',		# not to be used: "kidnappers" is a word of its own, and this turns it into "kidnapers"
+				#'kidnaping'=>'kidnapping',		# not to be used: "kidnapping" is a word of its own, and this turns it into "kidnaping"
 				'kidnapings'=>'kidnappings',
 				'kidnapped'=>'kidnaped',
 				'kidnappee\'s'=>'kidnapee\'s',

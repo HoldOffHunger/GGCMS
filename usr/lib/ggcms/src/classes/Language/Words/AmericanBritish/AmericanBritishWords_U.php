@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -362,7 +364,7 @@
 				'unequalized'=>'unequalised',
 				'unequalizes'=>'unequalises',
 				'unequalizing'=>'unequalising',
-				'unesthetic'=>'unaesthetic',
+				#'unesthetic'=>'unaesthetic',		# not to be used: "unaesthetic" is a word of its own, and this turns it into "unesthetic"
 				'uneulogized\'s'=>'uneulogised\'s',
 				'uneulogized'=>'uneulogised',
 				'uneulogizedder'=>'uneulogisedder',
@@ -456,7 +458,7 @@
 				'ungentilizes'=>'ungentilises',
 				'ungentlemanize'=>'ungentlemanise',
 				'ungentlemanizes'=>'ungentlemanises',
-				'unglamourous'=>'unglamorous',
+				#'unglamourous'=>'unglamorous',		# not to be used: "unglamorous" is a word of its own, and this turns it into "unglamourous"
 				'unglamourously'=>'unglamorously',
 				'ungospelized\'s'=>'ungospelised\'s',
 				'ungospelized'=>'ungospelised',
@@ -820,7 +822,7 @@
 				'unparticularizinger'=>'unparticularisinger',
 				'unparticularizingest'=>'unparticularisingest',
 				'unparticularizings'=>'unparticularisings',
-				'unpartizan'=>'unpartisan',
+				#'unpartizan'=>'unpartisan',		# not to be used: "unpartisan" is a word of its own, and this turns it into "unpartizan"
 				'unpasteurized'=>'unpasteurised',
 				'unpatronizable\'s'=>'unpatronisable\'s',
 				'unpatronizable'=>'unpatronisable',

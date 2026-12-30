@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 error_reporting(E_ALL);
 set_error_handler(function($level, $message) { throw new ErrorException($message, 0, $level); });
 $source = file_get_contents(dirname(__DIR__, 3) . '/src/classes/Format/RDF.php');

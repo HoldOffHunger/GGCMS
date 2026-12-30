@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		/*
 			ISE and ISI records used to store print_r($_SERVER), $_POST, $_GET

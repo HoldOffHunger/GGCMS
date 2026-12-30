@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -66,7 +68,7 @@
 				'tabularized'=>'tabularised',
 				'tabularizes'=>'tabularises',
 				'tabularizing'=>'tabularising',
-				'tabule'=>'tabulae',
+				#'tabule'=>'tabulae',		# not to be used: "tabulae" is a word of its own, and this turns it into "tabule"
 				'tachypnea'=>'tachypnoea',
 				'tachypneas'=>'tachypnoeas',
 				'tachypneic'=>'tachypnoeic',
@@ -144,7 +146,7 @@
 				'Taylorize\'s'=>'Taylorise\'s',
 				'Taylorize'=>'Taylorise',
 				'Taylorizes'=>'Taylorises',
-				'te'=>'tae',
+				#'te'=>'tae',		# not to be used: "tae" is a word of its own, and this turns it into "te"
 				'teammate'=>'team-mate',
 				'teammates'=>'team-mates',
 				'teasel\'s'=>['teazle\'s', 'teazel\'s',],
@@ -177,10 +179,10 @@
 				'technicolored'=>'technicoloured',
 				'Technicolors'=>'Technicolours',
 				'technologize'=>'technologise',
-				'teepee'=>'tepee',
-				'teepees'=>'tepees',
+				#'teepee'=>'tepee',		# not to be used: "tepee" is a word of its own, and this turns it into "teepee"
+				#'teepees'=>'tepees',		# not to be used: "tepees" is a word of its own, and this turns it into "teepees"
 				'teer'=>'teaer',
-				'teers'=>'teres',
+				#'teers'=>'teres',		# not to be used: "teres" is a word of its own, and this turns it into "teers"
 				'teetotaled'=>'teetotalled',
 				'teetotaler\'s'=>'teetotaller\'s',
 				'teetotaler'=>'teetotaller',
@@ -205,7 +207,7 @@
 				'tellurizes'=>'tellurises',
 				'tellurizing'=>'tellurising',
 				'telomerization'=>'telomerisation',
-				'tels'=>'taels',
+				#'tels'=>'taels',		# not to be used: "taels" is a word of its own, and this turns it into "tels"
 				'templize'=>'templise',
 				'templizes'=>'templises',
 				'temporalize'=>'temporalise',
@@ -269,8 +271,8 @@
 				'teplovov'=>['teplovov', 'teplovoff',],
 				'terebovov'=>['terebovov', 'terebovoff',],
 				'terekhovov'=>['terekhovov', 'terekhovoff',],
-				'terf'=>'tref',
-				'terma'=>'trema',
+				#'terf'=>'tref',		# not to be used: "tref" is a word of its own, and this turns it into "terf"
+				#'terma'=>'trema',		# not to be used: "trema" is a word of its own, and this turns it into "terma"
 				'termatic'=>'trematic',
 				'terminalization\'s'=>'terminalisation\'s',
 				'terminalization'=>'terminalisation',
@@ -280,7 +282,7 @@
 				'terminalizeds'=>'terminaliseds',
 				'ternize'=>'ternise',
 				'ternizes'=>'ternises',
-				'terre'=>'terrae',
+				#'terre'=>'terrae',		# not to be used: "terrae" is a word of its own, and this turns it into "terre"
 				'terrestrialize'=>'terrestrialise',
 				'terrestrializes'=>'terrestrialises',
 				'territorialization\'s'=>'territorialisation\'s',
@@ -301,7 +303,7 @@
 				'terrorizes'=>'terrorises',
 				'terrorizing'=>'terrorising',
 				'terts'=>'trets',
-				'tes'=>'taes',
+				#'tes'=>'taes',		# not to be used: "taes" is a word of its own, and this turns it into "tes"
 				'teste'=>'testae',
 				'testimonialization\'s'=>'testimonialisation\'s',
 				'testimonialization'=>'testimonialisation',
@@ -400,7 +402,7 @@
 				'thermalized'=>'thermalised',
 				'thermalizes'=>'thermalises',
 				'thermalizing'=>'thermalising',
-				'therme'=>'thermae',
+				#'therme'=>'thermae',		# not to be used: "thermae" is a word of its own, and this turns it into "therme"
 				'thermesthesia\'s'=>'thermaesthesia\'s',
 				'thermesthesia'=>'thermaesthesia',
 				'thermoanesthesia\'s'=>'thermoanaesthesia\'s',
@@ -414,7 +416,7 @@
 				'thermosiphon\'s'=>'thermosyphon\'s',
 				'thermosiphon'=>'thermosyphon',
 				'thermosiphons'=>'thermosyphons',
-				'thesmothete'=>'thesmothetae',
+				#'thesmothete'=>'thesmothetae',		# not to be used: "thesmothetae" is a word of its own, and this turns it into "thesmothete"
 				'thiamin'=>'thiamine',
 				'thiamine\'s'=>'thiamin\'s',
 				'thiamine'=>'thiamin',
@@ -455,20 +457,20 @@
 				'Timonizes'=>'Timonises',
 				'Timonizing\'s'=>'Timonising\'s',
 				'Timonizing'=>'Timonising',
-				'Timor\'s'=>'Timour\'s',
-				'Timor'=>'Timour',
+				#'Timor\'s'=>'Timour\'s',		# not to be used: "Timour's" is a word of its own, and this turns it into "Timor's"
+				#'Timor'=>'Timour',		# not to be used: "Timour" is a word of its own, and this turns it into "Timor"
 				'tinseled'=>'tinselled',
 				'tinselier'=>'tinsellier',
 				'tinseliest'=>'tinselliest',
 				'tinseling'=>'tinselling',
-				'tire\'s'=>'tyre\'s',
-				'tire'=>'tyre',
+				#'tire\'s'=>'tyre\'s',		# not to be used: "tyre's" is a word of its own, and this turns it into "tire's"
+				#'tire'=>'tyre',		# not to be used: "tyre" is a word of its own, and this turns it into "tire"
 				'tired'=>'tyred',
 				'tires'=>'tyres',
 				'tiring'=>'tyring',
-				'titer\'s'=>'titre\'s',
-				'titer'=>'titre',
-				'titers'=>'titres',
+				#'titer\'s'=>'titre\'s',		# not to be used: "titre's" is a word of its own, and this turns it into "titer's"
+				#'titer'=>'titre',		# not to be used: "titre" is a word of its own, and this turns it into "titer"
+				#'titers'=>'titres',		# not to be used: "titres" is a word of its own, and this turns it into "titers"
 				'titivate'=>'tittivate',
 				'titivated'=>'tittivated',
 				'titivates'=>'tittivates',
@@ -503,8 +505,8 @@
 				'tolstoyan'=>['tolstoian','tolstoyian','tolstoïan', 'tolstoïian', 'tólstóyan', 'tólstóyian', 't́olstóian', 't́olstóyan',],
 				'tonicize'=>'tonicise',
 				'tonicizes'=>'tonicises',
-				'topee\'s'=>'topi\'s',
-				'topee'=>'topi',
+				#'topee\'s'=>'topi\'s',		# not to be used: "topi's" is a word of its own, and this turns it into "topee's"
+				#'topee'=>'topi',		# not to be used: "topi" is a word of its own, and this turns it into "topee"
 				'topesthesia'=>'topaesthesia',
 				'toporkovov'=>['toporkovov', 'toporkovoff',],
 				'toporovov'=>['toporovov', 'toporovoff',],
@@ -561,7 +563,7 @@
 				'toxihemia'=>'toxihaemia',
 				'toxinemia'=>'toxinaemia',
 				'trabeate'=>'trabeatae',
-				'trabecule'=>'trabeculae',
+				#'trabecule'=>'trabeculae',		# not to be used: "trabeculae" is a word of its own, and this turns it into "trabecule"
 				'tractorization\'s'=>'tractorisation\'s',
 				'tractorization'=>'tractorisation',
 				'tractorizations'=>'tractorisations',

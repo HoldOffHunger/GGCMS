@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		/*
 			Upvote and downvote.  The ids are like-dislike.js's: it binds the

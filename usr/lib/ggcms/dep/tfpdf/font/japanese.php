@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 $type = 'TrueType';
 $name = 'japanese';
 $desc = array('Ascent'=>860,'Descent'=>-140,'CapHeight'=>860,'Flags'=>32,'FontBBox'=>'[-979 -343 1396 1075]','ItalicAngle'=>0,'StemV'=>70,'MissingWidth'=>363);

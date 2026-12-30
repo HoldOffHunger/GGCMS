@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	require('/var/www/ggcms_install_directories.php');
 	require(GGCMS_DIR . 'classes/System/GlobalFunctions.php');

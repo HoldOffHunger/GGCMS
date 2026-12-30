@@ -1,4 +1,6 @@
-<?php 
+<?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 // Measurements
 // 1 inch = 1440 twips

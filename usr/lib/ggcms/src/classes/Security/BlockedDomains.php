@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		/*
 			Top-level domains whose links and email addresses users may not submit

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		/*
 			A tag's page's related tags (J-257): the tags found with it and

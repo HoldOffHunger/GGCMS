@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		/*
 			A page that stands for a whole work (J-1045): a book's contents

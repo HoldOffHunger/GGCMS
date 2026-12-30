@@ -1,5 +1,7 @@
 #!/usr/bin/php
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Buffered before anything is printed, for the same reason index.php does

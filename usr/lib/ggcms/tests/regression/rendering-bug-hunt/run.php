@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 	// Each fixture runs separately because several define minimal base classes.
 	$cases = [
 		['cleanup', ['keep', 'success'], 1],

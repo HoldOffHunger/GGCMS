@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// EntryCodeUnblockingTest loads it too, and ggreq is a plain require
 	if(!trait_exists('SimpleForms', FALSE)) {

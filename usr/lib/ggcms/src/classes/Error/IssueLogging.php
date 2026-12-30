@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 			# FIXME: TODO: Add -> Directly Excluded URI's, like the commented out ones in RepoURLs
 

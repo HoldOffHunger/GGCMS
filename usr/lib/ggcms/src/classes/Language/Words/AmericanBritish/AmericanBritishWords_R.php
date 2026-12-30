@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -95,7 +97,7 @@
 				'rainbow-colored'=>'rainbow-coloured',
 				'rajah\'s'=>'raja\'s',
 				'rajah'=>'raja',
-				'rajahes'=>'rajas',
+				#'rajahes'=>'rajas',		# not to be used: "rajas" is a word of its own, and this turns it into "rajahes"
 				'ramazanovov'=>['ramazanovov', 'ramazanovoff',],
 				'Rame\'s'=>'Ramae\'s',
 				'Rame'=>'Ramae',
@@ -116,9 +118,9 @@
 				'randomizers'=>'randomisers',
 				'randomizes'=>'randomises',
 				'randomizing'=>'randomising',
-				'ranee\'s'=>'rani\'s',
-				'ranee'=>'rani',
-				'ranees'=>'ranis',
+				#'ranee\'s'=>'rani\'s',		# not to be used: "rani's" is a word of its own, and this turns it into "ranee's"
+				#'ranee'=>'rani',		# not to be used: "rani" is a word of its own, and this turns it into "ranee"
+				#'ranees'=>'ranis',		# not to be used: "ranis" is a word of its own, and this turns it into "ranees"
 				'raphe'=>'raphae',
 				'raphide'=>'raphidae',
 				'rapturize'=>'rapturise',
@@ -513,7 +515,7 @@
 				'reforestization'=>'reforestisation',
 				'reforestize'=>'reforestise',
 				'reforestizes'=>'reforestises',
-				'reformades'=>'reformadoes',
+				#'reformades'=>'reformadoes',		# not to be used: "reformadoes" is a word of its own, and this turns it into "reformades"
 				'refueled'=>'refuelled',
 				'refueler'=>'refueller',
 				'refuelers'=>'refuellers',
@@ -558,8 +560,8 @@
 				're-harmonization'=>'re-harmonisation',
 				'reharmonize'=>'reharmonise',
 				'reharmonizes'=>'reharmonises',
-				'Rehm\'s'=>'Roehm\'s',
-				'Rehm'=>'Roehm',
+				#'Rehm\'s'=>'Roehm\'s',		# not to be used: "Roehm's" is a word of its own, and this turns it into "Rehm's"
+				#'Rehm'=>'Roehm',		# not to be used: "Roehm" is a word of its own, and this turns it into "Rehm"
 				'rehonor\'s'=>'rehonour\'s',
 				'rehonor'=>'rehonour',
 				'rehonors'=>'rehonours',
@@ -664,7 +666,7 @@
 				'renationalized'=>'renationalised',
 				'renationalizes'=>'renationalises',
 				'renationalizing'=>'renationalising',
-				'rencounter'=>'rencontre',
+				#'rencounter'=>'rencontre',		# not to be used: "rencontre" is a word of its own, and this turns it into "rencounter"
 				'Renferd\'s'=>'Renfred\'s',
 				'Renferd'=>'Renfred',
 				'renormalization\'s'=>'renormalisation\'s',
@@ -959,8 +961,8 @@
 				'ritualizes'=>'ritualises',
 				'ritualizing'=>'ritualising',
 				'rivaled'=>'rivalled',
-				'rivaless\'s'=>'rivalless\'s',
-				'rivaless'=>'rivalless',
+				#'rivaless\'s'=>'rivalless\'s',		# not to be used: "rivalless's" is a word of its own, and this turns it into "rivaless's"
+				#'rivaless'=>'rivalless',		# not to be used: "rivalless" is a word of its own, and this turns it into "rivaless"
 				'rivalesses'=>'rivallesses',
 				'rivaling'=>'rivalling',
 				'rivalize'=>'rivalise',
@@ -983,7 +985,7 @@
 				'roentgenized'=>'roentgenised',
 				'roentgenizes'=>'roentgenises',
 				'roentgenizing'=>'roentgenising',
-				'roer'=>'rore',
+				#'roer'=>'rore',		# not to be used: "rore" is a word of its own, and this turns it into "roer"
 				'rogachyovov'=>['rogachyovov', 'rogachyovoff',],
 				'rogovov'=>['rogovov', 'rogovoff',],
 				'Romania\'s'=>'Roumania\'s',

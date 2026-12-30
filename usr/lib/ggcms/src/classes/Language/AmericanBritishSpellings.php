@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 				
 				/* AmericanBritishSpellings
 					
@@ -9,6 +11,8 @@
 				
 	class AmericanBritishSpellings {
 		public $words;
+		public $replacements = [];
+		public $spellings_and_replacements = [];
 		
 			/* __construct($args)
 			
@@ -70,7 +74,12 @@
 		public function GetSpellingsAndReplacements($args) {
 			$language = $args['language'];
 			
-			$replacements = $this->BuildSpellingReplacements();
+				# built once and kept: the word files can only be loaded once in a request
+			if(isset($this->spellings_and_replacements[$language])) {
+				return $this->spellings_and_replacements[$language];
+			}
+			
+			$replacements = $this->replacements = $this->replacements ?: $this->BuildSpellingReplacements();
 			
 			$american_spellings = $replacements['american'];
 			$british_spellings = $replacements['british'];
@@ -84,7 +93,7 @@
 			$american_spellings = $alternates['american'];
 			$british_spellings = $alternates['british'];
 			
-			return [
+			return $this->spellings_and_replacements[$language] = [
 				'american'=>$american_spellings,
 				'british'=>$british_spellings,
 			];

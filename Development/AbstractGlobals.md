@@ -105,7 +105,7 @@ old scheme to preserve — only the monolith to take apart.
 | Cluster | Count | Belongs to |
 |---|---|---|
 | `MainMenu`, `MainMenu_Enabled_*`, `MainMenu_URL_*` | 23 | its own area — a quarter of the file is one concern |
-| `TitleAmericanize`, `TitleAutoSmartTitleCase`, `TitleDeRomanizeNumbers`, `AutoGenerateTitleDefault`, and the List/Sub variants | 12 | `modify` |
+| `TitleAutoSmartTitleCase`, `TitleDeRomanizeNumbers`, `AutoGenerateTitleDefault`, and the List/Sub variants | 6 | `modify` |
 | `ModifiableFieldDisplay`, `ShowModifiableFields`, `RequiredFieldDepths` | 3 | `modify` |
 | `RSSFeeds`, `defaultNewsItems`, `defaultNewsItems_RSS`, `maxNewsItemsAllowed`, `minNewsItemsAllowed` | 5 | feeds |
 | `AssociationEntryCodes*`, `MaxParent*Depth`, `buildRecordTreeForEntryid_MaxDepth`, `IndexMaxRandomChildren`, `IndexPullChildRecordStats` | 7 | `view` / `search` |

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 	ggreq('traits/scripts/DBAdminFunctions.php');
 	ggreq('traits/scripts/DBFunctions.php');
 	ggreq('traits/scripts/SimpleForms.php');

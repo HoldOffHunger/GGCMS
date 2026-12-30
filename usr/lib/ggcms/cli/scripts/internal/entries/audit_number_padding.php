@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Read a JSON Lines snapshot of Entry id, Publish, Title, Subtitle,

@@ -1,3 +1,7 @@
+<?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
+?>
 width/width-1percent.css
 width/width-33percent.css
 width/width-100percent.css

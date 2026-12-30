@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 if(count($argv) !== 2 || !preg_match('/^[a-z0-9_]+$/D', $argv[1])) {
     fwrite(STDERR, "Supply one local MySQL schema for the temporary-table fixture.\n");
     exit(2);

@@ -1,5 +1,7 @@
 #!/usr/bin/php
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Each site's popular searches, for the search boxes' type-ahead

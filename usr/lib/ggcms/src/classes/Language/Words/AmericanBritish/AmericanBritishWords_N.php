@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -42,9 +44,9 @@
 
 		public function AmericanBritishWords() {
 			return [
-				'naan\'s'=>'nan\'s',
-				'naan'=>'nan',
-				'naans'=>'nans',
+				#'naan\'s'=>'nan\'s',		# not to be used: "nan's" is a word of its own, and this turns it into "naan's"
+				#'naan'=>'nan',		# not to be used: "nan" is a word of its own, and this turns it into "naan"
+				#'naans'=>'nans',		# not to be used: "nans" is a word of its own, and this turns it into "naans"
 				'Nabateans'=>'Nabataeans',
 				'Nabathean\'s'=>'Nabathaean\'s',
 				'Nabathean'=>'Nabathaean',
@@ -66,8 +68,8 @@
 				'Napoleonize\'s'=>'Napoleonise\'s',
 				'Napoleonize'=>'Napoleonise',
 				'Napoleonizes'=>'Napoleonises',
-				'narc\'s'=>'nark\'s',
-				'narc'=>'nark',
+				#'narc\'s'=>'nark\'s',		# not to be used: "nark's" is a word of its own, and this turns it into "narc's"
+				#'narc'=>'nark',		# not to be used: "nark" is a word of its own, and this turns it into "narc"
 				'narcotization\'s'=>'narcotisation\'s',
 				'narcotization'=>'narcotisation',
 				'narcotizations'=>'narcotisations',
@@ -135,7 +137,7 @@
 				'neebor'=>'neebour',
 				'needlelike'=>'needle-like',
 				'neencephalon'=>'neoencephalon',
-				'neer'=>'nere',
+				#'neer'=>'nere',		# not to be used: "nere" is a word of its own, and this turns it into "neer"
 				'negligee\'s'=>'neglig\'s',
 				'negligee'=>'neglig',
 				'negligees'=>'negligs',
@@ -226,7 +228,7 @@
 				'neurepithelium'=>'neuroepithelium',
 				'neurocele'=>'neurocoele',
 				'neurocelian'=>'neurocoelian',
-				'neuron'=>'neurone',
+				#'neuron'=>'neurone',		# not to be used: "neurone" is a word of its own, and this turns it into "neuron"
 				'neuronal'=>'neuronic',
 				'neurons'=>'neurones',
 				'neuroticize'=>'neuroticise',
@@ -241,7 +243,7 @@
 				'neutralizers'=>'neutralisers',
 				'neutralizes'=>'neutralises',
 				'neutralizing'=>'neutralising',
-				'neves'=>'naeves',
+				#'neves'=>'naeves',		# not to be used: "naeves" is a word of its own, and this turns it into "neves"
 				'nevi'=>'naevi',
 				'nevoid'=>'naevoid',
 				'nevus'=>'naevus',
@@ -553,7 +555,7 @@
 				'nonphosphorizeds'=>'nonphosphoriseds',
 				'nonphysical'=>'non-physical',
 				'nonplus'=>'non-plus',
-				'nonplused'=>'nonplussed',
+				#'nonplused'=>'nonplussed',		# not to be used: "nonplussed" is a word of its own, and this turns it into "nonplused"
 				'nonpluses'=>'nonplusses',
 				'nonplusing'=>'nonplussing',
 				'nonpoisonous'=>'non-poisonous',
@@ -723,7 +725,7 @@
 				'notarized'=>'notarised',
 				'notarizes'=>'notarises',
 				'notarizing'=>'notarising',
-				'noter'=>'notre',
+				#'noter'=>'notre',		# not to be used: "notre" is a word of its own, and this turns it into "noter"
 				'nothingize'=>'nothingise',
 				'nothingizes'=>'nothingises',
 				'Notogea\'s'=>'Notogaea\'s',
@@ -740,7 +742,7 @@
 				'novelizers'=>'novelisers',
 				'novelizes'=>'novelises',
 				'novelizing'=>'novelising',
-				'novene'=>'novenae',
+				#'novene'=>'novenae',		# not to be used: "novenae" is a word of its own, and this turns it into "novene"
 				'novocain'=>'novocaine',
 				'novocaine'=>'novocain',
 				'nuclearization'=>'nuclearisation',

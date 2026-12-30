@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// J-313: a reader's form for one text's tags, or the list of everything they have suggested.
 

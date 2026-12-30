@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		The names a request uses for each table's fields, in one place.
@@ -211,7 +213,6 @@
 		public function TextBodyQueryOptions() {
 			return [
 				'textbody_StripURLs'=>'StripURLs',
-				'textbody_AmericanizeVocabulary'=>'AmericanizeVocabulary',
 				'textbody_HTMLFormatting'=>'HTMLFormatting',
 				'textbody_SpellCheckImmune'=>'SpellCheckImmune',
 			];

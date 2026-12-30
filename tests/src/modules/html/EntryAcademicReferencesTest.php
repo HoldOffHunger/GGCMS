@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// A word's citation line, as its page prints it, 10 Nov 2026
 	class EntryAcademicReferencesTest extends GGCMSTestCase {

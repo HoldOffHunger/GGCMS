@@ -1,5 +1,7 @@
 #!/usr/bin/php
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Breaks a page on purpose and says what the engine did about it.  See

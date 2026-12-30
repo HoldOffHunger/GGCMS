@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 			// Standard Requires
 
@@ -231,7 +233,7 @@
 	print('<li><code>Option_allow-duplicate-title</code> &mdash; make a new entry even where its parent has one titled alike.</li>');
 	print('</ul>');
 
-	print('<p>A new text body is cleaned as the Add form cleans one: URLs stripped, vocabulary Americanized, and HTML formatting as this site does it.  <code>TextBody_StripURLs</code>, <code>TextBody_AmericanizeVocabulary</code>, <code>TextBody_HTMLFormatting</code> and <code>TextBody_SpellCheckImmune</code> of 1 or 0 say otherwise.  An existing text body is posted back with every cleaning off.</p>');
+	print('<p>Every field is Americanized, always.  A new text body is cleaned as the Add form cleans one: URLs stripped, and HTML formatting as this site does it.  <code>TextBody_StripURLs</code>, <code>TextBody_AmericanizeVocabulary</code>, <code>TextBody_HTMLFormatting</code> and <code>TextBody_SpellCheckImmune</code> of 1 or 0 say otherwise.  An existing text body is posted back with every cleaning off.</p>');
 
 	print('<h3>Images</h3>');
 

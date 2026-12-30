@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 	#SOURCE: https://github.com/aidanlister/code/blob/master/function.array2table.php
 function arr2textTable($a, $b = array(), $c = 0) {
     $d = array();

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		# UTF-8 TEST: 利用規約の目的と目的
 		# DO NOT PROCEED SAVING unless you save Japanese text above!

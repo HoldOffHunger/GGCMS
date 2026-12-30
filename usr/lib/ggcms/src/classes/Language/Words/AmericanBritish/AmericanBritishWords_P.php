@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -282,8 +284,8 @@
 				'paleozoologists'=>'palaeozoologists',
 				'paleozoology\'s'=>'palaeozoology\'s',
 				'paleozoology'=>'palaeozoology',
-				'palestra\'s'=>'palaestra\'s',
-				'palestra'=>'palaestra',
+				#'palestra\'s'=>'palaestra\'s',		# not to be used: "palaestra's" is a word of its own, and this turns it into "palestra's"
+				#'palestra'=>'palaestra',		# not to be used: "palaestra" is a word of its own, and this turns it into "palestra"
 				'palestrae'=>'palaestrae',
 				'palestral'=>'palaestral',
 				'palestras'=>'palaestras',
@@ -379,7 +381,7 @@
 				'paralogized'=>'paralogised',
 				'paralogizes'=>'paralogises',
 				'paralogizing'=>'paralogising',
-				'paralyses'=>'paralysis',
+				#'paralyses'=>'paralysis',		# not to be used: "paralysis" is a word of its own, and this turns it into "paralyses"
 				'paralyzation\'s'=>'paralysation\'s',
 				'paralyzation'=>'paralysation',
 				'paralyzations'=>'paralysations',
@@ -466,7 +468,7 @@
 				'parlorish'=>'parlourish',
 				'parlormaid'=>'parlourmaid',
 				'parlors'=>'parlours',
-				'parmigiana'=>'parmigiano',
+				#'parmigiana'=>'parmigiano',		# not to be used: "parmigiano" is a word of its own, and this turns it into "parmigiana"
 				'parochialization\'s'=>'parochialisation\'s',
 				'parochialization'=>'parochialisation',
 				'parochializations'=>'parochialisations',
@@ -474,7 +476,7 @@
 				'parochialized'=>'parochialised',
 				'parochializes'=>'parochialises',
 				'parochializing'=>'parochialising',
-				'parpen'=>'perpend',
+				#'parpen'=>'perpend',		# not to be used: "perpend" is a word of its own, and this turns it into "parpen"
 				'parpens'=>'perpends',
 				'parrotize'=>'parrotise',
 				'parrotizes'=>'parrotises',
@@ -597,9 +599,9 @@
 				'Paynize\'s'=>'Paynise\'s',
 				'Paynize'=>'Paynise',
 				'Paynizes'=>'Paynises',
-				'pe'=>'poe',
-				'pean'=>'paean',
-				'peans'=>'paeans',
+				#'pe'=>'poe',		# not to be used: "poe" is a word of its own, and this turns it into "pe"
+				#'pean'=>'paean',		# not to be used: "paean" is a word of its own, and this turns it into "pean"
+				#'peans'=>'paeans',		# not to be used: "paeans" is a word of its own, and this turns it into "peans"
 				'pearl-gray'=>'pearl-grey',
 				'pearlization'=>'pearlisation',
 				'pearlize'=>'pearlise',
@@ -620,9 +622,9 @@
 				'peculiarized'=>'peculiarised',
 				'peculiarizes'=>'peculiarises',
 				'peculiarizing'=>'peculiarising',
-				'pedagog'=>'pedagogue',
+				#'pedagog'=>'pedagogue',		# not to be used: "pedagogue" is a word of its own, and this turns it into "pedagog"
 				'pedagogism'=>['paedagogism', 'pedagoguism',],
-				'pedagogs'=>'pedagogues',
+				#'pedagogs'=>'pedagogues',		# not to be used: "pedagogues" is a word of its own, and this turns it into "pedagogs"
 				'pedagogue\'s'=>'pedagog\'s',
 				'pedagogue'=>'pedagog',
 				'pedagogues'=>'pedagogs',
@@ -702,8 +704,8 @@
 				'peized'=>'peised',
 				'peizes'=>'peises',
 				'peizing'=>'peising',
-				'Pekingese\'s'=>'Pekinese\'s',
-				'Pekingese'=>'Pekinese',
+				#'Pekingese\'s'=>'Pekinese\'s',		# not to be used: "Pekinese's" is a word of its own, and this turns it into "Pekingese's"
+				#'Pekingese'=>'Pekinese',		# not to be used: "Pekinese" is a word of its own, and this turns it into "Pekingese"
 				'pelletization\'s'=>'pelletisation\'s',
 				'pelletization'=>'pelletisation',
 				'pelletizations'=>'pelletisations',
@@ -748,7 +750,7 @@
 				'penlight\'s'=>'penlite\'s',
 				'penlight'=>'penlite',
 				'penlights'=>'penlites',
-				'penne'=>'pennae',
+				#'penne'=>'pennae',		# not to be used: "pennae" is a word of its own, and this turns it into "penne"
 				'pense'=>'pensae',
 				'peonic'=>'paeonic',
 				'peonies'=>'paeonies',
@@ -781,7 +783,7 @@
 				'peract'=>'preact',
 				'peracute'=>'preacute',
 				'perambulatory'=>'preambulatory',
-				'perces'=>'preces',
+				#'perces'=>'preces',		# not to be used: "preces" is a word of its own, and this turns it into "perces"
 				'perchlorethane'=>'perchloroethane',
 				'perchlorethylene'=>'perchloroethylene',
 				'perchloric'=>'prechloric',
@@ -793,7 +795,7 @@
 				'perdicine'=>'perdicinae',
 				'perdiligent'=>'prediligent',
 				'perdy'=>'predy',
-				'perea'=>'peraea',
+				#'perea'=>'peraea',		# not to be used: "peraea" is a word of its own, and this turns it into "perea"
 				'perennialize'=>'perennialise',
 				'perennializes'=>'perennialises',
 				'pereon'=>'peraeon',
@@ -807,7 +809,7 @@
 				'perfervor\'s'=>'perfervour\'s',
 				'perfervor'=>'perfervour',
 				'perfervors'=>'perfervours',
-				'perfet'=>'prefet',
+				#'perfet'=>'prefet',		# not to be used: "prefet" is a word of its own, and this turns it into "perfet"
 				'perfilyevev'=>['perfilyevev', 'perfilyeveff',],
 				'perfoliation'=>'prefoliation',
 				'perfoliations'=>'prefoliations',
@@ -832,7 +834,7 @@
 				'periodizes'=>'periodises',
 				'periodizing'=>'periodising',
 				'perjink'=>'prejink',
-				'perlection'=>'prelection',
+				#'perlection'=>'prelection',		# not to be used: "prelection" is a word of its own, and this turns it into "perlection"
 				'perlingual'=>'prelingual',
 				'perlingually'=>'prelingually',
 				'permanentize'=>'permanentise',
@@ -862,7 +864,7 @@
 				'perperfect'=>'preperfect',
 				'Perse\'s'=>'Persae\'s',
 				'Perse'=>'Persae',
-				'perse'=>'prese',
+				#'perse'=>'prese',		# not to be used: "prese" is a word of its own, and this turns it into "perse"
 				'Persianization\'s'=>'Persianisation\'s',
 				'Persianization'=>'Persianisation',
 				'Persianizations'=>'Persianisations',
@@ -899,12 +901,12 @@
 				'personized'=>'personised',
 				'personizes'=>'personises',
 				'personizing'=>'personising',
-				'perst'=>'prest',
+				#'perst'=>'prest',		# not to be used: "prest" is a word of its own, and this turns it into "perst"
 				'persulfuric'=>'persulphuric',
 				'Peruvianize\'s'=>'Peruvianise\'s',
 				'Peruvianize'=>'Peruvianise',
 				'Peruvianizes'=>'Peruvianises',
-				'perv'=>'prev',
+				#'perv'=>'prev',		# not to be used: "prev" is a word of its own, and this turns it into "perv"
 				'perve'=>'preve',
 				'perved'=>'preved',
 				'perves'=>'preves',
@@ -943,7 +945,7 @@
 				'phagocytized'=>'phagocytised',
 				'phagocytizes'=>'phagocytises',
 				'phagocytizing'=>'phagocytising',
-				'phalanxes'=>'phalanges',
+				#'phalanxes'=>'phalanges',		# not to be used: "phalanges" is a word of its own, and this turns it into "phalanxes"
 				'phantasize'=>'phantasise',
 				'phantasized'=>'phantasised',
 				'phantasizes'=>'phantasises',
@@ -963,12 +965,12 @@
 				'pharmacopoeia\'s'=>'pharmacopeia\'s',
 				'pharmacopoeia'=>'pharmacopeia',
 				'pharmacopoeial'=>'pharmacopeial',
-				'pharmacopoeias'=>'pharmacopeias',
+				#'pharmacopoeias'=>'pharmacopeias',		# not to be used: "pharmacopeias" is a word of its own, and this turns it into "pharmacopoeias"
 				'phelonion'=>'phaelonion',
 				'phelonions'=>'phaelonions',
-				'phenicia'=>'phoenicia',
+				#'phenicia'=>'phoenicia',		# not to be used: "phoenicia" is a word of its own, and this turns it into "phenicia"
 				'phenicopter'=>'phoenicopter',
-				'phenix'=>'phoenix',
+				#'phenix'=>'phoenix',		# not to be used: "phoenix" is a word of its own, and this turns it into "phenix"
 				'phenixes'=>'phoenixes',
 				'phenogam'=>'phaenogam',
 				'phenogams'=>'phaenogams',
@@ -1198,7 +1200,7 @@
 				'Pindarizes'=>'Pindarises',
 				'Pindarizing\'s'=>'Pindarising\'s',
 				'Pindarizing'=>'Pindarising',
-				'piney'=>'piny',
+				#'piney'=>'piny',		# not to be used: "piny" is a word of its own, and this turns it into "piney"
 				'pinkish-gray'=>'pinkish-gray',
 				'pinnule'=>'pinnulae',
 				'pinochle\'s'=>'pinocle\'s',
@@ -1217,8 +1219,8 @@
 				'pistoled'=>'pistolled',
 				'pistoling'=>'pistolling',
 				'pivovarovov'=>['pivovarovov', 'pivovarovoff',],
-				'pixie\'s'=>'pixy\'s',
-				'pixie'=>'pixy',
+				#'pixie\'s'=>'pixy\'s',		# not to be used: "pixy's" is a word of its own, and this turns it into "pixie's"
+				#'pixie'=>'pixy',		# not to be used: "pixy" is a word of its own, and this turns it into "pixie"
 				'pixieish'=>'pixyish',
 				'pizes'=>'pises',
 				'pizzazz\'s'=>'pizazz\'s',
@@ -1256,7 +1258,7 @@
 				'plasticizers'=>'plasticisers',
 				'plasticizes'=>'plasticises',
 				'plasticizing'=>'plasticising',
-				'platea'=>'plataea',
+				#'platea'=>'plataea',		# not to be used: "plataea" is a word of its own, and this turns it into "platea"
 				'platinization\'s'=>'platinisation\'s',
 				'platinization'=>'platinisation',
 				'platinizations'=>'platinisations',
@@ -1411,8 +1413,8 @@
 				'politize'=>'politise',
 				'politizes'=>'politises',
 				'polivanovov'=>['polivanovov', 'polivanovoff',],
-				'pollack\'s'=>'pollock\'s',
-				'pollack'=>'pollock',
+				#'pollack\'s'=>'pollock\'s',		# not to be used: "pollock's" is a word of its own, and this turns it into "pollack's"
+				#'pollack'=>'pollock',		# not to be used: "pollock" is a word of its own, and this turns it into "pollack"
 				'pollenizer'=>'polleniser',
 				'pollinize'=>'pollinise',
 				'pollinized'=>'pollinised',
@@ -1508,7 +1510,7 @@
 				'pork-barreling'=>'pork-barrelling',
 				'porphyrization\'s'=>'porphyrisation\'s',
 				'porphyrization'=>'porphyrisation',
-				'porte'=>'portae',
+				#'porte'=>'portae',		# not to be used: "portae" is a word of its own, and this turns it into "porte"
 				'portionize'=>'portionise',
 				'portionizes'=>'portionises',
 				'portnovov'=>['portnovov', 'portnovoff',],
@@ -1549,7 +1551,7 @@
 				'potentizing'=>'potentising',
 				'potshot'=>'pot-shot',
 				'pot-valor'=>'pot-valour',
-				'pouder'=>'poudre',
+				#'pouder'=>'poudre',		# not to be used: "poudre" is a word of its own, and this turns it into "pouder"
 				'pouders'=>'poudres',
 				'poulder'=>'pouldre',
 				'poulders'=>'pouldres',
@@ -1649,7 +1651,7 @@
 				'precordial'=>'praecordial',
 				'precordium'=>'praecordium',
 				'precornu'=>'praecornu',
-				'precox'=>'praecox',
+				#'precox'=>'praecox',		# not to be used: "praecox" is a word of its own, and this turns it into "precox"
 				'precriticize'=>'precriticise',
 				'precriticizes'=>'precriticises',
 				'precuneus'=>'praecuneus',
@@ -1745,7 +1747,7 @@
 				'preludize'=>'preludise',
 				'preludizes'=>'preludises',
 				'premaxilla'=>'praemaxilla',
-				'premial'=>'proemial',
+				#'premial'=>'proemial',		# not to be used: "proemial" is a word of its own, and this turns it into "premial"
 				'premillennialize'=>'premillennialise',
 				'premillennialized'=>'premillennialised',
 				'premillennializing'=>'premillennialising',
@@ -1831,8 +1833,8 @@
 				'prescutum'=>'praescutum',
 				'preshrunk'=>'pre-shrunk',
 				'presidia'=>'praesidia',
-				'presidium\'s'=>'praesidium\'s',
-				'presidium'=>'praesidium',
+				#'presidium\'s'=>'praesidium\'s',		# not to be used: "praesidium's" is a word of its own, and this turns it into "presidium's"
+				#'presidium'=>'praesidium',		# not to be used: "praesidium" is a word of its own, and this turns it into "presidium"
 				'presidiums'=>['presidia', 'praesidiums',],
 				'presoak'=>'pre-soak',
 				'presoaked'=>'pre-soaked',
@@ -1881,18 +1883,18 @@
 				'pretexta\'s'=>'praetexta\'s',
 				'pretexta'=>'praetexta',
 				'pretextae'=>'praetextae',
-				'pretor'=>'praetor',
-				'Pretor'=>'Praetor',
+				#'pretor'=>'praetor',		# not to be used: "praetor" is a word of its own, and this turns it into "pretor"
+				#'Pretor'=>'Praetor',		# not to be used: "Praetor" is a word of its own, and this turns it into "Pretor"
 				'pretorial'=>'praetorial',
-				'pretorian'=>'praetorian',
-				'Pretorian'=>'Praetorian',
-				'pretorians'=>'praetorians',
-				'Pretorians'=>'Praetorians',
+				#'pretorian'=>'praetorian',		# not to be used: "praetorian" is a word of its own, and this turns it into "pretorian"
+				#'Pretorian'=>'Praetorian',		# not to be used: "Praetorian" is a word of its own, and this turns it into "Pretorian"
+				#'pretorians'=>'praetorians',		# not to be used: "praetorians" is a word of its own, and this turns it into "pretorians"
+				#'Pretorians'=>'Praetorians',		# not to be used: "Praetorians" is a word of its own, and this turns it into "Pretorians"
 				'pretorium'=>['praetorim', 'praetorium',],
-				'Pretorius\'s'=>'Praetorius\'s',
-				'Pretorius'=>'Praetorius',
-				'pretors'=>'praetors',
-				'pretorship'=>'praetorship',
+				#'Pretorius\'s'=>'Praetorius\'s',		# not to be used: "Praetorius's" is a word of its own, and this turns it into "Pretorius's"
+				#'Pretorius'=>'Praetorius',		# not to be used: "Praetorius" is a word of its own, and this turns it into "Pretorius"
+				#'pretors'=>'praetors',		# not to be used: "praetors" is a word of its own, and this turns it into "pretors"
+				#'pretorship'=>'praetorship',		# not to be used: "praetorship" is a word of its own, and this turns it into "pretorship"
 				'pretreated'=>'pre-treated',
 				'pretreatment'=>'pre-treatment',
 				'pretreatments'=>'pre-treatments',
@@ -1913,9 +1915,9 @@
 				'prezygapophysis'=>'praezygapophysis',
 				'pribylovov'=>['pribylovov', 'pribylovoff',],
 				'pricey'=>'pricy',
-				'prier\'s'=>'pryer\'s',
-				'prier'=>'pryer',
-				'priers'=>'pryers',
+				#'prier\'s'=>'pryer\'s',		# not to be used: "pryer's" is a word of its own, and this turns it into "prier's"
+				#'prier'=>'pryer',		# not to be used: "pryer" is a word of its own, and this turns it into "prier"
+				#'priers'=>'pryers',		# not to be used: "pryers" is a word of its own, and this turns it into "priers"
 				'primakovov'=>['primakovov', 'primakovoff',],
 				'primeval'=>'primaeval',
 				'primevally'=>'primaevally',
@@ -1947,12 +1949,12 @@
 				'privatizing'=>'privatising',
 				'prizable'=>'prisable',
 				'prization'=>'prisation',
-				'prize\'s'=>'prise\'s',
-				'prize'=>'prise',
+				#'prize\'s'=>'prise\'s',		# not to be used: "prise's" is a word of its own, and this turns it into "prize's"
+				#'prize'=>'prise',		# not to be used: "prise" is a word of its own, and this turns it into "prize"
 				'prized'=>'prised',
 				'prizer'=>'priser',
 				'prizers'=>'prisers',
-				'prizes'=>'prises',
+				#'prizes'=>'prises',		# not to be used: "prises" is a word of its own, and this turns it into "prizes"
 				'prizing'=>'prising',
 				'proadvertizing'=>'proadvertising',
 				'problematize'=>'problematise',
@@ -2008,9 +2010,9 @@
 				'program\'s'=>'programme\'s',
 				'program'=>'programme',
 				'Program'=>'Programme',
-				'programable'=>'programmable',
-				'programed'=>'programmed',
-				'programing'=>'programming',
+				#'programable'=>'programmable',		# not to be used: "programmable" is a word of its own, and this turns it into "programable"
+				#'programed'=>'programmed',		# not to be used: "programmed" is a word of its own, and this turns it into "programed"
+				#'programing'=>'programming',		# not to be used: "programming" is a word of its own, and this turns it into "programing"
 				'programmed'=>'programed',
 				'programmer\'s'=>'programer\'s',
 				'programmer'=>'programer',
@@ -2032,14 +2034,14 @@
 				'proletarize'=>'proletarise',
 				'proletarized'=>'proletarised',
 				'proletarizing'=>'proletarising',
-				'prolog'=>'prologue',
+				#'prolog'=>'prologue',		# not to be used: "prologue" is a word of its own, and this turns it into "prolog"
 				'prologed'=>'prologued',
 				'prologing'=>'prologuing',
 				'prologize'=>'prologise',
 				'prologized'=>'prologised',
 				'prologizes'=>'prologises',
 				'prologizing'=>'prologising',
-				'prologs'=>'prologues',
+				#'prologs'=>'prologues',		# not to be used: "prologues" is a word of its own, and this turns it into "prologs"
 				'prologue\'s'=>'prolog\'s',
 				'prologue'=>'prolog',
 				'prologues'=>'prologs',
@@ -2195,7 +2197,7 @@
 				'ptyalized'=>'ptyalised',
 				'ptyalizes'=>'ptyalises',
 				'ptyalizing'=>'ptyalising',
-				'publice'=>'publicae',
+				#'publice'=>'publicae',		# not to be used: "publicae" is a word of its own, and this turns it into "publice"
 				'publicization'=>'publicisation',
 				'publicize'=>'publicise',
 				'publicized'=>'publicised',
@@ -2206,7 +2208,7 @@
 				'puebloizations'=>'puebloisations',
 				'puebloize'=>'puebloise',
 				'puebloizes'=>'puebloises',
-				'puers'=>'pures',
+				#'puers'=>'pures',		# not to be used: "pures" is a word of its own, and this turns it into "puers"
 				'Pugachev'=>['Pugachev', 'Pugatchoff',],
 				'pugachyovov'=>['pugachyovov', 'pugachyovoff',],
 				'pulicide'=>'pulicidae',
@@ -2280,7 +2282,7 @@
 				'pyorrheic'=>'pyorrhoeic',
 				'pyramidize'=>'pyramidise',
 				'pyramidizes'=>'pyramidises',
-				'Pyrenean'=>'Pyrenaean',
+				#'Pyrenean'=>'Pyrenaean',		# not to be used: "Pyrenaean" is a word of its own, and this turns it into "Pyrenean"
 				'Pyreneus\'s'=>'Pyrenaeus\'s',
 				'Pyreneus'=>'Pyrenaeus',
 				'pyridinize'=>'pyridinise',

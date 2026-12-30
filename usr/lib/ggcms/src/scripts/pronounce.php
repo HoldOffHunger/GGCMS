@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		/pronounce.json -- a word or phrase, read aloud by Google, for a page

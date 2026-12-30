@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// J-460: the company page.  Its facts come from the abstract globals:
 		// the business's name, CompanyName(), and the place whose law governs

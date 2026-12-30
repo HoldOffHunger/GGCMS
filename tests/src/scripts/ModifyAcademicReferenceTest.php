@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// The table descriptions, as DBAccess::GetRecordDescription() answers for a hardcoded table
 	class ModifyAcademicReferenceTestDBAccess {

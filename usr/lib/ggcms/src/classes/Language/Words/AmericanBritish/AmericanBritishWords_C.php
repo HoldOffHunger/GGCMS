@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -55,8 +57,8 @@
 				'cacodemons'=>'cacodaemons',
 				'cacoethes\'s'=>'cacoaethes\'s',
 				'cacoethes'=>'cacoaethes',
-				'cadaster\'s'=>'cadastre\'s',
-				'cadaster'=>'cadastre',
+				#'cadaster\'s'=>'cadastre\'s',		# not to be used: "cadastre's" is a word of its own, and this turns it into "cadaster's"
+				#'cadaster'=>'cadastre',		# not to be used: "cadastre" is a word of its own, and this turns it into "cadaster"
 				'cadasters'=>'cadastres',
 				'cadaverize'=>'cadaverise',
 				'cadaverizes'=>'cadaverises',
@@ -68,9 +70,9 @@
 				'Caesarize\'s'=>'Caesarise\'s',
 				'Caesarize'=>'Caesarise',
 				'Caesarizes'=>'Caesarises',
-				'caffer'=>'caffre',
-				'caftan\'s'=>'kaftan\'s',
-				'caftan'=>'kaftan',
+				#'caffer'=>'caffre',		# not to be used: "caffre" is a word of its own, and this turns it into "caffer"
+				#'caftan\'s'=>'kaftan\'s',		# not to be used: "kaftan's" is a word of its own, and this turns it into "caftan's"
+				#'caftan'=>'kaftan',		# not to be used: "kaftan" is a word of its own, and this turns it into "caftan"
 				'caftans'=>'kaftans',
 				'cagey'=>'cagy',
 				'caginess\'s'=>'cageyness\'s',
@@ -87,14 +89,14 @@
 				'calendarized'=>'calendarised',
 				'calendarizes'=>'calendarises',
 				'calendarizing'=>'calendarising',
-				'Calender\'s'=>'Calendre\'s',
-				'Calender'=>'Calendre',
+				#'Calender\'s'=>'Calendre\'s',		# not to be used: "Calendre's" is a word of its own, and this turns it into "Calender's"
+				#'Calender'=>'Calendre',		# not to be used: "Calendre" is a word of its own, and this turns it into "Calender"
 				'caliber\'s'=>'calibre\'s',
 				'caliber'=>'calibre',
 				'calibered'=>'calibred',
 				'calibers'=>'calibres',
-				'caliper\'s'=>'calliper\'s',
-				'caliper'=>'calliper',
+				#'caliper\'s'=>'calliper\'s',		# not to be used: "calliper's" is a word of its own, and this turns it into "caliper's"
+				#'caliper'=>'calliper',		# not to be used: "calliper" is a word of its own, and this turns it into "caliper"
 				'calipered'=>'callipered',
 				'calipering'=>'callipering',
 				'calipers\'s'=>'callipers\'s',
@@ -103,10 +105,10 @@
 				'caliph'=>['calif', 'khalif',],
 				'caliphes'=>['califs', 'khalifs',],
 				'calisthenics'=>'callisthenics',
-				'calk\'s'=>'caulk\'s',
-				'calk'=>'caulk',
-				'calked'=>'caulked',
-				'calking'=>'caulking',
+				#'calk\'s'=>'caulk\'s',		# not to be used: "caulk's" is a word of its own, and this turns it into "calk's"
+				#'calk'=>'caulk',		# not to be used: "caulk" is a word of its own, and this turns it into "calk"
+				#'calked'=>'caulked',		# not to be used: "caulked" is a word of its own, and this turns it into "calked"
+				#'calking'=>'caulking',		# not to be used: "caulking" is a word of its own, and this turns it into "calking"
 				'calks'=>'caulks',
 				'callback'=>'call-back',
 				'callbacks'=>'call-backs',
@@ -146,8 +148,8 @@
 				'cancelable'=>'cancellable',
 				'cancelate'=>'cancellate',
 				'cancelated'=>'cancellated',
-				'cancelation'=>'cancellation',
-				'cancelations'=>'cancellations',
+				#'cancelation'=>'cancellation',		# not to be used: "cancellation" is a word of its own, and this turns it into "cancelation"
+				#'cancelations'=>'cancellations',		# not to be used: "cancellations" is a word of its own, and this turns it into "cancelations"
 				'canceled'=>'cancelled',
 				'canceler\'s'=>'canceller\'s',
 				'canceler'=>'canceller',
@@ -197,8 +199,8 @@
 				'cantonized'=>'cantonised',
 				'cantonizes'=>'cantonises',
 				'cantonizing'=>'cantonising',
-				'canvased'=>'canvassed',
-				'canvasing'=>'canvassing',
+				#'canvased'=>'canvassed',		# not to be used: "canvassed" is a word of its own, and this turns it into "canvased"
+				#'canvasing'=>'canvassing',		# not to be used: "canvassing" is a word of its own, and this turns it into "canvasing"
 				'capitalizable\'s'=>'capitalisable\'s',
 				'capitalizable'=>'capitalisable',
 				'capitalizabler'=>'capitalisabler',
@@ -307,11 +309,11 @@
 				'cartelizing'=>'cartelising',
 				'cartularies'=>'chartularies',
 				'cartulary'=>'chartulary',
-				'casino\'s'=>'cassino\'s',
-				'casino'=>'cassino',
-				'casinos'=>'cassinos',
-				'caster\'s'=>'castor\'s',
-				'caster'=>'castor',
+				#'casino\'s'=>'cassino\'s',		# not to be used: "cassino's" is a word of its own, and this turns it into "casino's"
+				#'casino'=>'cassino',		# not to be used: "cassino" is a word of its own, and this turns it into "casino"
+				#'casinos'=>'cassinos',		# not to be used: "cassinos" is a word of its own, and this turns it into "casinos"
+				#'caster\'s'=>'castor\'s',		# not to be used: "castor's" is a word of its own, and this turns it into "caster's"
+				#'caster'=>'castor',		# not to be used: "castor" is a word of its own, and this turns it into "caster"
 				'casters'=>'castors',
 				'castoff'=>'cast-off',
 				'castoffs'=>'cast-offs',
@@ -428,7 +430,7 @@
 				'cavilers'=>'cavillers',
 				'caviling'=>'cavilling',
 				'cavilings'=>'cavillings',
-				'ce'=>'coe',
+				#'ce'=>'coe',		# not to be used: "coe" is a word of its own, and this turns it into "ce"
 				'ceca'=>'caeca',
 				'cecal'=>'caecal',
 				'cecally'=>'caecally',
@@ -473,12 +475,12 @@
 				'cenesthesia'=>'coenesthesia',
 				'cenesthesias'=>'coenesthesias',
 				'cenesthesis'=>'coenesthesis',
-				'Cenis\'s'=>'Caenis\'s',
-				'Cenis'=>'Caenis',
+				#'Cenis\'s'=>'Caenis\'s',		# not to be used: "Caenis's" is a word of its own, and this turns it into "Cenis's"
+				#'Cenis'=>'Caenis',		# not to be used: "Caenis" is a word of its own, and this turns it into "Cenis"
 				'cenobe'=>'coenobe',
 				'cenobite\'s'=>'coenobite\'s',
 				'cenobite'=>'coenobite',
-				'cenobites'=>'coenobites',
+				#'cenobites'=>'coenobites',		# not to be used: "coenobites" is a word of its own, and this turns it into "cenobites"
 				'cenobitic'=>'coenobitic',
 				'cenobitical'=>'coenobitical',
 				'cenobitism\'s'=>'coenobitism\'s',
@@ -529,8 +531,8 @@
 				'centerpieces'=>'centrepieces',
 				'centers'=>'centres',
 				'center-stage'=>'centre-stage',
-				'Centerville\'s'=>'Centreville\'s',
-				'Centerville'=>'Centreville',
+				#'Centerville\'s'=>'Centreville\'s',		# not to be used: "Centreville's" is a word of its own, and this turns it into "Centerville's"
+				#'Centerville'=>'Centreville',		# not to be used: "Centreville" is a word of its own, and this turns it into "Centerville"
 				'centigram\'s'=>'centigramme\'s',
 				'centigram'=>'centigramme',
 				'centigrams'=>'centigrammes',
@@ -563,13 +565,13 @@
 				'cephalization'=>'cephalisation',
 				'cephalizations'=>'cephalisations',
 				'cephalo-hematoma'=>'cephalo-haematoma',
-				'cer'=>'cre',
-				'cera'=>'crea',
-				'cerat'=>'creat',
-				'ceratin'=>'creatin',
+				#'cer'=>'cre',		# not to be used: "cre" is a word of its own, and this turns it into "cer"
+				#'cera'=>'crea',		# not to be used: "crea" is a word of its own, and this turns it into "cera"
+				#'cerat'=>'creat',		# not to be used: "creat" is a word of its own, and this turns it into "cerat"
+				#'ceratin'=>'creatin',		# not to be used: "creatin" is a word of its own, and this turns it into "ceratin"
 				'ceratins'=>'creatins',
-				'cere\'s'=>'cree\'s',
-				'cere'=>'cree',
+				#'cere\'s'=>'cree\'s',		# not to be used: "cree's" is a word of its own, and this turns it into "cere's"
+				#'cere'=>'cree',		# not to be used: "cree" is a word of its own, and this turns it into "cere"
 				'cerebralization\'s'=>'cerebralisation\'s',
 				'cerebralization'=>'cerebralisation',
 				'cerebralizations'=>'cerebralisations',
@@ -577,11 +579,11 @@
 				'cerebralizes'=>'cerebralises',
 				'ceremonialize'=>'ceremonialise',
 				'ceremonializes'=>'ceremonialises',
-				'ceres'=>'crees',
+				#'ceres'=>'crees',		# not to be used: "crees" is a word of its own, and this turns it into "ceres"
 				'cerolite'=>'creolite',
 				'cerule'=>'caerule',
 				'ceruleolactite'=>'coeruleolactite',
-				'cesar'=>'caesar',
+				#'cesar'=>'caesar',		# not to be used: "caesar" is a word of its own, and this turns it into "cesar"
 				'cesarean\'s'=>['caesarean\'s', 'caesarian\'s', 'cesarian\'s',],
 				'cesarean'=>['caesarean', 'caesarian', 'cesarian',],
 				'cesareans'=>['caesareans', 'caesarians', 'cesarians',],
@@ -601,7 +603,7 @@
 				'chaces'=>'chacoes',
 				'chadovov'=>['chadovov', 'chadovoff',],
 				'chalaze'=>'chalazae',
-				'Chaldeans'=>'Chaldaeans',
+				#'Chaldeans'=>'Chaldaeans',		# not to be used: "Chaldaeans" is a word of its own, and this turns it into "Chaldeans"
 				'chameleonize'=>'chameleonise',
 				'chameleonizes'=>'chameleonises',
 				'Chamizal\'s'=>'Chamisal\'s',
@@ -625,8 +627,8 @@
 				'channelized'=>'channelised',
 				'channelizes'=>'channelises',
 				'channelizing'=>'channelising',
-				'chanties'=>'shanties',
-				'chanty'=>'shanty',
+				#'chanties'=>'shanties',		# not to be used: "shanties" is a word of its own, and this turns it into "chanties"
+				#'chanty'=>'shanty',		# not to be used: "shanty" is a word of its own, and this turns it into "chanty"
 				'chapayevev'=>['chapayevev', 'chapayeveff',],
 				'chaperon\'s'=>'chaperone\'s',
 				'chaperon'=>'chaperone',
@@ -653,7 +655,7 @@
 				'characterizes'=>'characterises',
 				'characterizing'=>'characterising',
 				'charcoal-gray'=>'charcoal-grey',
-				'charer'=>'charre',
+				#'charer'=>'charre',		# not to be used: "charre" is a word of its own, and this turns it into "charer"
 				'charkovov'=>['charkovov', 'charkovoff',],
 				'chastizable'=>'chastisable',
 				'chattelization\'s'=>'chattelisation\'s',
@@ -710,20 +712,20 @@
 				'chetopod'=>'chaetopod',
 				'chichikovov'=>['chichikovov', 'chichikovoff',],
 				'chichkanovov'=>['chichkanovov', 'chichkanovoff',],
-				'chiffer'=>'chiffre',
+				#'chiffer'=>'chiffre',		# not to be used: "chiffre" is a word of its own, and this turns it into "chiffer"
 				'chigrakovov'=>['chigrakovov', 'chigrakovoff',],
 				'chilayevev'=>['chilayevev', 'chilayeveff',],
 				'child-centered'=>'child-centred',
-				'childer'=>'childre',
+				#'childer'=>'childre',		# not to be used: "childre" is a word of its own, and this turns it into "childer"
 				'chile'=>'chilli',
 				'chiles'=>'chillies',
 				'chili\'s'=>['chile\'s', 'chilli\'s',],
 				'chili'=>['chile', 'chilli',],
 				'chilies'=>['chiles', 'chilis', 'chillies',],
-				'chimera\'s'=>'chimaera\'s',
-				'chimera'=>'chimaera',
+				#'chimera\'s'=>'chimaera\'s',		# not to be used: "chimaera's" is a word of its own, and this turns it into "chimera's"
+				#'chimera'=>'chimaera',		# not to be used: "chimaera" is a word of its own, and this turns it into "chimera"
 				'chimerae'=>'chimaerae',
-				'chimeras'=>'chimaeras',
+				#'chimeras'=>'chimaeras',		# not to be used: "chimaeras" is a word of its own, and this turns it into "chimeras"
 				'chimerid'=>'chimaerid',
 				'chimerids'=>'chimaerids',
 				'chimerism'=>'chimaerism',
@@ -760,7 +762,7 @@
 				'chloroformizations'=>'chloroformisations',
 				'chloroformize'=>'chloroformise',
 				'chloroformizes'=>'chloroformises',
-				'chlorophyl'=>'chlorophyll',
+				#'chlorophyl'=>'chlorophyll',		# not to be used: "chlorophyll" is a word of its own, and this turns it into "chlorophyl"
 				'chlorophyll\'s'=>'chlorophyl\'s',
 				'chlorophyll'=>'chlorophyl',
 				'chlorophylls'=>'chlorophyls',
@@ -828,8 +830,8 @@
 				'chuzhinovov'=>['chuzhinovov', 'chuzhinovoff',],
 				'cicatrices'=>'cicatrixes',
 				'cicatricule'=>'cicatriculae',
-				'cicatrix\'s'=>'cicatrice\'s',
-				'cicatrix'=>'cicatrice',
+				#'cicatrix\'s'=>'cicatrice\'s',		# not to be used: "cicatrice's" is a word of its own, and this turns it into "cicatrix's"
+				#'cicatrix'=>'cicatrice',		# not to be used: "cicatrice" is a word of its own, and this turns it into "cicatrix"
 				'cicatrizant'=>'cicatrisant',
 				'cicatrizate'=>'cicatrisate',
 				'cicatrization\'s'=>'cicatrisation\'s',
@@ -845,8 +847,8 @@
 				'Ciceronianize\'s'=>'Ciceronianise\'s',
 				'Ciceronianize'=>'Ciceronianise',
 				'Ciceronianizes'=>'Ciceronianises',
-				'cigaret'=>'cigarette',
-				'cigarets'=>'cigarettes',
+				#'cigaret'=>'cigarette',		# not to be used: "cigarette" is a word of its own, and this turns it into "cigaret"
+				#'cigarets'=>'cigarettes',		# not to be used: "cigarettes" is a word of its own, and this turns it into "cigarets"
 				'cigarette\'s'=>'cigaret\'s',
 				'cigarette'=>'cigaret',
 				'cigarettes'=>'cigarets',
@@ -862,7 +864,7 @@
 				'cinematized'=>'cinematised',
 				'cinematizes'=>'cinematises',
 				'cinematizing'=>'cinematising',
-				'cinter'=>'cintre',
+				#'cinter'=>'cintre',		# not to be used: "cintre" is a word of its own, and this turns it into "cinter"
 				'cipher\'s'=>'cypher\'s',
 				'cipher'=>'cypher',
 				'Circean'=>'Circaean',
@@ -919,7 +921,7 @@
 				'civvies'=>'civies',
 				'civvy\'s'=>'civie\'s',
 				'civvy'=>'civie',
-				'cize'=>'cise',
+				#'cize'=>'cise',		# not to be used: "cise" is a word of its own, and this turns it into "cize"
 				'clamor\'s'=>'clamour\'s',
 				'clamor'=>'clamour',
 				'clamored'=>'clamoured',
@@ -1262,8 +1264,8 @@
 				'colorways'=>'colourways',
 				'colory'=>'coloury',
 				'colourableness'=>'colourableness',
-				'colter'=>'coulter',
-				'colters'=>'coulters',
+				#'colter'=>'coulter',		# not to be used: "coulter" is a word of its own, and this turns it into "colter"
+				#'colters'=>'coulters',		# not to be used: "coulters" is a word of its own, and this turns it into "colters"
 				'columnization\'s'=>'columnisation\'s',
 				'columnization'=>'columnisation',
 				'columnizations'=>'columnisations',
@@ -1315,7 +1317,7 @@
 				'complementizer\'s'=>'complementiser\'s',
 				'complementizer'=>'complementiser',
 				'complementizers'=>'complementisers',
-				'Composite'=>'Compositae',
+				#'Composite'=>'Compositae',		# not to be used: "Compositae" is a word of its own, and this turns it into "Composite"
 				'comprehensivization'=>'comprehensivisation',
 				'comprehensivizations'=>'comprehensivisations',
 				'comprehensivize'=>'comprehensivise',
@@ -1334,7 +1336,7 @@
 				'computerizes'=>'computerises',
 				'computerizing'=>'computerising',
 				'concenter'=>'concentre',
-				'concentered'=>'concentred',
+				#'concentered'=>'concentred',		# not to be used: "concentred" is a word of its own, and this turns it into "concentered"
 				'concentering'=>'concentring',
 				'concenters'=>'concentres',
 				'conceptualization\'s'=>'conceptualisation\'s',
@@ -1367,12 +1369,12 @@
 				'conditionalization'=>'conditionalisation',
 				'conditionalize'=>'conditionalise',
 				'conditionalizes'=>'conditionalises',
-				'coneys'=>'conies',
+				#'coneys'=>'conies',		# not to be used: "conies" is a word of its own, and this turns it into "coneys"
 				'confederatize'=>'confederatise',
 				'confederatizes'=>'confederatises',
 				'congenialize'=>'congenialise',
 				'congenializes'=>'congenialises',
-				'conges'=>'congoes',
+				#'conges'=>'congoes',		# not to be used: "congoes" is a word of its own, and this turns it into "conges"
 				'congregationalize'=>'congregationalise',
 				'Congregationalize'=>'Congregationalise',
 				'Congregationalized'=>'Congregationalised',
@@ -1454,8 +1456,8 @@
 				'conveyors'=>'conveyers',
 				'convivialize'=>'convivialise',
 				'convivializes'=>'convivialises',
-				'cony\'s'=>'coney\'s',
-				'cony'=>'coney',
+				#'cony\'s'=>'coney\'s',		# not to be used: "coney's" is a word of its own, and this turns it into "cony's"
+				#'cony'=>'coney',		# not to be used: "coney" is a word of its own, and this turns it into "cony"
 				'cookie\'s'=>'cooky\'s',
 				'cookie'=>'cooky',
 				'cooperation'=>'co-operation',
@@ -1519,7 +1521,7 @@
 				'corporealizing'=>'corporealising',
 				'corsy'=>'coursy',
 				'cortage'=>'courtage',
-				'cortin'=>'courtin',
+				#'cortin'=>'courtin',		# not to be used: "courtin" is a word of its own, and this turns it into "cortin"
 				'cortine'=>'cortinae',
 				'corve'=>'corvae',
 				'coryphe'=>'coryphae',
@@ -1550,10 +1552,10 @@
 				'costars'=>'co-stars',
 				'coste'=>'costae',
 				'costumier'=>'costumire',
-				'cottar\'s'=>'cotter\'s',
-				'cottar'=>'cotter',
-				'cottars'=>'cotters',
-				'cotte'=>'cottae',
+				#'cottar\'s'=>'cotter\'s',		# not to be used: "cotter's" is a word of its own, and this turns it into "cottar's"
+				#'cottar'=>'cotter',		# not to be used: "cotter" is a word of its own, and this turns it into "cottar"
+				#'cottars'=>'cotters',		# not to be used: "cotters" is a word of its own, and this turns it into "cottars"
+				#'cotte'=>'cottae',		# not to be used: "cottae" is a word of its own, and this turns it into "cotte"
 				'cottonization\'s'=>'cottonisation\'s',
 				'cottonization'=>'cottonisation',
 				'cottonizations'=>'cottonisations',
@@ -1666,8 +1668,8 @@
 				'crofterizations'=>'crofterisations',
 				'crofterize'=>'crofterise',
 				'crofterizes'=>'crofterises',
-				'crosier\'s'=>'crozier\'s',
-				'crosier'=>'crozier',
+				#'crosier\'s'=>'crozier\'s',		# not to be used: "crozier's" is a word of its own, and this turns it into "crosier's"
+				#'crosier'=>'crozier',		# not to be used: "crozier" is a word of its own, and this turns it into "crosier"
 				'crosiers'=>'croziers',
 				'cross-fertilization'=>'cross-fertilisation',
 				'cross-fertilize'=>'cross-fertilise',

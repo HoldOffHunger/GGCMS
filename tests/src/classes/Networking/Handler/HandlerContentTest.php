@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// The handler, for the content stage: a logged-out request that security wants sent elsewhere
 	class HandlerContentTestHandler extends Handler {

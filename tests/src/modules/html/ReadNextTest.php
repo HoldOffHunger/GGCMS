@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// A page's script, as far as read-next.php looks at it
 	class ReadNextTestScript {

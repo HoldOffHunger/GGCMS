@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -62,8 +64,8 @@
 				'fadeevev'=>['fadeevev', 'fadeeveff',],
 				'faence\'s'=>'faoence\'s',
 				'faence'=>'faoence',
-				'faerie\'s'=>'faery\'s',
-				'faerie'=>'faery',
+				#'faerie\'s'=>'faery\'s',		# not to be used: "faery's" is a word of its own, and this turns it into "faerie's"
+				#'faerie'=>'faery',		# not to be used: "faery" is a word of its own, and this turns it into "faerie"
 				'fagot'=>'faggot',
 				'fagoted'=>'faggoted',
 				'fagoting'=>'faggoting',
@@ -176,8 +178,8 @@
 				'favorlesses'=>'favourlesses',
 				'favorlessest'=>'favourlessest',
 				'favors'=>'favours',
-				'fayer'=>'fayre',
-				'fe'=>'fae',
+				#'fayer'=>'fayre',		# not to be used: "fayre" is a word of its own, and this turns it into "fayer"
+				#'fe'=>'fae',		# not to be used: "fae" is a word of its own, and this turns it into "fe"
 				'fecal'=>'faecal',
 				'fecalith'=>'faecalith',
 				'feces\'s'=>'faeces\'s',
@@ -204,8 +206,8 @@
 				'fedosovov'=>['fedosovov', 'fedosovoff',],
 				'fedotovov'=>['fedotovov', 'fedotovoff',],
 				'fedulovov'=>['fedulovov', 'fedulovoff',],
-				'feer'=>'fere',
-				'feers'=>'feres',
+				#'feer'=>'fere',		# not to be used: "fere" is a word of its own, and this turns it into "feer"
+				#'feers'=>'feres',		# not to be used: "feres" is a word of its own, and this turns it into "feers"
 				'fellow-traveler'=>'fellow-traveller',
 				'femalize'=>'femalise',
 				'femalizes'=>'femalises',
@@ -218,11 +220,11 @@
 				'feminizing'=>'feminising',
 				'femtometer'=>'femtometre',
 				'feralized'=>'feralised',
-				'ferd'=>'fred',
+				#'ferd'=>'fred',		# not to be used: "fred" is a word of its own, and this turns it into "ferd"
 				'ferie'=>'feriae',
 				'ferity'=>'freity',
-				'Ferneau\'s'=>'Freneau\'s',
-				'Ferneau'=>'Freneau',
+				#'Ferneau\'s'=>'Freneau\'s',		# not to be used: "Freneau's" is a word of its own, and this turns it into "Ferneau's"
+				#'Ferneau'=>'Freneau',		# not to be used: "Freneau" is a word of its own, and this turns it into "Ferneau"
 				'ferreled'=>'ferrelled',
 				'ferreling'=>'ferrelling',
 				'ferritization\'s'=>'ferritisation\'s',
@@ -492,15 +494,15 @@
 				'fondue\'s'=>'fondu\'s',
 				'fondue'=>'fondu',
 				'fondues'=>'fondus',
-				'fontanel\'s'=>'fontanelle\'s',
-				'fontanel'=>'fontanelle',
+				#'fontanel\'s'=>'fontanelle\'s',		# not to be used: "fontanelle's" is a word of its own, and this turns it into "fontanel's"
+				#'fontanel'=>'fontanelle',		# not to be used: "fontanelle" is a word of its own, and this turns it into "fontanel"
 				'fontanels'=>'fontanelles',
 				'foolhardize'=>'foolhardise',
 				'foolhardized'=>'foolhardised',
 				'foolhardizes'=>'foolhardises',
 				'foolhardizing'=>'foolhardising',
 				'forb'=>'fourb',
-				'forche'=>'fourche',
+				#'forche'=>'fourche',		# not to be used: "fourche" is a word of its own, and this turns it into "forche"
 				'forecastle\'s'=>['fo\'c\'sle\'s', 'fo\'c\'s\'le\'s',],
 				'forecastle'=>['fo\'c\'sle', 'fo\'c\'s\'le',],
 				'forecastles'=>['fo\'c\'sles', 'fo\'c\'s\'les',],
@@ -531,8 +533,8 @@
 				'formalizers'=>'formalisers',
 				'formalizes'=>'formalises',
 				'formalizing'=>'formalising',
-				'forme'=>'formae',
-				'formicide'=>'formicidae',
+				#'forme'=>'formae',		# not to be used: "formae" is a word of its own, and this turns it into "forme"
+				#'formicide'=>'formicidae',		# not to be used: "formicidae" is a word of its own, and this turns it into "formicide"
 				'formularization\'s'=>'formularisation\'s',
 				'formularization'=>'formularisation',
 				'formularizations'=>'formularisations',
@@ -563,7 +565,7 @@
 				'fortuneteller'=>'fortune-teller',
 				'forumize'=>'forumise',
 				'forumizes'=>'forumises',
-				'fosse'=>'fossae',
+				#'fosse'=>'fossae',		# not to be used: "fossae" is a word of its own, and this turns it into "fosse"
 				'fossiled'=>'fossilled',
 				'fossilizable\'s'=>'fossilisable\'s',
 				'fossilizable'=>'fossilisable',
@@ -579,7 +581,7 @@
 				'fossilizing'=>'fossilising',
 				'fossule'=>'fossulae',
 				'foulder'=>'fouldre',
-				'fouter'=>'foutre',
+				#'fouter'=>'foutre',		# not to be used: "foutre" is a word of its own, and this turns it into "fouter"
 				'fouters'=>'foutres',
 				'foveole'=>'foveolae',
 				'fractionalization\'s'=>'fractionalisation\'s',
@@ -608,7 +610,7 @@
 				'frambesias'=>'framboesias',
 				'Francize\'s'=>'Francise\'s',
 				'Francize'=>'Francise',
-				'Francizes'=>'Francises',
+				#'Francizes'=>'Francises',		# not to be used: "Francises" is a word of its own, and this turns it into "Francizes"
 				'Franklinization\'s'=>'Franklinisation\'s',
 				'Franklinization'=>'Franklinisation',
 				'Franklinizations'=>'Franklinisations',
@@ -639,7 +641,7 @@
 				'frenum\'s'=>'fraenum\'s',
 				'frenum'=>'fraenum',
 				'frenums'=>'fraenums',
-				'friborg'=>'fribourg',
+				#'friborg'=>'fribourg',		# not to be used: "fribourg" is a word of its own, and this turns it into "friborg"
 				'frictionize'=>'frictionise',
 				'frictionizes'=>'frictionises',
 				'frivoled'=>'frivolled',
@@ -648,7 +650,7 @@
 				'frivolers'=>'frivollers',
 				'frivoling'=>'frivolling',
 				'frizado'=>'frisado',
-				'frize'=>'frise',
+				#'frize'=>'frise',		# not to be used: "frise" is a word of its own, and this turns it into "frize"
 				'frizette\'s'=>'frisette\'s',
 				'frizette'=>'frisette',
 				'frizettes'=>'frisettes',
@@ -695,8 +697,8 @@
 				'funneler'=>'funneller',
 				'funneling'=>'funnelling',
 				'furcule'=>'furculae',
-				'Furie\'s'=>'Furiae\'s',
-				'Furie'=>'Furiae',
+				#'Furie\'s'=>'Furiae\'s',		# not to be used: "Furiae's" is a word of its own, and this turns it into "Furie's"
+				#'Furie'=>'Furiae',		# not to be used: "Furiae" is a word of its own, and this turns it into "Furie"
 				'furmanovov'=>['furmanovov', 'furmanovoff',],
 				'furor\'s'=>'furore\'s',
 				'furor'=>'furore',
@@ -715,10 +717,10 @@
 				'futilizes'=>'futilises',
 				'futurize'=>'futurise',
 				'futurizes'=>'futurises',
-				'fuze\'s'=>'fuse\'s',
-				'fuze'=>'fuse',
-				'fuzed'=>'fused',
-				'fuzes'=>'fuses',
+				#'fuze\'s'=>'fuse\'s',		# not to be used: "fuse's" is a word of its own, and this turns it into "fuze's"
+				#'fuze'=>'fuse',		# not to be used: "fuse" is a word of its own, and this turns it into "fuze"
+				#'fuzed'=>'fused',		# not to be used: "fused" is a word of its own, and this turns it into "fuzed"
+				#'fuzes'=>'fuses',		# not to be used: "fuses" is a word of its own, and this turns it into "fuzes"
 				'fyodorovov'=>['fyodorovov', 'fyodorovoff',],
 			];
 		}

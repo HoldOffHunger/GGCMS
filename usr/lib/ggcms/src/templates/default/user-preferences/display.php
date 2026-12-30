@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 	$escape = static fn($value) => htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 	$text = fn($key) => $this->PreferenceText(['key'=>$key]);
 	$browser_keys = ['storage_unavailable', 'theme_failed', 'tab_read_failed', 'tab_restore_failed', 'restore', 'restore_ad', 'empty_tab'];

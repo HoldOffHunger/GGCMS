@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// The Book select of an academic reference's row on the Edit form (J-952)
 	class ModifyAcademicReferenceBookOptionsTest extends GGCMSTestCase {

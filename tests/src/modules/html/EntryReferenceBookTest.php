@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// The page of a book the site cites and does not hold (J-952)
 	class EntryReferenceBookTest extends GGCMSTestCase {

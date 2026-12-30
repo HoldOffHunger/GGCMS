@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		THE LEGACY MARKUP of module_entrychild, kept whole for the proofs.

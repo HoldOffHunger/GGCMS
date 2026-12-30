@@ -1,5 +1,7 @@
 #!/usr/bin/php
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// A checkout names its configuration repository; an installed copy has the two files.
 	if(getenv('GGCMS_CONFIG_REPO')) {

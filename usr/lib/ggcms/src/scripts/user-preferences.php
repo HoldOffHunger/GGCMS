@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// Guarded as search.php does, so a test can load this script beside others (J-294)
 	if(!trait_exists('DBFunctions', FALSE)) {

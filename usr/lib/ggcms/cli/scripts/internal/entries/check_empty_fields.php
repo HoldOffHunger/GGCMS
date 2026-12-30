@@ -1,5 +1,7 @@
 #!/usr/bin/php
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	if(getenv('GGCMS_CONFIG_REPO')) {
 		require(__DIR__ . '/../../../system/RepoDirectories.php');

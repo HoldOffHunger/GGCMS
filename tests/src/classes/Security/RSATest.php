@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Ben's RSA, built on NumberTheory's extended Euclid and Stein's GCD.

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		HandlerFiles is Handler's file stage, moved out of Handler.php on 28

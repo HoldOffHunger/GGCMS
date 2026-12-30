@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -100,11 +102,11 @@
 				'idolizers'=>'idolisers',
 				'idolizes'=>'idolises',
 				'idolizing'=>'idolising',
-				'Idumea\'s'=>'Idumaea\'s',
-				'Idumea'=>'Idumaea',
+				#'Idumea\'s'=>'Idumaea\'s',		# not to be used: "Idumaea's" is a word of its own, and this turns it into "Idumea's"
+				#'Idumea'=>'Idumaea',		# not to be used: "Idumaea" is a word of its own, and this turns it into "Idumea"
 				'Idumean'=>'Idumaean',
 				'Idumeans'=>'Idumaeans',
-				'idyl'=>'idyll',
+				#'idyl'=>'idyll',		# not to be used: "idyll" is a word of its own, and this turns it into "idyl"
 				'idylist'=>'idyllist',
 				'idylists'=>'idyllists',
 				'idylize'=>'idyllize',
@@ -114,9 +116,9 @@
 				'idyll\'s'=>'idyl\'s',
 				'idyll'=>'idyl',
 				'idylls'=>'idyls',
-				'idyls'=>'idylls',
-				'Ier\'s'=>'Ire\'s',
-				'Ier'=>'Ire',
+				#'idyls'=>'idylls',		# not to be used: "idylls" is a word of its own, and this turns it into "idyls"
+				#'Ier\'s'=>'Ire\'s',		# not to be used: "Ire's" is a word of its own, and this turns it into "Ier's"
+				#'Ier'=>'Ire',		# not to be used: "Ire" is a word of its own, and this turns it into "Ier"
 				'ignitable'=>'ignitible',
 				'igniter\'s'=>'ignitor\'s',
 				'igniter'=>'ignitor',
@@ -151,8 +153,8 @@
 				'Illuminize'=>'Illuminise',
 				'Illuminizes'=>'Illuminises',
 				'ilyasovov'=>['ilyasovov', 'ilyasovoff',],
-				'Imer\'s'=>'Imre\'s',
-				'Imer'=>'Imre',
+				#'Imer\'s'=>'Imre\'s',		# not to be used: "Imre's" is a word of its own, and this turns it into "Imer's"
+				#'Imer'=>'Imre',		# not to be used: "Imre" is a word of its own, and this turns it into "Imer"
 				'immaterialization'=>'immaterialisation',
 				'immaterialize'=>'immaterialise',
 				'immaterialized'=>'immaterialised',
@@ -221,7 +223,7 @@
 				'imperializing'=>'imperialising',
 				'imperiled'=>'imperilled',
 				'imperiling'=>'imperilling',
-				'imperscriptible'=>'imprescriptible',
+				#'imperscriptible'=>'imprescriptible',		# not to be used: "imprescriptible" is a word of its own, and this turns it into "imperscriptible"
 				'impersonalization\'s'=>'impersonalisation\'s',
 				'impersonalization'=>'impersonalisation',
 				'impersonalizations'=>'impersonalisations',
@@ -235,9 +237,9 @@
 				'improviser\'s'=>'improvisor\'s',
 				'improviser'=>'improvisor',
 				'improvisers'=>'improvisors',
-				'improvization'=>'improvisation',
-				'improvizational'=>'improvisational',
-				'improvizations'=>'improvisations',
+				#'improvization'=>'improvisation',		# not to be used: "improvisation" is a word of its own, and this turns it into "improvization"
+				#'improvizational'=>'improvisational',		# not to be used: "improvisational" is a word of its own, and this turns it into "improvizational"
+				#'improvizations'=>'improvisations',		# not to be used: "improvisations" is a word of its own, and this turns it into "improvizations"
 				'improvizatorize'=>['improvisatorise', 'improvisatorize',],
 				'improvizatorizes'=>['improvisatorises', 'improvisatorizes',],
 				'incarnalize'=>'incarnalise',
@@ -251,7 +253,7 @@
 				'incentivized'=>'incentivised',
 				'incentivizes'=>'incentivises',
 				'incentivizing'=>'incentivising',
-				'incerate'=>'increate',
+				#'incerate'=>'increate',		# not to be used: "increate" is a word of its own, and this turns it into "incerate"
 				'incognizable'=>'incognisable',
 				'incognizance\'s'=>'incognisance\'s',
 				'incognizance'=>'incognisance',
@@ -374,9 +376,9 @@
 				'installs'=>'instals',
 				'instill'=>'instil',
 				'instills'=>'instils',
-				'instituter\'s'=>'institutor\'s',
-				'instituter'=>'institutor',
-				'instituters'=>'institutors',
+				#'instituter\'s'=>'institutor\'s',		# not to be used: "institutor's" is a word of its own, and this turns it into "instituter's"
+				#'instituter'=>'institutor',		# not to be used: "institutor" is a word of its own, and this turns it into "instituter"
+				#'instituters'=>'institutors',		# not to be used: "institutors" is a word of its own, and this turns it into "instituters"
 				'institutionalization\'s'=>'institutionalisation\'s',
 				'institutionalization'=>'institutionalisation',
 				'institutionalizations'=>'institutionalisations',

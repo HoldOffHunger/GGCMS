@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	if(!trait_exists('DBFunctions', FALSE)) {
 		ggreq('traits/scripts/DBFunctions.php');

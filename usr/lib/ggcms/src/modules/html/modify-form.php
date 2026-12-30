@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	require_once(GGCMS_DIR . 'modules/html/form.php');
 	require_once(GGCMS_DIR . 'modules/html/table.php');
@@ -301,16 +303,13 @@
 				'Title'=>[
 					'autoincrement-title'=>['global'=>'TitleAutoIncrement', 'label'=>'Autoincrement Title', 'default'=>'AutoGenerateTitleDefault', 'adding'=>'AutoGenerateTitleDefault'],
 					'title-smart-title-case'=>['global'=>'TitleAutoSmartTitleCase', 'label'=>'Smart Title-Case', 'default'=>'AutoGenerateTitleDefault', 'adding'=>TRUE],
-					'title-americanize'=>['global'=>'TitleAmericanize', 'label'=>'Americanize', 'adding'=>'AmericanizeTitleDefault'],		# 'default'=>'AmericanizeTitleDefault'
 					'title-de-romanize-numbers'=>['global'=>'TitleDeRomanizeNumbers', 'label'=>'De-Romanize Numbers'],		# 'default'=>'AutoGenerateTitleDefault'
 				],
 				'Subtitle'=>[
 					'subtitle-smart-title-case'=>['global'=>'SubTitleAutoSmartTitleCase', 'label'=>'Smart Title-Case', 'default'=>'AutoGenerateTitleDefault', 'adding'=>TRUE],
-					'subtitle-americanize'=>['global'=>'SubtitleAmericanize', 'label'=>'Americanize', 'adding'=>'AmericanizeSubtitleDefault'],		# 'default'=>'AmericanizeSubtitleDefault'
 				],
 				'List Title'=>[
 					'listtitle-smart-title-case'=>['global'=>'ListTitleAutoSmartTitleCase', 'label'=>'Smart Title-Case', 'adding'=>TRUE],		# 'default'=>'AutoGenerateTitleDefault'
-					'listtitle-americanize'=>['global'=>'ListTitleAmericanize', 'label'=>'Americanize', 'adding'=>'AmericanizeListTitleDefault'],		# 'default'=>'AmericanizeListTitleDefault'
 				],
 				'List Title Sort Key'=>[],
 				'Code'=>[],

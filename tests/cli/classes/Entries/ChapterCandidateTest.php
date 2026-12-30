@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 	class ChapterCandidateTest extends GGCMSTestCase {
 		private function inspect($args) {
 			$this->requireCLI(['file'=>'scripts/internal/entries/find_chapter_candidates.php']);

@@ -1,5 +1,7 @@
 #!/usr/bin/php
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Freezes style.php's atomic classes into one static stylesheet.
@@ -64,7 +66,7 @@
 			foreach(file($file->getPathname()) as $line) {
 				$line = trim($line);
 
-				if(strlen($line)) {
+				if(strlen($line) && !preg_match('#^(<\?php|//|\?>)#', $line)) {		# the two header lines are not stylesheets
 					$manifest_lines[$line] = TRUE;
 				}
 			}

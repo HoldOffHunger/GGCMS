@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	require_once(GGCMS_DIR . 'modules/html/modify-records.php');
 
@@ -97,7 +99,6 @@
 		public function DisplaySwitches($args) {
 			$switches = [
 				'textbody_StripURLs'=>'Strip URLs : ',
-				'textbody_AmericanizeVocabulary'=>'Americanize Vocabulary : ',
 				'textbody_HTMLFormatting'=>'HTML Formatting : ',
 				'textbody_SpellCheckImmune'=>'Spell Check Immune : ',
 			];

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -104,7 +106,7 @@
 				'jerrycan\'s'=>['jerrican\'s', 'jerry can\'s',],
 				'jerrycan'=>['jerrican', 'jerry can',],
 				'jerrycans'=>['jerricans', 'jerry cans',],
-				'Jes'=>'Joes',
+				#'Jes'=>'Joes',		# not to be used: "Joes" is a word of its own, and this turns it into "Jes"
 				'Jesuitization\'s'=>'Jesuitisation\'s',
 				'Jesuitization'=>'Jesuitisation',
 				'Jesuitize'=>'Jesuitise',
@@ -139,8 +141,8 @@
 				'Jonathanization\'s'=>'Jonathanisation\'s',
 				'Jonathanization'=>'Jonathanisation',
 				'Jonathanizations'=>'Jonathanisations',
-				'jor'=>'jour',
-				'jors'=>'jours',
+				#'jor'=>'jour',		# not to be used: "jour" is a word of its own, and this turns it into "jor"
+				#'jors'=>'jours',		# not to be used: "jours" is a word of its own, and this turns it into "jors"
 				'journalization\'s'=>'journalisation\'s',
 				'journalization'=>'journalisation',
 				'journalizations'=>'journalisations',
@@ -167,7 +169,7 @@
 				'Judeo-'=>'Judaeo-',
 				'Judeophobia\'s'=>'Judaeophobia\'s',
 				'Judeophobia'=>'Judaeophobia',
-				'Judeus'=>'Judaeus',
+				#'Judeus'=>'Judaeus',		# not to be used: "Judaeus" is a word of its own, and this turns it into "Judeus"
 				'judgment\'s'=>'judgement\'s',
 				'judgment'=>'judgement',
 				'judgmental'=>'judgemental',

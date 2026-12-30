@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		The two misspelling lists the Wikipedia typo hunts feed (J-548): a slip

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	if(!function_exists('arr2textTable')) {
 		depreq('arr2textTable/arr2textTable.php');		# plain require, so once

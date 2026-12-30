@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 error_reporting(E_ALL);
 $warnings = [];
 set_error_handler(function($level, $message) use (&$warnings) { $warnings[] = $message; return TRUE; });

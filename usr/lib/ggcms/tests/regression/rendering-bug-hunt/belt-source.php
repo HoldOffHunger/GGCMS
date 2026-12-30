@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 	// modify.php's source and the belt it rides, as one text: since November 2026 the save pipeline the fixtures lift
 	// methods from lives in traits/scripts/ChangeRecords/, one stage a file.  Each stage keeps its methods in modify.php's
 	// old order, so a slice from one method to the next still begins and ends in the same file.

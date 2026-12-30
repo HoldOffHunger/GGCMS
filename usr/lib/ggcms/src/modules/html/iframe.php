@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	class module_iframe extends module_spacing {
 		public function display ($args) {

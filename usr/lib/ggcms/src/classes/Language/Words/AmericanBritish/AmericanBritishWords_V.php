@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -176,8 +178,8 @@
 				'vavasor'=>'vavasour',
 				'vavasors'=>'vavasours',
 				'vavilovov'=>['vavilovov', 'vavilovoff',],
-				'Ve\'s'=>'Voe\'s',
-				'Ve'=>'Voe',
+				#'Ve\'s'=>'Voe\'s',		# not to be used: "Voe's" is a word of its own, and this turns it into "Ve's"
+				#'Ve'=>'Voe',		# not to be used: "Voe" is a word of its own, and this turns it into "Ve"
 				'vectorizable'=>'vectorisable',
 				'vectorization\'s'=>'vectorisation\'s',
 				'vectorization'=>'vectorisation',
@@ -192,7 +194,7 @@
 				'vectorizing'=>'vectorising',
 				'vedeneyevev'=>['vedeneyevev', 'vedeneyeveff',],
 				'vedernikovov'=>['vedernikovov', 'vedernikovoff',],
-				'veery'=>'verey',
+				#'veery'=>'verey',		# not to be used: "verey" is a word of its own, and this turns it into "veery"
 				'vegetablize'=>'vegetablise',
 				'vegetablizes'=>'vegetablises',
 				'velarization\'s'=>'velarisation\'s',
@@ -219,15 +221,15 @@
 				'venomizations'=>'venomisations',
 				'venomize'=>'venomise',
 				'venomizes'=>'venomises',
-				'venter'=>'ventre',
-				'venters'=>'ventres',
+				#'venter'=>'ventre',		# not to be used: "ventre" is a word of its own, and this turns it into "venter"
+				#'venters'=>'ventres',		# not to be used: "ventres" is a word of its own, and this turns it into "venters"
 				'ventriloquize'=>'ventriloquise',
 				'ventriloquized'=>'ventriloquised',
 				'ventriloquizes'=>'ventriloquises',
 				'ventriloquizing'=>'ventriloquising',
 				'venule'=>'venulae',
-				'veranda\'s'=>'verandah\'s',
-				'veranda'=>'verandah',
+				#'veranda\'s'=>'verandah\'s',		# not to be used: "verandah's" is a word of its own, and this turns it into "veranda's"
+				#'veranda'=>'verandah',		# not to be used: "verandah" is a word of its own, and this turns it into "veranda"
 				'verandas'=>'verandahs',
 				'verbalizable'=>'verbalisable',
 				'verbalization\'s'=>'verbalisation\'s',
@@ -276,8 +278,8 @@
 				'vesicule'=>'vesiculae',
 				'vestryize'=>'vestryise',
 				'vestryizes'=>'vestryises',
-				'veter\'s'=>'vetoer\'s',
-				'veter'=>'vetoer',
+				#'veter\'s'=>'vetoer\'s',		# not to be used: "vetoer's" is a word of its own, and this turns it into "veter's"
+				#'veter'=>'vetoer',		# not to be used: "vetoer" is a word of its own, and this turns it into "veter"
 				'veteranize'=>'veteranise',
 				'veteranizes'=>'veteranises',
 				'vetrovov'=>['vetrovov', 'vetrovoff',],
@@ -311,8 +313,8 @@
 				'videodisc\'s'=>'videodisk\'s',
 				'videodisc'=>'videodisk',
 				'videodiscs'=>'videodisks',
-				'vier'=>'vire',
-				'viers'=>'vires',
+				#'vier'=>'vire',		# not to be used: "vire" is a word of its own, and this turns it into "vier"
+				#'viers'=>'vires',		# not to be used: "vires" is a word of its own, and this turns it into "viers"
 				'Vietnamization\'s'=>'Vietnamisation\'s',
 				'Vietnamization'=>'Vietnamisation',
 				'Vietnamize'=>'Vietnamise',
@@ -389,9 +391,9 @@
 				'vitriolizes'=>'vitriolises',
 				'vitriolizing'=>'vitriolising',
 				'vivandier'=>'vivandire',
-				'viver'=>'vivre',
+				#'viver'=>'vivre',		# not to be used: "vivre" is a word of its own, and this turns it into "viver"
 				'viverrine'=>'viverrinae',
-				'vivers'=>'vivres',
+				#'vivers'=>'vivres',		# not to be used: "vivres" is a word of its own, and this turns it into "vivers"
 				'vizard'=>'visard',
 				'vizards'=>'visards',
 				'vizied'=>'visied',

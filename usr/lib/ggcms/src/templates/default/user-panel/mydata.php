@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	if($this->script_format_lower === 'json' || $this->script_format_lower === 'csv') {
 		$this->record_to_use = $this->my_data;

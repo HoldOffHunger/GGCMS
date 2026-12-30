@@ -7,6 +7,22 @@ explains the day to whoever was not there: what was found, what it turned out
 to cost, and what was decided. Where a number appears it was measured on the
 live installation rather than estimated.
 
+## 2026, December 30
+
+- Every field is Americanized on every save, and nothing can turn it off. Only
+  the main text was, and only while a box was ticked, so British spelling got
+  onto RevoltLib in titles, quotes, credit lines, tags and captions. The box,
+  the importer's column and the six Abstract Globals are gone
+  (`AmericanizeEveryField()` in `ChangeRecordsPrepare.php`). It runs before a
+  blank Code is generated, so a new address comes from the American title.
+- The word list no longer turns one good American word into another. Pairs
+  such as Fred and Ferd, Poe and Pe, Brent and Brant came with the first
+  import from the old repository on 30 August. They are commented out, each
+  with its reason.
+- Every PHP file opens with two lines saying that the standard language here is
+  Americanized English. The stylesheet and script lists carry them as well, and
+  `style.php` and `build_legacy_css.php` skip them.
+
 ## 2026, December 27
 
 - A site may cite a book it does not hold. `import_reference_books.php` makes

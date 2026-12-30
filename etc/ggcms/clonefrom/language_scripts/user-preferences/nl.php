@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	class AbstractGlobals_languagescript_userpreferences_nl {
 		public const TEXT = [

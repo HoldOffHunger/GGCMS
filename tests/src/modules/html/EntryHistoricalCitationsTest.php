@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// What other writers said of an entry, as its page prints it (J-952)
 	class EntryHistoricalCitationsTest extends GGCMSTestCase {

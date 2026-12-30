@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 // Optionally define the filesystem path to your system fonts
 // otherwise tFPDF will use [path to tFPDF]/font/unifont/ directory

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -42,8 +44,8 @@
 
 		public function AmericanBritishWords() {
 			return [
-				'mac\'s'=>'mack\'s',
-				'mac'=>'mack',
+				#'mac\'s'=>'mack\'s',		# not to be used: "mack's" is a word of its own, and this turns it into "mac's"
+				#'mac'=>'mack',		# not to be used: "mack" is a word of its own, and this turns it into "mac"
 				'macadamization\'s'=>'macadamisation\'s',
 				'macadamization'=>'macadamisation',
 				'macadamizations'=>'macadamisations',
@@ -57,17 +59,17 @@
 				'macarized'=>'macarised',
 				'macarizes'=>'macarises',
 				'macarizing'=>'macarising',
-				'Maccabean'=>'Maccabaean',
+				#'Maccabean'=>'Maccabaean',		# not to be used: "Maccabaean" is a word of its own, and this turns it into "Maccabean"
 				'machinization\'s'=>'machinisation\'s',
 				'machinization'=>'machinisation',
 				'machinizations'=>'machinisations',
 				'machinize'=>'machinise',
 				'machinizes'=>'machinises',
-				'mackintosh\'s'=>'macintosh\'s',
-				'mackintosh'=>'macintosh',
-				'mackintoshes'=>'macintoshes',
+				#'mackintosh\'s'=>'macintosh\'s',		# not to be used: "macintosh's" is a word of its own, and this turns it into "mackintosh's"
+				#'mackintosh'=>'macintosh',		# not to be used: "macintosh" is a word of its own, and this turns it into "mackintosh"
+				#'mackintoshes'=>'macintoshes',		# not to be used: "macintoshes" is a word of its own, and this turns it into "mackintoshes"
 				'macrander'=>'macrandre',
-				'macs'=>'macks',
+				#'macs'=>'macks',		# not to be used: "macks" is a word of its own, and this turns it into "macs"
 				'macule'=>'maculae',
 				'Madera\'s'=>'Madoera\'s',
 				'Madera'=>'Madoera',
@@ -103,7 +105,7 @@
 				'magomedovov'=>['magomedovov', 'magomedovoff',],
 				'maharajah\'s'=>'maharaja\'s',
 				'maharajah'=>'maharaja',
-				'maharajahes'=>'maharajas',
+				#'maharajahes'=>'maharajas',		# not to be used: "maharajas" is a word of its own, and this turns it into "maharajahes"
 				'maharani\'s'=>'maharanee\'s',
 				'maharani'=>'maharanee',
 				'maharanis'=>'maharanees',
@@ -116,11 +118,11 @@
 				'mahoganized'=>'mahoganised',
 				'mahoganizes'=>'mahoganises',
 				'mahoganizing'=>'mahoganising',
-				'maiger'=>'maigre',
+				#'maiger'=>'maigre',		# not to be used: "maigre" is a word of its own, and this turns it into "maiger"
 				'mainor'=>'mainour',
 				'mainors'=>'mainours',
-				'mainprize'=>'mainprise',
-				'maisters'=>'maistres',
+				#'mainprize'=>'mainprise',		# not to be used: "mainprise" is a word of its own, and this turns it into "mainprize"
+				#'maisters'=>'maistres',		# not to be used: "maistres" is a word of its own, and this turns it into "maisters"
 				'Maize\'s'=>'Maise\'s',
 				'Maize'=>'Maise',
 				'majolica\'s'=>'maiolica\'s',
@@ -146,8 +148,8 @@
 				'malodor'=>'malodour',
 				'malodorousness'=>'malodourousness',
 				'malodors'=>'malodours',
-				'malpractise'=>'malpractice',
-				'malpractises'=>'malpractices',
+				#'malpractise'=>'malpractice',		# not to be used: "malpractice" is a word of its own, and this turns it into "malpractise"
+				#'malpractises'=>'malpractices',		# not to be used: "malpractices" is a word of its own, and this turns it into "malpractises"
 				'malyshevev'=>['malyshevev', 'malysheveff',],
 				'mama\'s'=>['momma\'s', 'mamma\'s',],
 				'mama'=>['momma', 'mamma',],
@@ -184,12 +186,12 @@
 				'maneuvers'=>['manoeuvres', 'manoeuvers',],
 				'Manhattanize'=>'Manhattanise',
 				'Manhattanizes'=>'Manhattanises',
-				'Manichean'=>'Manichaean',
+				#'Manichean'=>'Manichaean',		# not to be used: "Manichaean" is a word of its own, and this turns it into "Manichean"
 				'Manicheanism\'s'=>'Manichaeanism\'s',
 				'Manicheanism'=>'Manichaeanism',
 				'Manicheans'=>'Manichaeans',
-				'Manicheism\'s'=>'Manichaeism\'s',
-				'Manicheism'=>'Manichaeism',
+				#'Manicheism\'s'=>'Manichaeism\'s',		# not to be used: "Manichaeism's" is a word of its own, and this turns it into "Manicheism's"
+				#'Manicheism'=>'Manichaeism',		# not to be used: "Manichaeism" is a word of its own, and this turns it into "Manicheism"
 				'Manicheisms'=>'Manichaeisms',
 				'Manicheus\'s'=>'Manichaeus\'s',
 				'Manicheus'=>'Manichaeus',
@@ -205,10 +207,10 @@
 				'mantes'=>'mantoes',
 				'mantorovov'=>['mantorovov', 'mantorovoff',],
 				'many-colored'=>'many-coloured',
-				'marabou\'s'=>'marabout\'s',
-				'marabou'=>'marabout',
+				#'marabou\'s'=>'marabout\'s',		# not to be used: "marabout's" is a word of its own, and this turns it into "marabou's"
+				#'marabou'=>'marabout',		# not to be used: "marabout" is a word of its own, and this turns it into "marabou"
 				'marabout\'s'=>['marbleize', 'marbleise',],
-				'marabout'=>'marabouts',
+				#'marabout'=>'marabouts',		# not to be used: "marabouts" is a word of its own, and this turns it into "marabout"
 				'marbleize'=>'marbleise',
 				'marbleized'=>'marbleised',
 				'marbleizes'=>'marbleises',
@@ -226,8 +228,8 @@
 				'markovov'=>['markovov', 'markovoff',],
 				'markup'=>'mark-up',
 				'markups'=>'mark-ups',
-				'marlinespike\'s'=>'marlinspike\'s',
-				'marlinespike'=>'marlinspike',
+				#'marlinespike\'s'=>'marlinspike\'s',		# not to be used: "marlinspike's" is a word of its own, and this turns it into "marlinespike's"
+				#'marlinespike'=>'marlinspike',		# not to be used: "marlinspike" is a word of its own, and this turns it into "marlinespike"
 				'marlinespikes'=>'marlinspikes',
 				'marmarize'=>'marmarise',
 				'marmarized'=>'marmarised',
@@ -301,7 +303,7 @@
 				'maternalized'=>'maternalised',
 				'maternalizes'=>'maternalises',
 				'maternalizing'=>'maternalising',
-				'maters'=>'matres',
+				#'maters'=>'matres',		# not to be used: "matres" is a word of its own, and this turns it into "maters"
 				'math'=>'maths',
 				'mathematicize'=>'mathematicise',
 				'mathematicized'=>'mathematicised',
@@ -322,7 +324,7 @@
 				'matveyevev'=>['matveyevev', 'matveyeveff',],
 				'maudlinize'=>'maudlinise',
 				'maudlinizes'=>'maudlinises',
-				'mauger'=>'maugre',
+				#'mauger'=>'maugre',		# not to be used: "maugre" is a word of its own, and this turns it into "mauger"
 				'maven\'s'=>'mavin\'s',
 				'maven'=>'mavin',
 				'mavens'=>'mavins',
@@ -386,7 +388,7 @@
 				'mediatized'=>'mediatised',
 				'mediatizes'=>'mediatises',
 				'mediatizing'=>'mediatising',
-				'medic'=>'medick',
+				#'medic'=>'medick',		# not to be used: "medick" is a word of its own, and this turns it into "medic"
 				'medicalization'=>'medicalisation',
 				'medicalizations'=>'medicalisations',
 				'medicalize'=>'medicalise',
@@ -523,7 +525,7 @@
 				'merchandising'=>'merchandizing',
 				'merchandizer'=>'merchandiser',
 				'merchandizers'=>'merchandisers',
-				'merchandizing'=>'merchandising',
+				#'merchandizing'=>'merchandising',		# not to be used: "merchandising" is a word of its own, and this turns it into "merchandizing"
 				'mercurialization\'s'=>'mercurialisation\'s',
 				'mercurialization'=>'mercurialisation',
 				'mercurializations'=>'mercurialisations',
@@ -668,7 +670,7 @@
 				'Mexicanize\'s'=>'Mexicanise\'s',
 				'Mexicanize'=>'Mexicanise',
 				'Mexicanizes'=>'Mexicanises',
-				'micelle'=>'micellae',
+				#'micelle'=>'micellae',		# not to be used: "micellae" is a word of its own, and this turns it into "micelle"
 				'micresthete'=>'micraesthete',
 				'microcolorimeter'=>'microcolourimeter',
 				'microcolorimetric'=>'microcolourimetric',
@@ -929,7 +931,7 @@
 				'mithridatizes'=>'mithridatises',
 				'mithridatizing'=>'mithridatising',
 				'mitrofanovov'=>['mitrofanovov', 'mitrofanovoff',],
-				'mize'=>'mise',
+				#'mize'=>'mise',		# not to be used: "mise" is a word of its own, and this turns it into "mize"
 				'mobilizable\'s'=>'mobilisable\'s',
 				'mobilizable'=>'mobilisable',
 				'mobilizabler'=>'mobilisabler',
@@ -1161,7 +1163,7 @@
 				'Morea\'s'=>'Moraea\'s',
 				'Morea'=>'Moraea',
 				'morenovov'=>['morenovov', 'morenovoff',],
-				'morne'=>'mourne',
+				#'morne'=>'mourne',		# not to be used: "mourne" is a word of its own, and this turns it into "morne"
 				'morningly'=>'mourningly',
 				'morozovov'=>['morozovov', 'morozovoff',],
 				'morphinization\'s'=>'morphinisation\'s',
@@ -1216,7 +1218,7 @@
 				'movably'=>'moveably',
 				'mozhayevev'=>['mozhayevev', 'mozhayeveff',],
 				'mucorrhea'=>'mucorrhoea',
-				'mucose'=>'mucosae',
+				#'mucose'=>'mucosae',		# not to be used: "mucosae" is a word of its own, and this turns it into "mucose"
 				'mujahideen\'s'=>['mujahedin\'s', 'mujahedeen\'s',],
 				'mujahideen'=>['mujahedin', 'mujahedeen',],
 				'mukhanovov'=>['mukhanovov', 'mukhanovoff',],
@@ -1341,7 +1343,7 @@
 				'mythologizes'=>'mythologises',
 				'mythologizing'=>'mythologising',
 				'Mythologizing'=>'Mythologising',
-				'mythopeic'=>'mythopoeic',
+				#'mythopeic'=>'mythopoeic',		# not to be used: "mythopoeic" is a word of its own, and this turns it into "mythopeic"
 				'mythopeist'=>'mythopoeist',
 				'mythopoetize'=>'mythopoetise',
 				'mythopoetized'=>'mythopoetised',

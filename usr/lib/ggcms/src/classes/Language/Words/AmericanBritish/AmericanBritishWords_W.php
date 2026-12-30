@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -67,13 +69,13 @@
 				'wainscotings'=>'wainscottings',
 				'walkup'=>'walk-up',
 				'walkups'=>'walk-ups',
-				'wallah'=>'walla',
-				'wallahs'=>'wallas',
+				#'wallah'=>'walla',		# not to be used: "walla" is a word of its own, and this turns it into "wallah"
+				#'wallahs'=>'wallas',		# not to be used: "wallas" is a word of its own, and this turns it into "wallahs"
 				'wantonize'=>'wantonise',
 				'wantonized'=>'wantonised',
 				'wantonizes'=>'wantonises',
 				'wantonizing'=>'wantonising',
-				'warer'=>'warre',
+				#'warer'=>'warre',		# not to be used: "warre" is a word of its own, and this turns it into "warer"
 				'Warford\'s'=>'Warfourd\'s',
 				'Warford'=>'Warfourd',
 				'warmblooded'=>'warm-blooded',
@@ -104,7 +106,7 @@
 				'weepy'=>'weepie',
 				'weeviled'=>'weevilled',
 				'weftwize'=>'weftwise',
-				'weize'=>'weise',
+				#'weize'=>'weise',		# not to be used: "weise" is a word of its own, and this turns it into "weize"
 				'weized'=>'weised',
 				'weizes'=>'weises',
 				'weizing'=>'weising',
@@ -112,9 +114,9 @@
 				'well-organized'=>'well-organised',
 				'well-publicized'=>'well-publicised',
 				'well-traveled'=>'well-travelled',
-				'welsh'=>'welch',
+				#'welsh'=>'welch',		# not to be used: "welch" is a word of its own, and this turns it into "welsh"
 				'welshed'=>'welched',
-				'welshes'=>'welches',
+				#'welshes'=>'welches',		# not to be used: "welches" is a word of its own, and this turns it into "welshes"
 				'welshing'=>'welching',
 				'wer'=>'waer',
 				'werewolf\'s'=>'werwolf\'s',
@@ -160,7 +162,7 @@
 				'willfully'=>'wilfully',
 				'willfulness\'s'=>'wilfulness\'s',
 				'willfulness'=>'wilfulness',
-				'willy'=>'willie',
+				#'willy'=>'willie',		# not to be used: "willie" is a word of its own, and this turns it into "willy"
 				'wine-colored'=>'wine-coloured',
 				'winterization\'s'=>'winterisation\'s',
 				'winterization'=>'winterisation',

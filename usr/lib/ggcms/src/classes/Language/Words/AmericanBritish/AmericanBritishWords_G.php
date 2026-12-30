@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -108,8 +110,8 @@
 				'gamboled'=>'gambolled',
 				'gamboling'=>'gambolling',
 				'gamy'=>'gamey',
-				'gantlet'=>'gauntlet',
-				'gantlets'=>'gauntlets',
+				#'gantlet'=>'gauntlet',		# not to be used: "gauntlet" is a word of its own, and this turns it into "gantlet"
+				#'gantlets'=>'gauntlets',		# not to be used: "gauntlets" is a word of its own, and this turns it into "gantlets"
 				'gargarize'=>'gargarise',
 				'gargarized'=>'gargarised',
 				'gargarizes'=>'gargarises',
@@ -125,12 +127,12 @@
 				'gasoline\'s'=>'gasolene\'s',
 				'gasoline'=>'gasolene',
 				'gasolines'=>'gasolenes',
-				'gastrea'=>'gastraea',
+				#'gastrea'=>'gastraea',		# not to be used: "gastraea" is a word of its own, and this turns it into "gastrea"
 				'gastreas'=>'gastraeas',
 				'gastrocele'=>'gastrocoele',
 				'gaufer'=>'gaufre',
 				'gaufers'=>'gaufres',
-				'gauffer'=>'gauffre',
+				#'gauffer'=>'gauffre',		# not to be used: "gauffre" is a word of its own, and this turns it into "gauffer"
 				'gauge'=>'gauge',
 				'gaugeable'=>'gaugeable',
 				'gauged'=>'gauged',
@@ -145,9 +147,9 @@
 				'gavrilenkovov'=>['gavrilenkovov', 'gavrilenkovoff',],
 				'gavrilovov'=>['gavrilovov', 'gavrilovoff',],
 				'ge'=>['gae', 'goe',],
-				'ged'=>'gaed',
-				'gelatin\'s'=>'gelatine\'s',
-				'gelatin'=>'gelatine',
+				#'ged'=>'gaed',		# not to be used: "gaed" is a word of its own, and this turns it into "ged"
+				#'gelatin\'s'=>'gelatine\'s',		# not to be used: "gelatine's" is a word of its own, and this turns it into "gelatin's"
+				#'gelatin'=>'gelatine',		# not to be used: "gelatine" is a word of its own, and this turns it into "gelatin"
 				'gelatinizabilities'=>'gelatinisabilities',
 				'gelatinizability\'s'=>'gelatinisability\'s',
 				'gelatinizability'=>'gelatinisability',
@@ -225,7 +227,7 @@
 				'geometrized'=>'geometrised',
 				'geometrizes'=>'geometrises',
 				'geometrizing'=>'geometrising',
-				'ger'=>'gre',
+				#'ger'=>'gre',		# not to be used: "gre" is a word of its own, and this turns it into "ger"
 				'gerasimovov'=>['gerasimovov', 'gerasimovoff',],
 				'gerenuk'=>'greenuk',
 				'germanization\'s'=>'germanisation\'s',
@@ -245,16 +247,16 @@
 				'Germanizes'=>'Germanises',
 				'germanizing'=>'germanising',
 				'Germanizing'=>'Germanising',
-				'gerne'=>'grene',
-				'gers'=>'gres',
-				'Ges'=>'Goes',
+				#'gerne'=>'grene',		# not to be used: "grene" is a word of its own, and this turns it into "gerne"
+				#'gers'=>'gres',		# not to be used: "gres" is a word of its own, and this turns it into "gers"
+				#'Ges'=>'Goes',		# not to be used: "Goes" is a word of its own, and this turns it into "Ges"
 				'gessed'=>'gessoed',
 				'gesses'=>'gessoes',
 				'geste'=>'gestae',
 				'Getae\'s'=>'Goetae\'s',
 				'Getae'=>'Goetae',
-				'Getz\'s'=>'Goetz\'s',
-				'Getz'=>'Goetz',
+				#'Getz\'s'=>'Goetz\'s',		# not to be used: "Goetz's" is a word of its own, and this turns it into "Getz's"
+				#'Getz'=>'Goetz',		# not to be used: "Goetz" is a word of its own, and this turns it into "Getz"
 				'Getzville\'s'=>'Goetzville\'s',
 				'Getzville'=>'Goetzville',
 				'gewgaw\'s'=>'geegaw\'s',
@@ -289,7 +291,7 @@
 				'glacialize'=>'glacialise',
 				'glacializes'=>'glacialises',
 				'glagolevev'=>['glagolevev', 'glagoleveff',],
-				'glamour'=>'glamor',
+				#'glamour'=>'glamor',		# not to be used: "glamor" is a word of its own, and this turns it into "glamour"
 				'glamoured'=>'glamored',
 				'glamourization\'s'=>'glamorisation\'s',
 				'glamourization'=>['glamorization', 'glamorisation',],
@@ -302,13 +304,13 @@
 				'glamourizes'=>['glamorizes', 'glamorises', 'glamorises',],
 				'glamourizing'=>['glamorizing', 'glamorising', 'glamorising',],
 				'glamourless'=>'glamorless',
-				'glamourous'=>'glamorous',
+				#'glamourous'=>'glamorous',		# not to be used: "glamorous" is a word of its own, and this turns it into "glamourous"
 				'glamourousness\'s'=>'glamorousness\'s',
 				'glamourousness'=>'glamorousness',
 				'glauconitization'=>'glauconitisation',
 				'glauconitizations'=>'glauconitisations',
 				'glazkovov'=>['glazkovov', 'glazkovoff',],
-				'glebe'=>'glebae',
+				#'glebe'=>'glebae',		# not to be used: "glebae" is a word of its own, and this turns it into "glebe"
 				'glebovov'=>['glebovov', 'glebovoff',],
 				'globalization\'s'=>'globalisation\'s',
 				'globalization'=>'globalisation',
@@ -408,7 +410,7 @@
 				'good-neighborliness'=>'good-neighbourliness',
 				'goody\'s'=>'goodie\'s',
 				'goody'=>'goodie',
-				'gor'=>'gour',
+				#'gor'=>'gour',		# not to be used: "gour" is a word of its own, and this turns it into "gor"
 				'Gora\'s'=>'Goura\'s',
 				'gora'=>'goura',
 				'Gora'=>'Goura',
@@ -588,7 +590,7 @@
 				'griffins'=>['griffons', 'gryphons',],
 				'grigoryevev'=>['grigoryevev', 'grigoryeveff',],
 				'grizard'=>'grisard',
-				'grize'=>'grise',
+				#'grize'=>'grise',		# not to be used: "grise" is a word of its own, and this turns it into "grize"
 				'grizes'=>'grises',
 				'groin'=>'groyne',
 				'groins'=>'groynes',
@@ -611,12 +613,12 @@
 				'gruelings'=>'gruellings',
 				'gruzdevev'=>['gruzdevev', 'gruzdeveff',],
 				'gryaznovov'=>['gryaznovov', 'gryaznovoff',],
-				'guarantee\'s'=>'guaranty\'s',
-				'guarantee'=>'guaranty',
+				#'guarantee\'s'=>'guaranty\'s',		# not to be used: "guaranty's" is a word of its own, and this turns it into "guarantee's"
+				#'guarantee'=>'guaranty',		# not to be used: "guaranty" is a word of its own, and this turns it into "guarantee"
 				'gubanovov'=>['gubanovov', 'gubanovoff',],
 				'Gueber\'s'=>'Guebre\'s',
 				'Gueber'=>'Guebre',
-				'Guebers'=>'Guebres',
+				#'Guebers'=>'Guebres',		# not to be used: "Guebres" is a word of its own, and this turns it into "Guebers"
 				'guerrilla\'s'=>'guerilla\'s',
 				'guerrilla'=>'guerilla',
 				'guerrillas'=>'guerillas',
@@ -635,7 +637,7 @@
 				'gusevev'=>['gusevev', 'guseveff',],
 				'guskovov'=>['guskovov', 'guskovoff',],
 				'guslyakovov'=>['guslyakovov', 'guslyakovoff',],
-				'gutte'=>'guttae',
+				#'gutte'=>'guttae',		# not to be used: "guttae" is a word of its own, and this turns it into "gutte"
 				'guttule'=>'guttulae',
 				'gutturalization\'s'=>'gutturalisation\'s',
 				'gutturalization'=>'gutturalisation',
@@ -648,7 +650,7 @@
 				'gynecea'=>'gynoecea',
 				'gynecia'=>'gynoecia',
 				'gynecic'=>'gynaecic',
-				'gynecium'=>'gynoecium',
+				#'gynecium'=>'gynoecium',		# not to be used: "gynoecium" is a word of its own, and this turns it into "gynecium"
 				'gyneco-'=>'gynaeco-',
 				'gynecocracies'=>'gynaecocracies',
 				'gynecocracy\'s'=>'gynaecocracy\'s',

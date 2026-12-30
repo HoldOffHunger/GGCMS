@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 $type = 'TrueType';
 $name = 'chinese';
 $desc = array('Ascent'=>880,'Descent'=>-120,'CapHeight'=>710,'Flags'=>32,'FontBBox'=>'[-40 -187 759 884]','ItalicAngle'=>0,'StemV'=>70,'MissingWidth'=>500);

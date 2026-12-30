@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	class style extends basicscript {
 		public $script_css_file_locations;
@@ -62,8 +64,8 @@
 					foreach([$this->handler->domain->host, 'default'] as $option) {
 						$script_css_location = GGCMS_DIR . 'templates/' . $option . '/' . $this->object_code . '/' . $this->script_file . '_css.php';
 						if(is_file($script_css_location) === TRUE) {
-							$css_files = file($script_css_location);
-							if(strlen($css_files[0]) > 0) {
+							$css_files = array_values(preg_grep('#^\s*(<\?php|//|\?>)#', file($script_css_location), PREG_GREP_INVERT));		# the two header lines are not stylesheets
+							if($css_files && strlen($css_files[0]) > 0) {
 								$this->script_css_file_locations = $css_files;
 								return TRUE;
 							}

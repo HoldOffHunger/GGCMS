@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// The page headings below read their translations from lookup lists,
 		// so every script has getListAndItems(), not only those that load it.

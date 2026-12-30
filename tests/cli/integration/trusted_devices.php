@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		TrustedDevices' SQL against a real MySQL (J-244).  Every table is a

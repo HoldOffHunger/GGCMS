@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	class TagSuggestionApprovalTestDatabase {
 		public $suggestion = ['id'=>7, 'Entryid'=>20, 'Userid'=>5, 'Suggestion'=>'Anarchism', 'SuggestionType'=>'Tag', 'Approved'=>0, 'Rejected'=>0];

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -42,14 +44,14 @@
 
 		public function AmericanBritishWords() {
 			return [
-				'd\'oh\'s'=>'doh\'s',
-				'd\'oh'=>'doh',
+				#'d\'oh\'s'=>'doh\'s',		# not to be used: "doh's" is a word of its own, and this turns it into "d'oh's"
+				#'d\'oh'=>'doh',		# not to be used: "doh" is a word of its own, and this turns it into "d'oh"
 				'd\'ohs'=>'dohs',
-				'danaide'=>'danaidae',
+				#'danaide'=>'danaidae',		# not to be used: "danaidae" is a word of its own, and this turns it into "danaide"
 				'dandizette'=>'dandisette',
 				'dandyize'=>'dandyise',
 				'dandyizes'=>'dandyises',
-				'dane'=>'danae',
+				#'dane'=>'danae',		# not to be used: "danae" is a word of its own, and this turns it into "dane"
 				'Danization\'s'=>'Danisation\'s',
 				'Danization'=>'Danisation',
 				'Danizations'=>'Danisations',
@@ -82,8 +84,8 @@
 				'deaminize'=>'deaminise',
 				'de-anglicization'=>'de-anglicisation',
 				'de-anglicizations'=>'de-anglicisations',
-				'deary\'s'=>'dearie\'s',
-				'deary'=>'dearie',
+				#'deary\'s'=>'dearie\'s',		# not to be used: "dearie's" is a word of its own, and this turns it into "deary's"
+				#'deary'=>'dearie',		# not to be used: "dearie" is a word of its own, and this turns it into "deary"
 				'deathtrap'=>'death-trap',
 				'deathtraps'=>'death-traps',
 				'deathwatch'=>'death-watch',
@@ -214,7 +216,7 @@
 				'decriminalized'=>'decriminalised',
 				'decriminalizes'=>'decriminalises',
 				'decriminalizing'=>'decriminalising',
-				'dedal'=>'daedal',
+				#'dedal'=>'daedal',		# not to be used: "daedal" is a word of its own, and this turns it into "dedal"
 				'dedalian'=>'daedalian',
 				'dedovov'=>['dedovov', 'dedovoff',],
 				'dedramatize'=>'dedramatise',
@@ -304,10 +306,10 @@
 				'defunctionalizations'=>'defunctionalisations',
 				'defunctionalize'=>'defunctionalise',
 				'defunctionalizes'=>'defunctionalises',
-				'defuze'=>'defuse',
-				'defuzed'=>'defused',
-				'defuzes'=>'defuses',
-				'defuzing'=>'defusing',
+				#'defuze'=>'defuse',		# not to be used: "defuse" is a word of its own, and this turns it into "defuze"
+				#'defuzed'=>'defused',		# not to be used: "defused" is a word of its own, and this turns it into "defuzed"
+				#'defuzes'=>'defuses',		# not to be used: "defuses" is a word of its own, and this turns it into "defuzes"
+				#'defuzing'=>'defusing',		# not to be used: "defusing" is a word of its own, and this turns it into "defuzing"
 				'deglycerolize'=>'deglycerolise',
 				'deglycerolized'=>'deglycerolised',
 				'deglycerolizes'=>'deglycerolises',
@@ -402,10 +404,10 @@
 				'demagnetizers'=>'demagnetisers',
 				'demagnetizes'=>'demagnetises',
 				'demagnetizing'=>'demagnetising',
-				'demagog'=>'demagogue',
-				'demagogery'=>'demagoguery',
+				#'demagog'=>'demagogue',		# not to be used: "demagogue" is a word of its own, and this turns it into "demagog"
+				#'demagogery'=>'demagoguery',		# not to be used: "demagoguery" is a word of its own, and this turns it into "demagogery"
 				'demagogism'=>'demagoguism',
-				'demagogs'=>'demagogues',
+				#'demagogs'=>'demagogues',		# not to be used: "demagogues" is a word of its own, and this turns it into "demagogs"
 				'demagogue\'s'=>'demagog\'s',
 				'demagogue'=>'demagog',
 				'demagogued'=>'demagoged',
@@ -605,7 +607,7 @@
 				'depauperized'=>'depauperised',
 				'depauperizes'=>'depauperises',
 				'depauperizing'=>'depauperising',
-				'dependance'=>'dependence',
+				#'dependance'=>'dependence',		# not to be used: "dependence" is a word of its own, and this turns it into "dependance"
 				'dependence\'s'=>'dependance\'s',
 				'dependence'=>'dependance',
 				'dependences'=>'dependances',
@@ -779,7 +781,7 @@
 				'detribalized'=>'detribalised',
 				'detribalizes'=>'detribalises',
 				'detribalizing'=>'detribalising',
-				'deva'=>'daeva',
+				#'deva'=>'daeva',		# not to be used: "daeva" is a word of its own, and this turns it into "deva"
 				'devalorization'=>'devalorisation',
 				'de-valorization'=>'de-valorisation',
 				'devalorizations'=>'devalorisations',
@@ -854,7 +856,7 @@
 				'dialist\'s'=>'diallist\'s',
 				'dialist'=>'diallist',
 				'dialists'=>'diallists',
-				'dialog'=>'dialogue',
+				#'dialog'=>'dialogue',		# not to be used: "dialogue" is a word of its own, and this turns it into "dialog"
 				'dialoged'=>'dialogued',
 				'dialoger'=>'dialoguer',
 				'dialogers'=>'dialoguers',
@@ -864,7 +866,7 @@
 				'dialogized'=>'dialogised',
 				'dialogizes'=>'dialogises',
 				'dialogizing'=>'dialogising',
-				'dialogs'=>'dialogues',
+				#'dialogs'=>'dialogues',		# not to be used: "dialogues" is a word of its own, and this turns it into "dialogs"
 				'dialogue\'s'=>'dialog\'s',
 				'dialogue'=>'dialog',
 				'dialogued'=>'dialogged',
@@ -922,7 +924,7 @@
 				'dichotomizing'=>'dichotomising',
 				'dickey\'s'=>['dicky\'s', 'dickie\'s',],
 				'dickey'=>['dicky', 'dickie',],
-				'dickeys'=>'dickies',
+				#'dickeys'=>'dickies',		# not to be used: "dickies" is a word of its own, and this turns it into "dickeys"
 				'diene'=>'diaene',
 				'diereses'=>'diaereses',
 				'dieresis'=>'diaeresis',
@@ -1003,8 +1005,8 @@
 				'diplomatizes'=>'diplomatises',
 				'diplomatizing'=>'diplomatising',
 				'direct-inward-dialling'=>'direct-inward-dialling',
-				'dis\'s'=>'diss\'s',
-				'dis'=>'diss',
+				#'dis\'s'=>'diss\'s',		# not to be used: "diss's" is a word of its own, and this turns it into "dis's"
+				#'dis'=>'diss',		# not to be used: "diss" is a word of its own, and this turns it into "dis"
 				'disangularize'=>'disangularise',
 				'disangularizes'=>'disangularises',
 				'disauthorize'=>'disauthorise',
@@ -1050,9 +1052,9 @@
 				'disdiplomatizes'=>'disdiplomatises',
 				'disemboweled'=>'disembowelled',
 				'disemboweling'=>'disembowelling',
-				'disenfranchize'=>'disenfranchise',
-				'disenfranchized'=>'disenfranchised',
-				'disenfranchizes'=>'disenfranchises',
+				#'disenfranchize'=>'disenfranchise',		# not to be used: "disenfranchise" is a word of its own, and this turns it into "disenfranchize"
+				#'disenfranchized'=>'disenfranchised',		# not to be used: "disenfranchised" is a word of its own, and this turns it into "disenfranchized"
+				#'disenfranchizes'=>'disenfranchises',		# not to be used: "disenfranchises" is a word of its own, and this turns it into "disenfranchizes"
 				'disenfranchizing'=>'disenfranchising',
 				'disenthrall'=>'disenthral',
 				'disenthrallment'=>'disenthralment',
@@ -1071,10 +1073,10 @@
 				'disfavorers'=>'disfavourers',
 				'disfavoring'=>'disfavouring',
 				'disfavors'=>'disfavours',
-				'disfranchize'=>'disfranchise',
-				'disfranchized'=>'disfranchised',
-				'disfranchizes'=>'disfranchises',
-				'disfranchizing'=>'disfranchising',
+				#'disfranchize'=>'disfranchise',		# not to be used: "disfranchise" is a word of its own, and this turns it into "disfranchize"
+				#'disfranchized'=>'disfranchised',		# not to be used: "disfranchised" is a word of its own, and this turns it into "disfranchized"
+				#'disfranchizes'=>'disfranchises',		# not to be used: "disfranchises" is a word of its own, and this turns it into "disfranchizes"
+				#'disfranchizing'=>'disfranchising',		# not to be used: "disfranchising" is a word of its own, and this turns it into "disfranchizing"
 				'dishabille\'s'=>'deshabille\'s',
 				'dishabille'=>'deshabille',
 				'dishabilles'=>'deshabilles',
@@ -1180,8 +1182,8 @@
 				'disseized'=>'disseised',
 				'disseizee'=>'disseisee',
 				'disseizes'=>'disseises',
-				'disseizin\'s'=>'disseisin\'s',
-				'disseizin'=>'disseisin',
+				#'disseizin\'s'=>'disseisin\'s',		# not to be used: "disseisin's" is a word of its own, and this turns it into "disseizin's"
+				#'disseizin'=>'disseisin',		# not to be used: "disseisin" is a word of its own, and this turns it into "disseizin"
 				'disseizing'=>'disseising',
 				'disseizins'=>'disseisins',
 				'disseizor\'s'=>'disseisor\'s',
@@ -1302,9 +1304,9 @@
 				'domesticized'=>'domesticised',
 				'domesticizes'=>'domesticises',
 				'domesticizing'=>'domesticising',
-				'domine'=>'dominae',
-				'donut'=>'doughnut',
-				'donuts'=>'doughnuts',
+				#'domine'=>'dominae',		# not to be used: "dominae" is a word of its own, and this turns it into "domine"
+				#'donut'=>'doughnut',		# not to be used: "doughnut" is a word of its own, and this turns it into "donut"
+				#'donuts'=>'doughnuts',		# not to be used: "doughnuts" is a word of its own, and this turns it into "donuts"
 				'dopey'=>'dopy',
 				'dora'=>'doura',
 				'Doricize\'s'=>'Doricise\'s',
@@ -1319,10 +1321,10 @@
 				'doryline'=>'dorylinae',
 				'dostovalovov'=>['dostovalovov', 'dostovalovoff',],
 				'double-barreled'=>'double-barrelled',
-				'doughnut\'s'=>'donut\'s',
-				'doughnut'=>'donut',
+				#'doughnut\'s'=>'donut\'s',		# not to be used: "donut's" is a word of its own, and this turns it into "doughnut's"
+				#'doughnut'=>'donut',		# not to be used: "donut" is a word of its own, and this turns it into "doughnut"
 				'doughnuts'=>'donuts',
-				'dove'=>'dive',
+				#'dove'=>'dive',		# not to be used: "dive" is a word of its own, and this turns it into "dove"
 				'dove-gray'=>'dove-grey',
 				'doweled'=>'dowelled',
 				'doweler'=>'doweller',
@@ -1432,7 +1434,7 @@
 				'duelist\'s'=>'duellist\'s',
 				'duelist'=>'duellist',
 				'duelists'=>'duellists',
-				'duer'=>'dure',
+				#'duer'=>'dure',		# not to be used: "dure" is a word of its own, and this turns it into "duer"
 				'dullness\'s'=>'dulness\'s',
 				'dullness'=>'dulness',
 				'dullnesses'=>'dulnesses',
@@ -1442,8 +1444,8 @@
 				'dumbfounding'=>'dumfounding',
 				'dumbfoundingly'=>'dumfoundingly',
 				'dumbfounds'=>'dumfounds',
-				'duolog'=>'duologue',
-				'duologs'=>'duologues',
+				#'duolog'=>'duologue',		# not to be used: "duologue" is a word of its own, and this turns it into "duolog"
+				#'duologs'=>'duologues',		# not to be used: "duologues" is a word of its own, and this turns it into "duologs"
 				'durovov'=>['durovov', 'durovoff',],
 				'dvornikovov'=>['dvornikovov', 'dvornikovoff',],
 				'dwarflike'=>'dwarf-like',

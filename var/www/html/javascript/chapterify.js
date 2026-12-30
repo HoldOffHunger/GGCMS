@@ -109,7 +109,6 @@ $(document).ready(function(event){
 				'<b>Subtitle:</b> <input type="text" name="Subtitle" value="" /><br> ' +
 				'<b>Text:</b> <textarea name="Text[]" cols="70" rows="15">' + escapeHtml(chapter.text) + '</textarea>' + '<br>' +
 				'Strip URLs: <input type="checkbox" name="textbody_StripURLs[]" size="30" maxlength="512" value="1" CHECKED="CHECKED"><br>' +
-				'Americanize: <input type="checkbox" name="textbody_AmericanizeVocabulary[]" size="30" maxlength="512" value="1" CHECKED="CHECKED"><BR>' +
 				'Language: <input type="text" name="textbody_Language[]" size="30" maxlength="512" value="en"><BR>' +
 				'Source: <input type="text" name="textbody_Source[]" size="30" maxlength="512" value="' + source + '"><BR>' +
 				'HTML Formatting: <input type="checkbox" name="textbody_HTMLFormatting[]" size="30" maxlength="512" value="1"><br>' +

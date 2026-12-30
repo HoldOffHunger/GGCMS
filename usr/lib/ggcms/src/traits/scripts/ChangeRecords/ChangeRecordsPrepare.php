@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Belt stage four: Prepare.  The values are made what they will be
@@ -35,8 +37,101 @@
 		public $availabilitydaterange;
 		public $assignment;
 		
+			/*
+				Every field a reader sees goes through the Americanizer on every
+				save, whichever form, script or import it came from.  There is no
+				switch for it, on purpose: British spelling never goes on a site.
+
+				A record marked with a language other than English is left as it
+				is.  The Code is not in the list: it is generated from the title,
+				after the title has been through here.
+			*/
+
+		public $american_british_spellings;
+
+		public function AmericanizedFields() {
+			return [
+				'entry'=>['Title', 'Subtitle', 'ListTitle', 'ListTitleSortKey', 'ChildAdjective', 'ChildNoun', 'ChildNounPlural', 'ChildAction', 'GrandChildAdjective', 'GrandChildNoun', 'GrandChildNounPlural', 'GrandChildAction'],
+				'description'=>['Description', 'Source'],
+				'quote'=>['Quote', 'Source'],
+				'textbody'=>['Source'],		# the Text is Americanized once it is cleaned, in PrepareRecordForSaving_TextBody
+				'image'=>['Title', 'Description'],
+				'tag'=>['Tag'],
+				'link'=>['Title'],
+				'eventdate'=>['Title', 'Description'],
+				'academicreference'=>['Headword', 'VolumeTitle', 'ChapterTitle', 'Note', 'Heading', 'WriteUp', 'Quote'],
+			];
+		}
+
+		public function AmericanizeText($args) {
+			if(!$this->american_british_spellings) {
+				ggreq('classes/Language/AmericanBritishSpellings.php');
+				$this->american_british_spellings = new AmericanBritishSpellings([]);
+			}
+
+			return $this->american_british_spellings->SwapBritishSpellingsForAmericanSpellings(['text'=>$args['text']]);
+		}
+
+		public function AmericanizeEveryField() {
+			$places = [];
+			$texts = [];
+
+			foreach($this->AmericanizedFields() as $record_type => $fields) {
+				$records = $this->$record_type ?? NULL;
+
+				if(!is_array($records)) {
+					continue;
+				}
+
+				$is_entry = $record_type === 'entry';
+
+				foreach($is_entry ? [$records] : $records as $index => $record) {
+					if(!is_array($record) || (isset($record['Language']) && strlen($record['Language']) && strpos(strtolower($record['Language']), 'en') !== 0)) {
+						continue;
+					}
+
+					foreach($fields as $field) {
+						if(isset($record[$field]) && is_string($record[$field]) && strlen($record[$field])) {
+							$places[] = [$record_type, $index, $field];
+							$texts[] = $record[$field];
+						}
+					}
+				}
+			}
+
+			if(!$texts) {
+				return TRUE;
+			}
+
+				# all in one pass, since each pass tries every pair in the word list
+			$separator = "\n\x1E\n";
+			$americanized = explode($separator, $this->AmericanizeText(['text'=>implode($separator, $texts)]));
+
+			if(count($americanized) !== count($texts)) {
+				$americanized = [];
+
+				foreach($texts as $text) {
+					$americanized[] = $this->AmericanizeText(['text'=>$text]);
+				}
+			}
+
+			foreach($places as $position => $place) {
+				list($record_type, $index, $field) = $place;
+
+				if($record_type === 'entry') {
+					$this->entry[$field] = $americanized[$position];
+				} else {
+					$this->$record_type[$index][$field] = $americanized[$position];
+				}
+			}
+
+			return TRUE;
+		}
+
 		public function PrepareRecordForSavingForAll() {
 			$prepare_results = TRUE;
+
+			$this->AmericanizeEveryField();
 			
 			if(!$this->PrepareRecordForSaving_Entry()) {
 				$prepare_results = FALSE;
@@ -190,16 +285,13 @@
 			$new_textbodies = [];
 			
 			$strip_urls = $this->Param('textbody_StripURLs');
-			$americanize_vocabularies = $this->Param('textbody_AmericanizeVocabulary');
 			$html_formattings = $this->Param('textbody_HTMLFormatting');
 			$spell_check_immunes = $this->Param('textbody_SpellCheckImmune');
-			$american_british_spellings = 0;
 			$index = 0;
 			
 			foreach($this->textbody as $textbody) {
 				if($textbody['Text']) {
 					$strip_url = $strip_urls[$index];
-					$americanize_vocabulary = $americanize_vocabularies[$index];
 					$html_formatting = $html_formattings[$index];
 
 						# set only on a text with words, or a blank row's 0 would make it worth saving
@@ -337,13 +429,9 @@
 					$textbody['WordCount'] = str_word_count(strip_tags($textbody['Text']));
 					$textbody['CharacterCount'] = strlen($textbody['Text']);
 					
-					if($americanize_vocabulary) {
-						if(!$american_british_spellings) {
-							ggreq('classes/Language/AmericanBritishSpellings.php');
-							$american_british_spellings = new AmericanBritishSpellings([]);
-						}
-						
-						$textbody['Text'] = $american_british_spellings->SwapBritishSpellingsForAmericanSpellings(['text'=>$textbody['Text']]);
+						# always, with no switch: see AmericanizeEveryField
+					if(!isset($textbody['Language']) || !strlen($textbody['Language']) || strpos(strtolower($textbody['Language']), 'en') === 0) {
+						$textbody['Text'] = $this->AmericanizeText(['text'=>$textbody['Text']]);
 					}
 				}
 				

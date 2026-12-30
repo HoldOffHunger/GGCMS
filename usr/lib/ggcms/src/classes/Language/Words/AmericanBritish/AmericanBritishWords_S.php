@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -50,7 +52,7 @@
 				'sabbatized'=>'sabbatised',
 				'sabbatizes'=>'sabbatises',
 				'sabbatizing'=>'sabbatising',
-				'Sabean'=>'Sabaean',
+				#'Sabean'=>'Sabaean',		# not to be used: "Sabaean" is a word of its own, and this turns it into "Sabean"
 				'Sabeans'=>'Sabaeans',
 				'saber\'s'=>'sabre\'s',
 				'saber'=>'sabre',
@@ -431,7 +433,7 @@
 				'secularizers'=>'secularisers',
 				'secularizes'=>'secularises',
 				'secularizing'=>'secularising',
-				'seculum'=>'saeculum',
+				#'seculum'=>'saeculum',		# not to be used: "saeculum" is a word of its own, and this turns it into "seculum"
 				'seculums'=>'saeculums',
 				'securitization'=>'securitisation',
 				'securitizations'=>'securitisations',
@@ -454,7 +456,7 @@
 				'seizer\'s'=>'seiser\'s',
 				'seizer'=>'seiser',
 				'seizers'=>'seisers',
-				'seizes'=>'seises',
+				#'seizes'=>'seises',		# not to be used: "seises" is a word of its own, and this turns it into "seizes"
 				'seizin\'s'=>'seisin\'s',
 				'seizin'=>'seisin',
 				'seizing'=>'seising',
@@ -564,7 +566,7 @@
 				'semiweeklies'=>'semi-weeklies',
 				'semiweekly'=>'semi-weekly',
 				'semiyearly'=>'semi-yearly',
-				'semper'=>'sempre',
+				#'semper'=>'sempre',		# not to be used: "sempre" is a word of its own, and this turns it into "semper"
 				'semyonovov'=>['semyonovov', 'semyonovoff',],
 				'sendoff'=>'send-off',
 				'sendoffs'=>'send-offs',
@@ -722,7 +724,7 @@
 				'shamanized'=>'shamanised',
 				'shamanizes'=>'shamanises',
 				'shamanizing'=>'shamanising',
-				'shandygaff'=>'shandy',
+				#'shandygaff'=>'shandy',		# not to be used: "shandy" is a word of its own, and this turns it into "shandygaff"
 				'shandygaffs'=>'shandies',
 				'shapable'=>'shapeable',
 				'shaposhnikovov'=>['shaposhnikovov', 'shaposhnikovoff',],
@@ -769,9 +771,9 @@
 				'sherbet\'s'=>'sherbert\'s',
 				'sherbet'=>'sherbert',
 				'sherbets'=>'sherberts',
-				'Shere\'s'=>'Shree\'s',
-				'shere'=>'shree',
-				'Shere'=>'Shree',
+				#'Shere\'s'=>'Shree\'s',		# not to be used: "Shree's" is a word of its own, and this turns it into "Shere's"
+				#'shere'=>'shree',		# not to be used: "shree" is a word of its own, and this turns it into "shere"
+				#'Shere'=>'Shree',		# not to be used: "Shree" is a word of its own, and this turns it into "Shere"
 				'sheremetyevev'=>['sheremetyevev', 'sheremetyeveff',],
 				'sherstovov'=>['sherstovov', 'sherstovoff',],
 				'shevelyovov'=>['shevelyovov', 'shevelyovoff',],
@@ -840,7 +842,7 @@
 				'signalizes'=>'signalises',
 				'signalizing'=>'signalising',
 				'silayevev'=>['silayevev', 'silayeveff',],
-				'siled'=>'siloed',
+				#'siled'=>'siloed',		# not to be used: "siloed" is a word of its own, and this turns it into "siled"
 				'silicatization\'s'=>'silicatisation\'s',
 				'silicatization'=>'silicatisation',
 				'silicatizations'=>'silicatisations',
@@ -916,11 +918,11 @@
 				'sirree\'s'=>'siree\'s',
 				'sirree'=>'siree',
 				'sirrees'=>'sirees',
-				'sirup'=>'syrup',
-				'sirups'=>'syrups',
+				#'sirup'=>'syrup',		# not to be used: "syrup" is a word of its own, and this turns it into "sirup"
+				#'sirups'=>'syrups',		# not to be used: "syrups" is a word of its own, and this turns it into "sirups"
 				'sisterize'=>'sisterise',
 				'sisterizes'=>'sisterises',
-				'sistern'=>'sistren',
+				#'sistern'=>'sistren',		# not to be used: "sistren" is a word of its own, and this turns it into "sistern"
 				'sitnikovov'=>['sitnikovov', 'sitnikovoff',],
 				'sivakovov'=>['sivakovov', 'sivakovoff',],
 				'siyanovov'=>['siyanovov', 'siyanovoff',],
@@ -966,7 +968,7 @@
 				'skorokhodovov'=>['skorokhodovov', 'skorokhodovoff',],
 				'skulduggery\'s'=>'skullduggery\'s',
 				'skulduggery'=>'skullduggery',
-				'skullduggery'=>'skulduggery',
+				#'skullduggery'=>'skulduggery',		# not to be used: "skulduggery" is a word of its own, and this turns it into "skullduggery"
 				'skuratovov'=>['skuratovov', 'skuratovoff',],
 				'skvortsovov'=>['skvortsovov', 'skvortsovoff',],
 				'skydove'=>'skydived',
@@ -1189,14 +1191,14 @@
 				'sorcerized'=>'sorcerised',
 				'sorcerizes'=>'sorcerises',
 				'sorcerizing'=>'sorcerising',
-				'sord'=>'sourd',
+				#'sord'=>'sourd',		# not to be used: "sourd" is a word of its own, and this turns it into "sord"
 				'sordine'=>'sourdine',
 				'sordines'=>'sourdines',
 				'sororize'=>'sororise',
 				'sororized'=>'sororised',
 				'sororizes'=>'sororises',
 				'sororizing'=>'sororising',
-				'sory'=>'soury',
+				#'sory'=>'soury',		# not to be used: "soury" is a word of its own, and this turns it into "sory"
 				'souffled'=>'soufflaed',
 				'soulter'=>'soultre',
 				'southernize'=>'southernise',
@@ -1216,8 +1218,8 @@
 				'Sovietizes'=>'Sovietises',
 				'sovietizing'=>'sovietising',
 				'Sovietizing'=>'Sovietising',
-				'soy\'s'=>'soya\'s',
-				'soy'=>'soya',
+				#'soy\'s'=>'soya\'s',		# not to be used: "soya's" is a word of its own, and this turns it into "soy's"
+				#'soy'=>'soya',		# not to be used: "soya" is a word of its own, and this turns it into "soy"
 				'soybeans'=>['soybeans', 'soyabean',],
 				'spacey'=>'spacy',
 				'spanemia'=>'spanaemia',
@@ -1297,8 +1299,8 @@
 				'spheroidizes'=>'spheroidises',
 				'spheroidizing'=>'spheroidising',
 				'spherosome'=>'sphaerosome',
-				'Spiers\'s'=>'Spires\'s',
-				'Spiers'=>'Spires',
+				#'Spiers\'s'=>'Spires\'s',		# not to be used: "Spires's" is a word of its own, and this turns it into "Spiers's"
+				#'Spiers'=>'Spires',		# not to be used: "Spires" is a word of its own, and this turns it into "Spiers"
 				'spilled'=>'spilt',
 				'spillover'=>'spill-over',
 				'spillovers'=>'spill-overs',
@@ -1310,8 +1312,8 @@
 				'spiralizations'=>'spiralisations',
 				'spiralize'=>'spiralise',
 				'spiralizes'=>'spiralises',
-				'spirea\'s'=>'spiraea\'s',
-				'spirea'=>'spiraea',
+				#'spirea\'s'=>'spiraea\'s',		# not to be used: "spiraea's" is a word of its own, and this turns it into "spirea's"
+				#'spirea'=>'spiraea',		# not to be used: "spiraea" is a word of its own, and this turns it into "spirea"
 				'spireas'=>'spiraeas',
 				'spiritize'=>'spiritise',
 				'spiritized'=>'spiritised',
@@ -1355,8 +1357,8 @@
 				'spyer'=>'spyre',
 				'squame'=>'squamae',
 				'squamule'=>'squamulae',
-				'Squier\'s'=>'Squire\'s',
-				'Squier'=>'Squire',
+				#'Squier\'s'=>'Squire\'s',		# not to be used: "Squire's" is a word of its own, and this turns it into "Squier's"
+				#'Squier'=>'Squire',		# not to be used: "Squire" is a word of its own, and this turns it into "Squier"
 				'squirreled'=>'squirrelled',
 				'squirrelier'=>'squirrellier',
 				'squirreliest'=>'squirrelliest',
@@ -1415,7 +1417,7 @@
 				'steatorrheic'=>'steatorrhoeic',
 				'steblyovov'=>['steblyovov', 'steblyovoff',],
 				'steel-gray'=>'steel-grey',
-				'stele'=>'stelae',
+				#'stele'=>'stelae',		# not to be used: "stelae" is a word of its own, and this turns it into "stele"
 				'stenciled'=>'stencilled',
 				'stenciler\'s'=>'stenciller\'s',
 				'stenciler'=>'stenciller',
@@ -1429,7 +1431,7 @@
 				'stepanovov'=>['stepanovov', 'stepanovoff',],
 				'stepnovov'=>['stepnovov', 'stepnovoff',],
 				'stercoremia'=>'stercoraemia',
-				'stere'=>'stree',
+				#'stere'=>'stree',		# not to be used: "stree" is a word of its own, and this turns it into "stere"
 				'sterilizabilities'=>'sterilisabilities',
 				'sterilizability\'s'=>'sterilisability\'s',
 				'sterilizability'=>'sterilisability',
@@ -1448,7 +1450,7 @@
 				'sterilizers'=>'sterilisers',
 				'sterilizes'=>'sterilises',
 				'sterilizing'=>'sterilising',
-				'stert'=>'stret',
+				#'stert'=>'stret',		# not to be used: "stret" is a word of its own, and this turns it into "stert"
 				'stigmatization\'s'=>'stigmatisation\'s',
 				'stigmatization'=>'stigmatisation',
 				'stigmatizations'=>'stigmatisations',
@@ -1477,12 +1479,12 @@
 				'stomodeum'=>'stomodaeum',
 				'stomodeums'=>'stomodaeums',
 				'stone-gray'=>'stone-grey',
-				'stony'=>'stoney',
+				#'stony'=>'stoney',		# not to be used: "stoney" is a word of its own, and this turns it into "stony"
 				'stor'=>['stour', 'stoor',],
 				'storied'=>'storeyed',
 				'storier'=>'stourier',
 				'stories'=>'storeys',
-				'story'=>'storey',
+				#'story'=>'storey',		# not to be used: "storey" is a word of its own, and this turns it into "story"
 				'stouthearted'=>'stout-hearted',
 				'stoutheartedly'=>'stout-heartedly',
 				'stoutheartedness'=>'stout-heartedness',
@@ -1671,7 +1673,7 @@
 				'succube'=>'succubae',
 				'suchkovov'=>['suchkovov', 'suchkovoff',],
 				'sudlenkovov'=>['sudlenkovov', 'sudlenkovoff',],
-				'suers'=>'sures',
+				#'suers'=>'sures',		# not to be used: "sures" is a word of its own, and this turns it into "suers"
 				'suggestionize'=>'suggestionise',
 				'suggestionizes'=>'suggestionises',
 				'sukachyovov'=>['sukachyovov', 'sukachyovoff',],
@@ -1807,7 +1809,7 @@
 				'supercivilizeds'=>'superciviliseds',
 				'superemphasize'=>'superemphasise',
 				'superemphasizes'=>'superemphasises',
-				'superfetation'=>'superfoetation',
+				#'superfetation'=>'superfoetation',		# not to be used: "superfoetation" is a word of its own, and this turns it into "superfetation"
 				'superfetations'=>'superfoetations',
 				'superficialize'=>'superficialise',
 				'superficialized'=>'superficialised',
@@ -1849,7 +1851,7 @@
 				'surgerizes'=>'surgerises',
 				'surikovov'=>['surikovov', 'surikovoff',],
 				'surkovov'=>['surkovov', 'surkovoff',],
-				'surprizal'=>'surprisal',
+				#'surprizal'=>'surprisal',		# not to be used: "surprisal" is a word of its own, and this turns it into "surprizal"
 				'sursize'=>'sursise',
 				'surveil'=>'surveille',
 				'suslyakovov'=>['suslyakovov', 'suslyakovoff',],

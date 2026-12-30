@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	// Source inventory only. Do not load web scripts or bootstrap a request.
 	if(PHP_SAPI !== 'cli') {

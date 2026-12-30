@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 $host = getenv('GGCMS_TEST_TRANSFER_HOST');
 if (!is_string($host) || !preg_match('/\Aj99perm[0-9a-f]{10}\.test\z/', $host) || ($_SERVER['HTTP_HOST'] ?? '') !== $host) {

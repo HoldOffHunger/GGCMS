@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -83,11 +85,11 @@
 				'bacterizing'=>'bacterising',
 				'baddie\'s'=>'baddy\'s',
 				'baddie'=>'baddy',
-				'Baer\'s'=>'Bare\'s',
-				'Baer'=>'Bare',
+				#'Baer\'s'=>'Bare\'s',		# not to be used: "Bare's" is a word of its own, and this turns it into "Baer's"
+				#'Baer'=>'Bare',		# not to be used: "Bare" is a word of its own, and this turns it into "Baer"
 				'baghdad'=>['bagdad', 'bagdad',],
 				'bagrovov'=>['bagrovov', 'bagrovoff',],
-				'Bakunin'=>'Bakounine',
+				#'Bakunin'=>'Bakounine',		# not to be used: "Bakounine" is a word of its own, and this turns it into "Bakunin"
 				'balabanovov'=>['balabanovov', 'balabanovoff',],
 				'balakirevev'=>['balakirevev', 'balakireveff',],
 				'balashov'=>['balashov', 'balashoff',],
@@ -133,9 +135,9 @@
 				'bandannas'=>'bandanas',
 				'bandoleer\'s'=>'bandolier\'s',
 				'bandoleer'=>'bandolier',
-				'bandoleers'=>'bandoliers',
-				'banister\'s'=>'bannister\'s',
-				'banister'=>'bannister',
+				#'bandoleers'=>'bandoliers',		# not to be used: "bandoliers" is a word of its own, and this turns it into "bandoleers"
+				#'banister\'s'=>'bannister\'s',		# not to be used: "bannister's" is a word of its own, and this turns it into "banister's"
+				#'banister'=>'bannister',		# not to be used: "bannister" is a word of its own, and this turns it into "banister"
 				'banisters'=>'bannisters',
 				'banshee\'s'=>'banshie\'s',
 				'banshee'=>'banshie',
@@ -178,10 +180,10 @@
 				'barcaroles'=>'barcarolles',
 				'baresthesia'=>'baraesthesia',
 				'barinovov'=>['barinovov', 'barinovoff',],
-				'bark\'s'=>'barque\'s',
-				'bark'=>'barque',
+				#'bark\'s'=>'barque\'s',		# not to be used: "barque's" is a word of its own, and this turns it into "bark's"
+				#'bark'=>'barque',		# not to be used: "barque" is a word of its own, and this turns it into "bark"
 				'barkovov'=>['barkovov', 'barkovoff',],
-				'barks'=>'barques',
+				#'barks'=>'barques',		# not to be used: "barques" is a word of its own, and this turns it into "barks"
 				'baronetize'=>'baronetise',
 				'baronetized'=>'baronetised',
 				'baronetizing'=>'baronetising',
@@ -208,7 +210,7 @@
 				'bastardizes'=>'bastardises',
 				'bastardizing'=>'bastardising',
 				'bastinaded'=>'bastinadoed',
-				'bastinades'=>'bastinadoes',
+				#'bastinades'=>'bastinadoes',		# not to be used: "bastinadoes" is a word of its own, and this turns it into "bastinades"
 				'bastnesite'=>'bastnaesite',
 				'bastnesites'=>'bastnaesites',
 				'bathtub'=>['bathtub', 'bath-tub',],
@@ -249,8 +251,8 @@
 				'bedmates'=>'bed-mates',
 				'bedriveled'=>'bedrivelled',
 				'bedriveling'=>'bedrivelling',
-				'Beera\'s'=>'Berea\'s',
-				'Beera'=>'Berea',
+				#'Beera\'s'=>'Berea\'s',		# not to be used: "Berea's" is a word of its own, and this turns it into "Beera's"
+				#'Beera'=>'Berea',		# not to be used: "Berea" is a word of its own, and this turns it into "Beera"
 				'befavor'=>'befavour',
 				'beggar-my-neighbor'=>'beggar-my-neighbour',
 				'beglamour'=>'beglamor',
@@ -293,8 +295,8 @@
 				'bejeweled'=>'bejewelled',
 				'bejeweling'=>'bejewelling',
 				'bekhterevev'=>['bekhterevev', 'bekhtereveff',],
-				'bel\'s'=>'bael\'s',
-				'bel'=>'bael',
+				#'bel\'s'=>'bael\'s',		# not to be used: "bael's" is a word of its own, and this turns it into "bel's"
+				#'bel'=>'bael',		# not to be used: "bael" is a word of its own, and this turns it into "bel"
 				'belabor\'s'=>'belabour\'s',
 				'belabor'=>'belabour',
 				'belabored'=>'belaboured',
@@ -318,8 +320,8 @@
 				'benediktovov'=>['benediktovov', 'benediktovoff',],
 				'Beria\'s'=>'Baeria\'s',
 				'Beria'=>'Baeria',
-				'berk'=>'burk',
-				'berks'=>'burks',
+				#'berk'=>'burk',		# not to be used: "burk" is a word of its own, and this turns it into "berk"
+				#'berks'=>'burks',		# not to be used: "burks" is a word of its own, and this turns it into "berks"
 				'Berl\'s'=>'Baerl\'s',
 				'Berl'=>'Baerl',
 				'Berlinize\'s'=>'Berlinise\'s',
@@ -327,7 +329,7 @@
 				'Berlinizes'=>'Berlinises',
 				'berloque'=>'breloque',
 				'berme'=>'breme',
-				'bern'=>'bren',
+				#'bern'=>'bren',		# not to be used: "bren" is a word of its own, and this turns it into "bern"
 				'bershovov'=>['bershovov', 'bershovoff',],
 				'bespalovov'=>['bespalovov', 'bespalovoff',],
 				'Bessemerize\'s'=>'Bessemerise\'s',
@@ -396,8 +398,8 @@
 				'biryukovov'=>['biryukovov', 'biryukovoff',],
 				'bishopric'=>['bishoprick', 'bishoprick',],
 				'bishoprics'=>['bishopricks', 'bishopricks',],
-				'bister\'s'=>'bistre\'s',
-				'bister'=>'bistre',
+				#'bister\'s'=>'bistre\'s',		# not to be used: "bistre's" is a word of its own, and this turns it into "bister's"
+				#'bister'=>'bistre',		# not to be used: "bistre" is a word of its own, and this turns it into "bister"
 				'bistered'=>'bistred',
 				'bisteredder'=>'bistredder',
 				'bistereddest'=>'bistreddest',
@@ -422,7 +424,7 @@
 				'bize'=>'bise',
 				'bizet'=>'biset',
 				'blagonravovov'=>['blagonravovov', 'blagonravovoff',],
-				'blaize'=>'blaise',
+				#'blaize'=>'blaise',		# not to be used: "blaise" is a word of its own, and this turns it into "blaize"
 				'blamable'=>'blameable',
 				'blastocele'=>'blastocoele',
 				'blastule'=>'blastulae',
@@ -475,7 +477,7 @@
 				'bogdanovov'=>['bogdanovov', 'bogdanovoff',],
 				'bogey\'s'=>['bogy\'s', 'bogie\'s',],
 				'bogey'=>['bogy', 'bogie',],
-				'bogeys'=>'bogies',
+				#'bogeys'=>'bogies',		# not to be used: "bogies" is a word of its own, and this turns it into "bogeys"
 				'bogolépov'=>['bogolépov', 'bogolépoff',],
 				'bogolèpov'=>['bogolèpov', 'bogolèpoff',],
 				'bogolepovov'=>['bogolepovov', 'bogolepovoff',],
@@ -498,14 +500,14 @@
 				'Bolshevizes'=>'Bolshevises',
 				'bolshevizing'=>'bolshevising',
 				'Bolshevizing'=>'Bolshevising',
-				'bolshie'=>'bolshy',
+				#'bolshie'=>'bolshy',		# not to be used: "bolshy" is a word of its own, and this turns it into "bolshie"
 				'bolshovov'=>['bolshovov', 'bolshovoff',],
 				'boltonogovov'=>['boltonogovov', 'boltonogovoff',],
 				'bond men'=>['bondmen', 'bond-men',],
 				'bondarevev'=>['bondarevev', 'bondareveff',],
 				'bonderize'=>'bonderise',
-				'bonny'=>'bonnie',
-				'bony'=>'boney',
+				#'bonny'=>'bonnie',		# not to be used: "bonnie" is a word of its own, and this turns it into "bonny"
+				#'bony'=>'boney',		# not to be used: "boney" is a word of its own, and this turns it into "bony"
 				'boo-boo\'s'=>'booboo\'s',
 				'boo-boo'=>'booboo',
 				'boo-boos'=>'booboos',
@@ -520,7 +522,7 @@
 				'bord'=>'bourd',
 				'bords'=>'bourds',
 				'boreyevev'=>['boreyevev', 'boreyeveff',],
-				'borg'=>'bourg',
+				#'borg'=>'bourg',		# not to be used: "bourg" is a word of its own, and this turns it into "borg"
 				'borize'=>'borise',
 				'borizes'=>'borises',
 				'borovkovov'=>['borovkovov', 'borovkovoff',],
@@ -570,9 +572,9 @@
 				'boykovov'=>['boykovov', 'boykovoff',],
 				'boytsovov'=>['boytsovov', 'boytsovoff',],
 				'bradypnea'=>'bradypnoea',
-				'brant'=>'brent',
+				#'brant'=>'brent',		# not to be used: "brent" is a word of its own, and this turns it into "brant"
 				'brantovov'=>['brantovov', 'brantovoff',],
-				'brants'=>'brents',
+				#'brants'=>'brents',		# not to be used: "brents" is a word of its own, and this turns it into "brants"
 				'bravikovov'=>['bravikovov', 'bravikovoff',],
 				'brazil'=>['brazil', 'brasil',],
 				'bread food'=>['bread food', 'bread-food',],
@@ -598,14 +600,14 @@
 				'breveting'=>'brevetting',
 				'brezhnevev'=>['brezhnevev', 'brezhneveff',],
 				'bribable'=>'bribeable',
-				'brier\'s'=>'briar\'s',
-				'brier'=>'briar',
+				#'brier\'s'=>'briar\'s',		# not to be used: "briar's" is a word of its own, and this turns it into "brier's"
+				#'brier'=>'briar',		# not to be used: "briar" is a word of its own, and this turns it into "brier"
 				'briers'=>'briars',
 				'brimful'=>'brimfull',
 				'brinkmanship\'s'=>'brinksmanship\'s',
 				'brinkmanship'=>'brinksmanship',
-				'briquette\'s'=>'briquet\'s',
-				'briquette'=>'briquet',
+				#'briquette\'s'=>'briquet\'s',		# not to be used: "briquet's" is a word of its own, and this turns it into "briquette's"
+				#'briquette'=>'briquet',		# not to be used: "briquet" is a word of its own, and this turns it into "briquette"
 				'briquettes'=>'briquets',
 				'briza\'s'=>'brisa\'s',
 				'briza'=>'brisa',
@@ -624,8 +626,8 @@
 				'bronco'=>'broncho',
 				'broncos'=>'bronchos',
 				'brown-colored'=>'brown-coloured',
-				'brunet'=>'brunette',
-				'brunets'=>'brunettes',
+				#'brunet'=>'brunette',		# not to be used: "brunette" is a word of its own, and this turns it into "brunet"
+				#'brunets'=>'brunettes',		# not to be used: "brunettes" is a word of its own, and this turns it into "brunets"
 				'brusilovov'=>['brusilovov', 'brusilovoff',],
 				'brusque'=>'brusk',
 				'brusquely'=>'bruskly',
@@ -656,11 +658,11 @@
 				'bulletproof'=>'bullet-proof',
 				'bunco\'s'=>'bunko\'s',
 				'bunco'=>'bunko',
-				'buncoed'=>'bunkoed',
+				#'buncoed'=>'bunkoed',		# not to be used: "bunkoed" is a word of its own, and this turns it into "buncoed"
 				'buncoing'=>'bunkoing',
 				'buncos'=>'bunkos',
-				'bunkum\'s'=>'buncombe\'s',
-				'bunkum'=>'buncombe',
+				#'bunkum\'s'=>'buncombe\'s',		# not to be used: "buncombe's" is a word of its own, and this turns it into "bunkum's"
+				#'bunkum'=>'buncombe',		# not to be used: "buncombe" is a word of its own, and this turns it into "bunkum"
 				'bunkums'=>'buncombes',
 				'burden'=>['burden', 'burthen',],
 				'burdens'=>['burdens', 'burthens',],
@@ -671,7 +673,7 @@
 				'bureaucratized'=>'bureaucratised',
 				'bureaucratizes'=>'bureaucratises',
 				'bureaucratizing'=>'bureaucratising',
-				'buret'=>'burette',
+				#'buret'=>'burette',		# not to be used: "burette" is a word of its own, and this turns it into "buret"
 				'burets'=>'burettes',
 				'burglarize'=>'burglarise',
 				'burglarized'=>'burglarised',
@@ -704,9 +706,9 @@
 				'busing\'s'=>'bussing\'s',
 				'busing'=>'bussing',
 				'busings'=>'bussings',
-				'bussed'=>'bused',
-				'busses'=>'buses',
-				'bussing'=>'busing',
+				#'bussed'=>'bused',		# not to be used: "bused" is a word of its own, and this turns it into "bussed"
+				#'busses'=>'buses',		# not to be used: "buses" is a word of its own, and this turns it into "busses"
+				#'bussing'=>'busing',		# not to be used: "busing" is a word of its own, and this turns it into "bussing"
 				'butacain'=>'butacaine',
 				'butter-colored'=>'butter-coloured',
 				'buttonmold'=>'buttonmould',

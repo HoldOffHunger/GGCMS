@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	$escape = static function($text) {
 		return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	require_once(GGCMS_DIR . 'modules/html/entry-controls.php');
 	require_once(GGCMS_DIR . 'modules/html/breadcrumbs.php');

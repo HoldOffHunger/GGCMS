@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -79,8 +81,8 @@
 				'hand-colors'=>'hand-colours',
 				'handseled'=>'handselled',
 				'handseling'=>'handselling',
-				'hankie\'s'=>'hanky\'s',
-				'hankie'=>'hanky',
+				#'hankie\'s'=>'hanky\'s',		# not to be used: "hanky's" is a word of its own, and this turns it into "hankie's"
+				#'hankie'=>'hanky',		# not to be used: "hanky" is a word of its own, and this turns it into "hankie"
 				'Hanoverianize\'s'=>'Hanoverianise\'s',
 				'Hanoverianize'=>'Hanoverianise',
 				'Hanoverianizes'=>'Hanoverianises',
@@ -209,7 +211,7 @@
 				'Hekatean\'s'=>'Hekataean\'s',
 				'Hekatean'=>'Hekataean',
 				'hele'=>'heloe',
-				'helled'=>'helloed',
+				#'helled'=>'helloed',		# not to be used: "helloed" is a word of its own, and this turns it into "helled"
 				'Hellenization\'s'=>'Hellenisation\'s',
 				'Hellenization'=>'Hellenisation',
 				'Hellenizations'=>'Hellenisations',
@@ -468,7 +470,7 @@
 				'herborized'=>'herborised',
 				'herborizes'=>'herborises',
 				'herborizing'=>'herborising',
-				'heredes'=>'haeredes',
+				#'heredes'=>'haeredes',		# not to be used: "haeredes" is a word of its own, and this turns it into "heredes"
 				'hereticize'=>'hereticise',
 				'hereticizes'=>'hereticises',
 				'hermesthesia'=>'hermaesthesia',
@@ -486,11 +488,11 @@
 				'hero-worshipers'=>'hero-worshippers',
 				'hero-worshiping'=>'hero-worshipping',
 				'het'=>'haet',
-				'hetera'=>'hetaera',
+				#'hetera'=>'hetaera',		# not to be used: "hetaera" is a word of its own, and this turns it into "hetera"
 				'heteras'=>'hetaeras',
 				'heterecious'=>'heteroecious',
 				'heteric'=>'hetaeric',
-				'heterism'=>'hetaerism',
+				#'heterism'=>'hetaerism',		# not to be used: "hetaerism" is a word of its own, and this turns it into "heterism"
 				'hets'=>'haets',
 				'hexachlorethane'=>'hexachloroethane',
 				'hexachlorethanes'=>'hexachloroethanes',
@@ -549,7 +551,7 @@
 				'hiosulfate'=>'hiosulphate',
 				'hiosulfates'=>'hiosulphates',
 				'hiosulfuric'=>'hiosulphuric',
-				'hippie'=>'hippy',
+				#'hippie'=>'hippy',		# not to be used: "hippy" is a word of its own, and this turns it into "hippie"
 				'hippieness\'s'=>'hippiness\'s',
 				'hippieness'=>'hippiness',
 				'hippienesses'=>'hippinesses',
@@ -747,7 +749,7 @@
 				'Hooverize\'s'=>'Hooverise\'s',
 				'Hooverize'=>'Hooverise',
 				'Hooverizes'=>'Hooverises',
-				'hore'=>'horae',
+				#'hore'=>'horae',		# not to be used: "horae" is a word of its own, and this turns it into "hore"
 				'horizontalization\'s'=>'horizontalisation\'s',
 				'horizontalization'=>'horizontalisation',
 				'horizontalizations'=>'horizontalisations',
@@ -787,7 +789,7 @@
 				'hovercraft'=>'hovercrafts',
 				'hucksterize'=>'hucksterise',
 				'hucksterizes'=>'hucksterises',
-				'huer'=>'hure',
+				#'huer'=>'hure',		# not to be used: "hure" is a word of its own, and this turns it into "huer"
 				'humanitarianize'=>'humanitarianise',
 				'humanitarianizes'=>'humanitarianises',
 				'humanization\'s'=>'humanisation\'s',
@@ -835,7 +837,7 @@
 				'huzzah\'s'=>'huzza\'s',
 				'huzzah'=>'huzza',
 				'huzzahed'=>'huzzaed',
-				'huzzahes'=>'huzzas',
+				#'huzzahes'=>'huzzas',		# not to be used: "huzzas" is a word of its own, and this turns it into "huzzahes"
 				'huzzahing'=>'huzzaing',
 				'hyalinization\'s'=>'hyalinisation\'s',
 				'hyalinization'=>'hyalinisation',
@@ -950,8 +952,8 @@
 				'hyperemic'=>'hyperaemic',
 				'hyperemphasize'=>'hyperemphasise',
 				'hyperemphasizes'=>'hyperemphasises',
-				'hyperesthesia\'s'=>'hyperaesthesia\'s',
-				'hyperesthesia'=>'hyperaesthesia',
+				#'hyperesthesia\'s'=>'hyperaesthesia\'s',		# not to be used: "hyperaesthesia's" is a word of its own, and this turns it into "hyperesthesia's"
+				#'hyperesthesia'=>'hyperaesthesia',		# not to be used: "hyperaesthesia" is a word of its own, and this turns it into "hyperesthesia"
 				'hyperesthesias'=>'hyperaesthesias',
 				'hyperesthete\'s'=>'hyperaesthete\'s',
 				'hyperesthete'=>'hyperaesthete',
@@ -1009,7 +1011,7 @@
 				'hypesthesia'=>['hypaesthesia', 'hypoesthesia',],
 				'hypesthesias'=>'hypaesthesias',
 				'hypesthesic'=>['hypaesthesic', 'hypoesthesic',],
-				'hypethral'=>'hypaethral',
+				#'hypethral'=>'hypaethral',		# not to be used: "hypaethral" is a word of its own, and this turns it into "hypethral"
 				'hyphenization\'s'=>'hyphenisation\'s',
 				'hyphenization'=>'hyphenisation',
 				'hyphenizations'=>'hyphenisations',

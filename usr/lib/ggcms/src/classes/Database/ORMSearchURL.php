@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 /*
 SELECT Entry.id, Entry.Title, TextBody.id as TextBody_id, TextBody.Source as TextBody_Source, MATCH (TextBody.Text) AGAINST ('vegetarian' IN NATURAL LANGUAGE MODE) AS score

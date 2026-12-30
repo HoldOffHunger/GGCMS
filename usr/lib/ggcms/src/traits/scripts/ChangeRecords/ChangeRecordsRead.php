@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Belt stage one: Read.  Each table's fields are taken off the
@@ -218,6 +220,8 @@
 			if($this->Param('listtitle-smart-title-case')) {
 				$this->entry['ListTitle'] = $this->GenerateSmartTitle(['title'=>$this->entry['ListTitle']]);
 			}
+			
+			$this->AmericanizeEveryField();		# before the code is generated, so it is made from the American title
 			
 			if(strlen($this->entry['Code']) === 0) {		# do this last, after all the other auto-generates
 				$this->entry['Code'] = $this->GenerateUnblockedEntryCode();

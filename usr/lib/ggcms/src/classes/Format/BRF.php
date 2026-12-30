@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	class BRF extends AbstractBaseFormat {
 		public $braille_handler;

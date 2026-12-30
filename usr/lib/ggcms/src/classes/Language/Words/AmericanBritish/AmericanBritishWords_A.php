@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -102,8 +104,8 @@
 				'Acemetae'=>'Acoemetae',
 				'Acemetic\'s'=>'Acoemetic\'s',
 				'Acemetic'=>'Acoemetic',
-				'Acer\'s'=>'Acre\'s',
-				'Acer'=>'Acre',
+				#'Acer\'s'=>'Acre\'s',		# not to be used: "Acre's" is a word of its own, and this turns it into "Acer's"
+				#'Acer'=>'Acre',		# not to be used: "Acre" is a word of its own, and this turns it into "Acer"
 				'acetonemia'=>'acetonaemia',
 				'acetonemic'=>'acetonaemic',
 				'Achaemenides'=>'Achaemenidae',
@@ -153,7 +155,7 @@
 				'adjusters'=>'adjustors',
 				'adonize'=>'adonise',
 				'adonized'=>'adonised',
-				'adonizes'=>'adonises',
+				#'adonizes'=>'adonises',		# not to be used: "adonises" is a word of its own, and this turns it into "adonizes"
 				'adonizing'=>'adonising',
 				'adulterize'=>'adulterise',
 				'adulterized'=>'adulterised',
@@ -172,8 +174,8 @@
 				'advertises'=>'advertizes',
 				'advertising'=>'advertizing',
 				'advertizable'=>'advertisable',
-				'advertizer'=>'advertiser',
-				'advertizers'=>'advertisers',
+				#'advertizer'=>'advertiser',		# not to be used: "advertiser" is a word of its own, and this turns it into "advertizer"
+				#'advertizers'=>'advertisers',		# not to be used: "advertisers" is a word of its own, and this turns it into "advertizers"
 				'adviser\'s'=>'advisor\'s',
 				'adviser'=>'advisor',
 				'advisers'=>'advisors',
@@ -213,7 +215,7 @@
 				'aerologist'=>'areologist',
 				'aerology\'s'=>'areology\'s',
 				'aerology'=>'areology',
-				'aerometer'=>'areometer',
+				#'aerometer'=>'areometer',		# not to be used: "areometer" is a word of its own, and this turns it into "aerometer"
 				'aerometers'=>'areometers',
 				'aerometric'=>'areometric',
 				'Aerope\'s'=>'Aaerope\'s',
@@ -246,16 +248,16 @@
 				'Afrikanerizing'=>'Afrikanerising',
 				'aftereffect'=>'after-effect',
 				'aftereffects'=>'after-effects',
-				'afterwards'=>'afterward',
+				#'afterwards'=>'afterward',		# not to be used: "afterward" is a word of its own, and this turns it into "afterwards"
 				'afterworld'=>'after-world',
 				'agafonovov'=>['agafonovov', 'agafonovoff',],
 				'agapovov'=>['agapovov', 'agapovoff',],
-				'agathodemon'=>'agathodaemon',
+				#'agathodemon'=>'agathodaemon',		# not to be used: "agathodaemon" is a word of its own, and this turns it into "agathodemon"
 				'agatize'=>'agatise',
 				'agatizes'=>'agatises',
 				'ageism'=>'agism',
 				'agenize'=>'agenise',
-				'ager'=>'agre',
+				#'ager'=>'agre',		# not to be used: "agre" is a word of its own, and this turns it into "ager"
 				'aggrandizable\'s'=>'aggrandisable\'s',
 				'aggrandizable'=>'aggrandisable',
 				'aggrandizables'=>'aggrandisables',
@@ -301,10 +303,10 @@
 				'aguized'=>'aguised',
 				'aguizes'=>'aguises',
 				'aguizing'=>'aguising',
-				'aiger'=>'aigre',
+				#'aiger'=>'aigre',		# not to be used: "aigre" is a word of its own, and this turns it into "aiger"
 				'air gun'=>'airgun',
 				'air letter'=>'airletter',
-				'airdrome'=>'aerodrome',
+				#'airdrome'=>'aerodrome',		# not to be used: "aerodrome" is a word of its own, and this turns it into "airdrome"
 				'airdromes'=>'aerodromes',
 				'airfoil\'s'=>'aerofoil\'s',
 				'airfoil'=>'aerofoil',
@@ -370,7 +372,7 @@
 				'algesthesis'=>'algaesthesis',
 				'alienize'=>'alienise',
 				'alienizes'=>'alienises',
-				'align'=>'aline',
+				#'align'=>'aline',		# not to be used: "aline" is a word of its own, and this turns it into "align"
 				'aligned'=>'alined',
 				'aligning'=>'alining',
 				'alignment\'s'=>'alinement\'s',
@@ -450,18 +452,18 @@
 				'amalgamize'=>'amalgamise',
 				'amalgamizes'=>'amalgamises',
 				'amaliyevev'=>['amaliyevev', 'amaliyeveff',],
-				'Amalthea\'s'=>'Amalthaea\'s',
-				'Amalthea'=>'Amalthaea',
+				#'Amalthea\'s'=>'Amalthaea\'s',		# not to be used: "Amalthaea's" is a word of its own, and this turns it into "Amalthea's"
+				#'Amalthea'=>'Amalthaea',		# not to be used: "Amalthaea" is a word of its own, and this turns it into "Amalthea"
 				'ambiance\'s'=>'ambience\'s',
 				'ambiance'=>'ambience',
 				'ambiances'=>'ambiences',
 				'ambicolorate'=>'ambicolourate',
 				'ambicoloration'=>'ambicolouration',
 				'ambilevous'=>'ambilaevous',
-				'ameba'=>'amoeba',
-				'amebae'=>'amoebae',
+				#'ameba'=>'amoeba',		# not to be used: "amoeba" is a word of its own, and this turns it into "ameba"
+				#'amebae'=>'amoebae',		# not to be used: "amoebae" is a word of its own, and this turns it into "amebae"
 				'ameban'=>'amoeban',
-				'amebas'=>'amoebas',
+				#'amebas'=>'amoebas',		# not to be used: "amoebas" is a word of its own, and this turns it into "amebas"
 				'amebean'=>'amoebean',
 				'amebian'=>'amoebian',
 				'amebiases'=>'amoebiases',
@@ -560,7 +562,7 @@
 				'anagrammatized'=>'anagrammatised',
 				'anagrammatizes'=>'anagrammatises',
 				'anagrammatizing'=>'anagrammatising',
-				'analog'=>'analogue',
+				#'analog'=>'analogue',		# not to be used: "analogue" is a word of its own, and this turns it into "analog"
 				'analogization'=>'analogisation',
 				'analogize'=>'analogise',
 				'analogized'=>'analogised',
@@ -584,7 +586,7 @@
 				'analyzer\'s'=>'analyser\'s',
 				'analyzer'=>'analyser',
 				'analyzers'=>'analysers',
-				'analyzes'=>'analyses',
+				#'analyzes'=>'analyses',		# not to be used: "analyses" is a word of its own, and this turns it into "analyzes"
 				'analyzing'=>'analysing',
 				'ananyevev'=>['ananyevev', 'ananyeveff',],
 				'anapest'=>'anapaest',
@@ -618,7 +620,7 @@
 				'Anchinoe\'s'=>'Anchinoae\'s',
 				'Anchinoe'=>'Anchinoae',
 				'ancient'=>['ancient', 'antient',],
-				'ancille'=>'ancillae',
+				#'ancille'=>'ancillae',		# not to be used: "ancillae" is a word of its own, and this turns it into "ancille"
 				'andreyevev'=>['andreyevev', 'andreyeveff',],
 				'andronikovov'=>['andronikovov', 'andronikovoff',],
 				'andropovov'=>['andropovov', 'andropovoff',],
@@ -688,18 +690,18 @@
 				'Anglicization'=>'Anglicisation',
 				'anglicizations'=>'anglicisations',
 				'Anglicizations'=>'Anglicisations',
-				'anglicize'=>'anglicise',
-				'anglicized'=>'anglicised',
+				#'anglicize'=>'anglicise',		# not to be used: "anglicise" is a word of its own, and this turns it into "anglicize"
+				#'anglicized'=>'anglicised',		# not to be used: "anglicised" is a word of its own, and this turns it into "anglicized"
 				'anglicizes'=>'anglicises',
-				'anglicizing'=>'anglicising',
-				'anglified'=>'anglicised',
-				'Anglified'=>'Anglicised',
+				#'anglicizing'=>'anglicising',		# not to be used: "anglicising" is a word of its own, and this turns it into "anglicizing"
+				#'anglified'=>'anglicised',		# not to be used: "anglicised" is a word of its own, and this turns it into "anglified"
+				#'Anglified'=>'Anglicised',		# not to be used: "Anglicised" is a word of its own, and this turns it into "Anglified"
 				'anglifies'=>'anglicises',
 				'Anglifies'=>'Anglicises',
-				'anglify'=>'anglicise',
-				'Anglify'=>'Anglicise',
-				'anglifying'=>'anglicising',
-				'Anglifying'=>'Anglicising',
+				#'anglify'=>'anglicise',		# not to be used: "anglicise" is a word of its own, and this turns it into "anglify"
+				#'Anglify'=>'Anglicise',		# not to be used: "Anglicise" is a word of its own, and this turns it into "Anglify"
+				#'anglifying'=>'anglicising',		# not to be used: "anglicising" is a word of its own, and this turns it into "anglifying"
+				#'Anglifying'=>'Anglicising',		# not to be used: "Anglicising" is a word of its own, and this turns it into "Anglifying"
 				'angrecum'=>'angraecum',
 				'angularization\'s'=>'angularisation\'s',
 				'angularization'=>'angularisation',
@@ -927,8 +929,8 @@
 				'appetizing'=>'appetising',
 				'appetizingly'=>'appetisingly',
 				'apprizal'=>'apprisal',
-				'apprize'=>'apprise',
-				'apprized'=>'apprised',
+				#'apprize'=>'apprise',		# not to be used: "apprise" is a word of its own, and this turns it into "apprize"
+				#'apprized'=>'apprised',		# not to be used: "apprised" is a word of its own, and this turns it into "apprized"
 				'apprizer'=>'appriser',
 				'apprizers'=>'apprisers',
 				'apprizes'=>'apprises',
@@ -952,7 +954,7 @@
 				'Arabizes'=>'Arabises',
 				'arabizing'=>'arabising',
 				'Arabizing'=>'Arabising',
-				'Aramean'=>'Aramaean',
+				#'Aramean'=>'Aramaean',		# not to be used: "Aramaean" is a word of its own, and this turns it into "Aramean"
 				'Arameans'=>'Aramaeans',
 				'arbalester'=>'arbalestre',
 				'arbor\'s'=>'arbour\'s',
@@ -1003,8 +1005,8 @@
 				'archaizing'=>'archaising',
 				'arche'=>'archae',
 				'archeal'=>'archaeal',
-				'archean'=>'archaean',
-				'Archean'=>'Archaean',
+				#'archean'=>'archaean',		# not to be used: "archaean" is a word of its own, and this turns it into "archean"
+				#'Archean'=>'Archaean',		# not to be used: "Archaean" is a word of its own, and this turns it into "Archean"
 				'Archeans'=>'Archaeans',
 				'archei'=>'archaei',
 				'archeoastronomies'=>'archaeoastronomies',
@@ -1048,8 +1050,8 @@
 				'Arianizes'=>'Arianises',
 				'Arianizing\'s'=>'Arianising\'s',
 				'Arianizing'=>'Arianising',
-				'Arimathea\'s'=>'Arimathaea\'s',
-				'Arimathea'=>'Arimathaea',
+				#'Arimathea\'s'=>'Arimathaea\'s',		# not to be used: "Arimathaea's" is a word of its own, and this turns it into "Arimathea's"
+				#'Arimathea'=>'Arimathaea',		# not to be used: "Arimathaea" is a word of its own, and this turns it into "Arimathea"
 				'Arimathean\'s'=>'Arimathaean\'s',
 				'Arimathean'=>'Arimathaean',
 				'aristarkhovov'=>['aristarkhovov', 'aristarkhovoff',],
@@ -1139,8 +1141,8 @@
 				'ascendants'=>'ascendents',
 				'Asclepiade\'s'=>'Asclepiadae\'s',
 				'Asclepiade'=>'Asclepiadae',
-				'Asel\'s'=>'Asael\'s',
-				'Asel'=>'Asael',
+				#'Asel\'s'=>'Asael\'s',		# not to be used: "Asael's" is a word of its own, and this turns it into "Asel's"
+				#'Asel'=>'Asael',		# not to be used: "Asael" is a word of its own, and this turns it into "Asel"
 				'asepticize'=>'asepticise',
 				'asepticized'=>'asepticised',
 				'asepticizes'=>'asepticises',
@@ -1192,13 +1194,13 @@
 				'astafyevev'=>['astafyevev', 'astafyeveff',],
 				'astakhovov'=>['astakhovov', 'astakhovoff',],
 				'astankovov'=>['astankovov', 'astankovoff',],
-				'Astera\'s'=>'Astrea\'s',
-				'Astera'=>'Astrea',
+				#'Astera\'s'=>'Astrea\'s',		# not to be used: "Astrea's" is a word of its own, and this turns it into "Astera's"
+				#'Astera'=>'Astrea',		# not to be used: "Astrea" is a word of its own, and this turns it into "Astera"
 				'astigmatizer\'s'=>'astigmatiser\'s',
 				'astigmatizer'=>'astigmatiser',
 				'astigmatizers'=>'astigmatisers',
-				'Astrea\'s'=>'Astraea\'s',
-				'Astrea'=>'Astraea',
+				#'Astrea\'s'=>'Astraea\'s',		# not to be used: "Astraea's" is a word of its own, and this turns it into "Astrea's"
+				#'Astrea'=>'Astraea',		# not to be used: "Astraea" is a word of its own, and this turns it into "Astrea"
 				'astrean'=>'astraean',
 				'astronomize'=>'astronomise',
 				'astronomized'=>'astronomised',
@@ -1331,8 +1333,8 @@
 				'awestruck'=>'awestricken',
 				'awless'=>'aweless',
 				'AWOL'=>'awol',
-				'ax\'s'=>'axe\'s',
-				'ax'=>'axe',
+				#'ax\'s'=>'axe\'s',		# not to be used: "axe's" is a word of its own, and this turns it into "ax's"
+				#'ax'=>'axe',		# not to be used: "axe" is a word of its own, and this turns it into "ax"
 				'ax-breaker'=>'axe-breaker',
 				'axiomatization\'s'=>'axiomatisation\'s',
 				'axiomatization'=>'axiomatisation',

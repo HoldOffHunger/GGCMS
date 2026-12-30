@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		/*
 			The belt, ChangeRecords, as modify.php and importer.php both wear it.
@@ -277,7 +279,31 @@
 
 			$this->assertSame(['', '1'], $post['textbody_SpellCheckImmune']);
 			$this->assertSame(['', ''], $post['textbody_StripURLs']);
-			$this->assertSame(['', ''], $post['textbody_AmericanizeVocabulary']);
+		}
+
+			// Every field a reader sees is Americanized on every save, and no switch in the form or the site turns it off
+		public function testEveryFieldIsAmericanizedWithNoSwitch() {
+			$this->load('importer');
+
+			$row = $this->newWithoutConstructor(['class'=>'importerrow']);
+			$_POST = ['textbody_AmericanizeVocabulary'=>[''], 'title-americanize'=>''];
+
+			$row->entry = ['Title'=>'The Independent Labour Party', 'Subtitle'=>'Colour and Honour', 'ListTitle'=>'Labour', 'ListTitleSortKey'=>'Labour', 'Code'=>'left-alone-labour'];
+			$row->quote = [['Quote'=>'Our neighbours organise.', 'Source'=>'Labour Leader']];
+			$row->tag = [['Tag'=>'labour'], ['Tag'=>'employees']];
+			$row->description = [['Description'=>'Fred Brent and Poe favour theatre.', 'Source'=>'']];
+			$row->link = [['Title'=>'LABOUR', 'URL'=>'https://example.com/labour/']];
+			$row->eventdate = [['Title'=>'Défense du travail, labour', 'Language'=>'fr', 'Description'=>'']];
+
+			$row->AmericanizeEveryField();
+			$row->AmericanizeEveryField();		# a second pass must not need the word files again
+
+			$this->assertSame(['Title'=>'The Independent Labor Party', 'Subtitle'=>'Color and Honor', 'ListTitle'=>'Labor', 'ListTitleSortKey'=>'Labor', 'Code'=>'left-alone-labour'], $row->entry);
+			$this->assertSame([['Quote'=>'Our neighbors organize.', 'Source'=>'Labor Leader']], $row->quote);
+			$this->assertSame([['Tag'=>'labor'], ['Tag'=>'employees']], $row->tag);
+			$this->assertSame('Fred Brent and Poe favor theater.', $row->description[0]['Description']);
+			$this->assertSame([['Title'=>'LABOR', 'URL'=>'https://example.com/labour/']], $row->link);
+			$this->assertSame('Défense du travail, labour', $row->eventdate[0]['Title']);
 		}
 
 			// The importer is an administrator's page
@@ -554,7 +580,7 @@
 		public function testEveryTextBodyPostsEverySwitch() {
 			$row = $this->switches(['record'=>['Text'=>'<p>Two</p>', 'SpellCheckImmune'=>'1'], 'mode'=>'row']);
 
-			foreach(['textbody_StripURLs', 'textbody_AmericanizeVocabulary', 'textbody_HTMLFormatting', 'textbody_SpellCheckImmune'] as $name) {
+			foreach(['textbody_StripURLs', 'textbody_HTMLFormatting', 'textbody_SpellCheckImmune'] as $name) {
 				$this->assertStringContainsString('<select  name="' . $name . '[]"', $row, $name);
 			}
 

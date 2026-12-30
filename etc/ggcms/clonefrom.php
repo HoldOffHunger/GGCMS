@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// https://console.developers.google.com/apis/credentials
 
@@ -371,30 +373,6 @@
 		}
 		
 		public function TitleDeRomanizeNumbers() {
-			return TRUE;
-		}
-		
-		public function TitleAmericanize() {
-			return TRUE;
-		}
-		
-		public function AmericanizeTitleDefault() {
-			return TRUE;
-		}
-		
-		public function SubtitleAmericanize() {
-			return TRUE;
-		}
-		
-		public function AmericanizeSubtitleDefault() {
-			return TRUE;
-		}
-		
-		public function ListTitleAmericanize() {
-			return TRUE;
-		}
-		
-		public function AmericanizeListTitleDefault() {
 			return TRUE;
 		}
 		

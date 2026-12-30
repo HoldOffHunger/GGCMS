@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// J-554's try-to-break pass (19 Dec 2026): a Japanese value with one Latin letter in it
 	class SimpleFormsCodeRetestTest extends GGCMSTestCase {

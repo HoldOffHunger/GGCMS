@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	// Standalone: CodeReservationWriter uses the CLI's DBAccess trait, which the unit suite can't load beside the
 	// engine's DBAccess class, so its row loop is checked here. No database: its answers are stood in.

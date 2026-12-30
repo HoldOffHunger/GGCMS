@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// The arguments and the verdict.  The errors themselves need a site and its database: tests/cli/integration/error_simulator.php
 	class ErrorSimulatorTest extends GGCMSTestCase {

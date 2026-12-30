@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	class MySQLErrorCodeTest extends GGCMSTestCase {
 			// Loading the list used to print an entry of it into the page

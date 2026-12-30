@@ -1,4 +1,7 @@
-<?php return array(
+<?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
+return array(
     'root' => array(
         'name' => '__root__',
         'pretty_version' => '1.0.0+no-version-set',

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -44,9 +46,9 @@
 			return [
 				'quadraphonic'=>['quadriphonic', 'quadrophonic',],
 				'quadraphonics'=>['quadriphonics', 'quadrophonics',],
-				'quaestor\'s'=>'questor\'s',
-				'quaestor'=>'questor',
-				'quaestors'=>'questors',
+				#'quaestor\'s'=>'questor\'s',		# not to be used: "questor's" is a word of its own, and this turns it into "quaestor's"
+				#'quaestor'=>'questor',		# not to be used: "questor" is a word of its own, and this turns it into "quaestor"
+				#'quaestors'=>'questors',		# not to be used: "questors" is a word of its own, and this turns it into "quaestors"
 				'quahog\'s'=>'quahaug\'s',
 				'quahog'=>'quahaug',
 				'quahogs'=>'quahaugs',
@@ -79,16 +81,16 @@
 				'quartet\'s'=>'quartette\'s',
 				'quartet'=>'quartette',
 				'quartets'=>'quartettes',
-				'quaters'=>'quatres',
-				'que'=>'quae',
-				'querele'=>'querelae',
-				'quester'=>'quaestor',
-				'questers'=>'quaestors',
+				#'quaters'=>'quatres',		# not to be used: "quatres" is a word of its own, and this turns it into "quaters"
+				#'que'=>'quae',		# not to be used: "quae" is a word of its own, and this turns it into "que"
+				#'querele'=>'querelae',		# not to be used: "querelae" is a word of its own, and this turns it into "querele"
+				#'quester'=>'quaestor',		# not to be used: "quaestor" is a word of its own, and this turns it into "quester"
+				#'questers'=>'quaestors',		# not to be used: "quaestors" is a word of its own, and this turns it into "questers"
 				'questionaries'=>'quaestionaries',
 				'questionary'=>'quaestionary',
-				'questorial'=>'quaestorial',
-				'questorship\'s'=>'quaestorship\'s',
-				'questorship'=>'quaestorship',
+				#'questorial'=>'quaestorial',		# not to be used: "quaestorial" is a word of its own, and this turns it into "questorial"
+				#'questorship\'s'=>'quaestorship\'s',		# not to be used: "quaestorship's" is a word of its own, and this turns it into "questorship's"
+				#'questorship'=>'quaestorship',		# not to be used: "quaestorship" is a word of its own, and this turns it into "questorship"
 				'queuing'=>'queueing',
 				'quininize'=>'quininise',
 				'quininizes'=>'quininises',

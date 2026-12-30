@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		J-283's try-to-break pass, 19 Dec 2026.  The tests for the six ways

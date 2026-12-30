@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 		
 		/* UTF-8 TEST
 		
@@ -43,8 +45,8 @@
 		public function AmericanBritishWords() {
 			return [
 				'oak-paneled'=>'oak-panelled',
-				'Obe\'s'=>'Oboe\'s',
-				'Obe'=>'Oboe',
+				#'Obe\'s'=>'Oboe\'s',		# not to be used: "Oboe's" is a word of its own, and this turns it into "Obe's"
+				#'Obe'=>'Oboe',		# not to be used: "Oboe" is a word of its own, and this turns it into "Obe"
 				'obelization'=>'obelisation',
 				'obelize'=>'obelise',
 				'obelized'=>'obelised',
@@ -144,11 +146,11 @@
 				'Olympianize\'s'=>'Olympianise\'s',
 				'Olympianize'=>'Olympianise',
 				'Olympianizes'=>'Olympianises',
-				'omber\'s'=>'ombre\'s',
-				'omber'=>'ombre',
-				'ombers'=>'ombres',
-				'omelet\'s'=>'omelette\'s',
-				'omelet'=>'omelette',
+				#'omber\'s'=>'ombre\'s',		# not to be used: "ombre's" is a word of its own, and this turns it into "omber's"
+				#'omber'=>'ombre',		# not to be used: "ombre" is a word of its own, and this turns it into "omber"
+				#'ombers'=>'ombres',		# not to be used: "ombres" is a word of its own, and this turns it into "ombers"
+				#'omelet\'s'=>'omelette\'s',		# not to be used: "omelette's" is a word of its own, and this turns it into "omelet's"
+				#'omelet'=>'omelette',		# not to be used: "omelette" is a word of its own, and this turns it into "omelet"
 				'omelets'=>'omelettes',
 				'oneyer'=>'oneyre',
 				'oneyers'=>'oneyres',
@@ -212,7 +214,7 @@
 				'oralizations'=>'oralisations',
 				'oralize'=>'oralise',
 				'oralizes'=>'oralises',
-				'orang'=>'ourang',
+				#'orang'=>'ourang',		# not to be used: "ourang" is a word of its own, and this turns it into "orang"
 				'orangize'=>'orangise',
 				'orangizes'=>'orangises',
 				'orangs'=>'ourangs',
@@ -221,7 +223,7 @@
 				'orangutans'=>['orangutangs', 'orang-utans', 'orang-utans', 'orangutangs',],
 				'oratorize'=>'oratorise',
 				'oratorizes'=>'oratorises',
-				'orchester'=>'orchestre',
+				#'orchester'=>'orchestre',		# not to be used: "orchestre" is a word of its own, and this turns it into "orchester"
 				'organdy\'s'=>'organdie\'s',
 				'organdy'=>'organdie',
 				'organizabilities'=>'organisabilities',
@@ -512,7 +514,7 @@
 				'overutilization'=>'overutilisation',
 				'overwomanize'=>'overwomanise',
 				'overwomanizes'=>'overwomanises',
-				'ower'=>'owre',
+				#'ower'=>'owre',		# not to be used: "owre" is a word of its own, and this turns it into "ower"
 				'owercome'=>'owrecome',
 				'owerword'=>'owreword',
 				'oxalemia'=>'oxalaemia',

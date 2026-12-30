@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Loads the engine for PHPUnit exactly as a CLI tool loads it from a

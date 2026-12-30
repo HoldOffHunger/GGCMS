@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		Each entry of an import, put on the belt.
@@ -1127,7 +1129,7 @@
 				New child records added to the end of the post, every field of
 				their type filled -- blank where the file said nothing -- so the
 				positions line up.  A new text body's switches are the Add
-				form's for a new entry: URLs stripped, vocabulary Americanized,
+				form's for a new entry: URLs stripped,
 				HTML formatting as the site's globals say, unless a
 				TextBody_<switch> column says otherwise.
 			*/
@@ -1148,7 +1150,6 @@
 					if($variable_name === 'textbody') {
 						$defaults = [
 							'textbody_StripURLs'=>'1',
-							'textbody_AmericanizeVocabulary'=>'1',
 							'textbody_HTMLFormatting'=>$this->handler->globals->AddEntryHTMLFormatting() ? '1' : '',
 							'textbody_SpellCheckImmune'=>'',
 						];

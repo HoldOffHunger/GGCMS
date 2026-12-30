@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 		// J-459: the careers page.  A site may give its own words through
 		// CareersIntro(); the default below says honestly that nothing is open.

@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 error_reporting(E_ALL);
 $root=dirname(__DIR__,3);
 $source=file_get_contents($root.'/src/scripts/users.php');$methods='';

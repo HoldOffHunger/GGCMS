@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 	/*
 		Feed fixtures stand in for AbstractBaseFormat, whose real constructor
 		needs a whole handler.  XMLText() and XMLEscape() are lifted from the

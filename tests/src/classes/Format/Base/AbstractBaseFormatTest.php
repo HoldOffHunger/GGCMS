@@ -1,4 +1,6 @@
 <?php
+// This file is part of the GGCMS project.
+// The standard language here is Americanized English.
 
 	/*
 		?forceregen=1 rebuilt a book from every chapter for anyone who asked,
