@@ -139,7 +139,7 @@
 				'neencephalon'=>'neoencephalon',
 				#'neer'=>'nere',		# not to be used: "nere" is a word of its own, and this turns it into "neer"
 				'negligee\'s'=>'neglig\'s',
-				'negligee'=>'neglig',
+				#'negligee'=>'neglig',		# not to be used: this is the start of a word written with a code, and it turns "neglig&eacute;" into "negligee&eacute;"
 				'negligees'=>'negligs',
 				'Negritize\'s'=>'Negritise\'s',
 				'Negritize'=>'Negritise',
@@ -535,10 +535,10 @@
 				'nonparlors'=>'nonparlours',
 				'nonparticipating'=>'non-participating',
 				'nonparticipation'=>'non-participation',
-				'nonpartizan'=>'non-partisan',
-				'nonpartizans'=>'non-partisans',
-				'nonpartizanship'=>'non-partisanship',
-				'nonpartizanships'=>'non-partisanships',
+				#'nonpartizan'=>'non-partisan',		# not to be used: "nonpartizan" is the misspelling
+				#'nonpartizans'=>'non-partisans',		# not to be used: "nonpartizans" is the misspelling
+				#'nonpartizanship'=>'non-partisanship',		# not to be used: "nonpartizanship" is the misspelling
+				#'nonpartizanships'=>'non-partisanships',		# not to be used: "nonpartizanships" is the misspelling
 				'nonparty'=>'non-party',
 				'nonpathogenic'=>'non-pathogenic',
 				'nonpatronizing'=>'non-patronising',

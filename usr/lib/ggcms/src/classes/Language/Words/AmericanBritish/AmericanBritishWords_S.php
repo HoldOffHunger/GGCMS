@@ -392,7 +392,7 @@
 				'scrutinizing'=>'scrutinising',
 				'scrutinizinglies'=>'scrutinisinglies',
 				'scrutinizingly'=>'scrutinisingly',
-				'se'=>['sae', 'soe',],
+				#'se'=>['sae', 'soe',],		# not to be used: "sae" is a Scots word, not a spelling of "se"; "soe" is not a spelling of "se"
 				'seborrhea\'s'=>'seborrhoea\'s',
 				'seborrhea'=>'seborrhoea',
 				'seborrheas'=>'seborrhoeas',
@@ -2060,13 +2060,17 @@
 				'systemization\'s'=>'systemisation\'s',
 				'systemization'=>'systemisation',
 				'systemizations'=>'systemisations',
-				'systemize'=>['systemise', 'systematize', 'systematice',],
-				'systemized'=>['systemised', 'systematized', 'systematiced',],
+				#'systemize'=>['systemise', 'systematize', 'systematice',],		# not to be used: "systematize" is American, and a word of its own
+				'systemize'=>['systemise', 'systematice',],
+				#'systemized'=>['systemised', 'systematized', 'systematiced',],		# not to be used: "systematized" is American, and a word of its own
+				'systemized'=>['systemised', 'systematiced',],
 				'systemizer\'s'=>'systemiser\'s',
 				'systemizer'=>'systemiser',
 				'systemizers'=>'systemisers',
-				'systemizes'=>['systemises', 'systematizes', 'systematices',],
-				'systemizing'=>['systemising', 'systematizing', 'systematicing',],
+				#'systemizes'=>['systemises', 'systematizes', 'systematices',],		# not to be used: "systematizes" is American, and a word of its own
+				'systemizes'=>['systemises', 'systematices',],
+				#'systemizing'=>['systemising', 'systematizing', 'systematicing',],		# not to be used: "systematizing" is American, and a word of its own
+				'systemizing'=>['systemising', 'systematicing',],
 				'sytnikovov'=>['sytnikovov', 'sytnikovoff',],
 			];
 		}

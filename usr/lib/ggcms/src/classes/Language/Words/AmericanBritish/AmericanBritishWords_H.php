@@ -584,7 +584,7 @@
 				'historicized'=>'historicised',
 				'historicizes'=>'historicises',
 				'historicizing'=>'historicising',
-				'hmm'=>'hm',
+				#'hmm'=>'hm',		# not to be used: "hm" is a word of its own, and the end of a name written with a code: this turns "B&ouml;hm" into "B&ouml;hmm"
 				'hoagie\'s'=>'hoagy\'s',
 				'hoagie'=>'hoagy',
 				'holdup'=>'hold-up',
@@ -802,7 +802,8 @@
 				'humanizers'=>'humanisers',
 				'humanizes'=>'humanises',
 				'humanizing'=>'humanising',
-				'hummus'=>['hoummos', 'houmus', 'humus',],
+				#'hummus'=>['hoummos', 'houmus', 'humus',],		# not to be used: "humus" is soil, and this turns it into "hummus"
+				'hummus'=>['hoummos', 'houmus',],
 				'humongous'=>'humungous',
 				'humor\'s'=>'humour\'s',
 				'humor'=>'humour',

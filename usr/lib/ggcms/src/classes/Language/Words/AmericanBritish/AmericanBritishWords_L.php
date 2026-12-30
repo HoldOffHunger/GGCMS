@@ -505,7 +505,7 @@
 				'livable'=>'liveable',
 				'livableness'=>'liveableness',
 				'liver-colored'=>'liver-coloured',
-				'loathe'=>['loath', 'loth', 'loathe',],
+				#'loathe'=>['loath', 'loth', 'loathe',],		# not to be used: "loath" (unwilling) is a word of its own, and this turns it into "loathe" (to hate); "loth" means "loath" and is also a name, and this turns it into "loathe" (to hate); "loathe" is a word of its own
 				'lobachyovov'=>['lobachyovov', 'lobachyovoff',],
 				'lobanovov'=>['lobanovov', 'lobanovoff',],
 				'lobotomization'=>'lobotomisation',

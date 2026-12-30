@@ -1346,7 +1346,7 @@
 				'axman'=>'axeman',
 				'axmen'=>'axemen',
 				'aye\'s'=>'ay\'s',
-				'aye'=>'ay',
+				#'aye'=>'ay',		# not to be used: "ay" is a word of its own, and the end of a name written with a code: this turns "Lu&ccedil;ay" into "Lu&ccedil;aye"
 				'ayushiyevev'=>['ayushiyevev', 'ayushiyeveff',],
 				'azarovov'=>['azarovov', 'azarovoff',],
 				'azotemia'=>'azotaemia',

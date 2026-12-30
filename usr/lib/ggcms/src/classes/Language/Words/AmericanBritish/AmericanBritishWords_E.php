@@ -459,8 +459,10 @@
 				'enterprise'=>'enterprize',
 				'enterprising'=>'enterprizing',
 				'enthrall'=>['enthral', 'inthrall',],
-				'enthralled'=>['inthralled', 'enslave',],
-				'enthralling'=>['inthralling', 'enslave',],
+				#'enthralled'=>['inthralled', 'enslave',],		# not to be used: "enslave" is a word of its own, and this turns it into "enthralled"
+				'enthralled'=>['inthralled',],
+				#'enthralling'=>['inthralling', 'enslave',],		# not to be used: "enslave" is a word of its own, and this turns it into "enthralled"
+				'enthralling'=>['inthralling',],
 				'enthrallment\'s'=>'enthralment\'s',
 				'enthrallment'=>'enthralment',
 				'enthrallments'=>'enthralments',

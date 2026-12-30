@@ -146,7 +146,7 @@
 				'gavrikovov'=>['gavrikovov', 'gavrikovoff',],
 				'gavrilenkovov'=>['gavrilenkovov', 'gavrilenkovoff',],
 				'gavrilovov'=>['gavrilovov', 'gavrilovoff',],
-				'ge'=>['gae', 'goe',],
+				#'ge'=>['gae', 'goe',],		# not to be used: "gae" is a Scots word for "go", not a spelling of "ge"; "goe" is an old spelling of "go", not of "ge"
 				#'ged'=>'gaed',		# not to be used: "gaed" is a word of its own, and this turns it into "ged"
 				#'gelatin\'s'=>'gelatine\'s',		# not to be used: "gelatine's" is a word of its own, and this turns it into "gelatin's"
 				#'gelatin'=>'gelatine',		# not to be used: "gelatine" is a word of its own, and this turns it into "gelatin"

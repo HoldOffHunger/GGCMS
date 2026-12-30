@@ -858,9 +858,9 @@
 				'peroxidizes'=>'peroxidises',
 				'peroxidizing'=>'peroxidising',
 				'peroxysulfuric'=>'peroxysulphuric',
-				'perpend'=>'prepend',
-				'perpended'=>'prepended',
-				'perpending'=>'prepending',
+				#'perpend'=>'prepend',		# not to be used: "prepend" is a word of its own, and this turns it into "perpend"
+				#'perpended'=>'prepended',		# not to be used: "prepended" is a word of its own, and this turns it into "perpended"
+				#'perpending'=>'prepending',		# not to be used: "prepending" is a word of its own, and this turns it into "perpending"
 				'perperfect'=>'preperfect',
 				'Perse\'s'=>'Persae\'s',
 				'Perse'=>'Persae',

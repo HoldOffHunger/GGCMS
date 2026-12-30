@@ -102,7 +102,8 @@
 				'calipers\'s'=>'callipers\'s',
 				'calipers'=>'callipers',
 				'caliph\'s'=>['calif\'s', 'khalif\'s'],
-				'caliph'=>['calif', 'khalif',],
+				#'caliph'=>['calif', 'khalif',],		# not to be used: "Calif." is short for California, and this turns it into "Caliph."
+				'caliph'=>['khalif',],
 				'caliphes'=>['califs', 'khalifs',],
 				'calisthenics'=>'callisthenics',
 				#'calk\'s'=>'caulk\'s',		# not to be used: "caulk's" is a word of its own, and this turns it into "calk's"
@@ -720,8 +721,10 @@
 				'chile'=>'chilli',
 				'chiles'=>'chillies',
 				'chili\'s'=>['chile\'s', 'chilli\'s',],
-				'chili'=>['chile', 'chilli',],
-				'chilies'=>['chiles', 'chilis', 'chillies',],
+				#'chili'=>['chile', 'chilli',],		# not to be used: "Chile" is a country, and this turns it into "Chili"
+				'chili'=>['chilli',],
+				#'chilies'=>['chiles', 'chilis', 'chillies',],		# not to be used: "chiles" is a word of its own, and this turns it into "chilies"
+				'chilies'=>['chilis', 'chillies',],
 				#'chimera\'s'=>'chimaera\'s',		# not to be used: "chimaera's" is a word of its own, and this turns it into "chimera's"
 				#'chimera'=>'chimaera',		# not to be used: "chimaera" is a word of its own, and this turns it into "chimera"
 				'chimerae'=>'chimaerae',

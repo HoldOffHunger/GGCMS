@@ -923,7 +923,7 @@
 				'dichotomizes'=>'dichotomises',
 				'dichotomizing'=>'dichotomising',
 				'dickey\'s'=>['dicky\'s', 'dickie\'s',],
-				'dickey'=>['dicky', 'dickie',],
+				#'dickey'=>['dicky', 'dickie',],		# not to be used: "Dicky" is a name, and this turns it into "Dickey"; "Dickie" is a name, and this turns it into "Dickey"
 				#'dickeys'=>'dickies',		# not to be used: "dickies" is a word of its own, and this turns it into "dickeys"
 				'diene'=>'diaene',
 				'diereses'=>'diaereses',

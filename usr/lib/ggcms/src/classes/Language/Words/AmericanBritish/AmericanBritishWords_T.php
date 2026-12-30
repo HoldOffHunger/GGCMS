@@ -229,7 +229,7 @@
 				'temporizingliest'=>'temporisingliest',
 				'temporizingly'=>'temporisingly',
 				'temporizings'=>'temporisings',
-				'tempos'=>'tempi',
+				#'tempos'=>'tempi',		# not to be used: "tempi" is a word of its own, and this turns it into "tempos"
 				'tenderization\'s'=>'tenderisation\'s',
 				'tenderization'=>'tenderisation',
 				'tenderizations'=>'tenderisations',
