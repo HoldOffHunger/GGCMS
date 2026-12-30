@@ -429,7 +429,7 @@
 			if(method_exists($language_script, 'SectionText_WhoProcessesOurData_GoogleAdSense')) {
 				$text = $language_script->SectionText_WhoProcessesOurData_GoogleAdSense();
 			} else {
-				$text = 'Google, as a third-party vendor, uses cookies to show ads on this site, including ads based on your visits to this and other websites.  You may turn off personalised advertising in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google\'s Ads Settings</a>.';
+				$text = 'Google, as a third-party vendor, uses cookies to show ads on this site, including ads based on your visits to this and other websites.  You may turn off personalized advertising in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google\'s Ads Settings</a>.';
 			}
 
 			return '<li><em>Google AdSense</em> - ' . $text . '</li>';

@@ -39,7 +39,7 @@
 
 			print('<section class="block newest" aria-labelledby="newest-title">');
 			print('<div class="block-head">');
-			print('<h2 class="block-title" id="newest-title">Recently catalogued</h2>');
+			print('<h2 class="block-title" id="newest-title">Recently cataloged</h2>');
 
 				/*
 					Absolute, not relative.  "news.php" resolves against the

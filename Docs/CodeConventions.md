@@ -316,8 +316,9 @@ attribute goes through `ggattr()`. A URL built from such a value goes through
 attribute as `&amp;`. Neither function changes what is stored. Text that is
 meant to be HTML, such as a text body, is not an attribute and is left alone.
 
-## British spelling
+## American spelling
 
-Prose in this repository uses British spelling. The codebase itself carries a
-British/American spelling conversion system, so do not "correct" either
-direction on sight.
+Everything written in this repository uses American spelling: the text a reader
+sees, comments, docs and commit messages. British spelling is a misspelling
+here. The one exception is data: the word lists of the British/American
+conversion system hold British words on purpose, so leave those alone.

@@ -90,7 +90,7 @@
 			$meta = [];
 
 			$creation_date = explode(' ', $child['OriginalCreationDate'])[0];
-			$meta[] = '<time class="entry-card-date" datetime="' . ggattr($creation_date) . '">Catalogued ' . date("j M Y", strtotime($creation_date)) . '</time>';
+			$meta[] = '<time class="entry-card-date" datetime="' . ggattr($creation_date) . '">Cataloged ' . date("j M Y", strtotime($creation_date)) . '</time>';
 
 			$time_frame = $this->PublicationYear(['child'=>$child]);
 

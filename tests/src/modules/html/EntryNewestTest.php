@@ -2,7 +2,7 @@
 
 	class EntryNewestTest extends GGCMSTestCase {
 			/*
-				J-165: "Recently catalogued" linked every entry as
+				J-165: "Recently cataloged" linked every entry as
 				"feminism/a-dolls-house/act-3//act-3/", relative.
 			*/
 

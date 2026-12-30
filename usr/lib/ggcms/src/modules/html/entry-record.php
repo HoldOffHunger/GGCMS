@@ -19,8 +19,8 @@
 		public function DisplayRecord() {
 			$fields = $this->RecordFields();
 
-			print('<section class="idx record" aria-label="Catalogue record">');
-			print('<div class="idx-head"><span>Catalogue record</span><span>No. ' . (int) $this->that->entry['id'] . '</span></div>');
+			print('<section class="idx record" aria-label="Catalog record">');
+			print('<div class="idx-head"><span>Catalog record</span><span>No. ' . (int) $this->that->entry['id'] . '</span></div>');
 			print('<dl>');
 
 			foreach($fields as $label=>$value) {
@@ -67,7 +67,7 @@
 			$catalogued = $this->CataloguedDate();
 
 			if($catalogued) {
-				$fields['Catalogued'] = $catalogued;
+				$fields['Cataloged'] = $catalogued;
 			}
 
 			$source = $this->Source();
@@ -99,7 +99,7 @@
 			$citation .= '<em>' . strip_tags($this->SiteName()) . '</em>';
 
 			if($catalogued) {
-				$citation .= ', catalogued ' . $catalogued;
+				$citation .= ', cataloged ' . $catalogued;
 			}
 
 				// The permalink, never the path: a citation outlives the day the page is moved or renamed.

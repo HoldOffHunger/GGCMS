@@ -119,12 +119,12 @@
 			if($this->ad_sellers) {
 				foreach($this->ad_sellers as $ad_seller) {
 					$ads[] = [
-						'<nobr>Authorised seller :</nobr>',
+						'<nobr>Authorized seller :</nobr>',
 						htmlspecialchars($ad_seller[0] . ' (account ' . $ad_seller[1] . ', ' . $ad_seller[2] . ')', ENT_QUOTES, 'UTF-8'),
 					];
 				}
 			} else {
-				$ads[] = ['<nobr>Authorised sellers :</nobr>', 'None.  This site sells no advertising.'];
+				$ads[] = ['<nobr>Authorized sellers :</nobr>', 'None.  This site sells no advertising.'];
 			}
 
 			return $this->ads = $ads;

@@ -128,7 +128,7 @@
 			return [
 				'mobile'=>'Mobile',
 				'printer-friendly'=>'Printer-friendly',
-				'inverted-colors'=>'Inverted colours',
+				'inverted-colors'=>'Inverted colors',
 				'epub'=>'EPUB',
 				'pdf'=>'PDF',
 				'rtf'=>'RTF',
@@ -201,10 +201,10 @@
 
 		public function getFormatGroupNotes() {
 			return [
-				'On screen'=>'A mobile edition, a printer-friendly page, and inverted colours for reading at night.',
+				'On screen'=>'A mobile edition, a printer-friendly page, and inverted colors for reading at night.',
 				'E-readers and print'=>'Send a text to an e-reader, or print a proper copy for the reading group.',
 				'Listen and touch'=>'Every page can read itself aloud. For blind readers, DAISY talking books and Braille in two modes.',
-				'For researchers'=>'Structured data for citation managers, text corpora and library catalogues.',
+				'For researchers'=>'Structured data for citation managers, text corpora and library catalogs.',
 			];
 		}
 
