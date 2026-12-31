@@ -148,6 +148,25 @@
 			$this->assertSame('', $includes(0, [['AdCode'=>'revoltlib']])->HouseAdsReaderAttributes(), 'signed out');
 			$this->assertSame('', $this->newIncludes(['scriptfile'=>'view', 'clientid'=>NULL])->HouseAdsReaderAttributes(), 'no handler');
 		}
+
+			/*
+				No line of any page's list may reach the page as a file name
+				unless it is one.  On 30 Dec 2026 the two lines that open every
+				PHP file nearly went live as four broken script tags a page.
+			*/
+
+		public function testTheTwoOpeningLinesAreNotFileNames() {
+			$includes = $this->newIncludes(['scriptfile'=>'view', 'clientid'=>NULL]);
+			$lists = glob(GGCMS_DIR . 'templates/default/*/*_{css,javascript}.php', GLOB_BRACE);
+
+			$this->assertNotEmpty($lists);
+
+			foreach($lists as $list) {
+				foreach($includes->IncludeFileNames($list) as $name) {
+					$this->assertDoesNotMatchRegularExpression('#^\s*(<\?|\?>|// )#', $name, $list);
+				}
+			}
+		}
 	}
 
 ?>

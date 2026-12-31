@@ -23,6 +23,21 @@
 			$this->globals = $args['globals'];
 		}
 		
+			/*
+				The names in a page's list of scripts or stylesheets, one a line.
+				Every PHP file opens with the project's two lines, these lists too,
+				and they are not names: read as names, each became a broken tag on
+				every page.
+			*/
+
+		public function IncludeFileNames($location) {
+			$header_lines = ['<?php', '// This file is part of the GGCMS project.', '// The standard language here is Americanized English.', '?>'];
+
+			return array_values(array_filter(file($location), function($line) use ($header_lines) {
+				return !in_array(trim($line), $header_lines, TRUE);
+			}));
+		}
+
 		public function Headers($args) {
 			$include_type = $args['includetype'];
 			$header_location = $args['headerlocation'];
@@ -36,7 +51,7 @@
 			}
 			
 			if(is_file($includes_file_location) === TRUE) {
-				$include_files = file($includes_file_location);
+				$include_files = $this->IncludeFileNames($includes_file_location);
 				$include_file_locations = [];
 				
 				if(count($include_files)) {
@@ -127,7 +142,7 @@
 #					'www'=>1,
 					'lowercased'=>1,
 				];
-				$include_files = file($includes_file_location);
+				$include_files = $this->IncludeFileNames($includes_file_location);
 				$include_url_locations = [];
 				
 				foreach($include_files as $include_file) {
@@ -185,7 +200,7 @@
 			}
 			
 			if(is_file($includes_file_location) === TRUE) {
-				$include_files = file($includes_file_location);
+				$include_files = $this->IncludeFileNames($includes_file_location);
 				if(strlen($include_files[0]) > 0) {
 					print("\n");
 					
