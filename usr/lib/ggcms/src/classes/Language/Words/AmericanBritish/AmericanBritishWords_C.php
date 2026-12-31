@@ -718,8 +718,8 @@
 				'chilayevev'=>['chilayevev', 'chilayeveff',],
 				'child-centered'=>'child-centred',
 				#'childer'=>'childre',		# not to be used: "childre" is a word of its own, and this turns it into "childer"
-				'chile'=>'chilli',
-				'chiles'=>'chillies',
+				#'chile'=>'chilli',		# not to be used: "Chile" is a country, and this turns "chilli" into "chile" instead of "chili"
+				#'chiles'=>'chillies',		# not to be used: "chillies" is "chilies" in American, and this turns it into "chiles"
 				'chili\'s'=>['chile\'s', 'chilli\'s',],
 				#'chili'=>['chile', 'chilli',],		# not to be used: "Chile" is a country, and this turns it into "Chili"
 				'chili'=>['chilli',],

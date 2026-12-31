@@ -995,7 +995,7 @@
 							'<ul>' .
 								'<li><em>Material We Publish and Own</em> - Our website is the owner of the intellectual property in this case.</li>' .
 								'<li><em>Material We Publish and Do Not Own</em> - This material is released under the provisions of the Fair Use Act.</li>' .
-								'<li><em>Material Users Publish and Own</em> - Any material published by a user of this website, when owned by that user, is retained as property of that user.  We reserve the right to use that material for promotional or advertizing purposes only.</li>' .
+								'<li><em>Material Users Publish and Own</em> - Any material published by a user of this website, when owned by that user, is retained as property of that user.  We reserve the right to use that material for promotional or advertising purposes only.</li>' .
 								'<li><em>Material Users Publish and Do Not Own</em> - We do not take any responsibility for any user who has posted intellectual property that they do not own or have the right to repost.  If you think you own intellectual property that has been irresponsibly redistributed through this site, then you are urged to contact us.  We cooperate with all valid copyright and intellectual property complaints.</li>' .
 							'</ul>';
 					break;
