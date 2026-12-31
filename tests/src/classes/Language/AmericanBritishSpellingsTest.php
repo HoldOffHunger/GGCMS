@@ -26,6 +26,7 @@
 
 		public function testBritishBecomesAmerican() {
 			$this->assertSame('Labor, COLOR, center, defense and organization; the caliph is systemized; chili and chilies', $this->americanize('Labour, COLOUR, centre, defence and organisation; the khalif is systemised; chilli and chillies'));
+			$this->assertSame('eu vou vender', $this->americanize('eu vou vender'));
 		}
 
 		public function testAmericanWordsStay() {

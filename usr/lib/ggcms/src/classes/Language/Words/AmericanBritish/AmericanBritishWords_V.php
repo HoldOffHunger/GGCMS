@@ -213,7 +213,7 @@
 				'venalize'=>'venalise',
 				'venalizes'=>'venalises',
 				'vendor\'s'=>'vender\'s',
-				'vendor'=>'vender',
+				#'vendor'=>'vender',		# not to be used: "vender" is Spanish and Portuguese for "to sell", and this broke a Portuguese lesson on EarthFluent
 				'vendors'=>'venders',
 				'venediktovov'=>['venediktovov', 'venediktovoff',],
 				'venomization\'s'=>'venomisation\'s',
